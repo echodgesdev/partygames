@@ -1,7 +1,7 @@
 import { confirmDialog } from '../components/modal.js';
-import { card } from '../components/parts.js';
+import { card, infoTip } from '../components/parts.js';
 import { reviveDraft } from '../components/wizard-logic.js';
-import { a, classes, div, h2, iconButton, p } from '../core/dom.js';
+import { a, classes, div, h2, iconButton, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { getDraft, listParties, removeParty } from '../data/party-store.js';
@@ -11,6 +11,8 @@ import { routes } from '../routes.js';
 const STR = {
   title: 'Party Games',
   pitch: 'Build a party of games on your phone, print one QR code, and your guests play on theirs.',
+  storage: 'Saved in this browser',
+  storageMore: 'Your parties, keys and game progress are saved in this browser, on this phone only. Nothing is uploaded anywhere. Clearing your browser data, using a private window, or switching to another browser or phone starts you fresh. Hosts: keep your party link (Host tools, then QR code, then Copy link) so you can always open it again.',
   start: 'Start a party',
   join: 'Join a party',
   edit: 'Edit a party',
@@ -40,7 +42,9 @@ export function mount(root) {
 
   const page = div(classes('page', 'stack', 'home'));
   const intro = div('stack tight home-intro');
-  intro.append(h2('home-title', STR.title), p('muted', STR.pitch));
+  const note = div('tip-label home-note');
+  note.append(span('muted', STR.storage), infoTip(STR.storageMore));
+  intro.append(h2('home-title', STR.title), p('muted', STR.pitch), note);
   const startBtn = a({ class: 'btn primary home-action', href: routes.newParty });
   startBtn.append(icon(iconId.wandMagicSparkles), STR.start);
   const joinBtn = a({ class: 'btn home-action', href: routes.join });

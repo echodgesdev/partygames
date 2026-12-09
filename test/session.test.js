@@ -76,8 +76,10 @@ test('session: host sees everything, progress round trips', async () => {
   const p = await stored();
   const s = await loadSession(p.id);
   eq(await enterAsHost(s, '0000'), false);
+  eq(s.pin, null);
   eq(await enterAsHost(s, 'host1'), true);
   eq(s.isHost, true);
+  eq(s.pin, 'HOST1');
   eq(s.party.guests.length, 2);
   eq(findGame(s, 'b').lock, 'QZ1');
   const ctx = gameCtx(s, findGame(s, 'a'));
@@ -87,6 +89,7 @@ test('session: host sees everything, progress round trips', async () => {
 
   leave(s);
   eq(s.role, null);
+  eq(s.pin, null);
   eq(getHostPin(p.id), null);
   eq(s.party.guests, []);
 });

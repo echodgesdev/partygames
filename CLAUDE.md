@@ -159,7 +159,7 @@ How every party screen learns who this phone is. Views never call `openParty` or
 
 ```js
 loadSession(id) -> Promise<Session | null>   // null: party not on this phone, or its code no longer opens. Cached per id+code; applies the party theme.
-Session = { id, code, opened, party, role /* 'host' | 'guest' | null */, guest /* {name,key,secrets} | null */, isHost }
+Session = { id, code, opened, party, role /* 'host' | 'guest' | null */, guest /* {name,key,secrets} | null */, isHost, pin /* host PIN when host, else null */ }
 // session.party: host -> full host view; guest/visitor -> public view, with defs filled in for games this phone has unlocked
 enterAsGuest(session, key) -> Promise<boolean>   // false = wrong key; true = stored, session updated in place
 enterAsHost(session, pin)  -> Promise<boolean>
@@ -237,7 +237,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/core/events.js` | `evt`, `keys` |
 | `js/core/math.js` | `clamp`, `mod`, `randomInt` (crypto), `shuffle` (returns a new array) |
 | `js/core/compress.js` | `compress`, `decompress`, `toBase64Url`, `fromBase64Url` |
-| `js/core/confetti.js` | `confetti()`: a short burst over the screen when a guest finishes a game (skipped for reduced motion) |
+| `js/core/confetti.js` | `confetti(options)`: a short full-screen celebration (motions fall, sway, rise, burst, pop, cannon; glyphs or paper shapes); skipped for reduced motion |
 | `js/core/files.js` | `saveFile`, `safeFileName` |
 | `js/core/autosave.js` | `createAutosave` |
 | `js/core/smooth-height.js` | `smoothHeight(box, content)` |
@@ -249,6 +249,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/data/party-store.js` | Parties, keys, PINs, unlocks, progress and the draft on this phone |
 | `js/data/session.js` | Who this phone is for a party (API above) |
 | `js/data/theme.js` | `THEMES`, `applyTheme` |
+| `js/data/juice.js` | `JUICE` (one celebration per theme id; `test/juice.test.js` checks all 12) and `celebrate()`, which games call when a guest wins or finishes |
 | `js/components/modal.js` | `openModal`, `confirmDialog`, `promptNumber`, `attachDialog`, `openPopover`, `attachPopover` |
 | `js/components/toast.js` | `toast(text, action?)` |
 | `js/components/controls.js` | `segToggle`, `stepper`, `textField`, `selectPill` |
@@ -257,13 +258,14 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/components/share.js` | `shareLink`, `copyText` |
 | `js/components/qr.js` | QR rendering and size (API above) |
 | `js/vendor/qrcode.js` | Vendored QR generator (MIT, Kazuhiko Arase) |
+| `js/vendor/jsQR.js`, `jsQR.LICENSE.txt` | Vendored QR reader (Apache-2.0, Cosmo Wolfe); loaded by `join.js` only when `BarcodeDetector` is missing |
 | `js/components/theme-picker.js` | `themePicker` |
 | `js/components/list-editor.js` | `listEditor` |
 | `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps, games step + game form, wizard rules |
 | `js/games/index.js` | `GAME_TYPES`, `gameType(type)` |
 | `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, hunt, trivia, agent, elephant, checklist, slider |
 | `js/views/home.js`, `wizard.js` | Home (no header bar: centred title, Start / Join / Edit); wizard for `#/new` and `#/edit` |
-| `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, where the browser has it) or paste the link |
+| `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, else jsQR) or paste the link |
 | `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome, key/PIN and lobby; game screen |
 | `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host menu and screens |
 | `dev/serve.mjs` | Static dev server |
@@ -323,7 +325,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 ## CSS
 
 - Colours, radii, shadows and easing are tokens. Use tokens only, never raw colours, so all 12 themes work. Themes override tokens in `css/themes.css` with `:root[data-theme="<id>"]`; the dark set on `:root` is the fallback.
-- Type: `--font` and `--display` use Fredoka, bundled in `css/fonts/` (variable, weights 300-700, so never ask for more than 700). The app should feel like a party (bouncy taps, cards that pop in, confetti on a win), but text always sits straight: never rotate text.
+- Type: `--font` and `--display` use Fredoka, bundled in `css/fonts/` (variable, weights 300-700, so never ask for more than 700). The app should feel like a party (bouncy taps, cards that pop in, and a win celebration that matches the theme: `celebrate()` from `js/data/juice.js`), but text always sits straight: never rotate text.
 - Tokens: `--display`, `--tracking` (letter spacing for Fredoka; use it instead of negative letter-spacing), `--bg`, `--surface`, `--surface-2`, `--fg`, `--muted`, `--line`, `--accent`, `--accent-2`, `--accent-grad`, `--on-accent`, `--ok`, `--warn`, `--danger`, `--on-status` (text on ok/warn/danger fills), `--badge-bg`, `--badge-fg`, `--badge-line`, `--hover`, `--nav-bg`, `--nav-fg`, `--nav-muted`, `--nav-line`, `--nav-danger`, `--glass-nav`, `--glass-bg`, `--glass-surface`, `--glass-edge`, `--elev-1`, `--shadow`, `--shadow-lg`, `--r-sm`, `--r-md`, `--r-lg`, `--r-pill`, `--ease`, `--spring`, `--blur`, `--font`, `--serif`, `--mono`, `--content-w`, `--bar-h`, `--dock-gap`. Wordle-style colours: correct `--ok`, present `--warn`, absent `--surface-2`/`--muted`.
 - A global `prefers-reduced-motion` rule already shortens animations; don't add per-component overrides. Safe areas (`env(safe-area-inset-*)`) are handled by `#app`, `.hdr`, `.bar`, `.toast` and the bottom sheet.
 - Mobile first: design at 375×812; 44px minimum touch targets.

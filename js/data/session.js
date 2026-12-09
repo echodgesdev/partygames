@@ -36,15 +36,15 @@ async function asGuestView(session, guest) {
     game.def = await session.opened.unlockGame(game.id, code);
     if (!game.def) setUnlocked(session.id, game.id, '');
   }
-  Object.assign(session, { party, role: role.guest, guest, isHost: false });
+  Object.assign(session, { party, role: role.guest, guest, isHost: false, pin: null });
 }
 
 function asHostView(session, party) {
-  Object.assign(session, { party, role: role.host, guest: null, isHost: true });
+  Object.assign(session, { party, role: role.host, guest: null, isHost: true, pin: getHostPin(session.id) });
 }
 
 function asVisitor(session) {
-  Object.assign(session, { party: publicView(session.opened), role: null, guest: null, isHost: false });
+  Object.assign(session, { party: publicView(session.opened), role: null, guest: null, isHost: false, pin: null });
 }
 
 async function restore(session) {
@@ -63,7 +63,7 @@ async function restore(session) {
   return asVisitor(session);
 }
 
-// Session = { id, code, opened, party, role: 'host' | 'guest' | null, guest, isHost }.
+// Session = { id, code, opened, party, role: 'host' | 'guest' | null, guest, isHost, pin /* host PIN, host only, else null */ }.
 // party is the best view this phone may see: the full host view, or the public view
 // with the defs of games this guest has unlocked filled in. Resolves null when the
 // party is not stored on this phone or its code no longer opens.

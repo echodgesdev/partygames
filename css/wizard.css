@@ -12,6 +12,11 @@
   font-weight: 700;
 }
 
+.home-note {
+  justify-content: center;
+  font-size: 14px;
+}
+
 .home-action {
   min-height: 56px;
   font-size: 17px;

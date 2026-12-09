@@ -9,6 +9,9 @@ import { mountHostScreen } from './host-common.js';
 
 const STR = {
   title: 'Answer keys & access codes',
+  pin: 'Host PIN',
+  pinHint: 'Opens host mode for this party on any phone. Keep it to yourself.',
+  pinLabel: 'Host mode',
   codes: 'Access codes',
   codesHint: 'Read a code out when you want a locked game to start.',
   noCodes: 'No game is locked.',
@@ -16,6 +19,14 @@ const STR = {
   keysHint: 'Closed until you open one, so answers are not on show.',
   noKey: 'No answer key for this game',
 };
+
+function pinRow(pin) {
+  const row = div('row host-code-row');
+  const main = div('row-main');
+  main.append(div('row-title', STR.pinLabel));
+  row.append(main, span('host-code', pin));
+  return row;
+}
 
 function codeRows(games) {
   const locked = games.filter((game) => game.lock);
@@ -60,6 +71,7 @@ export function mount(root, params) {
     const accordions = div('host-accordions');
     accordions.append(...games.map((game) => keyRow(session, game)));
     page.append(
+      ...(session.pin ? [tipLabel(STR.pin, STR.pinHint), pinRow(session.pin)] : []),
       tipLabel(STR.codes, STR.codesHint),
       ...codeRows(games),
       tipLabel(STR.keys, STR.keysHint),

@@ -36,6 +36,7 @@ function builder(tag) {
 export const a = builder('a');
 export const article = builder('article');
 export const b = builder('b');
+export const canvas = builder('canvas');
 export const details = builder('details');
 export const dialog = builder('dialog');
 export const div = builder('div');

@@ -66,5 +66,6 @@ Contributor notes are in [CLAUDE.md](CLAUDE.md).
 ## Credits
 
 - Font: [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) by The Fredoka Project Authors, SIL Open Font License 1.1 (`css/fonts/`, licence in `css/fonts/OFL.txt`).
+- QR code reader (Join a party, on browsers without a built-in reader): [jsQR](https://github.com/cozmo/jsQR) by Cosmo Wolfe, Apache License 2.0 (`js/vendor/jsQR.js`, licence in `js/vendor/jsQR.LICENSE.txt`).
 - QR code generator: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT licence (`js/vendor/qrcode.js`). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 - Icons: [Font Awesome Free](https://fontawesome.com) 6.7.2 by Fonticons, Inc., CC BY 4.0. A few simple icons (chevron up, dice, copy, eye, gear, house, image, key, print, QR code, rotate, shuffle, users) are drawn by hand for this project. See `js/core/icons.js`.

@@ -1,5 +1,5 @@
 import { screenHeader } from '../components/parts.js';
-import { classes, div, labeledButton, p, textarea, video } from '../core/dom.js';
+import { canvas, classes, div, labeledButton, p, textarea, video } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { extractCode } from '../data/codec.js';
@@ -14,7 +14,7 @@ const STR = {
   starting: 'Starting the camera…',
   aim: 'Point the camera at the party QR code.',
   notParty: 'That QR code is not a party code. Try the one the host showed you.',
-  noScanner: 'This browser cannot scan QR codes here. Open your phone\'s camera app, point it at the code and tap the link it shows, or paste the link below.',
+  noScanner: 'This browser cannot use the camera here. Open your phone\'s camera app, point it at the code and tap the link it shows, or paste the link below.',
   blocked: 'The camera is blocked. Allow camera access for this site in your browser settings, or paste the link below.',
   noCamera: 'No camera was found. Paste the link below instead.',
   pasteLabel: 'Or paste the party link',
@@ -24,16 +24,44 @@ const STR = {
 };
 
 const SCAN_EVERY_MS = 250;
+const FRAME_MAX = 960; // px on the long side handed to jsQR: enough for a dense party code, quick on a phone
 
-async function makeDetector() {
+async function nativeDetector() {
   const Detector = globalThis.BarcodeDetector;
   if (!Detector) return null;
   try {
     const formats = await Detector.getSupportedFormats();
-    return formats.includes('qr_code') ? new Detector({ formats: ['qr_code'] }) : null;
+    if (!formats.includes('qr_code')) return null;
+    const detector = new Detector({ formats: ['qr_code'] });
+    return { detect: async (source) => (await detector.detect(source)).map((hit) => hit.rawValue) };
   } catch {
     return null;
   }
+}
+
+// Fallback for browsers without BarcodeDetector (iPhone Safari, Firefox): decode video frames with jsQR.
+async function jsQrDetector() {
+  const { default: jsQR } = await import('../vendor/jsQR.js');
+  const board = canvas();
+  const pen = board.getContext('2d', { willReadFrequently: true });
+  return {
+    detect: async (source) => {
+      const w = source.videoWidth;
+      const h = source.videoHeight;
+      if (!w || !h) return [];
+      const scale = Math.min(1, FRAME_MAX / Math.max(w, h));
+      board.width = Math.round(w * scale);
+      board.height = Math.round(h * scale);
+      pen.drawImage(source, 0, 0, board.width, board.height);
+      const frame = pen.getImageData(0, 0, board.width, board.height);
+      const hit = jsQR(frame.data, frame.width, frame.height, { inversionAttempts: 'attemptBoth' });
+      return hit ? [hit.data] : [];
+    },
+  };
+}
+
+async function makeDetector() {
+  return (await nativeDetector()) ?? jsQrDetector();
 }
 
 export function mount(root) {
@@ -82,8 +110,8 @@ export function mount(root) {
     if (disposed || !stream) return;
     try {
       const found = await detector.detect(view);
-      for (const hit of found) {
-        const code = extractCode(hit.rawValue);
+      for (const text of found) {
+        const code = extractCode(text);
         if (code) {
           go(code);
           return;
@@ -97,15 +125,21 @@ export function mount(root) {
   }
 
   async function startCamera() {
-    const detector = await makeDetector();
-    if (disposed) return;
-    if (!detector || !navigator.mediaDevices?.getUserMedia) {
+    if (!navigator.mediaDevices?.getUserMedia) {
       say(STR.noScanner, true);
       return;
     }
     say(STR.starting);
+    let detector;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      detector = await makeDetector();
+    } catch {
+      say(STR.noScanner, true);
+      return;
+    }
+    if (disposed) return;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
     } catch (err) {
       say(err?.name === 'NotFoundError' || err?.name === 'OverconstrainedError' ? STR.noCamera : STR.blocked, true);
       return;

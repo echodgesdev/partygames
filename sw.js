@@ -1,4 +1,4 @@
-const CACHE = 'party-v6';
+const CACHE = 'party-v9';
 
 const ASSETS = [
   './',
@@ -50,6 +50,7 @@ const ASSETS = [
   './js/core/time.js',
   './js/core/wakelock.js',
   './js/data/codec.js',
+  './js/data/juice.js',
   './js/data/party-store.js',
   './js/data/prefs.js',
   './js/data/session.js',
@@ -69,6 +70,8 @@ const ASSETS = [
   './js/games/wordle.js',
   './js/routes.js',
   './js/strings.js',
+  './js/vendor/jsQR.LICENSE.txt',
+  './js/vendor/jsQR.js',
   './js/vendor/qrcode.js',
   './js/views/game.js',
   './js/views/home.js',

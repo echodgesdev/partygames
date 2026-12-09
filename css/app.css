@@ -1233,28 +1233,94 @@ h3 {
   pointer-events: none;
 }
 
+/* One piece: a paper shape (width/height) or a glyph (font-size). Colour classes feed --juice. */
 .confetti-piece {
   position: absolute;
-  top: -16px;
-  width: 9px;
-  height: 14px;
+  top: -40px;
+  width: calc(var(--size, 12px) * 0.65);
+  height: var(--size, 12px);
   border-radius: 2px;
-  animation: confetti-fall 2s ease-in forwards;
+  background: var(--juice);
+  animation: juice-fall 2s ease-in forwards;
 }
 
 .confetti-piece.round {
-  width: 10px;
-  height: 10px;
+  width: var(--size, 12px);
   border-radius: 50%;
 }
 
-.confetti-0 { background: var(--accent); }
-.confetti-1 { background: var(--accent-2); }
-.confetti-2 { background: var(--ok); }
-.confetti-3 { background: var(--warn); }
+.confetti-piece.glyph {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--juice);
+  font-size: var(--size, 20px);
+  line-height: 1;
+}
 
-@keyframes confetti-fall {
-  to {
-    transform: translate(var(--drift, 0), 105vh) rotate(var(--spin, 360deg));
-  }
+.juice-c0 { --juice: var(--accent); }
+.juice-c1 { --juice: var(--accent-2); }
+.juice-c2 { --juice: var(--ok); }
+.juice-c3 { --juice: var(--warn); }
+
+.confetti-piece.juice-snow { color: var(--fg); opacity: 0.9; }
+
+.confetti-piece.juice-bubble {
+  width: var(--size, 12px);
+  height: var(--size, 12px);
+  border: 2px solid var(--juice);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--juice) 18%, transparent);
+}
+
+.juice-fall .confetti-piece { animation-name: juice-fall; }
+.juice-sway .confetti-piece { animation-name: juice-sway; animation-timing-function: linear; }
+.juice-rise .confetti-piece { top: 100%; animation-name: juice-rise; animation-timing-function: ease-out; }
+.juice-burst .confetti-piece { top: 45%; animation-name: juice-burst; animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+.juice-pop .confetti-piece { top: 100%; animation-name: juice-pop; animation-timing-function: steps(14); }
+.juice-cannon .confetti-piece { top: 100%; animation-name: juice-cannon; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+
+@keyframes juice-fall {
+  to { transform: translate(var(--drift, 0), 110vh) rotate(var(--spin, 360deg)); }
+}
+
+@keyframes juice-sway {
+  25% { transform: translate(var(--drift, 30px), 28vh) rotate(calc(var(--spin, 90deg) * 0.25)); }
+  50% { transform: translate(calc(var(--drift, 30px) * -1), 56vh) rotate(calc(var(--spin, 90deg) * 0.5)); }
+  75% { transform: translate(var(--drift, 30px), 84vh) rotate(calc(var(--spin, 90deg) * 0.75)); }
+  to { transform: translate(0, 112vh) rotate(var(--spin, 90deg)); }
+}
+
+@keyframes juice-rise {
+  from { transform: translate(0, 40px); }
+  33% { transform: translate(calc(var(--drift, 20px) * 0.6), -38vh); }
+  66% { transform: translate(calc(var(--drift, 20px) * -0.6), -76vh); }
+  to { transform: translate(var(--drift, 0), calc(-100vh - 80px)); opacity: 0.6; }
+}
+
+@keyframes juice-burst {
+  from { transform: translate(0, 0) scale(0.2); opacity: 1; }
+  70% { opacity: 1; }
+  to { transform: translate(calc(var(--dx, 0px) * 1.6), calc(var(--dy, 0px) * 1.6)) scale(1.1) rotate(var(--spin, 180deg)); opacity: 0; }
+}
+
+@keyframes juice-pop {
+  from { transform: translate(0, 40px); }
+  45% { transform: translate(calc(var(--dx, 0px) * 0.6), calc(var(--hop, 60vh) * -1)); }
+  to { transform: translate(var(--dx, 0px), 60px); }
+}
+
+@keyframes juice-cannon {
+  from { transform: translate(0, 40px) rotate(0); }
+  40% { transform: translate(var(--dx, 0px), calc(var(--hop, 60vh) * -1)) rotate(calc(var(--spin, 180deg) * 0.5)); }
+  to { transform: translate(calc(var(--dx, 0px) * 1.5), 10vh) rotate(var(--spin, 180deg)); opacity: 0.4; }
+}
+
+/* Form controls do not inherit type by default; keep Fredoka and its spacing everywhere. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  letter-spacing: inherit;
 }

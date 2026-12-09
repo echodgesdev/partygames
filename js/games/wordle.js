@@ -1,5 +1,5 @@
 import { button, classes, div, iconButton, input, ol, li, p, span, strong } from '../core/dom.js';
-import { confetti } from '../core/confetti.js';
+import { celebrate } from '../data/juice.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import {
@@ -329,7 +329,7 @@ function play(root, ctx) {
     say('');
     ctx.save(state);
     render();
-    if (status() === 'won') confetti();
+    if (status() === 'won') celebrate();
   }
 
   const onKey = (e) => {
