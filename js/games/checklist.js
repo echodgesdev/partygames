@@ -1,4 +1,5 @@
 import { cls, div, li, plainButton, span, ul } from '../core/dom.js';
+import { confetti } from '../core/confetti.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../components/list-editor.js';
@@ -67,6 +68,7 @@ function play(root, ctx) {
       checked = toggleChecked(checked, index);
       ctx.save({ c: checked });
       refresh();
+      if (all.length && checked.length === all.length) confetti();
     });
     const item = li();
     item.append(row);

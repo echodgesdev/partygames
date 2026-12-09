@@ -1,6 +1,7 @@
 import { button, classes, cls, div, iconButton, img, p, plainButton, setPressed, span, strong } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
+import { confetti } from '../core/confetti.js';
 import { clamp } from '../core/math.js';
 import { clockTime } from '../core/time.js';
 import { choiceToggle } from '../components/rows.js';
@@ -339,6 +340,7 @@ function play(root, ctx) {
       entry.bt = entry.bt ? Math.min(entry.bt, Math.round(entry.ms)) : Math.round(entry.ms);
       persist();
       board.classList.add('solved');
+      confetti();
       renderFoot();
       paintStats();
     }

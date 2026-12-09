@@ -1,4 +1,5 @@
 import { button, classes, div, h2, iconButton, input, ol, li, p, plainButton, span, strong, textarea } from '../core/dom.js';
+import { confetti } from '../core/confetti.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { clamp } from '../core/math.js';
@@ -215,6 +216,7 @@ function play(root, ctx) {
       picked = null;
       ctx.save(stateNow());
       renderAll();
+      if (isFinished(def, stateNow())) confetti();
     });
     const list = div({ class: 'trivia-choices', role: 'group', 'aria-label': text });
     choices.forEach((choice, ci) => {

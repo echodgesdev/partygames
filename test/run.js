@@ -1,5 +1,25 @@
 import { report, test } from './harness.js';
 
+const PREFIX = 'party.';
+
+// The tests wipe party.* storage. Set this origin's real parties aside first and put them back after,
+// so running /test/ on the dev server never loses a party you made there.
+function partyEntries() {
+  const entries = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key.startsWith(PREFIX)) entries.push([key, localStorage.getItem(key)]);
+  }
+  return entries;
+}
+
+function clearParties() {
+  for (const [key] of partyEntries()) localStorage.removeItem(key);
+}
+
+const kept = partyEntries();
+clearParties();
+
 // Browser runner (open /test/). node test/run-node.mjs finds test files by itself; list them here too.
 const files = [
   './base41.test.js',
@@ -30,4 +50,9 @@ for (const file of files) {
   }
 }
 
-report(document.getElementById('out'));
+try {
+  await report(document.getElementById('out'));
+} finally {
+  clearParties();
+  for (const [key, value] of kept) localStorage.setItem(key, value);
+}

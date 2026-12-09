@@ -1,14 +1,15 @@
 /* Home and party wizard (task 13). Tokens only. */
 
 .home-intro {
-  padding: 16px 0 4px;
+  padding: 40px 0 12px;
+  text-align: center;
 }
 
 .home-title {
+  align-self: center;
   margin: 0;
   font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 .home-action {
@@ -273,4 +274,38 @@
 
 .wizard-field > .code-input {
   margin-inline: 0;
+}
+
+.join-frame {
+  overflow: hidden;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  aspect-ratio: 1;
+}
+
+.join-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.join-scan {
+  min-height: 56px;
+  font-size: 17px;
+}
+
+.join-status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+}
+
+.join-status:empty {
+  display: none;
+}
+
+.join-paste {
+  resize: vertical;
 }

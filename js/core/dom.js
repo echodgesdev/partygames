@@ -68,6 +68,7 @@ export const th = builder('th');
 export const thead = builder('thead');
 export const tr = builder('tr');
 export const ul = builder('ul');
+export const video = builder('video');
 
 export function classes(...names) {
   return names.filter(Boolean).join(' ');

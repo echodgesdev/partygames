@@ -1,5 +1,5 @@
 import { confirmDialog } from '../components/modal.js';
-import { card, screenHeader } from '../components/parts.js';
+import { card } from '../components/parts.js';
 import { reviveDraft } from '../components/wizard-logic.js';
 import { a, classes, div, h2, iconButton, p } from '../core/dom.js';
 import { evt } from '../core/events.js';
@@ -7,12 +7,12 @@ import { icon, iconId } from '../core/icons.js';
 import { getDraft, listParties, removeParty } from '../data/party-store.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
-import { strings } from '../strings.js';
 
 const STR = {
   title: 'Party Games',
   pitch: 'Build a party of games on your phone, print one QR code, and your guests play on theirs.',
   start: 'Start a party',
+  join: 'Join a party',
   edit: 'Edit a party',
   continueTitle: (name) => `Continue setting up ${name}`,
   continueEdit: (name) => `Continue editing ${name}`,
@@ -43,10 +43,12 @@ export function mount(root) {
   intro.append(h2('home-title', STR.title), p('muted', STR.pitch));
   const startBtn = a({ class: 'btn primary home-action', href: routes.newParty });
   startBtn.append(icon(iconId.wandMagicSparkles), STR.start);
+  const joinBtn = a({ class: 'btn home-action', href: routes.join });
+  joinBtn.append(icon(iconId.qrcode), STR.join);
   const editBtn = a({ class: 'btn home-action', href: routes.editParty });
   editBtn.append(icon(iconId.penToSquare), STR.edit);
   const actions = div('stack tight home-actions');
-  actions.append(startBtn, editBtn);
+  actions.append(startBtn, joinBtn, editBtn);
   const draftBox = div('stack tight');
   const listBox = div('stack tight');
   page.append(intro, actions, draftBox, listBox);
@@ -89,7 +91,7 @@ export function mount(root) {
 
   renderDraft();
   renderList();
-  root.replaceChildren(screenHeader(strings.appName, null), page);
+  root.replaceChildren(page);
   return () => {
     disposed = true;
   };

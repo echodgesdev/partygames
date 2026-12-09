@@ -1,13 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f1923"/>
-  <g stroke="#e6edf3" stroke-width="8" stroke-linecap="round">
-    <path d="M136 148V388M184 148V388M232 148V388M280 148V388M328 148V388M376 148V388"/>
-    <path d="M136 208H376M136 268H376M136 328H376M136 388H376"/>
-  </g>
-  <rect x="128" y="124" width="256" height="26" rx="6" fill="#e6edf3"/>
-  <g stroke="#0f1923" stroke-width="6">
-    <circle cx="328" cy="178" r="22" fill="#29a9dc"/>
-    <circle cx="232" cy="238" r="22" fill="#29a9dc"/>
-    <circle cx="184" cy="298" r="24" fill="#c6d74c"/>
-  </g>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+<clipPath id="hat"><polygon points="256,118 166,388 346,388"/></clipPath></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="128" cy="150" r="14" fill="#22d3ee"/>
+<circle cx="398" cy="328" r="12" fill="#fde047"/>
+<circle cx="340" cy="432" r="10" fill="#ffffff"/>
+<circle cx="372" cy="196" r="9" fill="#a3e635"/>
+<rect x="369" y="121" width="30" height="14" rx="3" fill="#fde047" transform="rotate(30 384 128)"/>
+<rect x="103" y="293" width="30" height="14" rx="3" fill="#a3e635" transform="rotate(-25 118 300)"/>
+<rect x="165" y="420" width="26" height="12" rx="3" fill="#22d3ee" transform="rotate(15 178 426)"/>
+<rect x="406" y="240" width="24" height="12" rx="3" fill="#ffffff" transform="rotate(-40 418 246)"/>
+<rect x="139" y="216.5" width="22" height="11" rx="3" fill="#ffffff" transform="rotate(50 150 222)"/>
+<polygon points="256,118 166,388 346,388" fill="#fde047"/>
+<rect x="0" y="192" width="512" height="30" fill="#22d3ee" clip-path="url(#hat)"/>
+<rect x="0" y="282" width="512" height="30" fill="#22d3ee" clip-path="url(#hat)"/>
+<rect x="150" y="376" width="212" height="28" rx="14" fill="#ffffff"/>
+<circle cx="256" cy="112" r="28" fill="#ffffff"/>
 </svg>

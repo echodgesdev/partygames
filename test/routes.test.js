@@ -18,6 +18,8 @@ test('parseRoute round-trips the builders', () => {
   eq(parseRoute(routes.home), { view: views.home, params: {} });
   eq(parseRoute(routes.newParty), { view: views.wizard, params: { mode: wizardMode.new } });
   eq(parseRoute(routes.editParty), { view: views.wizard, params: { mode: wizardMode.edit } });
+  eq(parseRoute(routes.join), { view: views.join, params: {} });
+  eq(parseRoute('#/join/x'), { view: null, params: {} });
   eq(parseRoute(routes.party('a1')), { view: views.party, params: { id: 'a1' } });
   eq(parseRoute(routes.game('a1', 'g2')), { view: views.game, params: { id: 'a1', gameId: 'g2' } });
   eq(parseRoute(routes.host('a1')), { view: views.host, params: { id: 'a1' } });

@@ -17,7 +17,7 @@ A mobile-first, serverless party-game site for GitHub Pages. A host builds a par
 |---|---|
 | Dev server | `node dev/serve.mjs` → http://localhost:8123/ (`PORT` env to change; `Cache-Control: no-store`). Or the `party` entry in `.claude/launch.json`. |
 | Tests (Node 18) | `node test/run-node.mjs` (finds `test/**/*.test.js` itself, exits non-zero on failure) |
-| Tests (browser) | http://localhost:8123/test/ (files listed in `test/run.js`; `test/runner.test.js` fails if one is missing) |
+| Tests (browser) | http://localhost:8123/test/ (files listed in `test/run.js`; `test/runner.test.js` fails if one is missing). The tests wipe `party.*` storage; `run.js` sets this origin's parties aside and restores them after. |
 | Game harness | http://localhost:8123/dev/game.html?type=wordle (no `type` shows a picker) |
 | Harness switches | `&view=editor` (editor + live def JSON + `validate()`), `&view=key` (`answerKey()`), `&host=1` (`isHost`), `&theme=0..11` (`applyTheme`), `&reset=1` (clear saved state) |
 
@@ -188,6 +188,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `routes.home` | `#/` (also empty hash) | `views/home.js` | `{}` |
 | `routes.newParty` | `#/new` | `views/wizard.js` | `{ mode: 'new' }` |
 | `routes.editParty` | `#/edit` | `views/wizard.js` | `{ mode: 'edit' }` |
+| `routes.join` | `#/join` | `views/join.js` | `{}` |
 | `routes.importCode(code)` | `#/p/<code>` | `views/import.js` | `{ code }` (everything after `#/p/`, unparsed) |
 | `routes.party(id)` | `#/party/<id>` | `views/party.js` | `{ id }` |
 | `routes.game(id, gameId)` | `#/party/<id>/game/<gid>` | `views/game.js` | `{ id, gameId }` |
@@ -220,8 +221,9 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `index.html` | App page; links every stylesheet |
 | `manifest.webmanifest` | PWA manifest |
 | `sw.js` | Service worker, cache `party-vN`, explicit `ASSETS` |
-| `icons/*` | App icons |
-| `css/app.css` | Tokens + shared chrome and components |
+| `icons/*` | App icons (made by `node dev/icons.mjs`; edit the shapes there, never by hand) |
+| `css/app.css` | Tokens + shared chrome and components (starts with the Fredoka `@font-face`) |
+| `css/fonts/Fredoka.ttf`, `OFL.txt` | Bundled font and its licence (both in `ASSETS`) |
 | `css/themes.css` | 12 `:root[data-theme="<id>"]` token blocks |
 | `css/views-guest.css`, `views-host.css`, `wizard.css` | Guest flow, host screens, home + wizard |
 | `css/print.css` | Print layout for the QR page (`media="print"`) |
@@ -235,6 +237,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/core/events.js` | `evt`, `keys` |
 | `js/core/math.js` | `clamp`, `mod`, `randomInt` (crypto), `shuffle` (returns a new array) |
 | `js/core/compress.js` | `compress`, `decompress`, `toBase64Url`, `fromBase64Url` |
+| `js/core/confetti.js` | `confetti()`: a short burst over the screen when a guest finishes a game (skipped for reduced motion) |
 | `js/core/files.js` | `saveFile`, `safeFileName` |
 | `js/core/autosave.js` | `createAutosave` |
 | `js/core/smooth-height.js` | `smoothHeight(box, content)` |
@@ -259,12 +262,14 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps, games step + game form, wizard rules |
 | `js/games/index.js` | `GAME_TYPES`, `gameType(type)` |
 | `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, hunt, trivia, agent, elephant, checklist, slider |
-| `js/views/home.js`, `wizard.js` | Home; wizard for `#/new` and `#/edit` |
+| `js/views/home.js`, `wizard.js` | Home (no header bar: centred title, Start / Join / Edit); wizard for `#/new` and `#/edit` |
+| `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, where the browser has it) or paste the link |
 | `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome, key/PIN and lobby; game screen |
 | `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host menu and screens |
 | `dev/serve.mjs` | Static dev server |
 | `dev/game.html`, `dev/game.js`, `dev/samples.js` | Game harness + sample defs |
 | `dev/contrast.mjs` | Theme contrast check |
+| `dev/icons.mjs` | Draws the party-hat icon as SVG + PNGs (no dependencies) |
 | `test/harness.js` | `test`, `eq`, `fixture`, `skipped`, `run`, `report` |
 | `test/run.js`, `test/index.html` | Browser runner |
 | `test/run-node.mjs` | Node runner |
@@ -318,7 +323,8 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 ## CSS
 
 - Colours, radii, shadows and easing are tokens. Use tokens only, never raw colours, so all 12 themes work. Themes override tokens in `css/themes.css` with `:root[data-theme="<id>"]`; the dark set on `:root` is the fallback.
-- Tokens: `--bg`, `--surface`, `--surface-2`, `--fg`, `--muted`, `--line`, `--accent`, `--accent-2`, `--accent-grad`, `--on-accent`, `--ok`, `--warn`, `--danger`, `--on-status` (text on ok/warn/danger fills), `--badge-bg`, `--badge-fg`, `--badge-line`, `--hover`, `--nav-bg`, `--nav-fg`, `--nav-muted`, `--nav-line`, `--nav-danger`, `--glass-nav`, `--glass-bg`, `--glass-surface`, `--glass-edge`, `--elev-1`, `--shadow`, `--shadow-lg`, `--r-sm`, `--r-md`, `--r-lg`, `--r-pill`, `--ease`, `--spring`, `--blur`, `--font`, `--serif`, `--mono`, `--content-w`, `--bar-h`, `--dock-gap`. Wordle-style colours: correct `--ok`, present `--warn`, absent `--surface-2`/`--muted`.
+- Type: `--font` and `--display` use Fredoka, bundled in `css/fonts/` (variable, weights 300-700, so never ask for more than 700). The app should feel like a party (bouncy taps, cards that pop in, confetti on a win), but text always sits straight: never rotate text.
+- Tokens: `--display`, `--tracking` (letter spacing for Fredoka; use it instead of negative letter-spacing), `--bg`, `--surface`, `--surface-2`, `--fg`, `--muted`, `--line`, `--accent`, `--accent-2`, `--accent-grad`, `--on-accent`, `--ok`, `--warn`, `--danger`, `--on-status` (text on ok/warn/danger fills), `--badge-bg`, `--badge-fg`, `--badge-line`, `--hover`, `--nav-bg`, `--nav-fg`, `--nav-muted`, `--nav-line`, `--nav-danger`, `--glass-nav`, `--glass-bg`, `--glass-surface`, `--glass-edge`, `--elev-1`, `--shadow`, `--shadow-lg`, `--r-sm`, `--r-md`, `--r-lg`, `--r-pill`, `--ease`, `--spring`, `--blur`, `--font`, `--serif`, `--mono`, `--content-w`, `--bar-h`, `--dock-gap`. Wordle-style colours: correct `--ok`, present `--warn`, absent `--surface-2`/`--muted`.
 - A global `prefers-reduced-motion` rule already shortens animations; don't add per-component overrides. Safe areas (`env(safe-area-inset-*)`) are handled by `#app`, `.hdr`, `.bar`, `.toast` and the bottom sheet.
 - Mobile first: design at 375×812; 44px minimum touch targets.
 

@@ -1,10 +1,12 @@
-const CACHE = 'party-v3';
+const CACHE = 'party-v6';
 
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/app.css',
+  './css/fonts/Fredoka.ttf',
+  './css/fonts/OFL.txt',
   './css/games/agent.css',
   './css/games/checklist.css',
   './css/games/elephant.css',
@@ -37,6 +39,7 @@ const ASSETS = [
   './js/core/autosave.js',
   './js/core/base41.js',
   './js/core/compress.js',
+  './js/core/confetti.js',
   './js/core/dom.js',
   './js/core/events.js',
   './js/core/files.js',
@@ -75,6 +78,7 @@ const ASSETS = [
   './js/views/host-qr.js',
   './js/views/host.js',
   './js/views/import.js',
+  './js/views/join.js',
   './js/views/party.js',
   './js/views/wizard.js',
 ];

@@ -1,5 +1,16 @@
+/* Fredoka (SIL Open Font License, css/fonts/OFL.txt): one variable file, weights 300-700, widths 75-125. */
+@font-face {
+  font-family: Fredoka;
+  src: url('fonts/Fredoka.ttf') format('truetype');
+  font-weight: 300 700;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
 :root {
-  --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font: Fredoka, ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --display: Fredoka, ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --tracking: 0.03em; /* Fredoka sets tight; this opens the letters up a little */
   --serif: Georgia, 'Times New Roman', Times, serif;
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --r-sm: 8px;
@@ -68,6 +79,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font: 16px/1.45 var(--font);
+  letter-spacing: var(--tracking);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -125,7 +137,7 @@ input:focus-visible {
   margin: 0;
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -271,7 +283,7 @@ input:focus-visible {
   margin: 0;
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
 }
 
 .modal-head .btn {
@@ -652,7 +664,7 @@ button.row:active {
 .row-title {
   font-size: 16px;
   font-weight: 650;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
   line-height: 1.3;
 }
 
@@ -958,7 +970,7 @@ pre {
 .card-title {
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking);
 }
 
 .card-sub {
@@ -1012,7 +1024,7 @@ pre {
   color: var(--muted);
   font-size: 18px;
   font-family: var(--font);
-  letter-spacing: normal;
+  letter-spacing: var(--tracking);
   text-indent: 0;
   text-transform: none;
 }
@@ -1134,7 +1146,7 @@ pre {
   font-size: 15px;
   line-height: 1;
   text-transform: none;
-  letter-spacing: 0;
+  letter-spacing: var(--tracking);
   cursor: pointer;
 }
 
@@ -1155,4 +1167,94 @@ pre {
   font-size: 14px;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+/* Whimsy: party type, bouncy taps, confetti. Tokens only. */
+
+.hdr-title,
+.modal-title,
+.card-title,
+.home-title,
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+
+.home-title {
+  font-size: 38px;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.card {
+  animation: pop-in 0.45s var(--spring) both;
+}
+
+.card:nth-child(2) { animation-delay: 40ms; }
+.card:nth-child(3) { animation-delay: 80ms; }
+.card:nth-child(4) { animation-delay: 120ms; }
+.card:nth-child(5) { animation-delay: 160ms; }
+.card:nth-child(n + 6) { animation-delay: 200ms; }
+
+.card:active {
+  transform: scale(0.96);
+}
+
+.card-icon {
+  transition: transform 0.4s var(--spring);
+}
+
+.card:hover .card-icon,
+.card:active .card-icon {
+  transform: scale(1.15);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confetti-fall 2s ease-in forwards;
+}
+
+.confetti-piece.round {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.confetti-0 { background: var(--accent); }
+.confetti-1 { background: var(--accent-2); }
+.confetti-2 { background: var(--ok); }
+.confetti-3 { background: var(--warn); }
+
+@keyframes confetti-fall {
+  to {
+    transform: translate(var(--drift, 0), 105vh) rotate(var(--spin, 360deg));
+  }
 }
