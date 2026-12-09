@@ -9,13 +9,17 @@ import { textField } from '../components/controls.js';
 import { choiceToggle, modalRow } from '../components/rows.js';
 import { toast } from '../components/toast.js';
 import {
+  APPS,
   LAYOUTS,
   MAX_CAPTION,
   MAX_PHOTOS,
   PHOTO_QUALITY,
   addPhoto,
+  appLink,
+  appsFor,
   captionOf,
   captureSize,
+  completesReel,
   confettiBits,
   coverCrop,
   defFromCaption,
@@ -57,7 +61,13 @@ const STR = {
   strip: 'Film strip',
   collage: 'Collage',
   drawing: 'Making your keepsake…',
-  saveImage: 'Save image',
+  saveImage: 'Save or share…',
+  saveImageTitle: 'Opens your share sheet to reach any app, or saves the picture to this device',
+  shareLabel: 'Share to',
+  apps: { [APPS.instagram]: 'Instagram', [APPS.facebook]: 'Facebook', [APPS.whatsapp]: 'WhatsApp', [APPS.messages]: 'Messages' },
+  copiedFor: (app) => `Picture copied. Paste it into ${app}.`,
+  chooseApp: (app) => `Choose ${app} in the list`,
+  print: 'Print',
   keepsakeAlt: 'Your photo keepsake',
   saved: 'Saved',
   failed: 'Could not make the picture. Try again.',
@@ -75,6 +85,9 @@ const FLASH_MS = 450;
 const SLIDE_MS = 420;
 const OUTPUT_QUALITY = 0.92;
 const FONT_SPEC = '700 48px Fredoka';
+const EVENT_AFTERPRINT = 'afterprint';
+const APP_WAIT_MS = 1500;
+const MIME = Object.freeze({ jpeg: 'image/jpeg', png: 'image/png' });
 const MIN_TEXT = 0.45;
 const CONFETTI = Object.freeze({ strip: 90, collage: 150 });
 const ERR_NOT_FOUND = new Set(['NotFoundError', 'OverconstrainedError', 'DevicesNotFoundError']);
@@ -281,7 +294,16 @@ function drawCollage(pen, plan, t, pictures) {
   });
 }
 
-async function renderKeepsake({ photos, layout, title, caption }) {
+function readDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function renderKeepsake({ photos, layout, title, caption, type = MIME.jpeg }) {
   const t = readTokens();
   try {
     await document.fonts?.load(FONT_SPEC);
@@ -305,7 +327,7 @@ async function renderKeepsake({ photos, layout, title, caption }) {
   else drawStrip(pen, plan, t, pictures);
   drawFooter(pen, plan, t, logo, date);
   const blob = await new Promise((resolve, reject) => {
-    board.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob'))), 'image/jpeg', OUTPUT_QUALITY);
+    board.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob'))), type, OUTPUT_QUALITY);
   });
   return blob;
 }
@@ -324,6 +346,8 @@ function play(root, ctx) {
   let timer = 0;
   let layout = LAYOUTS.strip;
   let openDialog = null;
+  let printBox = null;
+  let appTimer = 0;
   const controller = new AbortController();
   const { signal } = controller;
   const title = ctx.partyName?.trim() || STR.fallbackTitle;
@@ -533,10 +557,12 @@ function play(root, ctx) {
     }
     flashNow();
     const gone = photos.length >= MAX_PHOTOS ? photos[0] : null;
+    const before = photos.length;
     const result = addPhoto(photos, url);
     photos = result.photos;
     persist();
     renderThumbs(result.dropped ? 'shift' : 'add', gone);
+    if (completesReel(before, photos.length)) celebrate();
     if (result.dropped) note.textContent = STR.replaced;
     await sleep(FLASH_MS, hold);
     if (!disposed) flash.classList.remove(cls.active);
@@ -591,6 +617,19 @@ function play(root, ctx) {
     const status = p('photobooth-msg muted', STR.drawing);
     frame.append(picture, status);
     const go = labeledButton(iconId.download, STR.saveImage, 'primary photobooth-save');
+    go.title = STR.saveImageTitle;
+    const printBtn = labeledButton(iconId.print, STR.print, 'photobooth-save');
+    const coarse = globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
+    const appButtons = appsFor(coarse).map((id) => {
+      const b = labeledButton(iconId.arrowUpFromBracket, STR.apps[id], 'photobooth-app');
+      b.addEventListener(evt.click, () => onApp(id));
+      return b;
+    });
+    const share = div('photobooth-share');
+    share.append(...appButtons);
+    const actions = div('photobooth-actions');
+    actions.append(go, printBtn);
+    const pngs = new Map();
     const toggle = choiceToggle([
       { id: LAYOUTS.strip, label: STR.strip },
       { id: LAYOUTS.collage, label: STR.collage },
@@ -598,13 +637,26 @@ function play(root, ctx) {
       layout = id;
       draw();
     });
-    const modal = openModal(STR.saveTitle, modalRow(STR.layoutLabel, toggle), modalRow(null, frame), modalRow(null, go));
+    const modal = openModal(STR.saveTitle, modalRow(STR.layoutLabel, toggle), modalRow(null, frame), modalRow(STR.shareLabel, share), modalRow(null, actions));
     openDialog = modal;
+
+    function setReady(ready) {
+      for (const b of [go, printBtn, ...appButtons]) b.disabled = !ready;
+    }
+
+    function pngFor(kind) {
+      if (!pngs.has(kind)) {
+        const made = renderKeepsake({ photos, layout: kind, title, caption, type: MIME.png });
+        made.catch(() => pngs.delete(kind));
+        pngs.set(kind, made);
+      }
+      return pngs.get(kind);
+    }
 
     async function draw() {
       const mine = ++job;
       file = null;
-      go.disabled = true;
+      setReady(false);
       status.hidden = false;
       status.textContent = STR.drawing;
       frame.classList.add(cls.loading);
@@ -618,16 +670,17 @@ function play(root, ctx) {
         url = URL.createObjectURL(blob);
         picture.src = url;
         status.hidden = true;
-        go.disabled = false;
+        setReady(true);
       } catch {
         if (mine === job) status.textContent = STR.failed;
       }
       frame.classList.remove(cls.loading);
     }
 
-    const onGo = async () => {
+    async function shareOrSave(hint) {
       if (!file) return;
       if (navigator.canShare?.({ files: [file] })) {
+        if (hint) toast(hint);
         try {
           await navigator.share({ files: [file], title });
           celebrate();
@@ -639,9 +692,91 @@ function play(root, ctx) {
       await saveFile(file, title);
       celebrate();
       toast(STR.saved);
+    }
+
+    function openApp(link) {
+      try {
+        if (link.web) {
+          if (!window.open(link.url, '_blank', 'noopener')) window.location.href = link.url;
+        } else {
+          window.location.href = link.url;
+        }
+      } catch {
+        // The toast already tells the guest what to do.
+      }
+      if (!link.fallback) return;
+      clearTimeout(appTimer);
+      appTimer = setTimeout(() => {
+        if (disposed || document.hidden) return;
+        try {
+          window.open(link.fallback, '_blank', 'noopener');
+        } catch {
+          // Pop-up blocked; the picture is still on the clipboard.
+        }
+      }, APP_WAIT_MS);
+    }
+
+    // The clipboard write must start inside the tap, with a promise for the picture (Safari).
+    async function onApp(id) {
+      if (!file) return;
+      const link = appLink(id, title);
+      const name = STR.apps[id];
+      let copied = false;
+      try {
+        if (navigator.clipboard?.write && globalThis.ClipboardItem) {
+          const pending = navigator.clipboard.write([new ClipboardItem({ [MIME.png]: pngFor(layout) })]);
+          await pending;
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (disposed) return;
+      if (!copied) {
+        await shareOrSave(STR.chooseApp(name));
+        return;
+      }
+      toast(STR.copiedFor(name));
+      openApp(link);
+    }
+
+    function clearPrint() {
+      printBox?.remove();
+      printBox = null;
+    }
+
+    const onPrint = async () => {
+      if (!file) return;
+      let src;
+      try {
+        src = await readDataUrl(file);
+      } catch {
+        toast(STR.failed);
+        return;
+      }
+      if (disposed) return;
+      modal.close();
+      clearPrint();
+      const pic = img({ src, alt: STR.keepsakeAlt });
+      printBox = div('photobooth-print');
+      printBox.append(pic);
+      root.append(printBox);
+      try {
+        await pic.decode();
+      } catch {
+        // Printing still works once the picture has loaded.
+      }
+      if (disposed) return;
+      window.addEventListener(EVENT_AFTERPRINT, clearPrint, { signal, once: true });
+      try {
+        window.print();
+      } catch {
+        clearPrint();
+      }
     };
 
-    go.addEventListener(evt.click, onGo);
+    go.addEventListener(evt.click, () => shareOrSave(''));
+    printBtn.addEventListener(evt.click, onPrint);
     modal.addEventListener(evt.close, () => {
       job++;
       if (url) URL.revokeObjectURL(url);
@@ -684,6 +819,8 @@ function play(root, ctx) {
   return () => {
     disposed = true;
     clearTimeout(timer);
+    clearTimeout(appTimer);
+    printBox?.remove();
     controller.abort();
     stopCamera();
     openDialog?.close();

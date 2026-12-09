@@ -58,6 +58,36 @@ export function addPhoto(photos, url) {
   return { photos: next.slice(dropped), dropped: dropped > 0 };
 }
 
+// True only for the shot that fills the last slot (3 -> 4); replacing the oldest of 4 does not count.
+export function completesReel(before, after) {
+  return before < MAX_PHOTOS && after >= MAX_PHOTOS;
+}
+
+export const APPS = Object.freeze({ instagram: 'instagram', facebook: 'facebook', whatsapp: 'whatsapp', messages: 'messages' });
+
+export function shareMessage(partyName) {
+  const name = String(partyName ?? '').trim();
+  return name ? `Photos from ${name} 📸` : 'Photos 📸';
+}
+
+// Messages (sms:) only makes sense on a phone, so it is shown for touch (coarse pointer) devices only.
+export function appsFor(coarsePointer) {
+  const all = [APPS.instagram, APPS.facebook, APPS.whatsapp, APPS.messages];
+  return coarsePointer ? all : all.filter((id) => id !== APPS.messages);
+}
+
+// url: what to open. web: url is a normal https page. fallback: website to open if the app did not take over.
+export function appLink(app, partyName) {
+  const text = encodeURIComponent(shareMessage(partyName));
+  switch (app) {
+    case APPS.instagram: return { url: 'instagram://app', web: false, fallback: 'https://www.instagram.com/' };
+    case APPS.facebook: return { url: 'fb://', web: false, fallback: 'https://www.facebook.com/' };
+    case APPS.whatsapp: return { url: `https://wa.me/?text=${text}`, web: true, fallback: null };
+    case APPS.messages: return { url: `sms:?&body=${text}`, web: false, fallback: null };
+    default: return null;
+  }
+}
+
 export function removePhoto(photos, index) {
   return photos.filter((_, i) => i !== index);
 }

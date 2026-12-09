@@ -17,7 +17,7 @@ A mobile-first, serverless party-game site for GitHub Pages. A host builds a par
 |---|---|
 | Dev server | `node dev/serve.mjs` → http://localhost:8123/ (`PORT` env to change; `Cache-Control: no-store`). Or the `party` entry in `.claude/launch.json`. |
 | Tests (Node 18) | `node test/run-node.mjs` (finds `test/**/*.test.js` itself, exits non-zero on failure) |
-| Tests (browser) | http://localhost:8123/test/ (files listed in `test/run.js`; `test/runner.test.js` fails if one is missing). The tests wipe `party.*` storage; `run.js` sets this origin's parties aside and restores them after. |
+| Tests (browser) | http://localhost:8123/test/ (files listed in `test/run.js`; `test/runner.test.js` fails if one is missing). The tests wipe `party.*` storage; `run.js` sets this origin's parties aside (also under `partytest.kept`, so an interrupted run restores them on the next run) and restores them after. |
 | Game harness | http://localhost:8123/dev/game.html?type=wordle (no `type` shows a picker) |
 | Harness switches | `&view=editor` (editor + live def JSON + `validate()`), `&view=key` (`answerKey()`), `&host=1` (`isHost`), `&plus=1` (play as a plus-one), `&theme=0..11` (`applyTheme`), `&reset=1` (clear saved state) |
 

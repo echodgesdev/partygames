@@ -1,9 +1,12 @@
 import { report, test } from './harness.js';
 
 const PREFIX = 'party.';
+const KEPT_KEY = 'partytest.kept'; // outside party.* so the tests never touch it
 
 // The tests wipe party.* storage. Set this origin's real parties aside first and put them back after,
-// so running /test/ on the dev server never loses a party you made there.
+// so running /test/ on the dev server never loses a party you made there. The set-aside copy is also
+// written to localStorage, so a run that is interrupted (the tab reloads or navigates away) gives the
+// parties back at the start of the next run instead of losing them.
 function partyEntries() {
   const entries = [];
   for (let i = 0; i < localStorage.length; i++) {
@@ -17,7 +20,16 @@ function clearParties() {
   for (const [key] of partyEntries()) localStorage.removeItem(key);
 }
 
+function restoreKept(entries) {
+  clearParties();
+  for (const [key, value] of entries) localStorage.setItem(key, value);
+  localStorage.removeItem(KEPT_KEY);
+}
+
+const leftover = localStorage.getItem(KEPT_KEY);
+if (leftover) restoreKept(JSON.parse(leftover));
 const kept = partyEntries();
+localStorage.setItem(KEPT_KEY, JSON.stringify(kept));
 clearParties();
 
 // Browser runner (open /test/). node test/run-node.mjs finds test files by itself; list them here too.
@@ -70,6 +82,5 @@ for (const file of files) {
 try {
   await report(document.getElementById('out'));
 } finally {
-  clearParties();
-  for (const [key, value] of kept) localStorage.setItem(key, value);
+  restoreKept(kept);
 }

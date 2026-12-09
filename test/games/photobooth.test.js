@@ -4,7 +4,11 @@ import {
   LAYOUTS,
   MAX_PHOTOS,
   addPhoto,
+  appLink,
+  appsFor,
   captionOf,
+  completesReel,
+  shareMessage,
   captureSize,
   cleanCaption,
   confettiBits,
@@ -62,6 +66,33 @@ test('photobooth: a fifth photo drops the oldest', () => {
   eq(r.dropped, true);
   eq(r.photos, [PIC(2), PIC(3), PIC(4), PIC(5)]);
   eq(photos.length, 4, 'input not changed');
+});
+
+test('photobooth: only the shot that fills the 4th slot completes the reel', () => {
+  eq(completesReel(0, 1), false);
+  eq(completesReel(2, 3), false);
+  eq(completesReel(3, 4), true);
+  eq(completesReel(4, 4), false);
+  const full = [1, 2, 3, 4].map(PIC);
+  const next = addPhoto(full, PIC(5));
+  eq(completesReel(full.length, next.photos.length), false);
+  eq(completesReel(removePhoto(full, 0).length, addPhoto(removePhoto(full, 0), PIC(6)).photos.length), true);
+});
+
+test('photobooth: app links carry the party name', () => {
+  const text = encodeURIComponent('Photos from Tom & Jo 📸');
+  eq(shareMessage('  Tom & Jo '), 'Photos from Tom & Jo 📸');
+  eq(shareMessage(''), 'Photos 📸');
+  eq(appLink('instagram', 'x'), { url: 'instagram://app', web: false, fallback: 'https://www.instagram.com/' });
+  eq(appLink('facebook', 'x'), { url: 'fb://', web: false, fallback: 'https://www.facebook.com/' });
+  eq(appLink('whatsapp', 'Tom & Jo'), { url: `https://wa.me/?text=${text}`, web: true, fallback: null });
+  eq(appLink('messages', 'Tom & Jo'), { url: `sms:?&body=${text}`, web: false, fallback: null });
+  eq(appLink('nope', 'x'), null);
+});
+
+test('photobooth: Messages is offered on touch devices only', () => {
+  eq(appsFor(true), ['instagram', 'facebook', 'whatsapp', 'messages']);
+  eq(appsFor(false), ['instagram', 'facebook', 'whatsapp']);
 });
 
 test('photobooth: remove and read state', () => {
