@@ -1,0 +1,45 @@
+import { test, eq } from './harness.js';
+import { routes, parseRoute, views, wizardMode } from '../js/routes.js';
+
+test('route builders', () => {
+  eq(routes.home, '#/');
+  eq(routes.newParty, '#/new');
+  eq(routes.editParty, '#/edit');
+  eq(routes.importCode('AB-.:+$9'), '#/p/AB-.:+$9');
+  eq(routes.party('a1b2c3'), '#/party/a1b2c3');
+  eq(routes.game('a1b2c3', 'g1'), '#/party/a1b2c3/game/g1');
+  eq(routes.host('a1b2c3'), '#/party/a1b2c3/host');
+  eq(routes.hostGuests('a1b2c3'), '#/party/a1b2c3/host/guests');
+  eq(routes.hostKeys('a1b2c3'), '#/party/a1b2c3/host/keys');
+  eq(routes.hostQr('a1b2c3'), '#/party/a1b2c3/host/qr');
+});
+
+test('parseRoute round-trips the builders', () => {
+  eq(parseRoute(routes.home), { view: views.home, params: {} });
+  eq(parseRoute(routes.newParty), { view: views.wizard, params: { mode: wizardMode.new } });
+  eq(parseRoute(routes.editParty), { view: views.wizard, params: { mode: wizardMode.edit } });
+  eq(parseRoute(routes.party('a1')), { view: views.party, params: { id: 'a1' } });
+  eq(parseRoute(routes.game('a1', 'g2')), { view: views.game, params: { id: 'a1', gameId: 'g2' } });
+  eq(parseRoute(routes.host('a1')), { view: views.host, params: { id: 'a1' } });
+  eq(parseRoute(routes.hostGuests('a1')), { view: views.hostGuests, params: { id: 'a1' } });
+  eq(parseRoute(routes.hostKeys('a1')), { view: views.hostKeys, params: { id: 'a1' } });
+  eq(parseRoute(routes.hostQr('a1')), { view: views.hostQr, params: { id: 'a1' } });
+});
+
+test('the import code is everything after #/p/, base-41 symbols included', () => {
+  const code = '0Z9-A.B:C+D$E/F?G';
+  eq(parseRoute(routes.importCode(code)), { view: views.import, params: { code } });
+  eq(parseRoute('#/p/'), { view: null, params: {} });
+});
+
+test('an empty hash is home', () => {
+  eq(parseRoute(''), { view: views.home, params: {} });
+  eq(parseRoute('#'), { view: views.home, params: {} });
+  eq(parseRoute('#/'), { view: views.home, params: {} });
+});
+
+test('unknown routes are not found', () => {
+  const hashes = ['#/nope', '#/new/x', '#/edit/x', '#/party', '#/party/', '#/party/a1/game', '#/party/a1/game/g1/x',
+    '#/party/a1/host/nope', '#/party/a1/host/qr/x', '#/party/a1/other', '#//'];
+  for (const hash of hashes) eq(parseRoute(hash), { view: null, params: {} }, hash);
+});

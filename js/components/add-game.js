@@ -1,0 +1,348 @@
+// Wizard games step: the game list, the "Add a game" type picker and the full-height game form.
+import { classes, cls, div, iconButton, input, label, labeledButton, span } from '../core/dom.js';
+import { evt } from '../core/events.js';
+import { icon, iconId } from '../core/icons.js';
+import { GAME_TYPES, gameType } from '../games/index.js';
+import { textField } from './controls.js';
+import { confirmDialog, openModal } from './modal.js';
+import { card, codeField, emptyState, infoTip, tipLabel } from './parts.js';
+import { labeledField, problemList, sizeMeter } from './wizard.js';
+import {
+  KEY_LENGTH,
+  LOCK_MAX,
+  LOCK_MIN,
+  MAX_GAME_NAME,
+  gameProblems,
+  getSecret,
+  isCode,
+  isLocked,
+  moveGame,
+  nextGameId,
+  randomCode,
+  removeGame,
+  restoreSecrets,
+  setSecret,
+  snapshotSecrets,
+  uniqueGameName,
+} from './wizard-logic.js';
+
+const STR = {
+  addGame: 'Add a game',
+  pickTitle: 'Pick a game',
+  describe: {
+    wordle: 'Guess the secret word in six tries.',
+    hunt: 'A list of things to find around the party.',
+    trivia: 'Multiple-choice quiz with points.',
+    agent: 'A secret mission for each guest.',
+    elephant: 'Gift swap: you keep the secret order.',
+    checklist: 'The plan for the night, to tick off.',
+    slider: 'Slide the tiles back into a picture.',
+  },
+  noGames: 'No games yet. Add the first one.',
+  count: (n) => `${n} game${n === 1 ? '' : 's'}`,
+  needsWork: 'Needs work',
+  edit: (name) => `Edit ${name}`,
+  up: 'Move up',
+  down: 'Move down',
+  remove: 'Remove game',
+  removeTitle: (name) => `Remove ${name}?`,
+  removeMessage: 'The game and everything written for it are deleted, including any secret missions.',
+  removeGo: 'Remove',
+  newTitle: (label) => `New ${label}`,
+  editTitle: (name) => `Edit ${name}`,
+  gameName: 'Game name',
+  gameNameHint: 'Guests see this name on the game card.',
+  lock: 'Lock behind an access key',
+  lockHint: 'Guests need this key to open the game. Say it out loud when it is time to play.',
+  lockForced: (label) => `${label} is always locked. You say the key out loud so everyone starts together.`,
+  lockCode: 'Access key',
+  lockPlaceholder: '3-6 characters',
+  newCode: 'Suggest another key',
+  setup: 'Game setup',
+  save: 'Save',
+  cancel: 'Cancel',
+  discardTitle: 'Discard changes?',
+  discardMessage: 'Your changes to this game will be lost.',
+  discardGo: 'Discard',
+};
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+// Opens the game form for an existing game (gameId) or a new one of `type`. Returns { close(keep) }.
+export function openGameForm({ draft, gameId = null, type = null, save, retired, onDone }) {
+  const party = draft.party;
+  let game = party.games.find((g) => g.id === gameId);
+  const isNew = !game;
+  const mod = gameType(isNew ? type : game.type);
+  if (isNew) {
+    game = {
+      id: nextGameId(party, retired),
+      type: mod.type,
+      name: uniqueGameName(party, mod.label),
+      lock: mod.requiresLock ? randomCode(KEY_LENGTH) : null,
+      def: mod.blank(),
+    };
+    party.games.push(game);
+    save();
+  }
+  const before = clone(game);
+  const secretsBefore = snapshotSecrets(party, game.id);
+  let lockCode = isLocked(game) ? game.lock : randomCode(KEY_LENGTH);
+  let dirty = false;
+  let saved = false;
+  let keep = false;
+
+  const meterBox = sizeMeter(() => draft);
+
+  const name = textField(STR.gameName, null, { maxlength: MAX_GAME_NAME, autocomplete: 'off' });
+  name.value = game.name;
+  name.addEventListener(evt.input, () => {
+    game.name = name.value;
+    changed();
+  });
+
+  const lockBox = input({ type: 'checkbox', class: 'wizard-lock-box' });
+  lockBox.checked = isLocked(game) || Boolean(mod.requiresLock);
+  lockBox.disabled = Boolean(mod.requiresLock);
+  const lockLabel = label('wizard-lock-label');
+  lockLabel.append(lockBox, span(null, STR.lock));
+  const code = codeField(STR.lockPlaceholder, LOCK_MAX);
+  code.value = lockCode;
+  code.setAttribute('aria-label', STR.lockCode);
+  const reroll = iconButton(iconId.dice, STR.newCode);
+  const codeRow = div('wizard-lock-code');
+  codeRow.append(code, reroll);
+  const lockRow = div('tip-label wizard-lock-row');
+  lockRow.append(lockLabel, infoTip(mod.requiresLock ? STR.lockForced(mod.label) : STR.lockHint));
+
+  function syncLock() {
+    game.lock = lockBox.checked ? lockCode : null;
+    codeRow.hidden = !lockBox.checked;
+  }
+  lockBox.addEventListener(evt.change, () => {
+    syncLock();
+    changed();
+  });
+  code.addEventListener(evt.input, () => {
+    lockCode = code.value;
+    syncLock();
+    changed();
+  });
+  reroll.addEventListener(evt.click, () => {
+    lockCode = randomCode(KEY_LENGTH);
+    code.value = lockCode;
+    syncLock();
+    changed();
+  });
+
+  const ctx = {
+    gameId: game.id,
+    guests: party.guests.map((g) => ({ name: g.name, key: g.key })),
+    getSecret: (key) => getSecret(party, game.id, key),
+    setSecret: (key, text) => {
+      setSecret(party, game.id, key, text);
+      changed();
+    },
+  };
+  const editorHost = div('wizard-game-editor');
+  editorHost.append(mod.editor(clone(game.def ?? mod.blank()), (def) => {
+    game.def = def;
+    changed();
+  }, ctx));
+
+  const problems = div('wizard-form-problems');
+  const cancelBtn = labeledButton(null, STR.cancel);
+  const saveBtn = labeledButton(iconId.check, STR.save, 'primary');
+  const foot = div('wizard-form-foot');
+  foot.append(cancelBtn, saveBtn);
+
+  const body = div('stack wizard-form');
+  body.append(
+    labeledField(STR.gameName, name, STR.gameNameHint),
+    lockRow,
+    codeRow,
+    mod.help ? tipLabel(STR.setup, mod.help) : div('section-label', STR.setup),
+    editorHost,
+    problems,
+    meterBox.el,
+  );
+
+  function refresh() {
+    const list = gameProblems(party, game);
+    problems.replaceChildren(problemList(list));
+    saveBtn.disabled = list.length > 0;
+    code.classList.toggle(cls.over, lockBox.checked && !isCode(code.value, LOCK_MIN, LOCK_MAX));
+  }
+
+  function changed() {
+    dirty = true;
+    save();
+    refresh();
+    meterBox.update();
+  }
+
+  const modal = openModal(isNew ? STR.newTitle(mod.label) : STR.editTitle(game.name), body, foot);
+  modal.classList.add('wizard-form-modal');
+
+  const askDiscard = async () => {
+    if (!dirty) {
+      modal.close();
+      return;
+    }
+    const ok = await confirmDialog({ title: STR.discardTitle, message: STR.discardMessage, confirmLabel: STR.discardGo, danger: true });
+    if (ok) modal.close();
+  };
+  // A stray tap on the backdrop must not throw away a long form.
+  modal.addEventListener(evt.click, (e) => {
+    if (e.target === modal) e.stopImmediatePropagation();
+  }, true);
+  modal.addEventListener(evt.cancel, (e) => {
+    e.preventDefault();
+    askDiscard();
+  });
+  let done = false;
+  function finalize() {
+    if (done) return;
+    done = true;
+    meterBox.dispose();
+    if (!saved && !keep) {
+      if (isNew) removeGame(party, game.id);
+      else {
+        const at = party.games.findIndex((g) => g.id === game.id);
+        if (at >= 0) party.games[at] = before;
+        restoreSecrets(party, game.id, secretsBefore);
+      }
+      save();
+    }
+    onDone?.(saved);
+  }
+
+  cancelBtn.addEventListener(evt.click, () => {
+    finalize();
+    modal.close();
+  });
+  saveBtn.addEventListener(evt.click, () => {
+    if (gameProblems(party, game).length) return;
+    saved = true;
+    finalize();
+    modal.close();
+  });
+  modal.addEventListener(evt.close, finalize);
+
+  syncLock();
+  refresh();
+  if (isNew) name.select();
+  return {
+    close(keepChanges = false) {
+      keep = keepChanges;
+      finalize();
+      if (modal.open) modal.close();
+    },
+  };
+}
+
+export function openTypePicker(onPick) {
+  const list = div('stack tight wizard-types');
+  const modal = openModal(STR.pickTitle, list);
+  for (const mod of GAME_TYPES) {
+    list.append(card({
+      glyph: mod.icon,
+      title: mod.label,
+      sub: STR.describe[mod.type] ?? '',
+      onClick: () => {
+        modal.close();
+        onPick(mod.type);
+      },
+    }));
+  }
+  return modal;
+}
+
+// The games step body. `track(handle)` registers open dialogs so the view can close them on unmount.
+export function gamesStep(draft, { change, retired, track }) {
+  const party = draft.party;
+  const box = div('stack wizard-step-body');
+  const count = div('section-label');
+  const list = div('stack tight wizard-games');
+  const meterBox = sizeMeter(() => draft);
+  const addBtn = labeledButton(iconId.plus, STR.addGame, 'primary wizard-add-game');
+
+  function openForm(options) {
+    const handle = openGameForm({
+      draft,
+      retired,
+      save: change,
+      onDone: () => {
+        track(handle, false);
+        render();
+      },
+      ...options,
+    });
+    track(handle, true);
+  }
+
+  const onAdd = () => {
+    const picker = openTypePicker((type) => openForm({ type }));
+    track({ close: () => picker.open && picker.close() }, true);
+  };
+
+  async function remove(game) {
+    const ok = await confirmDialog({ title: STR.removeTitle(game.name), message: STR.removeMessage, confirmLabel: STR.removeGo, danger: true });
+    if (!ok) return;
+    removeGame(party, game.id);
+    retired.push(game.id);
+    change();
+    render();
+  }
+
+  function gameItem(game, index) {
+    const mod = gameType(game.type);
+    const problems = gameProblems(party, game);
+    const node = card({
+      glyph: mod?.icon ?? '',
+      title: game.name,
+      sub: mod?.label ?? game.type,
+      badge: problems.length ? `⚠ ${STR.needsWork}` : '',
+      onClick: () => openForm({ gameId: game.id }),
+    });
+    node.setAttribute('aria-label', STR.edit(game.name));
+    if (isLocked(game)) {
+      const lock = span('wizard-game-lock');
+      lock.append(icon(iconId.lock), span('wizard-game-code', String(game.lock).toUpperCase()));
+      node.append(lock);
+    }
+    const up = iconButton(iconId.chevronUp, STR.up);
+    up.disabled = index === 0;
+    up.addEventListener(evt.click, () => {
+      if (moveGame(party, game.id, -1)) change();
+      render();
+    });
+    const down = iconButton(iconId.chevronDown, STR.down);
+    down.disabled = index === party.games.length - 1;
+    down.addEventListener(evt.click, () => {
+      if (moveGame(party, game.id, 1)) change();
+      render();
+    });
+    const del = iconButton(iconId.trashCan, STR.remove);
+    del.addEventListener(evt.click, () => remove(game));
+    const tools = div('wizard-game-tools');
+    tools.append(up, down, del);
+    const item = div(classes('wizard-game', problems.length && 'warn'));
+    item.append(node, tools);
+    return item;
+  }
+
+  function render() {
+    count.textContent = STR.count(party.games.length);
+    list.replaceChildren(...party.games.map(gameItem));
+    if (!party.games.length) list.append(emptyState(STR.noGames));
+    meterBox.update();
+  }
+
+  addBtn.addEventListener(evt.click, onAdd);
+  box.append(count, list, addBtn, meterBox.el);
+  render();
+  return { el: box, dispose: meterBox.dispose, refresh: render };
+}

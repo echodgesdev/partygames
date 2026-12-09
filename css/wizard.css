@@ -1,0 +1,276 @@
+/* Home and party wizard (task 13). Tokens only. */
+
+.home-intro {
+  padding: 16px 0 4px;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.home-action {
+  min-height: 56px;
+  font-size: 17px;
+}
+
+.home-action .fa {
+  font-size: 18px;
+}
+
+.home-party {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-party > .card {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-party > .btn,
+.wizard-game-tools .btn {
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.wizard-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--warn);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.wizard-warning .fa {
+  flex: none;
+  margin-top: 2px;
+}
+
+.wizard-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wizard-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wizard-step:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.wizard-step-no {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.wizard-step.active {
+  color: var(--fg);
+}
+
+.wizard-step.active .wizard-step-no {
+  border-color: transparent;
+  background: var(--accent-grad);
+  color: var(--on-accent);
+}
+
+.wizard-step-body > p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.wizard-guest-entry,
+.wizard-lock-code {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wizard-guest-entry > .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.wizard-guest-add {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.wizard-guest .row-title {
+  white-space: normal;
+}
+
+.wizard-guest > .btn {
+  flex: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.wizard-key {
+  font: 700 15px/1 var(--mono);
+  letter-spacing: 0.15em;
+  padding: 6px 8px;
+}
+
+.wizard-guests > p {
+  margin: 0;
+}
+
+.wizard-game {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.wizard-game > .card {
+  flex: 1;
+  min-width: 0;
+}
+
+.wizard-game.warn > .card {
+  border-color: var(--warn);
+}
+
+.wizard-game-tools {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wizard-game-tools .btn {
+  min-height: 36px;
+}
+
+.wizard-game-lock {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font: 700 13px/1 var(--mono);
+}
+
+.wizard-add-game {
+  min-height: 52px;
+}
+
+.wizard-problems {
+  margin: 0;
+  padding: 12px 14px 12px 30px;
+  border: 1px solid var(--danger);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.wizard-size-note {
+  margin: 0;
+  font-size: 14px;
+}
+
+.wizard-paste {
+  min-height: 112px;
+  font: 13px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+
+.wizard-lock-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.wizard-lock-box {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+
+.wizard-lock-code > .code-input {
+  margin: 0;
+}
+
+.wizard-form {
+  padding: 16px;
+}
+
+.wizard-form > p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.wizard-form-foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
+.wizard-form-foot > .btn {
+  flex: 1;
+  min-height: 48px;
+}
+
+.modal.wizard-form-modal {
+  width: min(640px, calc(100vw - 32px));
+}
+
+@media (max-width: 600px) {
+  .modal.wizard-form-modal {
+    width: 100%;
+    height: calc(100dvh - env(safe-area-inset-top) - 12px);
+    max-height: none;
+    padding-bottom: 0;
+  }
+}
+
+.wizard .section-label,
+.wizard-form .section-label {
+  margin: 8px 4px 0;
+}
+
+.wizard-field > .code-input {
+  margin-inline: 0;
+}

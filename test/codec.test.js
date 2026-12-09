@@ -1,0 +1,185 @@
+import { test, eq } from './harness.js';
+import { newPartyId, encodeParty, openParty, partyUrl, extractCode } from '../js/data/codec.js';
+import { fromBase41 } from '../js/core/base41.js';
+import { typicalParty, smallParty } from './fixtures/parties.js';
+
+const PIN = '4321';
+const QR_LIMIT = 4200;
+
+function party() {
+  return {
+    id: 'c0ffee',
+    name: 'Zoë\'s party 🎉',
+    theme: 7,
+    games: [
+      { id: 'w1', type: 'wordle', name: 'Wörds 🔤', lock: null, def: { w: ['PARTY', 'CAKE'] } },
+      { id: 't1', type: 'trivia', name: 'Quiz', lock: 'QZ9', def: { q: [['Qui a gagné? 🏆', ['Moi', 'Toi'], 1, 10]] } },
+      { id: 'a1', type: 'agent', name: 'Agents', lock: null, def: { b: 'Shh 🤫' } },
+      { id: 's1', type: 'slider', name: 'Locked slider', lock: 'SL1DE', def: { p: [['https://x.test/a.jpg', 3]] } },
+    ],
+    guests: [
+      { name: 'Ann', key: 'A1B', secrets: { a1: 'Steal a spoon 🥄' } },
+      { name: 'Bó', key: 'C2D', secrets: {} },
+      { name: '李', key: 'E3F', secrets: { a1: 'Say “hello” in 3 languages' } },
+    ],
+  };
+}
+
+async function rejects(promise) {
+  try {
+    await promise;
+  } catch {
+    return true;
+  }
+  return false;
+}
+
+test('codec newPartyId is 6 hex chars', () => {
+  eq(/^[0-9a-f]{6}$/.test(newPartyId()), true);
+});
+
+test('codec round-trips as host', async () => {
+  const input = party();
+  const code = await encodeParty(input, PIN);
+  eq(/^[0-9A-Z\-.:+$]+2$/.test(code), true, 'alphabet and version digit');
+  const opened = await openParty(code);
+  eq(await opened.asHost(PIN), input);
+  eq(await opened.asHost(' 4321 '), input, 'trimmed pin');
+});
+
+test('codec public view hides locked defs and guests', async () => {
+  const { party: pub } = await openParty(await encodeParty(party(), PIN));
+  eq(pub.id, 'c0ffee');
+  eq(pub.name, 'Zoë\'s party 🎉');
+  eq(pub.theme, 7);
+  eq(pub.guests, []);
+  eq(pub.games.map((g) => [g.id, g.type, g.name, g.lock]), [
+    ['w1', 'wordle', 'Wörds 🔤', null], ['t1', 'trivia', 'Quiz', true], ['a1', 'agent', 'Agents', null], ['s1', 'slider', 'Locked slider', true],
+  ]);
+  eq(pub.games[0].def, { w: ['PARTY', 'CAKE'] });
+  eq(pub.games[1].def, null);
+  eq(pub.games[3].def, null);
+});
+
+test('codec asGuest returns only that guest; lowercase works', async () => {
+  const opened = await openParty(await encodeParty(party(), PIN));
+  eq(await opened.asGuest('E3F'), { name: '李', key: 'E3F', secrets: { a1: 'Say “hello” in 3 languages' } });
+  eq(await opened.asGuest(' a1b '), { name: 'Ann', key: 'A1B', secrets: { a1: 'Steal a spoon 🥄' } });
+  eq(await opened.asGuest('c2d'), { name: 'Bó', key: 'C2D', secrets: {} });
+});
+
+test('codec unlockGame returns the def for the right code only', async () => {
+  const opened = await openParty(await encodeParty(party(), PIN));
+  eq(await opened.unlockGame('t1', 'qz9'), party().games[1].def);
+  eq(await opened.unlockGame('s1', 'SL1DE'), party().games[3].def);
+  eq(await opened.unlockGame('t1', 'SL1DE'), null, 'other game code');
+  eq(await opened.unlockGame('w1', 'QZ9'), null, 'unlocked game');
+  eq(await opened.unlockGame('zz', 'QZ9'), null, 'unknown game');
+});
+
+test('codec wrong PIN / key / code resolve null', async () => {
+  const opened = await openParty(await encodeParty(party(), PIN));
+  eq(await opened.asHost('1234'), null);
+  eq(await opened.asHost(''), null);
+  eq(await opened.asHost(undefined), null);
+  eq(await opened.asGuest('ZZZ'), null);
+  eq(await opened.asGuest('QZ9'), null, 'a lock code is not a guest key');
+  eq(await opened.asGuest(''), null);
+  eq(await opened.unlockGame('t1', 'NOPE'), null);
+});
+
+test('codec rejects corrupt and truncated codes', async () => {
+  const code = await encodeParty(party(), PIN);
+  eq(await rejects(openParty('')), true, 'empty');
+  eq(await rejects(openParty('hello world')), true, 'junk');
+  eq(await rejects(openParty(code.slice(0, -1))), true, 'no version digit');
+  eq(await rejects(openParty(code.slice(0, -4) + '1')), true, 'truncated');
+  eq(await rejects(openParty(code.slice(0, 40) + '1')), true, 'very truncated');
+  eq(await rejects(openParty('2' + code.slice(1))), true, 'other version byte');
+  const bytes = fromBase41(code.slice(0, -1));
+  // Damage inside the public section's data: either the code is rejected or the host view no longer opens.
+  const flip = code.slice(0, 20) + (code[20] === '0' ? '1' : '0') + code.slice(21);
+  let damaged = true;
+  try {
+    const opened = await openParty(flip);
+    damaged = JSON.stringify(opened.party) !== JSON.stringify((await openParty(code)).party);
+  } catch {
+    // rejected
+  }
+  eq(damaged, true, 'flipped character');
+  eq(bytes[0], 2, 'version byte');
+});
+
+test('codec two encodes differ (new salt) and both open', async () => {
+  const a = await encodeParty(party(), PIN);
+  const b = await encodeParty(party(), PIN);
+  eq(a === b, false);
+  eq(await (await openParty(a)).asHost(PIN), party());
+  eq(await (await openParty(b)).asHost(PIN), party());
+});
+
+test('codec empty party', async () => {
+  const empty = { id: '000000', name: '', theme: 0, games: [], guests: [] };
+  const opened = await openParty(await encodeParty(empty, '0000'));
+  eq(opened.party, empty);
+  eq(await opened.asHost('0000'), empty);
+  eq(await opened.asGuest('ABC'), null);
+});
+
+test('codec encode rejects invalid parties', async () => {
+  const dupKey = party();
+  dupKey.guests[1].key = 'a1b';
+  eq(await rejects(encodeParty(dupKey, PIN)), true, 'duplicate guest key');
+  const dupGame = party();
+  dupGame.games[1].id = 'w1';
+  eq(await rejects(encodeParty(dupGame, PIN)), true, 'duplicate game id');
+  const noCode = party();
+  noCode.games[1].lock = true;
+  eq(await rejects(encodeParty(noCode, PIN)), true, 'locked game without code');
+  eq(await rejects(encodeParty(party(), '')), true, 'missing PIN');
+  eq(await rejects(encodeParty(party())), true, 'missing PIN');
+});
+
+test('codec link holds no readable text (compressed or not)', async () => {
+  const tiny = { id: 'abcdef', name: 'Zebra Party', theme: 0, games: [], guests: [{ name: 'Quentin', key: 'QQQ', secrets: {} }] };
+  for (const p of [tiny, party()]) {
+    const bytes = fromBase41((await encodeParty(p, 'SECRET')).slice(0, -1));
+    const text = String.fromCharCode(...bytes);
+    for (const word of ['Zebra', 'Quentin', 'SECRET', 'Ann', 'QZ9', 'spoon']) eq(text.includes(word), false, word);
+  }
+});
+
+test('codec rejects a version 1 code', async () => {
+  const code = await encodeParty(party(), PIN);
+  eq(await rejects(openParty(code.slice(0, -1) + '1')), true);
+});
+
+test('codec extractCode', async () => {
+  const code = await encodeParty(party(), PIN);
+  eq(extractCode(code), code, 'bare');
+  eq(extractCode(`  ${code.toLowerCase()}\n`), code, 'lowercase + whitespace');
+  eq(extractCode(partyUrl(code, 'https://me.github.io/party/')), code, 'url');
+  eq(extractCode(`https://me.github.io/party/#/p/${code.toLowerCase()}`), code, 'lowercase url');
+  eq(extractCode(`https://x.test/#/p/${encodeURIComponent(code)}`), code, 'percent-encoded');
+  eq(extractCode('https://me.github.io/party/'), null, 'url without code');
+  eq(extractCode('hello'), null, 'junk');
+  eq(extractCode(''), null, 'empty');
+  eq(extractCode(null), null, 'null');
+  eq(extractCode(code.slice(0, -1)), null, 'no version digit');
+  eq(extractCode(code + '!'), null, 'bad character');
+  eq(partyUrl('ABC1', 'https://x.test/'), 'https://x.test/#/p/ABC1');
+});
+
+test('codec typical and small party sizes', async () => {
+  const sizes = [];
+  for (const [label, make] of [['typical', typicalParty], ['small', smallParty]]) {
+    const input = make();
+    const code = await encodeParty(input, '2468');
+    const opened = await openParty(code);
+    eq(await opened.asHost('2468'), input, label);
+    const bytes = fromBase41(code.slice(0, -1)).length;
+    sizes.push(`${label}: ${input.guests.length} guests, ${input.games.length} games -> ${bytes} bytes, ${code.length} chars (${Math.round(code.length / QR_LIMIT * 100)}% of ~${QR_LIMIT})`);
+    eq(code.length < QR_LIMIT, true, `${label} fits`);
+  }
+  console.log(`codec sizes\n  ${sizes.join('\n  ')}`);
+});

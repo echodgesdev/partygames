@@ -1,0 +1,80 @@
+.host-key,
+.host-code {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.host-key {
+  font-size: 20px;
+}
+
+.host-key.masked {
+  color: var(--muted);
+}
+
+.host-code {
+  color: var(--accent);
+  font-size: 32px;
+}
+
+.host-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.host-accordions {
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+}
+
+.host-accordions > .modal-accordion:first-child {
+  border-top: 0;
+}
+
+.host-key-body {
+  padding: 0 16px 16px;
+}
+
+.host-guest-modal {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+.host-guest-modal::backdrop {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.host-guest-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: calc(100dvh - 80px);
+  padding: 16px;
+  text-align: center;
+}
+
+.host-guest-name {
+  font-size: 32px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.host-guest-key {
+  color: var(--accent);
+  font: 700 clamp(72px, 28vw, 140px) / 1 var(--mono);
+  letter-spacing: 0.15em;
+  text-indent: 0.15em;
+}

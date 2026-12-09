@@ -1,0 +1,311 @@
+// Wizard pieces: step indicator, edit warning, size meter, and the name, guests and finish steps.
+import { classes, cls, div, iconButton, li, p, plainButton, span, ul } from '../core/dom.js';
+import { evt, keys } from '../core/events.js';
+import { icon, iconId } from '../core/icons.js';
+import { encodeParty, partyUrl } from '../data/codec.js';
+import { THEMES, applyTheme } from '../data/theme.js';
+import { GAME_TYPES } from '../games/index.js';
+import { textField } from './controls.js';
+import { confirmDialog } from './modal.js';
+import { codeField, infoTip, meter, tipLabel } from './parts.js';
+import { usage } from './qr.js';
+import { themePicker } from './theme-picker.js';
+import { toast } from './toast.js';
+import {
+  MAX_GUEST_NAME,
+  MAX_PARTY_NAME,
+  NEEDS_GUESTS,
+  PIN_MAX,
+  STEPS,
+  addGuests,
+  isLocked,
+  measurableParty,
+  regenerateKey,
+  removeGuest,
+  splitNames,
+  validateStep,
+} from './wizard-logic.js';
+
+const STR = {
+  steps: { name: 'Name', guests: 'Guests', games: 'Games', finish: 'Finish' },
+  stepTitle: (n, label) => `Step ${n}: ${label}`,
+  editWarning: 'Changes make a new QR code. Every guest must scan again.',
+  editWarningMore: 'Guests keep their keys, and their progress in games you did not change.',
+  sizeCaption: (pct) => `${pct}% of the QR code used`,
+  sizeWaiting: 'Measuring the QR code...',
+  sizeDense: 'The QR code will be dense. Print it full-page and test a scan before the party.',
+  sizeTooBig: 'This party is too big for one QR code. What costs space: long missions, many or long trivia questions, long picture addresses, and long lists. Shorten or remove some, then try again.',
+  partyName: 'Party name',
+  partyNameHint: 'Keep it short: it is printed on the door sign.',
+  theme: 'Theme',
+  themeHint: 'The whole app takes these colours for your guests.',
+  guestName: 'Guest name',
+  add: 'Add',
+  addTitle: 'Add guest',
+  addGuests: 'Add guests',
+  guestsHint: (games) => `Each guest gets a 3-character key to unlock their own screen. Paste several names (one per line) to add them all. Guests are optional unless you add ${games}.`,
+  guestsNeeded: (games) => `${games} needs guests.`,
+  noGuests: 'No guests yet.',
+  guestCount: (n) => `${n} guest${n === 1 ? '' : 's'}`,
+  keyLabel: 'Key',
+  newKey: 'Make a new key',
+  newKeyTitle: (name) => `New key for ${name}?`,
+  newKeyMessage: (key) => `The old key ${key} stops working. Give the guest the new one.`,
+  newKeyGo: 'Make new key',
+  newKeyDone: (name, key) => `${name}'s new key is ${key}`,
+  removeGuest: 'Remove guest',
+  removeTitle: (name) => `Remove ${name}?`,
+  removeMessage: 'Their key stops working and any secret missions written for them are deleted.',
+  removeGo: 'Remove',
+  pin: 'Host PIN',
+  pinPlaceholder: '4-6 characters',
+  pinHint: 'You type this PIN to open the host screens: answer keys, missions and access keys. Do not share it.',
+  summary: 'Summary',
+  sumName: 'Party',
+  sumTheme: 'Theme',
+  sumGuests: 'Guests',
+  sumGames: 'Games',
+  sumLocked: 'Locked',
+  none: 'none',
+  lockedList: (list) => list.join(', '),
+};
+
+const MEASURE_DELAY_MS = 350;
+export const SIZE_WARN = 0.6;
+export const SIZE_MAX = 0.97;
+const PIN_PLACEHOLDER = 'XXXX';
+
+const needLabels = GAME_TYPES.filter((g) => NEEDS_GUESTS.includes(g.type)).map((g) => g.label).join(', ');
+
+export function stepIndicator(current, reachable, go) {
+  const list = div({ class: 'wizard-steps', role: 'list' });
+  STEPS.forEach((step, i) => {
+    const label = STR.steps[step];
+    const item = plainButton(span('wizard-step-no', String(i + 1)), classes('wizard-step', step === current && cls.active));
+    item.append(span('wizard-step-label', label));
+    item.setAttribute('role', 'listitem');
+    item.setAttribute('aria-label', STR.stepTitle(i + 1, label));
+    if (step === current) item.setAttribute('aria-current', 'step');
+    item.disabled = !reachable(step);
+    item.addEventListener(evt.click, () => go(step));
+    list.append(item);
+  });
+  return list;
+}
+
+// A label (with an optional ℹ️ tip) over a control, for full-width page fields (labeledField is sized for modal rows).
+export function labeledField(text, control, tip = '') {
+  const box = div('stack tight wizard-field');
+  box.append(tip ? tipLabel(text, tip) : div('section-label', text), control);
+  return box;
+}
+
+export function editWarning() {
+  const box = div({ class: 'wizard-warning text-warn', role: 'note' });
+  box.append(icon(iconId.triangleExclamation), span(null, STR.editWarning), infoTip(STR.editWarningMore));
+  return box;
+}
+
+export function problemList(problems) {
+  const list = ul({ class: 'wizard-problems text-danger', 'aria-live': 'polite' });
+  list.append(...problems.map((text) => li(null, text)));
+  list.hidden = !problems.length;
+  return list;
+}
+
+// Fraction of one QR code the party would use (throws while the draft cannot be encoded at all).
+export async function measureDraft(draft) {
+  const code = await encodeParty(measurableParty(draft.party), draft.pin || PIN_PLACEHOLDER);
+  return usage(partyUrl(code));
+}
+
+export function sizeMeter(getDraft) {
+  const bar = meter('');
+  const note = p('wizard-size-note');
+  const el = div('wizard-size stack tight');
+  el.append(bar.el, note);
+  let timer = 0;
+  let seq = 0;
+  let disposed = false;
+  let fraction = null;
+  bar.set(0, STR.sizeWaiting);
+
+  function show(f) {
+    bar.set(f, STR.sizeCaption(Math.round(f * 100)));
+    const tooBig = f > SIZE_MAX;
+    if (tooBig) bar.el.classList.add(cls.over);
+    note.textContent = tooBig ? STR.sizeTooBig : f > SIZE_WARN ? STR.sizeDense : '';
+    note.className = classes('wizard-size-note', tooBig ? 'text-danger' : 'text-warn');
+    note.hidden = !note.textContent;
+  }
+
+  async function run() {
+    const mine = ++seq;
+    try {
+      const f = await measureDraft(getDraft());
+      if (disposed || mine !== seq) return;
+      fraction = f;
+      show(f);
+    } catch {
+      // the draft cannot be encoded yet; keep the last reading
+    }
+  }
+
+  function update(now = false) {
+    clearTimeout(timer);
+    timer = setTimeout(run, now ? 0 : MEASURE_DELAY_MS);
+  }
+
+  function dispose() {
+    disposed = true;
+    clearTimeout(timer);
+  }
+
+  note.hidden = true;
+  update(true);
+  return { el, update, dispose, get fraction() { return fraction; } };
+}
+
+export function nameStep(draft, change) {
+  const box = div('stack wizard-step-body');
+  const name = textField(STR.partyName, 'wizard-name', { maxlength: MAX_PARTY_NAME, enterkeyhint: 'done', autocomplete: 'off' });
+  name.value = draft.party.name;
+  name.addEventListener(evt.input, () => {
+    draft.party.name = name.value;
+    change();
+  });
+  const picker = themePicker(draft.party.theme, (index) => {
+    draft.party.theme = index;
+    applyTheme(index);
+    change();
+  });
+  box.append(
+    labeledField(STR.partyName, name, STR.partyNameHint),
+    labeledField(STR.theme, picker, STR.themeHint),
+  );
+  return box;
+}
+
+export function guestsStep(draft, change) {
+  const party = draft.party;
+  const box = div('stack wizard-step-body');
+  const field = textField(STR.guestName, 'wizard-guest-field', { maxlength: MAX_GUEST_NAME, enterkeyhint: 'enter', autocomplete: 'off', autocapitalize: 'words' });
+  const addBtn = iconButton(iconId.plus, STR.addTitle, 'primary wizard-guest-add');
+  const entry = div('wizard-guest-entry');
+  entry.append(field, addBtn);
+  const feedback = p({ class: 'wizard-guest-feedback text-danger', 'aria-live': 'polite' });
+  feedback.hidden = true;
+  const count = div('section-label');
+  const list = div('list wizard-guests');
+  const needed = p('text-danger');
+
+  function add(names) {
+    const { added, problems } = addGuests(party, names);
+    feedback.textContent = problems.join(' ');
+    feedback.hidden = !problems.length;
+    if (added.length) change();
+    renderList();
+    return added.length > 0 || names.length === 0;
+  }
+
+  const onAdd = () => {
+    const names = splitNames(field.value);
+    if (!names.length) return;
+    add(names);
+    field.value = '';
+    field.focus();
+  };
+  const onKey = (e) => {
+    if (e.key !== keys.enter) return;
+    e.preventDefault();
+    onAdd();
+  };
+  const onPaste = (e) => {
+    const names = splitNames(e.clipboardData?.getData('text') ?? '');
+    if (names.length < 2) return;
+    e.preventDefault();
+    add(names);
+    field.value = '';
+  };
+
+  async function regenerate(guest) {
+    const ok = await confirmDialog({ title: STR.newKeyTitle(guest.name), message: STR.newKeyMessage(guest.key), confirmLabel: STR.newKeyGo });
+    if (!ok || !party.guests.includes(guest)) return;
+    const key = regenerateKey(party, guest.key);
+    change();
+    renderList();
+    toast(STR.newKeyDone(guest.name, key));
+  }
+
+  async function remove(guest) {
+    const hasSecrets = Object.values(guest.secrets ?? {}).some((t) => String(t).trim());
+    if (draft.editing || hasSecrets) {
+      const ok = await confirmDialog({ title: STR.removeTitle(guest.name), message: STR.removeMessage, confirmLabel: STR.removeGo, danger: true });
+      if (!ok) return;
+    }
+    removeGuest(party, guest.key);
+    change();
+    renderList();
+  }
+
+  function guestRow(guest) {
+    const row = div('row wizard-guest');
+    const main = div('row-main');
+    main.append(div('row-title', guest.name));
+    const keyBadge = span({ class: 'badge wizard-key', title: STR.keyLabel, 'aria-label': `${STR.keyLabel} ${guest.key.split('').join(' ')}` }, guest.key);
+    const renew = iconButton(iconId.rotateLeft, STR.newKey);
+    renew.addEventListener(evt.click, () => regenerate(guest));
+    const del = iconButton(iconId.trashCan, STR.removeGuest);
+    del.addEventListener(evt.click, () => remove(guest));
+    row.append(main, keyBadge, renew, del);
+    return row;
+  }
+
+  function renderList() {
+    count.textContent = STR.guestCount(party.guests.length);
+    list.replaceChildren(...party.guests.map(guestRow));
+    if (!party.guests.length) list.append(p('muted', STR.noGuests));
+    const needy = party.games.some((g) => NEEDS_GUESTS.includes(g.type));
+    needed.textContent = STR.guestsNeeded(needLabels);
+    needed.hidden = !(needy && !party.guests.length);
+  }
+
+  field.addEventListener(evt.keydown, onKey);
+  field.addEventListener(evt.paste, onPaste);
+  addBtn.addEventListener(evt.click, onAdd);
+  box.append(tipLabel(STR.addGuests, STR.guestsHint(needLabels)), entry, feedback, needed, count, list);
+  renderList();
+  return box;
+}
+
+export function finishStep(draft, change) {
+  const party = draft.party;
+  const box = div('stack wizard-step-body');
+  const pin = codeField(STR.pinPlaceholder, PIN_MAX);
+  pin.value = draft.pin;
+  pin.setAttribute('aria-label', STR.pin);
+  pin.addEventListener(evt.input, () => {
+    draft.pin = pin.value;
+    pin.classList.toggle(cls.over, validateStep(draft, 'finish').length > 0 && pin.value.length >= PIN_MAX);
+    change();
+  });
+
+  const locked = party.games.filter(isLocked).map((g) => `${g.name} (${String(g.lock).toUpperCase()})`);
+  const rows = [
+    [STR.sumName, party.name.trim()],
+    [STR.sumTheme, THEMES[party.theme]?.name ?? ''],
+    [STR.sumGuests, String(party.guests.length)],
+    [STR.sumGames, String(party.games.length)],
+    [STR.sumLocked, locked.length ? STR.lockedList(locked) : STR.none],
+  ];
+  const summary = div('list wizard-summary');
+  for (const [label, value] of rows) {
+    const row = div('row');
+    const main = div('row-main');
+    main.append(div('row-sub', label), div('row-title', value));
+    row.append(main);
+    summary.append(row);
+  }
+  box.append(labeledField(STR.pin, pin, STR.pinHint), div('section-label', STR.summary), summary);
+  return { el: box, focus: () => (draft.pin ? null : pin.focus()) };
+}

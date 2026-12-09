@@ -1,0 +1,43 @@
+import { test, eq } from '../harness.js';
+import { currentIndex, isFinished, maxScore, score, validAnswers } from '../../js/games/trivia-logic.js';
+import trivia from '../../js/games/trivia.js';
+
+const DEF = { q: [['A?', ['a', 'b', 'c'], 1, 10], ['B?', ['a', 'b'], 0, 20], ['C?', ['a', 'b', 'c', 'd'], 3, 5]] };
+
+test('trivia score, max and progress', () => {
+  eq(maxScore(DEF), 35);
+  eq(score(DEF, null), 0);
+  eq(currentIndex(DEF, null), 0);
+  eq(score(DEF, { a: [1] }), 10);
+  eq(currentIndex(DEF, { a: [1] }), 1);
+  eq(score(DEF, { a: [1, 1] }), 10);
+  eq(score(DEF, { a: [1, 0, 3] }), 35);
+  eq(isFinished(DEF, { a: [1, 0] }), false);
+  eq(isFinished(DEF, { a: [1, 0, 0] }), true);
+});
+
+test('trivia ignores a state that does not fit the def', () => {
+  for (const bad of [{ a: [5] }, { a: [0, 0, 0, 0] }, { a: [-1] }, { a: 'x' }, { a: [1.5] }, { n: 1 }, 7, null]) {
+    eq(validAnswers(DEF, bad), []);
+    eq(currentIndex(DEF, bad), 0);
+    eq(score(DEF, bad), 0);
+  }
+  eq(isFinished({ q: [] }, { a: [] }), false);
+});
+
+test('trivia summary', () => {
+  eq(trivia.summary(DEF, null), '');
+  eq(trivia.summary(DEF, { a: [1] }), '10 pts');
+  eq(trivia.summary(DEF, { a: [1, 0, 3] }), '35/35 pts');
+  eq(trivia.summary(DEF, { a: [9] }), '');
+});
+
+test('trivia validate', () => {
+  eq(trivia.validate(DEF), []);
+  eq(trivia.validate({ q: [] }).length, 1);
+  eq(trivia.validate({ q: [[' ', ['a', 'b'], 0, 10]] }).length, 1);
+  eq(trivia.validate({ q: [['Q', ['a', ' '], 0, 10]] }).length, 1);
+  eq(trivia.validate({ q: [['Q', ['a', 'b'], 2, 10]] }).length, 1);
+  eq(trivia.validate({ q: [['Q', ['a', 'b'], 0, 0]] }).length, 1);
+  eq(trivia.validate({ q: [['Q', ['a', 'b'], 0, 2.5]] }).length, 1);
+});

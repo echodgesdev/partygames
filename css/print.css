@@ -1,0 +1,63 @@
+@page {
+  margin: 1.5cm;
+}
+
+html:has(.qr-sheet),
+body:has(.qr-sheet) {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+body:has(.qr-sheet) *:not(:has(.qr-sheet)):not(.qr-sheet):not(.qr-sheet *) {
+  display: none !important;
+}
+
+body:has(.qr-sheet) #app {
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+.qr-sheet {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6cm !important;
+  width: 100%;
+  min-height: 24cm;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #fff !important;
+  color: #000 !important;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.qr-sheet-title {
+  margin: 0;
+  font-size: 32pt;
+  line-height: 1.15;
+  color: #000 !important;
+  overflow-wrap: anywhere;
+}
+
+.qr-sheet-code {
+  width: 17cm !important;
+  max-width: 100% !important;
+  background: #fff !important;
+}
+
+.qr-sheet-code svg {
+  width: 100% !important;
+  height: auto !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.qr-sheet-note {
+  margin: 0;
+  font-size: 16pt;
+  color: #000 !important;
+}

@@ -1,0 +1,69 @@
+# Party Games
+
+Party games on your guests' phones, with no app to install and no server. You build a party on your phone (games, answers, a key for each guest). The whole party goes into one link, printed as one QR code. Guests scan it, type their 3-character key and play. Nothing is sent anywhere: each phone keeps its own copy.
+
+Games: Wordle, Scavenger Hunt, Trivia, Secret Agent, White Elephant, Party Checklist and Puzzle Slider.
+
+## Publish it on GitHub Pages
+
+1. Push this folder to a GitHub repository.
+2. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch**, branch `main`, folder `/ (root)`. Save.
+3. After a minute the site is at `https://<user>.github.io/<repo>/`.
+
+The party link uses whatever address the site is opened from. **Build the party on the published site**, not on `localhost`: a QR code made on your computer points at your computer, and guests' phones cannot open it.
+
+## Host a party, step by step
+
+1. Open the site and tap **Start a party**.
+2. **Name**: the party name and a colour theme. The whole app takes these colours for your guests.
+3. **Guests**: add each guest (or paste a list, one name per line). Each gets a 3-character key. Add a few spare names ("Guest 1", "Guest 2") for plus-ones.
+4. **Games**: tap **Add a game**, pick a type, give it a name and fill it in. You can add the same type more than once.
+   - **Lock behind an access key**: the game stays closed until you say its key out loud. Trivia is always locked, so everyone starts together.
+   - Secret Agent needs guests: you write one mission per guest. Each guest sees only their own.
+   - White Elephant: tap **Copy guest list**. On the night, your phone shows the gift order; guests only see the names.
+   - Puzzle Slider: paste a picture web address (`https://...`). Short addresses save QR space.
+5. **Finish**: choose a host PIN (4-6 characters). It opens the host screens on any phone. Do not share it.
+6. Watch the size meter: under 60% is easy to scan; over 60% print it large; over 100% will not fit, so trim the games.
+7. Tap **Finish**. You land on the QR page: **Print** gives a full-page sign with the party name. Print it, then **scan it with a phone before the party**.
+
+## On the night
+
+Open the party on your phone (Home → your party, or scan the sign and choose **I'm the host** with your PIN). **Host tools** has:
+
+| Screen | Use |
+|---|---|
+| Guest list | Each guest's key. **Hide keys** masks them; tap a guest to show only their key full-screen. |
+| Answer keys & access codes | The codes to read out for locked games, and the answers (Wordle words, trivia answers, every mission). |
+| Party QR code | Show, print, copy or share the link again. |
+| Play / view the games | The lobby, as the host. White Elephant shows your secret order here (reshuffle if you need to). |
+
+Guests: scan → **I'm a guest** → key → lobby. Their progress is kept if they reload or come back later.
+
+## Changing the party
+
+Host tools → **Edit party games** (or Home → **Edit a party** and paste the link with your PIN). Saving makes a **new QR code**: print it and ask everyone to scan again. Guest keys stay the same, progress in games you did not change is kept, and games you changed start fresh.
+
+## Limits
+
+- One QR code holds the whole party; the meter shows how full it is (roughly 2,800 bytes, about 4-5 thousand characters of text).
+- Puzzle pictures load from the internet at the party. Everything else works offline once the site has been opened.
+- Keys, PINs and access codes are party-grade, not bank-grade. The link is compressed and scrambled so nothing in it is readable, but a determined guest who decodes it on purpose could see the answers and every mission.
+- Each phone's progress lives only on that phone. Clearing the browser data clears it.
+
+## Run it locally
+
+Needs Node 18 or newer; no install step, no dependencies.
+
+| What | Command |
+|---|---|
+| Dev server | `node dev/serve.mjs`, then open http://localhost:8123/ |
+| Tests (Node) | `node test/run-node.mjs` |
+| Tests (browser) | http://localhost:8123/test/ with the dev server running |
+| One game on its own | http://localhost:8123/dev/game.html |
+
+Contributor notes are in [CLAUDE.md](CLAUDE.md).
+
+## Credits
+
+- QR code generator: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT licence (`js/vendor/qrcode.js`). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+- Icons: [Font Awesome Free](https://fontawesome.com) 6.7.2 by Fonticons, Inc., CC BY 4.0. A few simple icons (chevron up, dice, copy, eye, gear, house, image, key, print, QR code, rotate, shuffle, users) are drawn by hand for this project. See `js/core/icons.js`.

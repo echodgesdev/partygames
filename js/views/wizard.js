@@ -1,0 +1,411 @@
+// Party wizard for #/new and #/edit (params.mode is wizardMode.new or wizardMode.edit).
+import { gamesStep } from '../components/add-game.js';
+import { confirmDialog } from '../components/modal.js';
+import { card, codeField, screenHeader, tipLabel } from '../components/parts.js';
+import {
+  SIZE_MAX,
+  editWarning,
+  finishStep,
+  guestsStep,
+  labeledField,
+  nameStep,
+  problemList,
+  sizeMeter,
+  stepIndicator,
+} from '../components/wizard.js';
+import {
+  STEPS,
+  cleanParty,
+  draftFromParty,
+  firstInvalidStep,
+  newDraft,
+  normalizeCode,
+  reviveDraft,
+  validateDraft,
+  validateStep,
+} from '../components/wizard-logic.js';
+import { createAutosave } from '../core/autosave.js';
+import { classes, cls, div, footer, iconButton, labeledButton, p, textarea } from '../core/dom.js';
+import { evt, keys } from '../core/events.js';
+import { iconId } from '../core/icons.js';
+import { encodeParty, extractCode, newPartyId, openParty, partyUrl } from '../data/codec.js';
+import {
+  clearDraft,
+  getDraft,
+  getHostPin,
+  getPartyCode,
+  listParties,
+  putParty,
+  setDraft,
+  setHostPin,
+  setLastPartyId,
+} from '../data/party-store.js';
+import { applyTheme } from '../data/theme.js';
+import { usage } from '../components/qr.js';
+import { routes, wizardMode } from '../routes.js';
+import { strings } from '../strings.js';
+
+const STR = {
+  newTitle: 'Start a party',
+  editTitle: 'Edit a party',
+  back: 'Back',
+  next: 'Next',
+  finish: 'Finish',
+  finishing: 'Saving...',
+  startOver: 'Start over',
+  startOverTitle: 'Start over?',
+  startOverMessage: 'This party has not been finished. Everything you entered is deleted.',
+  startOverGo: 'Start over',
+  discard: 'Discard changes',
+  discardTitle: 'Discard your changes?',
+  discardMessage: 'The party stays as it was. Nothing you changed here is kept.',
+  discardGo: 'Discard',
+  editingTitle: 'You are editing a party',
+  editingMessage: (name) => `Your changes to "${name}" are not finished. Start a new party and throw those changes away?`,
+  editingGo: 'Start a new party',
+  replaceTitle: 'Replace your unfinished party?',
+  replaceMessage: (name) => `"${name}" is not finished. Opening this party for editing deletes it.`,
+  replaceGo: 'Open for editing',
+  untitled: 'your unfinished party',
+  pasteIntro: 'Paste the party link (or just the code) and type your host PIN.',
+  pasteLabel: 'Party link or code',
+  pastePlaceholder: 'https://.../#/p/...',
+  pin: 'Host PIN',
+  pinPlaceholder: 'Host PIN',
+  open: 'Open party',
+  opening: 'Opening...',
+  saved: 'Parties on this phone',
+  savedHint: 'Tap one to fill in its link.',
+  errEmpty: 'Paste the party link first.',
+  errNotLink: 'That is not a party link. Copy the whole link (or the code after #/p/) and paste it again.',
+  errDamaged: 'That party code is damaged or cut short. Copy the whole link again.',
+  errPin: 'Wrong PIN for this party.',
+  errNoPin: 'Type your host PIN.',
+  tooBig: 'This party is too big for one QR code. Make it smaller on the games step (see the meter there).',
+  finishFailed: 'Could not save the party. Check every step and try again.',
+};
+
+const SAVE_DELAY_MS = 300;
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function hasContent(draft) {
+  const { party } = draft;
+  return Boolean(party.name.trim() || party.guests.length || party.games.length);
+}
+
+export function mount(root, params) {
+  const editMode = params.mode === wizardMode.edit;
+  const title = editMode ? STR.editTitle : STR.newTitle;
+  const abort = new AbortController();
+  const dialogs = new Set();
+  const retired = [];
+  let disposed = false;
+  let finished = false;
+  let draft = null;
+  let tried = false;
+  let stepCleanup = null;
+  let problemsBox = null;
+
+  const autosave = createAutosave({
+    snapshot: () => (draft ? clone(draft) : null),
+    persist: (data) => {
+      if (data && !finished) setDraft(data);
+    },
+    delayMs: SAVE_DELAY_MS,
+    onError: () => {},
+    signal: abort.signal,
+  });
+
+  function track(handle, open) {
+    if (open) dialogs.add(handle);
+    else dialogs.delete(handle);
+  }
+
+  function currentProblems() {
+    if (draft.step !== 'finish') return validateStep(draft, draft.step);
+    return Object.values(validateDraft(draft)).flat();
+  }
+
+  function refreshProblems() {
+    if (!problemsBox) return;
+    problemsBox.replaceChildren(tried ? problemList(currentProblems()) : '');
+  }
+
+  function change() {
+    autosave.schedule();
+    refreshProblems();
+  }
+
+  function start(next) {
+    draft = next;
+    setDraft(clone(draft));
+    applyTheme(draft.party.theme);
+    renderStep();
+  }
+
+  function reachable(step) {
+    const at = STEPS.indexOf(step);
+    if (at <= STEPS.indexOf(draft.step)) return true;
+    return STEPS.slice(0, at).every((s) => !validateStep(draft, s).length);
+  }
+
+  function go(step) {
+    draft.step = step;
+    tried = false;
+    autosave.schedule();
+    autosave.flush();
+    renderStep();
+    window.scrollTo(0, 0);
+  }
+
+  function showProblems() {
+    tried = true;
+    refreshProblems();
+    problemsBox?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  const onNext = () => {
+    if (validateStep(draft, draft.step).length) {
+      showProblems();
+      return;
+    }
+    go(STEPS[STEPS.indexOf(draft.step) + 1]);
+  };
+
+  const onBack = () => {
+    const at = STEPS.indexOf(draft.step);
+    if (at > 0) go(STEPS[at - 1]);
+  };
+
+  async function finish(btn) {
+    const bad = firstInvalidStep(draft);
+    if (bad) {
+      if (bad !== draft.step) go(bad);
+      showProblems();
+      return;
+    }
+    btn.disabled = true;
+    btn.lastChild.textContent = STR.finishing;
+    const restore = () => {
+      btn.disabled = false;
+      btn.lastChild.textContent = STR.finish;
+    };
+    try {
+      const party = cleanParty(draft.party);
+      const pin = normalizeCode(draft.pin);
+      const code = await encodeParty(party, pin);
+      if (disposed) return;
+      if (usage(partyUrl(code)) > SIZE_MAX) {
+        problemsBox.replaceChildren(problemList([STR.tooBig]));
+        restore();
+        return;
+      }
+      putParty(party.id, code, party.name);
+      setHostPin(party.id, pin);
+      setLastPartyId(party.id);
+      finished = true;
+      autosave.cancel();
+      clearDraft();
+      location.hash = routes.hostQr(party.id);
+    } catch {
+      if (disposed) return;
+      problemsBox.replaceChildren(problemList([STR.finishFailed]));
+      restore();
+    }
+  }
+
+  async function resetDraft() {
+    const ok = draft.editing
+      ? await confirmDialog({ title: STR.discardTitle, message: STR.discardMessage, confirmLabel: STR.discardGo, danger: true })
+      : await confirmDialog({ title: STR.startOverTitle, message: STR.startOverMessage, confirmLabel: STR.startOverGo, danger: true });
+    if (!ok || disposed) return;
+    finished = true;
+    autosave.cancel();
+    clearDraft();
+    if (draft.editing) {
+      location.hash = routes.home;
+      return;
+    }
+    finished = false;
+    retired.length = 0;
+    start(newDraft(newPartyId()));
+  }
+
+  function renderStep() {
+    stepCleanup?.();
+    stepCleanup = null;
+    const step = draft.step;
+    const reset = iconButton(draft.editing ? iconId.xmark : iconId.rotateLeft, draft.editing ? STR.discard : STR.startOver);
+    reset.addEventListener(evt.click, resetDraft);
+    const page = div(classes('page', 'stack', 'with-bar', 'wizard'));
+    if (draft.editing) page.append(editWarning());
+    page.append(stepIndicator(step, reachable, go));
+
+    let focus = null;
+    if (step === 'name') page.append(nameStep(draft, change));
+    else if (step === 'guests') page.append(guestsStep(draft, change));
+    else if (step === 'games') {
+      const games = gamesStep(draft, { change, retired, track });
+      stepCleanup = games.dispose;
+      page.append(games.el);
+    } else {
+      const fin = finishStep(draft, change);
+      page.append(fin.el);
+      const size = sizeMeter(() => draft);
+      stepCleanup = size.dispose;
+      page.append(size.el);
+      focus = fin.focus;
+    }
+    problemsBox = div('wizard-problem-box');
+    page.append(problemsBox);
+    refreshProblems();
+
+    const bar = footer('bar wizard-bar');
+    const back = labeledButton(iconId.chevronLeft, STR.back);
+    back.disabled = step === STEPS[0];
+    back.addEventListener(evt.click, onBack);
+    const last = step === STEPS[STEPS.length - 1];
+    const next = labeledButton(last ? iconId.check : iconId.chevronRight, last ? STR.finish : STR.next);
+    next.classList.add(cls.active);
+    next.addEventListener(evt.click, () => (last ? finish(next) : onNext()));
+    bar.append(back, next);
+
+    root.replaceChildren(screenHeader(title, routes.home, reset), page, bar);
+    focus?.();
+  }
+
+  function showPaste(stored) {
+    applyTheme(0);
+    const page = div(classes('page', 'stack', 'wizard'));
+    const text = textarea({ class: 'field wizard-paste', rows: 4, placeholder: STR.pastePlaceholder, 'aria-label': STR.pasteLabel, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+    const pin = codeField(STR.pinPlaceholder, 6);
+    const error = p({ class: 'text-danger', 'aria-live': 'polite' });
+    error.hidden = true;
+    const openBtn = labeledButton(iconId.fileImport, STR.open, 'primary');
+
+    function fail(message, field) {
+      error.textContent = message;
+      error.hidden = false;
+      text.classList.toggle(cls.over, field === text);
+      pin.classList.toggle(cls.over, field === pin);
+      openBtn.disabled = false;
+      openBtn.lastChild.textContent = STR.open;
+    }
+
+    const onOpen = async () => {
+      if (!text.value.trim()) return fail(STR.errEmpty, text);
+      const code = extractCode(text.value);
+      if (!code) return fail(STR.errNotLink, text);
+      if (!normalizeCode(pin.value)) return fail(STR.errNoPin, pin);
+      openBtn.disabled = true;
+      openBtn.lastChild.textContent = STR.opening;
+      let opened;
+      try {
+        opened = await openParty(code);
+      } catch {
+        if (!disposed) fail(STR.errDamaged, text);
+        return undefined;
+      }
+      const host = await opened.asHost(pin.value);
+      if (disposed) return undefined;
+      if (!host) {
+        pin.value = '';
+        pin.focus();
+        return fail(STR.errPin, pin);
+      }
+      if (stored && !stored.editing && hasContent(stored)) {
+        const ok = await confirmDialog({
+          title: STR.replaceTitle,
+          message: STR.replaceMessage(stored.party.name.trim() || STR.untitled),
+          confirmLabel: STR.replaceGo,
+          danger: true,
+        });
+        if (disposed) return undefined;
+        if (!ok) return fail('', null);
+      }
+      start(draftFromParty(host, pin.value));
+      return undefined;
+    };
+
+    openBtn.addEventListener(evt.click, onOpen);
+    pin.addEventListener(evt.keydown, (e) => {
+      if (e.key !== keys.enter) return;
+      e.preventDefault();
+      onOpen();
+    });
+
+    page.append(
+      labeledField(STR.pasteLabel, text, STR.pasteIntro),
+      labeledField(STR.pin, pin),
+      error,
+      openBtn,
+    );
+
+    const saved = listParties().filter((x) => getPartyCode(x.id));
+    if (saved.length) {
+      const list = div('stack tight');
+      for (const party of saved) {
+        list.append(card({
+          glyph: '🎉',
+          title: party.name || party.id,
+          onClick: () => {
+            text.value = partyUrl(getPartyCode(party.id));
+            pin.value = getHostPin(party.id) ?? '';
+            error.hidden = true;
+            (pin.value ? openBtn : pin).focus();
+          },
+        }));
+      }
+      page.append(tipLabel(STR.saved, STR.savedHint), list);
+    }
+
+    root.replaceChildren(screenHeader(title, routes.home), page);
+    text.focus();
+  }
+
+  async function enter() {
+    const stored = reviveDraft(getDraft());
+    if (editMode) {
+      if (stored?.editing) start(stored);
+      else showPaste(stored);
+      return;
+    }
+    if (!stored) {
+      start(newDraft(newPartyId()));
+      return;
+    }
+    if (!stored.editing) {
+      start(stored);
+      return;
+    }
+    applyTheme(0);
+    root.replaceChildren(screenHeader(title, routes.home), div('page status', strings.loading));
+    const ok = await confirmDialog({
+      title: STR.editingTitle,
+      message: STR.editingMessage(stored.party.name.trim() || STR.untitled),
+      confirmLabel: STR.editingGo,
+      danger: true,
+    });
+    if (disposed) return;
+    if (!ok) {
+      location.hash = routes.editParty;
+      return;
+    }
+    clearDraft();
+    start(newDraft(newPartyId()));
+  }
+
+  enter();
+
+  return () => {
+    disposed = true;
+    for (const handle of [...dialogs]) handle.close(true);
+    dialogs.clear();
+    stepCleanup?.();
+    if (draft && !finished) autosave.flush();
+    abort.abort();
+  };
+}

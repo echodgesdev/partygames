@@ -1,0 +1,170 @@
+import { test, eq } from './harness.js';
+import { encodeParty, openParty } from '../js/data/codec.js';
+import {
+  KEY_ALPHABET,
+  addGuests,
+  cleanParty,
+  draftFromParty,
+  firstInvalidStep,
+  gameProblems,
+  measurableParty,
+  moveGame,
+  newDraft,
+  nextGameId,
+  randomCode,
+  regenerateKey,
+  removeGame,
+  removeGuest,
+  restoreSecrets,
+  reviveDraft,
+  setSecret,
+  snapshotSecrets,
+  splitNames,
+  uniqueGameName,
+  validateDraft,
+  validateStep,
+} from '../js/components/wizard-logic.js';
+
+function sampleDraft() {
+  const draft = newDraft('abc123');
+  draft.party.name = 'Birthday';
+  addGuests(draft.party, ['Ann', 'Bob', 'Cy']);
+  draft.party.games.push(
+    { id: '1', type: 'wordle', name: 'Wordle', lock: null, def: { w: ['CRANE'] } },
+    { id: '2', type: 'trivia', name: 'Trivia', lock: 'QZ7', def: { q: [['2+2?', ['3', '4'], 1, 1]] } },
+    { id: '3', type: 'agent', name: 'Spies', lock: null, def: {} },
+  );
+  draft.pin = '1234';
+  return draft;
+}
+
+test('wizard: keys use the unambiguous alphabet and avoid taken ones', () => {
+  eq(/[0O1IL]/.test(KEY_ALPHABET), false);
+  for (let i = 0; i < 200; i++) eq(/^[A-Z2-9]{3}$/.test(randomCode()) && !/[0O1IL]/.test(randomCode()), true);
+  const taken = new Set();
+  for (let i = 0; i < 50; i++) taken.add(randomCode(3, taken));
+  eq(taken.size, 50);
+});
+
+test('wizard: guests are unique case-insensitively, non-empty, keyed', () => {
+  const { party } = newDraft('abc123');
+  const first = addGuests(party, ['Ann', ' bob ', 'ann', '', 'Cy']);
+  eq(first.added.map((g) => g.name), ['Ann', 'bob', 'Cy']);
+  eq(first.problems.length, 2);
+  eq(new Set(party.guests.map((g) => g.key)).size, 3);
+  eq(splitNames('Dee\r\nEd\n\n  Flo  '), ['Dee', 'Ed', 'Flo']);
+});
+
+test('wizard: regenerate changes only that key and keeps secrets; remove drops secrets', () => {
+  const { party } = sampleDraft();
+  const [ann, bob] = party.guests;
+  setSecret(party, '3', ann.key, 'Steal a spoon');
+  const old = ann.key;
+  const bobKey = bob.key;
+  const fresh = regenerateKey(party, old);
+  eq(fresh !== old, true);
+  eq(party.guests[0].secrets, { 3: 'Steal a spoon' });
+  eq(party.guests[1].key, bobKey);
+  removeGuest(party, fresh);
+  eq(party.guests.map((g) => g.name), ['Bob', 'Cy']);
+});
+
+test('wizard: game ids are past the highest, never reused while retired', () => {
+  const { party } = sampleDraft();
+  eq(nextGameId(party), '4');
+  party.games.push({ id: 'z', type: 'hunt', name: 'Hunt', lock: null, def: { i: ['x'] } });
+  eq(nextGameId(party), '10');
+  removeGame(party, 'z');
+  eq(nextGameId(party, ['z']), '10');
+});
+
+test('wizard: duplicate game names get a number', () => {
+  const { party } = sampleDraft();
+  eq(uniqueGameName(party, 'Trivia'), 'Trivia 2');
+  party.games.push({ id: '4', type: 'trivia', name: 'Trivia 2', lock: 'AAA', def: null });
+  eq(uniqueGameName(party, 'trivia'), 'trivia 3');
+  eq(uniqueGameName(party, 'Trivia', '2'), 'Trivia');
+  eq(uniqueGameName(party, 'Hunt'), 'Hunt');
+});
+
+test('wizard: removing a game deletes its secrets; move reorders', () => {
+  const { party } = sampleDraft();
+  setSecret(party, '3', party.guests[0].key, 'Mission');
+  setSecret(party, '1', party.guests[0].key, 'Other');
+  removeGame(party, '3');
+  eq(party.guests[0].secrets, { 1: 'Other' });
+  eq(moveGame(party, '2', -1), true);
+  eq(party.games.map((g) => g.id), ['2', '1']);
+  eq(moveGame(party, '2', -1), false);
+});
+
+test('wizard: secrets snapshot restores a cancelled edit', () => {
+  const { party } = sampleDraft();
+  const [ann, bob] = party.guests;
+  setSecret(party, '3', ann.key, 'Keep');
+  const snap = snapshotSecrets(party, '3');
+  setSecret(party, '3', ann.key, 'Changed');
+  setSecret(party, '3', bob.key, 'New');
+  restoreSecrets(party, '3', snap);
+  eq(party.guests[0].secrets, { 3: 'Keep' });
+  eq(party.guests[1].secrets, {});
+  setSecret(party, '3', ann.key, '   ');
+  eq(party.guests[0].secrets, {});
+});
+
+test('wizard: validation per step', () => {
+  const draft = sampleDraft();
+  eq(validateDraft(draft), { name: [], guests: [], games: [], finish: [] });
+  draft.party.name = ' ';
+  draft.pin = '12';
+  draft.party.games[1].lock = null;
+  const v = validateDraft(draft);
+  eq(v.name.length, 1);
+  eq(v.finish.length, 1);
+  eq(v.games.length, 1);
+  eq(firstInvalidStep(draft), 'name');
+  const empty = newDraft('abc123');
+  eq(validateStep(empty, 'games').length, 1);
+  empty.party.games.push({ id: '1', type: 'agent', name: 'Spies', lock: null, def: {} });
+  eq(validateStep(empty, 'guests').length, 1);
+  eq(validateStep(empty, 'games').length, 1);
+});
+
+test('wizard: lock code rules', () => {
+  const { party } = sampleDraft();
+  const game = party.games[0];
+  game.lock = '';
+  eq(gameProblems(party, game).length, 1);
+  game.lock = 'ab';
+  eq(gameProblems(party, game).length, 1);
+  game.lock = 'abcd';
+  eq(gameProblems(party, game), []);
+  game.lock = null;
+  eq(gameProblems(party, game), []);
+});
+
+test('wizard: clean party round-trips through the codec', async () => {
+  const draft = sampleDraft();
+  const [ann] = draft.party.guests;
+  setSecret(draft.party, '3', ann.key, ' Steal a spoon ');
+  setSecret(draft.party, 'gone', ann.key, 'orphan');
+  draft.party.games[1].lock = 'qz7';
+  const party = cleanParty(draft.party);
+  eq(party.guests[0].secrets, { 3: 'Steal a spoon' });
+  eq(party.games[1].lock, 'QZ7');
+  const code = await encodeParty(party, draft.pin);
+  const host = await (await openParty(code)).asHost('1234');
+  eq(host.guests, party.guests);
+  eq(host.games, party.games);
+  const again = draftFromParty(host, '1234');
+  eq([again.editing, again.step, again.pin], [true, 'games', '1234']);
+  eq(cleanParty(again.party), party);
+});
+
+test('wizard: measurable party encodes while unfinished; revive repairs junk', async () => {
+  const draft = sampleDraft();
+  draft.party.games[0].lock = '';
+  await encodeParty(measurableParty(draft.party), 'XXXX');
+  eq(reviveDraft(null), null);
+  eq(reviveDraft({ party: { id: 'abc123' }, step: 'nope' }).step, 'name');
+});

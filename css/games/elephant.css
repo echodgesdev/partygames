@@ -1,0 +1,80 @@
+.elephant-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.elephant-items {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elephant-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+  color: var(--fg);
+  font: inherit;
+  font-size: 18px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+button.elephant-item {
+  cursor: pointer;
+}
+
+.elephant-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.elephant-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 650;
+}
+
+.elephant-tag {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.elephant-item.next {
+  border-color: var(--accent);
+  background: var(--badge-bg);
+}
+
+.elephant-item.next .elephant-num {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.elephant-item.done .elephant-name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.elephant-item.done {
+  opacity: 0.7;
+}

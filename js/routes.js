@@ -1,0 +1,60 @@
+export const views = Object.freeze({
+  home: 'home',
+  wizard: 'wizard',
+  import: 'import',
+  party: 'party',
+  game: 'game',
+  host: 'host',
+  hostGuests: 'host-guests',
+  hostKeys: 'host-keys',
+  hostQr: 'host-qr',
+});
+
+export const wizardMode = Object.freeze({
+  new: 'new',
+  edit: 'edit',
+});
+
+const HOST_PAGES = Object.freeze({
+  guests: views.hostGuests,
+  keys: views.hostKeys,
+  qr: views.hostQr,
+});
+
+const IMPORT_PREFIX = '#/p/';
+
+export const routes = Object.freeze({
+  home: '#/',
+  newParty: '#/new',
+  editParty: '#/edit',
+  importCode: (code) => `${IMPORT_PREFIX}${code}`,
+  party: (id) => `#/party/${id}`,
+  game: (id, gameId) => `#/party/${id}/game/${gameId}`,
+  host: (id) => `#/party/${id}/host`,
+  hostGuests: (id) => `#/party/${id}/host/guests`,
+  hostKeys: (id) => `#/party/${id}/host/keys`,
+  hostQr: (id) => `#/party/${id}/host/qr`,
+});
+
+const HOME = Object.freeze({ view: views.home, params: {} });
+const NOT_FOUND = Object.freeze({ view: null, params: {} });
+
+export function parseRoute(hash) {
+  const text = hash || '#/';
+  if (text.startsWith(IMPORT_PREFIX)) {
+    const code = text.slice(IMPORT_PREFIX.length);
+    return code ? { view: views.import, params: { code } } : NOT_FOUND;
+  }
+  const parts = text.replace(/^#\/?/, '').split('/');
+  const [first = '', id = '', section = '', sub = '', ...rest] = parts;
+  if (!first) return parts.length === 1 ? HOME : NOT_FOUND;
+  if (first === wizardMode.new || first === wizardMode.edit) {
+    return id ? NOT_FOUND : { view: views.wizard, params: { mode: first } };
+  }
+  if (first !== 'party' || !id || rest.length) return NOT_FOUND;
+  if (!section) return { view: views.party, params: { id } };
+  if (section === 'game') return sub && parts.length === 4 ? { view: views.game, params: { id, gameId: sub } } : NOT_FOUND;
+  if (section !== 'host') return NOT_FOUND;
+  if (!sub) return parts.length === 3 ? { view: views.host, params: { id } } : NOT_FOUND;
+  return HOST_PAGES[sub] ? { view: HOST_PAGES[sub], params: { id } } : NOT_FOUND;
+}

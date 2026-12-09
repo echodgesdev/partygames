@@ -1,0 +1,174 @@
+import { readPref, writePref, removePref, listPrefs } from './prefs.js';
+
+const KEY_PARTY = 'p.';
+const KEY_ACCESS = 'a.';
+const KEY_PROGRESS = 'g.';
+const KEY_LAST = 'last';
+const KEY_DRAFT = 'draft';
+
+function isObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function readObject(name) {
+  const value = readPref(name, null);
+  return isObject(value) ? value : null;
+}
+
+function normalize(text) {
+  return typeof text === 'string' ? text.trim().toUpperCase() : '';
+}
+
+function hash(def) {
+  const text = JSON.stringify(def ?? null) ?? 'null';
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+}
+
+function partyKey(id) {
+  return KEY_PARTY + id;
+}
+
+function accessKey(id) {
+  return KEY_ACCESS + id;
+}
+
+function progressKey(id, gameId) {
+  return `${KEY_PROGRESS}${id}.${gameId}`;
+}
+
+function readAccess(id) {
+  return readObject(accessKey(id)) ?? {};
+}
+
+function updateAccess(id, change) {
+  const access = { ...readAccess(id), ...change };
+  for (const field of Object.keys(access)) {
+    if (access[field] === undefined) delete access[field];
+  }
+  if (Object.keys(access).length) writePref(accessKey(id), access);
+  else removePref(accessKey(id));
+}
+
+function readText(id, field) {
+  const value = readAccess(id)[field];
+  return typeof value === 'string' && value ? value : null;
+}
+
+function writeText(id, field, value) {
+  const text = normalize(value);
+  updateAccess(id, { [field]: text || undefined });
+}
+
+export function putParty(id, code, name) {
+  writePref(partyKey(id), { code: normalize(code), name: String(name ?? ''), savedAt: Date.now() });
+}
+
+export function getPartyCode(id) {
+  const code = readObject(partyKey(id))?.code;
+  return typeof code === 'string' && code ? code : null;
+}
+
+export function listParties() {
+  const parties = [];
+  for (const name of listPrefs(KEY_PARTY)) {
+    const record = readObject(name);
+    if (!record || typeof record.code !== 'string') continue;
+    parties.push({
+      id: name.slice(KEY_PARTY.length),
+      name: typeof record.name === 'string' ? record.name : '',
+      savedAt: Number.isFinite(record.savedAt) ? record.savedAt : 0,
+    });
+  }
+  return parties.sort((a, b) => b.savedAt - a.savedAt);
+}
+
+export function removeParty(id) {
+  removePref(partyKey(id));
+  removePref(accessKey(id));
+  for (const name of listPrefs(`${KEY_PROGRESS}${id}.`)) removePref(name);
+  if (getLastPartyId() === id) removePref(KEY_LAST);
+}
+
+export function getLastPartyId() {
+  const id = readPref(KEY_LAST, null);
+  return typeof id === 'string' && id ? id : null;
+}
+
+export function setLastPartyId(id) {
+  if (id) writePref(KEY_LAST, String(id));
+  else removePref(KEY_LAST);
+}
+
+export function getGuestKey(id) {
+  return readText(id, 'key');
+}
+
+export function setGuestKey(id, key) {
+  writeText(id, 'key', key);
+}
+
+export function clearGuestKey(id) {
+  updateAccess(id, { key: undefined });
+}
+
+export function getHostPin(id) {
+  return readText(id, 'pin');
+}
+
+export function setHostPin(id, pin) {
+  writeText(id, 'pin', pin);
+}
+
+export function clearHostPin(id) {
+  updateAccess(id, { pin: undefined });
+}
+
+export function getUnlocked(id) {
+  const stored = readAccess(id).unlocked;
+  const unlocked = {};
+  if (isObject(stored)) {
+    for (const [gameId, code] of Object.entries(stored)) {
+      if (typeof code === 'string' && code) unlocked[gameId] = code;
+    }
+  }
+  return unlocked;
+}
+
+export function setUnlocked(id, gameId, code) {
+  const unlocked = getUnlocked(id);
+  const text = normalize(code);
+  if (text) unlocked[gameId] = text;
+  else delete unlocked[gameId];
+  updateAccess(id, { unlocked: Object.keys(unlocked).length ? unlocked : undefined });
+}
+
+export function getProgress(id, gameId, def) {
+  const record = readObject(progressKey(id, gameId));
+  if (!record || record.h !== hash(def)) return null;
+  return record.s ?? null;
+}
+
+export function setProgress(id, gameId, def, state) {
+  writePref(progressKey(id, gameId), { h: hash(def), s: state ?? null });
+}
+
+export function clearProgress(id, gameId) {
+  removePref(progressKey(id, gameId));
+}
+
+export function getDraft() {
+  return readObject(KEY_DRAFT);
+}
+
+export function setDraft(draft) {
+  writePref(KEY_DRAFT, draft);
+}
+
+export function clearDraft() {
+  removePref(KEY_DRAFT);
+}

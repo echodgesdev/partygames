@@ -1,0 +1,98 @@
+import { test, eq } from '../harness.js';
+import {
+  scoreGuess, mergeKeys, isValidGuess, roundStatus, freshState, normalizeState, submitGuess, nextRound,
+  currentStatus, summaryText, validateWords, cleanWord, solvedCount, isFinished,
+} from '../../js/games/wordle-logic.js';
+
+const str = (guess, answer) => scoreGuess(guess, answer).join('');
+const DEF = { w: ['CRANE', 'CAKE'] };
+
+test('wordle: all correct and all absent', () => {
+  eq(str('CRANE', 'CRANE'), 'ccccc');
+  eq(str('BUILD', 'CRANE'), 'aaaaa');
+});
+
+test('wordle: duplicate letters', () => {
+  eq(str('ALLEY', 'LABEL'), 'pppca');
+  eq(str('LLAMA', 'ALLOW'), 'pcpaa');
+  eq(str('SPEED', 'ABIDE'), 'aapap');
+  eq(str('EERIE', 'GREET'), 'pppaa');
+  eq(str('AAAAB', 'ABBBB'), 'caaac');
+  eq(str('AABB', 'ABAB'), 'cppc');
+});
+
+test('wordle: green takes priority over yellow', () => {
+  eq(str('EXXXE', 'ABCDE'), 'aaaac');
+  eq(str('AAXX', 'XAAY'), 'pcpa');
+});
+
+test('wordle: wrong length rejected', () => {
+  eq(isValidGuess('CRAN', 'CRANE'), false);
+  eq(isValidGuess('CRANES', 'CRANE'), false);
+  eq(isValidGuess('CR4NE', 'CRANE'), false);
+  eq(isValidGuess('CRANE', 'CRANE'), true);
+});
+
+test('wordle: keyboard best-state merge', () => {
+  let k = mergeKeys({}, 'ALLEY', ['p', 'c', 'a', 'a', 'a']);
+  eq(k, { A: 'p', L: 'c', E: 'a', Y: 'a' });
+  k = mergeKeys(k, 'EAGLE', ['p', 'c', 'a', 'a', 'a']);
+  eq(k.A, 'c');
+  eq(k.E, 'p');
+  k = mergeKeys(k, 'LLLLL', ['a', 'a', 'a', 'a', 'a']);
+  eq(k.L, 'c');
+});
+
+test('wordle: progression through win, loss and finish', () => {
+  let s = freshState(DEF);
+  eq(currentStatus(DEF, s), 'playing');
+  eq(submitGuess(DEF, s, 'CRAN'), null);
+  s = submitGuess(DEF, s, 'CRANE');
+  eq(currentStatus(DEF, s), 'won');
+  eq(submitGuess(DEF, s, 'CRANE'), null);
+  s = nextRound(DEF, s);
+  eq(s.r, 1);
+  for (let i = 0; i < 5; i++) s = submitGuess(DEF, s, 'BAKE');
+  eq(currentStatus(DEF, s), 'playing');
+  s = submitGuess(DEF, s, 'BAKE');
+  eq(currentStatus(DEF, s), 'lost');
+  s = nextRound(DEF, s);
+  eq(isFinished(DEF, s), true);
+  eq(currentStatus(DEF, s), 'finished');
+  eq(nextRound(DEF, s), s);
+  eq(solvedCount(DEF, s), 1);
+  eq(roundStatus(['AAAAA'], 'CRANE'), 'playing');
+});
+
+test('wordle: nextRound does nothing mid-round', () => {
+  const s = freshState(DEF);
+  eq(nextRound(DEF, s), s);
+});
+
+test('wordle: state restore is defensive', () => {
+  const fresh = freshState(DEF);
+  eq(normalizeState(DEF, null), fresh);
+  eq(normalizeState(DEF, { r: 0, g: [['CRANE']] }), fresh);
+  eq(normalizeState(DEF, { r: 0, g: [['CRAN'], []] }), fresh);
+  eq(normalizeState(DEF, { r: 1, g: [['BBBBB'], []] }), fresh);
+  eq(normalizeState(DEF, { r: 0, g: [[], ['CAKE']] }), fresh);
+  eq(normalizeState(DEF, { r: 9, g: [[], []] }), fresh);
+  const ok = { r: 1, g: [['BBBBB', 'CRANE'], ['BAKE']] };
+  eq(normalizeState(DEF, ok), ok);
+});
+
+test('wordle: summary', () => {
+  eq(summaryText(DEF, null), '');
+  eq(summaryText(DEF, freshState(DEF)), '');
+  eq(summaryText(DEF, { r: 0, g: [['CRANE'], []] }), '1/2');
+  eq(summaryText(DEF, { r: 0, g: [['BBBBB'], []] }), '0/2');
+});
+
+test('wordle: word cleaning and validation', () => {
+  eq(cleanWord('cr-an3e '), 'CRANE');
+  eq(validateWords([]), ['Add at least one word']);
+  eq(validateWords(['CRANE', 'PARTY']), []);
+  eq(validateWords(['CAT']).length, 1);
+  eq(validateWords(['ABCDEFGH']).length, 1);
+  eq(validateWords(['CR4NE']).length, 1);
+});

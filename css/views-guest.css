@@ -1,0 +1,42 @@
+.guest-game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-w);
+  min-height: 0;
+  margin-inline: auto;
+  padding: 16px 16px 24px;
+  overflow-y: auto;
+}
+
+.guest-game > * {
+  flex: 1;
+  min-height: 0;
+}
+
+.guest-welcome {
+  align-items: stretch;
+  justify-content: center;
+  min-height: 70dvh;
+  text-align: center;
+}
+
+.guest-welcome .btn {
+  min-height: 56px;
+  font-size: 18px;
+}
+
+.guest-error {
+  min-height: 1.4em;
+  margin: 0;
+  text-align: center;
+}
+
+.guest-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}

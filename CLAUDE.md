@@ -1,0 +1,353 @@
+# Party Games: contributor guide
+
+Read this first. Match what is here rather than inventing new patterns. The approved plan (game rules, routes, design choices) is [docs/plan.md](docs/plan.md). Host instructions are in [README.md](README.md).
+
+A mobile-first, serverless party-game site for GitHub Pages. A host builds a party in a wizard; the whole party is packed into one URL (`#/p/<code>`) and printed as one QR code. Guests scan it, type a 3-character key, and play. Nothing leaves the phone.
+
+## Stack
+
+- Vanilla ES modules, no build step, no dependencies, no npm install. The browser loads files as-is.
+- `package.json` exists only to tell Node the `.js` files are ES modules (`"type": "module"`). Never add dependencies or scripts to it.
+- Offline PWA. No network, no CDN, no downloads. The only network use is the service worker fetching the app's own files and the host-supplied slider picture URLs (shown to guests as images).
+- Must run over http(s), not `file://`. Use `node dev/serve.mjs`.
+
+## How to run
+
+| What | Command / URL |
+|---|---|
+| Dev server | `node dev/serve.mjs` → http://localhost:8123/ (`PORT` env to change; `Cache-Control: no-store`). Or the `party` entry in `.claude/launch.json`. |
+| Tests (Node 18) | `node test/run-node.mjs` (finds `test/**/*.test.js` itself, exits non-zero on failure) |
+| Tests (browser) | http://localhost:8123/test/ (files listed in `test/run.js`; `test/runner.test.js` fails if one is missing) |
+| Game harness | http://localhost:8123/dev/game.html?type=wordle (no `type` shows a picker) |
+| Harness switches | `&view=editor` (editor + live def JSON + `validate()`), `&view=key` (`answerKey()`), `&host=1` (`isHost`), `&theme=0..11` (`applyTheme`), `&reset=1` (clear saved state) |
+
+The harness uses the sample def for the type from `dev/samples.js`, 4 fake guests with keys and one secret each (secrets keyed by `DEV_GAME_ID = 'g1'`), and saves play state in localStorage under `party.dev.<type>`. In the play view a guest (`GUESTS[0]`) is passed unless `host=1`; the key view always gets the host context.
+
+The service worker is registered only when the host is not `localhost`, `127.0.0.1` or `[::1]`, so development never serves stale files.
+
+Node 18 notes: `CompressionStream('deflate-raw')` is not supported under Node 18 (it is in browsers); `'deflate'` and `'gzip'` are. `crypto.subtle`, `Blob`, `Response`, `btoa` are global. The Node runner installs `globalThis.crypto` and an in-memory `localStorage`/`sessionStorage`.
+
+## Layout
+
+Folders are layers, top to bottom. A module imports only from its own layer or below, never above, never in a cycle.
+
+| Layer | Path | Job |
+|---|---|---|
+| Shell | `js/app.js` | Entry point and router. Maps each view name from `parseRoute` to that view's `mount`. Unknown routes get `mountNotFound`. |
+| | `js/routes.js` | `views`, `wizardMode`, `routes.*` builders and `parseRoute`. Nothing else builds or parses `#/...` strings. |
+| | `js/strings.js` | `strings`: shared chrome text only (back, cancel, link copied...). |
+| Views | `js/views/` | Routed screens. Each exports `mount(root, params)` and returns a cleanup function. |
+| Components | `js/components/` | All UI that is not a routed screen. |
+| Games | `js/games/` | One module per game type plus `index.js` (registry). Pure rules go in `<type>-logic.js` (no DOM). |
+| Data | `js/data/` | Persistence, codec, themes. |
+| Core | `js/core/` | App-agnostic engine. Imports nothing outside `core/`. |
+
+- `routes.js` and `strings.js` have no imports, so any layer except `core/` may import them.
+- Where a new file goes: routed screen → `views/`; other UI → `components/`; game → `games/`; logic with no DOM → a `*-logic.js` beside its user or `core/` if app-agnostic; persisted state → `data/`. Never a folder named after a screen.
+- **Importable under Node**: every module except views, `app.js` and `dev/game.js` must not touch `document`, `window` or `location` at module load (only inside functions). The Node test `test/games.test.js` imports every game module.
+
+## Contracts
+
+### Party model (in memory)
+
+```js
+party = {
+  id,        // 6 lowercase hex chars (3 random bytes), from newPartyId(); stable across edits
+  name,      // party name
+  theme,     // 0-11, index into THEMES
+  games: [{
+    id,      // short [a-z0-9] string unique within the party, stable across edits (progress is keyed by it)
+    type,    // game module type, e.g. 'wordle'
+    name,    // host's name for this game
+    lock,    // host view: access code string | null.  Public/guest view: true if locked | null
+    def,     // the game's definition; null while locked and not unlocked
+  }],
+  guests: [{ name, key, secrets: { [gameId]: text } }],  // host sees all; guest view holds only self; public view []
+}
+```
+
+Keys, PINs and access codes are stored uppercase and compared case-insensitively. Guest keys are 3 characters, the host PIN 4-6, game access codes 3-6.
+
+### Codec: `js/data/codec.js`
+
+```js
+newPartyId() -> string                       // 6 hex chars
+encodeParty(party, hostPin) -> Promise<code> // code = base-41 text (0-9 A-Z - . : + $), ends in the version digit
+openParty(code) -> Promise<{
+  party,                                     // public view (see model above); rejects if the code is corrupt
+  asGuest(key) -> Promise<guest | null>,     // {name, key, secrets}; null for a wrong key
+  unlockGame(gameId, code) -> Promise<def | null>,  // null for a wrong code
+  asHost(pin) -> Promise<party | null>,      // full host view: all guests, lock codes, every def; null for a wrong PIN
+}>
+partyUrl(code, base?) -> string              // base defaults to location.origin + location.pathname; returns base + '#/p/' + code
+extractCode(text) -> code | null             // the code from a pasted link, '#/p/...' or a bare code; null if it is not one
+```
+
+Wrong keys never throw; they resolve `null`.
+
+Format (version 2, layout in the header of `codec.js`): the whole party is ONE JSON block, compressed with deflate-raw and scrambled (XOR keystream) so the link is not readable text. This replaced the earlier per-guest PBKDF2/AES sealing (in docs/plan.md), because many small sealed pieces barely compress: the typical party went from 75% to 52% of one QR. Scrambling is not security. Keys, the PIN and access codes are checked by the app; the guest's phone holds the whole party and the screens show only what that guest may see. Never add per-section encryption back without measuring the QR cost.
+
+### Game module contract: `js/games/<type>.js`
+
+```js
+export default {
+  type, label, icon, requiresLock /* optional */,
+  blank(),                         // -> new empty def (plain JSON-safe object, short keys, as compact as possible: it is stored in a QR code)
+  validate(def),                   // -> array of human-readable problems; [] means OK
+  editor(def, onChange, ctx),      // -> HTMLElement, the wizard form body. Call onChange(newDef) on every edit.
+                                   //    ctx = { gameId, guests: [{name, key}], getSecret(guestKey), setSecret(guestKey, text) }
+  play(root, ctx),                 // mounts the guest screen into root; returns cleanup().
+                                   //    ctx = { gameId, def, state /* last saved object or null */, save(state) /* sync, persists */,
+                                   //            guest: {name, key, secrets: {[gameId]: text}} | null, isHost, guests /* host only: full list, else null */ }
+  answerKey(def, ctx),             // -> HTMLElement or null. Host-only view of answers. Same ctx as play.
+  summary(def, state),             // -> short badge text for the lobby card ('' if nothing), e.g. '3/5', '40 pts', 'Done'
+};
+```
+
+- `icon` is an emoji string. `requiresLock: true` means the wizard forces an access code (trivia).
+- `help` (optional string): the editor's hint. The wizard shows it behind an ℹ️ next to "Game setup"; editors do not print hint lines themselves.
+- `getSecret`/`setSecret` read and write `guest.secrets[gameId]` for the game being edited (secret agent missions).
+- `play` gets `guest: null` when the host plays. `state` is whatever the game last passed to `save`; keep it JSON-safe and small. The store drops it when the def changed (`getProgress` returns null).
+- `play` renders inside the game view's own header and padding (`.guest-game`); do not render a `.hdr` or a `.page`.
+- `GAME_TYPES` in `js/games/index.js` is display order only. Never store an index into it; the codec maps `type` strings with its own fixed table.
+- Pure logic (scoring, shuffles, solvability) goes in `js/games/<type>-logic.js`, tested in `test/games/<type>.test.js`.
+
+Def and saved-state shapes (samples in `dev/samples.js`):
+
+| Type | `def` | `state` (what `play` saves) |
+|---|---|---|
+| wordle | `{ w: [WORD] }` (4-7 letters, uppercase) | `{ r: round, g: [[guess, ...] per word] }` |
+| hunt | `{ i: [text] }` | `{ c: [checked index] }` |
+| trivia (`requiresLock`) | `{ q: [[question, [choices], correctIndex, points]] }` | `{ a: [chosen index per answered question] }` |
+| agent | `{ b: briefing }`; missions live in `guest.secrets[gameId]` | `{ s: 1 }` once the mission was seen |
+| elephant | `{ p: [name] }` | host only: `{ o: [order], d: [gone index] }` |
+| checklist | `{ i: [[time or '', text]] }` | `{ c: [checked index] }` |
+| slider | `{ p: [[url, 3 or 5 or 7]] }` | `{ o: open index, n: 0 or 1, s: [[tiles, moves, ms, done, bestMoves, bestMs]] }` |
+
+### Party store: `js/data/party-store.js`
+
+All storage goes through `prefs.js` (keys `party.*`). Sync API:
+
+```js
+putParty(id, code, name), getPartyCode(id) -> code|null, listParties() -> [{id, name, savedAt}], removeParty(id)
+getLastPartyId(), setLastPartyId(id)
+getGuestKey(id), setGuestKey(id, key), clearGuestKey(id)
+getHostPin(id), setHostPin(id, pin), clearHostPin(id)
+getUnlocked(id) -> {[gameId]: code}, setUnlocked(id, gameId, code)
+getProgress(id, gameId, def) -> state|null   // null when the def changed since the state was saved
+setProgress(id, gameId, def, state), clearProgress(id, gameId)
+getDraft(), setDraft(draft), clearDraft()    // wizard draft
+```
+
+### Other shared APIs
+
+| Module | Exports |
+|---|---|
+| `js/data/theme.js` | `THEMES` (12 × `{id, name, bar}`; the order is permanent, the index is stored in the code), `THEME_COUNT`, `applyTheme(index)` (sets `data-theme="<id>"` on `<html>` and the `theme-color` / `color-scheme` metas) |
+| `js/components/theme-picker.js` | `themePicker(value, onChange(index)) -> HTMLElement` |
+| `js/components/qr.js` | `renderQr(url) -> SVGElement`, `usage(url) -> number` (1 = full QR; >1 does not fit), `qrVersion(url) -> 1..40 or null`, `qrSheet({ title, url, note }) -> HTMLElement` (the printable `.qr-sheet`) |
+| `js/components/list-editor.js` | `listEditor({ items, onChange(items), placeholder, addLabel, maxLength, maxItems, secondary: { placeholder, maxLength } })` (items are strings, or `[secondary, text]` pairs with `secondary`), `cleanItems`, `pasteLines` |
+| `js/views/host-common.js` | `mountHostScreen(root, id, build(session, onCleanup) -> nodes)`: loads the session, sends non-hosts to the lobby, renders a host screen |
+| `js/components/wizard.js` | Wizard parts: `stepIndicator`, `labeledField` (full-width page field with a section label), `editWarning`, `problemList`, `sizeMeter(getDraft)`, `measureDraft`, `nameStep`, `guestsStep`, `finishStep`, `SIZE_WARN`, `SIZE_MAX` |
+| `js/components/add-game.js` | `gamesStep(draft, { change, retired, track })`, `openGameForm({...})`, `openTypePicker(onPick)` |
+| `js/components/wizard-logic.js` | DOM-free wizard rules (keys, codes, guests, game ids, step validation, `cleanParty`), tested in `test/wizard-logic.test.js` |
+| `js/components/share.js` | `shareLink(title, url)`, `copyText(text, done?)` (when the clipboard is refused it shows the text selected in a dialog) |
+
+### Session: `js/data/session.js`
+
+How every party screen learns who this phone is. Views never call `openParty` or read keys/PINs from the store themselves.
+
+```js
+loadSession(id) -> Promise<Session | null>   // null: party not on this phone, or its code no longer opens. Cached per id+code; applies the party theme.
+Session = { id, code, opened, party, role /* 'host' | 'guest' | null */, guest /* {name,key,secrets} | null */, isHost }
+// session.party: host -> full host view; guest/visitor -> public view, with defs filled in for games this phone has unlocked
+enterAsGuest(session, key) -> Promise<boolean>   // false = wrong key; true = stored, session updated in place
+enterAsHost(session, pin)  -> Promise<boolean>
+leave(session)                                   // forget key and PIN on this phone (progress stays)
+findGame(session, gameId) -> game | null
+isPlayable(game) -> boolean                      // false = locked and not yet unlocked here
+unlock(session, gameId, code) -> Promise<boolean>
+gameState(session, game) -> state | null         // saved progress (for summary badges)
+gameCtx(session, game) -> ctx                    // exactly the ctx for play() and answerKey()
+dropSession(id)
+```
+
+### Wizard draft (`getDraft` / `setDraft` / `clearDraft`)
+
+```js
+draft = { party /* full host-view party model, see above */, pin /* host PIN or '' */, editing /* true = an existing party is being changed */, step /* 'name' | 'guests' | 'games' | 'finish' */ }
+```
+
+- The host dashboard starts an edit by writing `{ party: <copy of session.party>, pin, editing: true, step: 'games' }` and going to `routes.editParty`.
+- The wizard finishes with `encodeParty(party, pin)` → `putParty(id, code, name)` → `setHostPin(id, pin)` → `clearDraft()` → `routes.hostQr(id)`. The party id never changes on edit.
+
+### Routes
+
+| Builder | Hash | View file | `params` |
+|---|---|---|---|
+| `routes.home` | `#/` (also empty hash) | `views/home.js` | `{}` |
+| `routes.newParty` | `#/new` | `views/wizard.js` | `{ mode: 'new' }` |
+| `routes.editParty` | `#/edit` | `views/wizard.js` | `{ mode: 'edit' }` |
+| `routes.importCode(code)` | `#/p/<code>` | `views/import.js` | `{ code }` (everything after `#/p/`, unparsed) |
+| `routes.party(id)` | `#/party/<id>` | `views/party.js` | `{ id }` |
+| `routes.game(id, gameId)` | `#/party/<id>/game/<gid>` | `views/game.js` | `{ id, gameId }` |
+| `routes.host(id)` | `#/party/<id>/host` | `views/host.js` | `{ id }` |
+| `routes.hostGuests(id)` | `#/party/<id>/host/guests` | `views/host-guests.js` | `{ id }` |
+| `routes.hostKeys(id)` | `#/party/<id>/host/keys` | `views/host-keys.js` | `{ id }` |
+| `routes.hostQr(id)` | `#/party/<id>/host/qr` | `views/host-qr.js` | `{ id }` |
+
+`parseRoute(hash)` returns `{ view, params }`; `view` is a value of `views` or `null` (not found).
+
+## Working rules
+
+1. Each view and game keeps its UI strings in `const STR = { ... }` at the top of its module; shared chrome text goes in `js/strings.js`.
+2. Game CSS goes only in `css/games/<type>.css`, class names prefixed with the type (`.wordle-row`, `.slider-tile`). View CSS: `css/views-guest.css`, `css/views-host.css`, `css/wizard.css`. Colours only through tokens (list below).
+3. Defs must be compact: short keys, arrays over objects, no defaults stored, because every byte lands in the QR code.
+4. No network, no dependencies, no downloads.
+5. A new file under `js/`, `css/` or `icons/` goes into `sw.js` `ASSETS` (bump `CACHE`); a new stylesheet is linked in `index.html` and `dev/game.html`; a new test file is listed in `test/run.js`. Tests fail if the first or the last is forgotten.
+6. Run `node test/run-node.mjs` and http://localhost:8123/test/ before finishing.
+
+## File map
+
+| File | Job |
+|---|---|
+| `CLAUDE.md` | This guide |
+| `README.md` | Host instructions: publishing, hosting a party, limits, credits |
+| `docs/plan.md` | Approved plan (read-only) |
+| `package.json` | `"type": "module"` for Node only |
+| `.gitattributes` | LF line endings |
+| `.claude/launch.json` | Dev server entry `party` |
+| `index.html` | App page; links every stylesheet |
+| `manifest.webmanifest` | PWA manifest |
+| `sw.js` | Service worker, cache `party-vN`, explicit `ASSETS` |
+| `icons/*` | App icons |
+| `css/app.css` | Tokens + shared chrome and components |
+| `css/themes.css` | 12 `:root[data-theme="<id>"]` token blocks |
+| `css/views-guest.css`, `views-host.css`, `wizard.css` | Guest flow, host screens, home + wizard |
+| `css/print.css` | Print layout for the QR page (`media="print"`) |
+| `css/games/<type>.css` | One per game |
+| `js/app.js` | Router |
+| `js/routes.js` | Route builders and parser |
+| `js/strings.js` | Shared chrome strings |
+| `js/core/dom.js` | Tag builders, buttons, `cls`, `classes`, `setPressed`, `setTitle` |
+| `js/core/svg.js` | `svg(tag, attrs, text)`, `polar`, `annularSector` |
+| `js/core/icons.js` | `iconId`, `icon(name)` |
+| `js/core/events.js` | `evt`, `keys` |
+| `js/core/math.js` | `clamp`, `mod`, `randomInt` (crypto), `shuffle` (returns a new array) |
+| `js/core/compress.js` | `compress`, `decompress`, `toBase64Url`, `fromBase64Url` |
+| `js/core/files.js` | `saveFile`, `safeFileName` |
+| `js/core/autosave.js` | `createAutosave` |
+| `js/core/smooth-height.js` | `smoothHeight(box, content)` |
+| `js/core/wakelock.js` | `holdWakeLock(signal)` |
+| `js/core/time.js` | `dateStamp`, `dateTimeStamp`, `clockTime(ms)` |
+| `js/core/base41.js` | Base-41 text form |
+| `js/data/prefs.js` | `readPref`, `writePref`, `removePref`, `listPrefs` (prefix `party.`) |
+| `js/data/codec.js` | Party to code and back (API above) |
+| `js/data/party-store.js` | Parties, keys, PINs, unlocks, progress and the draft on this phone |
+| `js/data/session.js` | Who this phone is for a party (API above) |
+| `js/data/theme.js` | `THEMES`, `applyTheme` |
+| `js/components/modal.js` | `openModal`, `confirmDialog`, `promptNumber`, `attachDialog`, `openPopover`, `attachPopover` |
+| `js/components/toast.js` | `toast(text, action?)` |
+| `js/components/controls.js` | `segToggle`, `stepper`, `textField`, `selectPill` |
+| `js/components/rows.js` | `modalRow`, `choiceToggle`, `choiceRow`, `chipsRow`, `labeledField`, `accordionRow` |
+| `js/components/parts.js` | `screenHeader`, `card`, `emptyState`, `codeField`, `meter`, `mountNotFound`, `mountStub` |
+| `js/components/share.js` | `shareLink`, `copyText` |
+| `js/components/qr.js` | QR rendering and size (API above) |
+| `js/vendor/qrcode.js` | Vendored QR generator (MIT, Kazuhiko Arase) |
+| `js/components/theme-picker.js` | `themePicker` |
+| `js/components/list-editor.js` | `listEditor` |
+| `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps, games step + game form, wizard rules |
+| `js/games/index.js` | `GAME_TYPES`, `gameType(type)` |
+| `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, hunt, trivia, agent, elephant, checklist, slider |
+| `js/views/home.js`, `wizard.js` | Home; wizard for `#/new` and `#/edit` |
+| `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome, key/PIN and lobby; game screen |
+| `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host menu and screens |
+| `dev/serve.mjs` | Static dev server |
+| `dev/game.html`, `dev/game.js`, `dev/samples.js` | Game harness + sample defs |
+| `dev/contrast.mjs` | Theme contrast check |
+| `test/harness.js` | `test`, `eq`, `fixture`, `skipped`, `run`, `report` |
+| `test/run.js`, `test/index.html` | Browser runner |
+| `test/run-node.mjs` | Node runner |
+| `test/*.test.js`, `test/games/<type>.test.js` | Tests. `games.test.js` checks every game module against the contract, `sw.test.js` checks `ASSETS`, `runner.test.js` checks `test/run.js` |
+
+## Views
+
+- `mount(root, params)` returns cleanup. The router calls cleanup before the next mount.
+- No magic strings: events from `evt`, keys from `keys`, runtime state classes from `cls`, navigation from `routes.*`, icons from `iconId`. Structural class names passed to builders stay plain strings.
+- Handlers are `const onX = () => ...` with `addEventListener`. Listeners on anything that outlives the view (`window`, `document`) take `{ signal }` from one `AbortController`; cleanup calls `abort()`, clears timers/rAF/wake lock and sets a `disposed` flag that async callbacks check.
+- Build DOM only with the builders in `core/dom.js` (`div(attrs, text)`, `span`, `p`, `ul`, `li`, `table`, `img`, `form`, ...). `attrs` is a class string, an attribute object, or `null`. Never call `document.createElement`; a missing tag gets a builder in `dom.js`. SVG through `svg()` in `core/svg.js`.
+- Buttons from `dom.js`; the last argument is *extra* classes: `button(text, title, extra)` → `.btn`; `iconButton(name, title, extra)` → `.btn.icon`; `labeledButton(icon, content, extra)`; `iconLink(name, title, href, extra)`; `plainButton(content, className)` for unstyled buttons. Toggled state is `.active` + `aria-pressed` via `setPressed`. Join classes with `classes(...)`.
+- Re-render by replacing children from state in a `renderX()` function.
+- Anything modal is a `<dialog>`.
+
+## Dialogs
+
+- `openModal(title, ...rows)` builds, shows and removes on close (a bottom sheet under 600px). Listen for `close` on the returned dialog.
+- `confirmDialog({ title, message, confirmLabel, danger })` → `Promise<boolean>`; the one confirmation UI. Never `confirm()`/`alert()`/`prompt()`.
+- `attachDialog(button, title, open)` / `attachPopover(button, open)` for buttons that own a dialog; `open(close)` returns `{ rows, onClose, header? }`.
+- Rows come from `modalRow(label, ...controls)` (`null` label for none); `labeledField(label, control)` stacks a label over a control.
+
+## Shared CSS classes and components (reuse, don't re-invent)
+
+| Class / builder | Use |
+|---|---|
+| `.page` | Centred content column with padding (max `--content-w`) |
+| `.stack` (`.tight`, `.center`) | Vertical flex column, 12px gap (6px tight; centred) |
+| `screenHeader(title, backHref, ...actions)` → `.hdr` | Sticky top bar with back link, `.hdr-title`, `.hdr-actions` |
+| `.btn`, `.btn.icon`, `.btn.primary`, `.btn.active`, `.btn.danger` | Buttons (via `dom.js` builders) |
+| `.bar` | Floating bottom action bar (`.away` hides); pair with `.with-bar` on the page |
+| `card({ title, sub, badge, glyph, locked, href, onClick })` → `.card` | Tappable game/party card: emoji `.card-icon`, title, subtitle, `.badge` or lock icon; `.locked` dims it, add `cls.done` for finished |
+| `.badge` | Small pill label |
+| `.chips` / `.chip` | Wrapping row of toggle chips (`chipsRow`) |
+| `.pill`, `selectPill(...)` | Compact pill, native select shown as a pill |
+| `.seg-toggle` (`segToggle`, `choiceToggle`) | Segmented control |
+| `stepper({...})` | − value + control |
+| `.field` (`textField(placeholder, extra, attrs)`), `textarea.field` | Text inputs |
+| `codeField(placeholder, maxLength)` → `.code-input` | Big centred monospace input for 3-6 character keys/PINs/codes (uppercases as you type); add `cls.over` for an error border |
+| `meter(label)` → `.meter` `{ el, set(fraction, caption) }` | Progress bar; `set` applies `.ok` (≤60%), `.warn` (>60%), `.over` (>100%) |
+| `emptyState(text, ...actions)` → `.empty` | Empty-state message box |
+| `infoTip(text)` → `.info-tip`, `tipLabel(label, text)` → `.section-label` | ℹ️ button that shows a hint in a popover. **Hints go behind an ℹ️, never as an always-visible muted line.** Warnings, errors and empty states stay visible. |
+| `.list` / `.row` / `.row-main` / `.row-title` / `.row-sub` | Vertical list of rows |
+| `.section-label` | Small uppercase section heading |
+| `.modal-*`, `.popover` | Dialog parts (built by `modal.js`) |
+| `toast(text, { label, run }?)` → `.toast` | Transient message, optional action |
+| `.status`, `.muted`, `.text-ok`, `.text-warn`, `.text-danger` | Status/secondary text |
+| `mountNotFound(root, message)` | Full-screen not-found with a link home |
+| `shareLink(title, url)`, `copyText(text)` | Share sheet, falls back to clipboard + toast |
+
+## CSS
+
+- Colours, radii, shadows and easing are tokens. Use tokens only, never raw colours, so all 12 themes work. Themes override tokens in `css/themes.css` with `:root[data-theme="<id>"]`; the dark set on `:root` is the fallback.
+- Tokens: `--bg`, `--surface`, `--surface-2`, `--fg`, `--muted`, `--line`, `--accent`, `--accent-2`, `--accent-grad`, `--on-accent`, `--ok`, `--warn`, `--danger`, `--on-status` (text on ok/warn/danger fills), `--badge-bg`, `--badge-fg`, `--badge-line`, `--hover`, `--nav-bg`, `--nav-fg`, `--nav-muted`, `--nav-line`, `--nav-danger`, `--glass-nav`, `--glass-bg`, `--glass-surface`, `--glass-edge`, `--elev-1`, `--shadow`, `--shadow-lg`, `--r-sm`, `--r-md`, `--r-lg`, `--r-pill`, `--ease`, `--spring`, `--blur`, `--font`, `--serif`, `--mono`, `--content-w`, `--bar-h`, `--dock-gap`. Wordle-style colours: correct `--ok`, present `--warn`, absent `--surface-2`/`--muted`.
+- A global `prefers-reduced-motion` rule already shortens animations; don't add per-component overrides. Safe areas (`env(safe-area-inset-*)`) are handled by `#app`, `.hdr`, `.bar`, `.toast` and the bottom sheet.
+- Mobile first: design at 375×812; 44px minimum touch targets.
+
+## Preferences and storage
+
+- Only through `js/data/prefs.js`: `readPref(name, fallback, { session })`, `writePref(name, value, { session })`, `removePref`, `listPrefs(start)`. Keys are stored as `party.<name>`, values as JSON. Storage errors are swallowed.
+- Party data, keys and progress go through `party-store.js`, which uses `prefs.js`.
+
+## Icons
+
+- Font Awesome Free 6.7.2 solid paths in `js/core/icons.js` as `[iconId.name]: [viewBox, path, fillRule?]`, plus a few hand-drawn 24×24 ones (`chevronUp`, `dice`, `copy`, `eye`, `eyeSlash`, `gear`, `house`, `image`, `key`, `print`, `qrcode`, `rotateLeft`, `shuffle`, `users`).
+- Use only through `iconId`. Need another icon? Hand-draw a simple 24×24 path; never download one.
+
+## Service worker
+
+- `sw.js` caches an explicit `ASSETS` list (cache-first). Adding, renaming or removing any file under `js/`, `css/` or `icons/` means updating `ASSETS` and bumping `CACHE` (`party-vN`). `test/sw.test.js` fails when `ASSETS` and the folders disagree.
+
+## Tests
+
+- `test/harness.js` exports `test(name, fn)`, `eq(actual, expected, msg)` (JSON comparison), `fixture(name)` (reads `test/fixtures/<name>.txt`), `skipped(name, reason)`.
+- One `*.test.js` per logic module, importing from `../js/...` (or `../../js/...` from `test/games/`). Tests import DOM-free modules only.
+- Node finds new test files automatically; the browser runner needs them in `test/run.js` (`test/runner.test.js` checks).
+- Tests run in both runners: never import `node:` modules at the top of a test file; import them inside a test behind `if (!globalThis.document)`.
+
+## Code style
+
+- 2-space indent, single quotes, semicolons, trailing commas in multi-line literals.
+- Named `function` declarations for module-level and inner functions; arrow functions for handlers and callbacks.
+- Module constants in `UPPER_SNAKE` at the top of the file.
+- Clamp numbers with `clamp`; random numbers with `randomInt`/`shuffle` from `core/math.js`.
+- Comments are rare: only where code cannot speak for itself. Never narrate history.
+- Best-effort browser APIs (wake lock, storage, share, clipboard) are wrapped in `try/catch` and degrade silently.
