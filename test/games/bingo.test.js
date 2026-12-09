@@ -1,0 +1,95 @@
+import { test, eq } from '../harness.js';
+import game from '../../js/games/bingo.js';
+import {
+  buildCard,
+  cardSeed,
+  completedLines,
+  defFrom,
+  freeIndex,
+  linesFor,
+  markCell,
+  markedFrom,
+  promptsNeeded,
+  sizeOf,
+  summaryText,
+  unmarkCell,
+  validateDef,
+} from '../../js/games/bingo-logic.js';
+
+const PROMPTS = Array.from({ length: 40 }, (_, i) => `Prompt ${i}`);
+
+test('bingo: module identity', () => {
+  eq([game.type, game.label, game.icon], ['bingo', 'People Bingo', '🎯']);
+  eq(game.blank(), { i: [] });
+});
+
+test('bingo: sizes and prompts needed', () => {
+  eq(sizeOf({}), 5);
+  eq(sizeOf({ n: 4 }), 4);
+  eq(sizeOf({ n: 7 }), 5);
+  eq([3, 4, 5].map(promptsNeeded), [8, 16, 24]);
+  eq([3, 4, 5].map(freeIndex), [4, -1, 12]);
+  eq(defFrom(['a'], 5), { i: ['a'] });
+  eq(defFrom(['a'], 3), { i: ['a'], n: 3 });
+});
+
+test('bingo: same seed gives the same card, other keys differ', () => {
+  const a = buildCard(PROMPTS, 5, cardSeed('g1', { key: 'ABC' }));
+  eq(buildCard(PROMPTS, 5, cardSeed('g1', { key: 'abc' })), a);
+  eq(JSON.stringify(buildCard(PROMPTS, 5, cardSeed('g1', { key: 'XYZ' }))) === JSON.stringify(a), false);
+  eq(cardSeed('g1', null), 'g1:HOST');
+  eq(new Set(a.filter(Boolean)).size, 24);
+});
+
+test('bingo: FREE sits in the centre of odd cards only', () => {
+  const five = buildCard(PROMPTS, 5, 's');
+  eq(five.length, 25);
+  eq(five[12], null);
+  eq(five.filter((c) => c === null).length, 1);
+  const three = buildCard(PROMPTS, 3, 's');
+  eq(three[4], null);
+  eq(three.length, 9);
+  const four = buildCard(PROMPTS, 4, 's');
+  eq(four.length, 16);
+  eq(four.includes(null), false);
+});
+
+test('bingo: line counts and detection', () => {
+  eq([3, 4, 5].map((n) => linesFor(n).length), [8, 10, 12]);
+  eq(completedLines(3, []).length, 0);
+  eq(completedLines(3, [[3, ''], [5, '']]).length, 1);
+  eq(completedLines(3, [[0, ''], [8, '']]).length, 1);
+  eq(completedLines(4, [[0, ''], [1, ''], [2, ''], [3, '']]).length, 1);
+  eq(completedLines(4, [[0, ''], [5, ''], [10, ''], [15, '']]).length, 1);
+  eq(completedLines(4, [[3, ''], [6, ''], [9, ''], [12, '']]).length, 1);
+  eq(completedLines(5, [[10, ''], [11, ''], [13, ''], [14, '']]).length, 1);
+  eq(completedLines(5, [[2, ''], [7, ''], [17, ''], [22, '']]).length, 1);
+  eq(completedLines(5, [[0, ''], [6, ''], [18, ''], [24, '']]).length, 1);
+});
+
+test('bingo: validation counts prompts', () => {
+  eq(validateDef({ i: PROMPTS.slice(0, 8) }).length, 1);
+  eq(validateDef({ i: PROMPTS.slice(0, 8) })[0].includes('16 more'), true);
+  eq(validateDef({ i: PROMPTS.slice(0, 8), n: 3 }), []);
+  eq(validateDef({ i: PROMPTS.slice(0, 16), n: 4 }), []);
+  eq(validateDef({ i: [...PROMPTS.slice(0, 7), '  '], n: 3 }).length, 1);
+  eq(game.validate({ i: PROMPTS.slice(0, 24) }), []);
+  eq(game.validate({ i: PROMPTS, n: 9 }).length, 1);
+});
+
+test('bingo: state is normalised against the card', () => {
+  eq(markedFrom({ m: [[3, ' Sam '], [3, 'dup'], [99, 'x'], [-1, ''], [4, ''], 'x', [7]] }, 3), [[3, 'Sam'], [7, '']]);
+  eq(markedFrom(null, 5), []);
+  eq(markCell([[2, 'a']], 0, 'b'), [[0, 'b'], [2, 'a']]);
+  eq(markCell([[2, 'a']], 2, 'z'), [[2, 'z']]);
+  eq(unmarkCell([[0, 'b'], [2, 'a']], 0), [[2, 'a']]);
+});
+
+test('bingo: summary', () => {
+  const def = { i: PROMPTS, n: 3 };
+  eq(summaryText(def, null), '');
+  eq(summaryText(def, { m: [[0, '']] }), '2/9');
+  eq(summaryText(def, { m: [[3, ''], [5, '']] }), 'Bingo!');
+  eq(game.summary(def, { m: [[3, '']] }), '2/9');
+  eq(game.answerKey(def, {}), null);
+});

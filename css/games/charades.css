@@ -1,0 +1,120 @@
+/* Charades (class names prefixed .charades-). Tokens only. */
+.charades-play {
+  width: 100%;
+  gap: 16px;
+}
+
+.charades-pass {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.charades-left {
+  color: var(--muted);
+}
+
+.charades-result {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  text-align: center;
+  color: var(--accent);
+}
+
+.charades-start {
+  width: 100%;
+  min-height: 72px;
+  font-size: 1.4rem;
+}
+
+.charades-timer {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.charades-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 220px;
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.charades-word {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 9vw, 3rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.charades-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.charades-got,
+.charades-skip {
+  min-height: 64px;
+  font-size: 1.2rem;
+}
+
+.charades-got {
+  flex: 2 1 0;
+}
+
+.charades-skip {
+  flex: 1 1 0;
+}
+
+.charades-recent-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.charades-recent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.charades-recent-item {
+  min-width: 36px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border: 1px solid var(--badge-line);
+  text-align: center;
+}
+
+.charades-key-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.charades-key-item {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}

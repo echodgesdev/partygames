@@ -32,4 +32,12 @@ export const SAMPLES = {
   checklist: { i: [['18:00', 'Guests arrive'], ['18:30', 'Trivia'], ['19:30', 'Dinner'], ['', 'White elephant swap'], ['22:00', 'Cake']] },
   // p: [image URL, grid size 3|5|7]
   slider: { p: [['../icons/icon-512.png', 3], ['../icons/icon-512.png', 5]] },
+  // w: words or phrases to act out; t: seconds per turn (omitted = 60)
+  charades: { w: ['Brushing your teeth', 'Titanic', 'Riding a horse', 'Making a pizza', 'The Lion King', 'Surfing', 'Changing a light bulb', 'Superman'], t: 45 },
+  // c: categories; t: seconds per round (omitted = 120)
+  scatter: { c: ['A fruit', 'Something in a kitchen', 'A famous person', 'A city', 'A TV show', 'Something cold', 'An animal', 'A reason to be late'] },
+  // i: "find someone who..." prompts; n: card size 3|4|5 (omitted = 5)
+  bingo: { i: ['Has been to Japan', 'Plays an instrument', 'Has a pet', 'Was born in winter', 'Speaks three languages', 'Has run a marathon', 'Hates chocolate', 'Can juggle', 'Has met a celebrity'], n: 3 },
+  // p: prizes in draw order; n: names in the hat
+  draw: { p: ['Grand prize: gift card', 'Bottle of bubbly', 'Box of chocolates'], n: GUESTS.map((g) => g.name) },
 };

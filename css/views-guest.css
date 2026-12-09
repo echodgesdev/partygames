@@ -40,3 +40,18 @@
   gap: 8px;
   margin-top: 16px;
 }
+
+.guest-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.guest-home:hover {
+  color: var(--fg);
+}

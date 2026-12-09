@@ -123,6 +123,10 @@ Def and saved-state shapes (samples in `dev/samples.js`):
 | elephant | `{ p: [name] }` | host only: `{ o: [order], d: [gone index] }` |
 | checklist | `{ i: [[time or '', text]] }` | `{ c: [checked index] }` |
 | slider | `{ p: [[url, 3 or 5 or 7]] }` | `{ o: open index, n: 0 or 1, s: [[tiles, moves, ms, done, bestMoves, bestMs]] }` |
+| charades | `{ w: [word], t?: 30|45|90|120 }` (seconds per turn; omitted = 60) | `{ u: [used word index], s: [last 20 turn scores] }` |
+| scatter (Letter Categories) | `{ c: [category], t?: 60|90|180 }` (omitted = 120) | `{ r: [[letter, score]], a?: [letter, [answers]] }` (`a` only mid-round) |
+| bingo | `{ i: [prompt], n?: 3|4 }` (card size; omitted = 5; odd sizes have a FREE centre) | `{ m: [[cell index, name or '']] }`; each card is seeded from `gameId:KEY` (host `gameId:HOST`) |
+| draw (Prize Draw) | `{ p: [prize], n: [name] }` | host only: `{ w: [name index per drawn prize] }` |
 
 ### Party store: `js/data/party-store.js`
 
@@ -263,7 +267,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/components/list-editor.js` | `listEditor` |
 | `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps, games step + game form, wizard rules |
 | `js/games/index.js` | `GAME_TYPES`, `gameType(type)` |
-| `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, hunt, trivia, agent, elephant, checklist, slider |
+| `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, hunt, trivia, agent, bingo, charades, scatter, elephant, draw, checklist, slider. The codec's `TYPES` table is append-only. |
 | `js/views/home.js`, `wizard.js` | Home (no header bar: centred title, Start / Join / Edit); wizard for `#/new` and `#/edit` |
 | `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, else jsQR) or paste the link |
 | `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome, key/PIN and lobby; game screen |

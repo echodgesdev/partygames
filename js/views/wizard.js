@@ -40,6 +40,7 @@ import {
   setHostPin,
   setLastPartyId,
 } from '../data/party-store.js';
+import { celebrate } from '../data/juice.js';
 import { applyTheme } from '../data/theme.js';
 import { usage } from '../components/qr.js';
 import { routes, wizardMode } from '../routes.js';
@@ -209,6 +210,7 @@ export function mount(root, params) {
       finished = true;
       autosave.cancel();
       clearDraft();
+      celebrate();
       location.hash = routes.hostQr(party.id);
     } catch {
       if (disposed) return;

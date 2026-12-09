@@ -1,0 +1,221 @@
+import { button, classes, cls, div, input, p, plainButton, span } from '../core/dom.js';
+import { celebrate } from '../data/juice.js';
+import { evt, keys } from '../core/events.js';
+import { icon, iconId } from '../core/icons.js';
+import { listEditor } from '../components/list-editor.js';
+import { openModal } from '../components/modal.js';
+import { choiceToggle, labeledField, modalRow } from '../components/rows.js';
+import {
+  MAX_NAME,
+  MAX_PROMPT,
+  MAX_PROMPTS,
+  SIZES,
+  buildCard,
+  cardSeed,
+  cleanPrompts,
+  completedLines,
+  defFrom,
+  markCell,
+  markedFrom,
+  markedSet,
+  promptsNeeded,
+  sizeOf,
+  summaryText,
+  unmarkCell,
+  validateDef,
+} from './bingo-logic.js';
+
+const STR = {
+  placeholder: 'Find someone who…',
+  add: 'Add prompt',
+  hint: 'Each square says "Find someone who…". Add more prompts than a card needs and every guest gets a different mix. Guests tap a square when they find that person.',
+  sizeLabel: 'Card size',
+  size: (n) => `${n}×${n}`,
+  sizeTitle: (n) => `${n} by ${n} card`,
+  count: (have, need) => `${have} of ${need} prompts`,
+  free: 'FREE',
+  freeTitle: 'Free square',
+  markTitle: 'Find someone who…',
+  whoLabel: 'Who? (their name)',
+  whoPlaceholder: 'Who? (their name)',
+  mark: 'Mark it',
+  foundTitle: 'Found!',
+  foundBy: (name) => `Found: ${name}`,
+  foundNoName: 'Marked as found.',
+  unmark: 'Unmark',
+  bingo: 'BINGO!',
+  lines: (n) => `${n} ${n === 1 ? 'line' : 'lines'}`,
+  empty: 'This bingo has no prompts yet.',
+  cellLabel: (text, name) => (name ? `${text}, found: ${name}` : text),
+};
+
+function blank() {
+  return { i: [] };
+}
+
+function validate(def) {
+  return validateDef(def);
+}
+
+function editor(def, onChange) {
+  let items = Array.isArray(def?.i) ? [...def.i] : [];
+  let size = sizeOf(def);
+  const box = div('stack tight');
+  const status = div('status');
+
+  function refresh() {
+    const have = cleanPrompts({ i: items }).length;
+    const need = promptsNeeded(size);
+    status.textContent = STR.count(have, need);
+    status.classList.toggle('text-ok', have >= need);
+    status.classList.toggle('text-warn', have < need);
+  }
+
+  const sizes = choiceToggle(
+    SIZES.map((n) => ({ id: n, label: STR.size(n), title: STR.sizeTitle(n) })),
+    size,
+    (n) => {
+      if (n === size) return;
+      size = n;
+      refresh();
+      onChange(defFrom(items, size));
+    },
+  );
+
+  box.append(
+    labeledField(STR.sizeLabel, sizes),
+    status,
+    listEditor({
+      items,
+      placeholder: STR.placeholder,
+      addLabel: STR.add,
+      maxLength: MAX_PROMPT,
+      maxItems: MAX_PROMPTS,
+      onChange: (next) => {
+        items = next;
+        refresh();
+        onChange(defFrom(items, size));
+      },
+    }),
+  );
+  refresh();
+  return box;
+}
+
+function play(root, ctx) {
+  const n = sizeOf(ctx.def);
+  const prompts = cleanPrompts(ctx.def);
+  const box = div('bingo-box');
+  if (prompts.length < promptsNeeded(n)) {
+    box.append(p('muted', STR.empty));
+    root.replaceChildren(box);
+    return () => {};
+  }
+
+  const card = buildCard(prompts, n, cardSeed(ctx.gameId, ctx.guest));
+  let marks = markedFrom(ctx.state, n);
+  let lineCount = completedLines(n, marks).length;
+
+  const banner = div({ class: 'bingo-banner', role: 'status' }, STR.bingo);
+  const count = span('bingo-lines');
+  const head = div('bingo-head');
+  head.append(banner, count);
+  const grid = div({ class: 'bingo-grid', style: `--bingo-n: ${n}` });
+  const cells = card.map((text, index) => {
+    const cell = plainButton('', classes('bingo-cell', `bingo-n${n}`));
+    cell.addEventListener(evt.click, () => (text === null ? null : openCell(index)));
+    grid.append(cell);
+    return cell;
+  });
+
+  function nameOf(index) {
+    return marks.find(([c]) => c === index)?.[1] ?? '';
+  }
+
+  function render() {
+    const set = markedSet(marks, n);
+    cells.forEach((cell, index) => {
+      const text = card[index];
+      const on = set.has(index);
+      const tick = span('bingo-tick');
+      tick.append(icon(iconId.check));
+      cell.replaceChildren();
+      cell.classList.toggle(cls.done, on);
+      cell.setAttribute('aria-pressed', String(on));
+      if (text === null) {
+        cell.classList.add('bingo-free');
+        cell.setAttribute('aria-label', STR.freeTitle);
+        cell.append(tick, span('bingo-text', STR.free));
+        return;
+      }
+      const name = nameOf(index);
+      cell.setAttribute('aria-label', STR.cellLabel(text, name));
+      if (on) cell.append(tick, span('bingo-text', text), ...(name ? [span('bingo-name', name)] : []));
+      else cell.append(span('bingo-text', text));
+    });
+    const lines = completedLines(n, marks).length;
+    count.textContent = STR.lines(lines);
+    banner.hidden = lines === 0;
+  }
+
+  function commit(next) {
+    marks = next;
+    ctx.save({ m: marks });
+    render();
+    const lines = completedLines(n, marks).length;
+    if (lines > lineCount) celebrate();
+    lineCount = lines;
+  }
+
+  function openCell(index) {
+    const text = card[index];
+    const on = marks.some(([c]) => c === index);
+    if (!on) {
+      const who = input({ class: 'field', type: 'text', maxlength: MAX_NAME, placeholder: STR.whoPlaceholder, 'aria-label': STR.whoLabel, autocomplete: 'off' });
+      const mark = button(STR.mark, STR.mark, 'primary');
+      const modal = openModal(STR.markTitle, p('bingo-prompt', text), modalRow(null, who), modalRow(null, mark));
+      const submit = () => {
+        modal.close();
+        commit(markCell(marks, index, who.value));
+      };
+      mark.addEventListener(evt.click, submit);
+      who.addEventListener(evt.keydown, (e) => {
+        if (e.key === keys.enter) submit();
+      });
+    } else {
+      const name = nameOf(index);
+      const undo = button(STR.unmark, STR.unmark, 'danger');
+      const modal = openModal(STR.foundTitle, p('bingo-prompt', text), p('bingo-who', name ? STR.foundBy(name) : STR.foundNoName), modalRow(null, undo));
+      undo.addEventListener(evt.click, () => {
+        modal.close();
+        commit(unmarkCell(marks, index));
+      });
+    }
+  }
+
+  box.append(head, grid);
+  root.replaceChildren(box);
+  render();
+  return () => {};
+}
+
+function answerKey() {
+  return null;
+}
+
+function summary(def, state) {
+  return summaryText(def, state);
+}
+
+export default {
+  type: 'bingo',
+  label: 'People Bingo',
+  help: STR.hint,
+  icon: '🎯',
+  blank,
+  validate,
+  editor,
+  play,
+  answerKey,
+  summary,
+};

@@ -5,6 +5,7 @@ import { card, codeField, emptyState, mountNotFound, screenHeader } from '../com
 import { confirmDialog, openModal } from '../components/modal.js';
 import { modalRow } from '../components/rows.js';
 import { enterAsGuest, enterAsHost, gameState, isPlayable, leave, loadSession, unlock } from '../data/session.js';
+import { celebrate } from '../data/juice.js';
 import { gameType } from '../games/index.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
@@ -19,6 +20,7 @@ const STR = {
   welcome: 'Welcome to',
   guest: "I'm a guest",
   host: "I'm the host",
+  goHome: 'Go home',
   keyPrompt: 'Ask your host for your key',
   keyPlaceholder: 'Your key',
   keyWrong: 'That key is not right. Check with your host.',
@@ -63,6 +65,7 @@ export function mount(root, params) {
     if (disposed) return;
     if (ok) {
       renderLobby();
+      celebrate();
       return;
     }
     field.disabled = false;
@@ -79,6 +82,7 @@ export function mount(root, params) {
     if (disposed) return;
     if (ok) {
       renderLobby();
+      celebrate();
       return;
     }
     field.disabled = false;
@@ -113,7 +117,9 @@ export function mount(root, params) {
         step = 'host';
         renderWelcome();
       });
-      wrap.append(guestBtn, hostBtn);
+      const home = a({ class: 'guest-home', href: routes.home });
+      home.append(icon(iconId.house), STR.goHome);
+      wrap.append(guestBtn, hostBtn, home);
     } else if (step === 'guest') {
       const field = codeField(STR.keyPlaceholder, KEY_LENGTH);
       const out = p('guest-error text-danger');
@@ -158,6 +164,7 @@ export function mount(root, params) {
       if (disposed) return;
       if (ok) {
         modal.close();
+        celebrate();
         location.hash = routes.game(id, game.id);
         return;
       }

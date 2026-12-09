@@ -10,6 +10,7 @@ import { confirmDialog } from './modal.js';
 import { codeField, infoTip, meter, tipLabel } from './parts.js';
 import { usage } from './qr.js';
 import { themePicker } from './theme-picker.js';
+import { celebrate } from '../data/juice.js';
 import { toast } from './toast.js';
 import {
   MAX_GUEST_NAME,
@@ -177,6 +178,7 @@ export function nameStep(draft, change) {
   const picker = themePicker(draft.party.theme, (index) => {
     draft.party.theme = index;
     applyTheme(index);
+    celebrate();
     change();
   });
   box.append(

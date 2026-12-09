@@ -1,7 +1,7 @@
 import { test, eq } from './harness.js';
 import { GAME_TYPES, gameType } from '../js/games/index.js';
 
-const TYPES = ['wordle', 'hunt', 'trivia', 'agent', 'elephant', 'checklist', 'slider'];
+const TYPES = ['wordle', 'hunt', 'trivia', 'agent', 'bingo', 'charades', 'scatter', 'elephant', 'draw', 'checklist', 'slider'];
 const METHODS = ['blank', 'validate', 'editor', 'play', 'answerKey', 'summary'];
 
 test('registry lists every game type in order', () => {
