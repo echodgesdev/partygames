@@ -2,7 +2,9 @@ import { screenHeader } from '../components/parts.js';
 import { canvas, classes, div, labeledButton, p, textarea, video } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
+import { looksLikeBackup, restoreBackup } from '../data/backup.js';
 import { extractCode } from '../data/codec.js';
+import { toast } from '../components/toast.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 
@@ -17,7 +19,10 @@ const STR = {
   noScanner: 'This browser cannot use the camera here. Open your phone\'s camera app, point it at the code and tap the link it shows, or paste the link below.',
   blocked: 'The camera is blocked. Allow camera access for this site in your browser settings, or paste the link below.',
   noCamera: 'No camera was found. Paste the link below instead.',
-  pasteLabel: 'Or paste the party link',
+  pasteLabel: 'Or paste the party link (or a backup)',
+  restoring: 'Restoring…',
+  restored: (n) => `Restored ${n} ${n === 1 ? 'party' : 'parties'}`,
+  restoreNone: 'None of the parties in that backup could be opened.',
   pastePlaceholder: 'https://.../#/p/...',
   join: 'Join',
   notLink: 'That is not a party link. Copy the whole link the host sent and paste it again.',
@@ -165,7 +170,27 @@ export function mount(root) {
     }
   };
 
+  async function restore() {
+    joinBtn.disabled = true;
+    pasteError.textContent = '';
+    say(STR.restoring);
+    const names = await restoreBackup(text.value);
+    if (disposed) return;
+    joinBtn.disabled = false;
+    say('');
+    if (!names.length) {
+      pasteError.textContent = STR.restoreNone;
+      return;
+    }
+    toast(STR.restored(names.length));
+    location.hash = routes.home;
+  }
+
   const submit = () => {
+    if (looksLikeBackup(text.value)) {
+      restore();
+      return;
+    }
     const code = extractCode(text.value);
     if (!code) {
       pasteError.textContent = STR.notLink;

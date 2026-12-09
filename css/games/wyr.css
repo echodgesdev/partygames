@@ -1,0 +1,198 @@
+/* Would You Rather (class names prefixed .wyr-). Tokens only. */
+.wyr-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wyr-starters {
+  align-self: stretch;
+  min-height: 48px;
+}
+
+.wyr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.wyr-card.wyr-in {
+  animation: wyr-pop 0.4s var(--spring);
+}
+
+.wyr-card[hidden],
+.wyr-finish[hidden],
+.wyr-result[hidden] {
+  display: none;
+}
+
+.wyr-lead {
+  padding: 0 4px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: var(--tracking);
+}
+
+.wyr-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  border: 3px solid transparent;
+  border-radius: var(--r-lg);
+  color: var(--on-accent);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--tracking);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.3s var(--spring), opacity 0.2s, border-color 0.2s;
+}
+
+.wyr-side-a {
+  background: var(--accent);
+}
+
+.wyr-side-b {
+  background: var(--accent-2);
+}
+
+.wyr-side:active {
+  transform: scale(0.96);
+}
+
+.wyr-side.wyr-chosen {
+  border-color: var(--fg);
+  box-shadow: var(--shadow);
+  animation: wyr-press 0.4s var(--spring);
+}
+
+.wyr-side.wyr-other {
+  opacity: 0.55;
+}
+
+.wyr-letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-pill);
+  background: var(--on-accent);
+  color: var(--surface);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.wyr-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wyr-or {
+  align-self: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.wyr-result {
+  margin: 4px 0 0;
+  padding: 0 4px;
+  color: var(--fg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wyr-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.wyr-actions .btn {
+  min-height: 48px;
+}
+
+.wyr-back {
+  flex: 1;
+}
+
+.wyr-next {
+  flex: 2;
+}
+
+.wyr-cheer {
+  margin: 0;
+  padding: 18px 14px;
+  border-radius: var(--r-md);
+  background: var(--ok);
+  color: var(--on-status);
+  font-weight: 700;
+  text-align: center;
+}
+
+.wyr-finish {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wyr-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wyr-pick,
+.wyr-none {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.wyr-none {
+  color: var(--muted);
+}
+
+.wyr-again {
+  min-height: 48px;
+}
+
+@keyframes wyr-pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes wyr-press {
+  0% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

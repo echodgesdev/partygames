@@ -1,6 +1,6 @@
 import { randomInt } from '../core/math.js';
 
-export const SIZES = Object.freeze([3, 5, 7]);
+export const SIZES = Object.freeze([3, 4, 5, 6, 7]);
 const SHUFFLE_FACTOR = 8;
 
 export function solvedBoard(size) {
@@ -93,4 +93,34 @@ export function tileBackground(size, w, h, col, row) {
   const hTiles = (size * h) / side;
   const place = (index, tiles) => ((index + (tiles - size) / 2) / (tiles - 1)) * 100;
   return { width: wTiles * 100, height: hTiles * 100, x: place(col, wTiles), y: place(row, hTiles) };
+}
+
+// Public-domain artworks (CC0, Art Institute of Chicago; credits in README.md), stored as img/puzzles/<name>.jpg.
+export const BUILT_INS = Object.freeze([
+  { name: 'fireworks', label: 'Fireworks', w: 843, h: 1235 },
+  { name: 'picnic', label: 'Picnic', w: 843, h: 565 },
+  { name: 'wave', label: 'Great Wave', w: 843, h: 578 },
+  { name: 'lilies', label: 'Water Lilies', w: 843, h: 750 },
+  { name: 'bedroom', label: 'Bedroom', w: 843, h: 660 },
+  { name: 'snow', label: 'Snow', w: 843, h: 545 },
+]);
+const BUILT_IN_PREFIX = '@';
+const HTTP_URL = /^https?:\/\/\S+$/i;
+
+export function builtIn(picture) {
+  if (typeof picture !== 'string' || !picture.startsWith(BUILT_IN_PREFIX)) return null;
+  return BUILT_INS.find((b) => b.name === picture.slice(1)) ?? null;
+}
+
+export function isPicture(picture) {
+  return typeof picture === 'string' && (Boolean(builtIn(picture)) || HTTP_URL.test(picture.trim()));
+}
+
+export function pictureUrl(picture) {
+  const found = builtIn(picture);
+  return found ? new URL(`../../img/puzzles/${found.name}.jpg`, import.meta.url).href : picture;
+}
+
+export function builtInRef(name) {
+  return BUILT_IN_PREFIX + name;
 }

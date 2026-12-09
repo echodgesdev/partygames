@@ -3,19 +3,25 @@ import { applyTheme } from './theme.js';
 import {
   clearGuestKey,
   clearHostPin,
+  clearPlusOne,
   getGuestKey,
   getHostPin,
   getPartyCode,
   getProgress,
   getUnlocked,
+  isPlusOne,
   setGuestKey,
   setHostPin,
   setLastPartyId,
+  setPlusOne,
   setProgress,
   setUnlocked,
 } from './party-store.js';
 
-export const role = Object.freeze({ host: 'host', guest: 'guest' });
+export const role = Object.freeze({ host: 'host', guest: 'guest', plus: 'plus' });
+
+// The guest a plus-one plays as: no key, no secrets.
+export const PLUS_ONE = Object.freeze({ name: 'Plus-one', key: '', secrets: Object.freeze({}) });
 
 const cache = new Map();
 
@@ -43,6 +49,10 @@ function asHostView(session, party) {
   Object.assign(session, { party, role: role.host, guest: null, isHost: true, pin: getHostPin(session.id) });
 }
 
+function asPlusOneView(session) {
+  Object.assign(session, { party: publicView(session.opened), role: role.plus, guest: PLUS_ONE, isHost: false, pin: null });
+}
+
 function asVisitor(session) {
   Object.assign(session, { party: publicView(session.opened), role: null, guest: null, isHost: false, pin: null });
 }
@@ -60,10 +70,11 @@ async function restore(session) {
     if (guest) return asGuestView(session, guest);
     clearGuestKey(session.id);
   }
+  if (isPlusOne(session.id)) return asPlusOneView(session);
   return asVisitor(session);
 }
 
-// Session = { id, code, opened, party, role: 'host' | 'guest' | null, guest, isHost, pin /* host PIN, host only, else null */ }.
+// Session = { id, code, opened, party, role: 'host' | 'guest' | 'plus' | null, guest, isHost, pin /* host PIN, host only, else null */ }.
 // party is the best view this phone may see: the full host view, or the public view
 // with the defs of games this guest has unlocked filled in. Resolves null when the
 // party is not stored on this phone or its code no longer opens.
@@ -97,6 +108,7 @@ export async function enterAsGuest(session, key) {
   const guest = await session.opened.asGuest(key);
   if (!guest) return false;
   clearHostPin(session.id);
+  clearPlusOne(session.id);
   setGuestKey(session.id, guest.key);
   await asGuestView(session, guest);
   return true;
@@ -106,15 +118,24 @@ export async function enterAsHost(session, pin) {
   const party = await session.opened.asHost(pin);
   if (!party) return false;
   clearGuestKey(session.id);
+  clearPlusOne(session.id);
   setHostPin(session.id, pin);
   asHostView(session, party);
   return true;
 }
 
 // Forget who this phone is for the party. Unlocked codes and progress stay.
+export function enterAsPlusOne(session) {
+  clearGuestKey(session.id);
+  clearHostPin(session.id);
+  setPlusOne(session.id);
+  asPlusOneView(session);
+}
+
 export function leave(session) {
   clearGuestKey(session.id);
   clearHostPin(session.id);
+  clearPlusOne(session.id);
   asVisitor(session);
 }
 
@@ -147,9 +168,10 @@ export function gameCtx(session, game) {
     gameId: game.id,
     def: game.def,
     state: gameState(session, game),
-    save: (state) => setProgress(session.id, game.id, game.def, state),
+    save: (state) => setProgress(session.id, game.id, game.def, state), // false when storage is full
     guest: session.guest,
     isHost: session.isHost,
     guests: session.isHost ? session.party.guests : null,
+    partyName: session.party.name,
   };
 }

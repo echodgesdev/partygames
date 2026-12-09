@@ -19,7 +19,7 @@ A mobile-first, serverless party-game site for GitHub Pages. A host builds a par
 | Tests (Node 18) | `node test/run-node.mjs` (finds `test/**/*.test.js` itself, exits non-zero on failure) |
 | Tests (browser) | http://localhost:8123/test/ (files listed in `test/run.js`; `test/runner.test.js` fails if one is missing). The tests wipe `party.*` storage; `run.js` sets this origin's parties aside and restores them after. |
 | Game harness | http://localhost:8123/dev/game.html?type=wordle (no `type` shows a picker) |
-| Harness switches | `&view=editor` (editor + live def JSON + `validate()`), `&view=key` (`answerKey()`), `&host=1` (`isHost`), `&theme=0..11` (`applyTheme`), `&reset=1` (clear saved state) |
+| Harness switches | `&view=editor` (editor + live def JSON + `validate()`), `&view=key` (`answerKey()`), `&host=1` (`isHost`), `&plus=1` (play as a plus-one), `&theme=0..11` (`applyTheme`), `&reset=1` (clear saved state) |
 
 The harness uses the sample def for the type from `dev/samples.js`, 4 fake guests with keys and one secret each (secrets keyed by `DEV_GAME_ID = 'g1'`), and saves play state in localStorage under `party.dev.<type>`. In the play view a guest (`GUESTS[0]`) is passed unless `host=1`; the key view always gets the host context.
 
@@ -91,14 +91,16 @@ Format (version 2, layout in the header of `codec.js`): the whole party is ONE J
 
 ```js
 export default {
-  type, label, icon, requiresLock /* optional */,
+  type, label, icon, requiresLock /* optional */, personal /* optional: needs a guest identity, hidden from plus-ones */,
   blank(),                         // -> new empty def (plain JSON-safe object, short keys, as compact as possible: it is stored in a QR code)
   validate(def),                   // -> array of human-readable problems; [] means OK
   editor(def, onChange, ctx),      // -> HTMLElement, the wizard form body. Call onChange(newDef) on every edit.
                                    //    ctx = { gameId, guests: [{name, key}], getSecret(guestKey), setSecret(guestKey, text) }
   play(root, ctx),                 // mounts the guest screen into root; returns cleanup().
-                                   //    ctx = { gameId, def, state /* last saved object or null */, save(state) /* sync, persists */,
-                                   //            guest: {name, key, secrets: {[gameId]: text}} | null, isHost, guests /* host only: full list, else null */ }
+                                   //    ctx = { gameId, def, state /* last saved object or null */, save(state) /* sync, persists; returns false when storage is full */,
+                                   //            guest: {name, key, secrets: {[gameId]: text}} | null, isHost, guests /* host only: full list, else null */,
+                                   //            partyName /* the party's name */ }
+                                   //    A plus-one (no key) gets guest = { name: 'Plus-one', key: '', secrets: {} }: never rely on key being non-empty.
   answerKey(def, ctx),             // -> HTMLElement or null. Host-only view of answers. Same ctx as play.
   summary(def, state),             // -> short badge text for the lobby card ('' if nothing), e.g. '3/5', '40 pts', 'Done'
 };
@@ -106,7 +108,9 @@ export default {
 
 - `icon` is an emoji string. `requiresLock: true` means the wizard forces an access code (trivia).
 - `help` (optional string): the editor's hint. The wizard shows it behind an ℹ️ next to "Game setup"; editors do not print hint lines themselves.
-- `getSecret`/`setSecret` read and write `guest.secrets[gameId]` for the game being edited (secret agent missions).
+- `getSecret`/`setSecret` read and write `guest.secrets[gameId]` for the game being edited (secret agent missions, Secret Santa names, dealt roles). Secrets are short strings.
+- `validateGuests(def, guests)` (optional): `guests = [{ name, key, secret }]` (secret = that guest's `secrets[gameId]` or `''`) → problems. The wizard adds them to the game's problems, so a game whose per-guest secrets no longer match the guest list (a guest added later) shows "Needs work".
+- `dev/samples.js` `SECRETS[type]` gives the harness and screen tests one secret per sample guest for such games.
 - `play` gets `guest: null` when the host plays. `state` is whatever the game last passed to `save`; keep it JSON-safe and small. The store drops it when the def changed (`getProgress` returns null).
 - `play` renders inside the game view's own header and padding (`.guest-game`); do not render a `.hdr` or a `.page`.
 - `GAME_TYPES` in `js/games/index.js` is display order only. Never store an index into it; the codec maps `type` strings with its own fixed table.
@@ -122,11 +126,21 @@ Def and saved-state shapes (samples in `dev/samples.js`):
 | agent | `{ b: briefing }`; missions live in `guest.secrets[gameId]` | `{ s: 1 }` once the mission was seen |
 | elephant | `{ p: [name] }` | host only: `{ o: [order], d: [gone index] }` |
 | checklist | `{ i: [[time or '', text]] }` | `{ c: [checked index] }` |
-| slider | `{ p: [[url, 3 or 5 or 7]] }` | `{ o: open index, n: 0 or 1, s: [[tiles, moves, ms, done, bestMoves, bestMs]] }` |
+| slider | `{ p: [[url or @name, 3 to 7]] }` (`@fireworks`, `@picnic`, `@wave`, `@lilies`, `@bedroom`, `@snow` = built-in `img/puzzles/<name>.jpg`) | `{ o: open index, n: 0 or 1, s: [[tiles, moves, ms, done, bestMoves, bestMs]] }` |
 | charades | `{ w: [word], t?: 30|45|90|120 }` (seconds per turn; omitted = 60) | `{ u: [used word index], s: [last 20 turn scores] }` |
 | scatter (Letter Categories) | `{ c: [category], t?: 60|90|180 }` (omitted = 120) | `{ r: [[letter, score]], a?: [letter, [answers]] }` (`a` only mid-round) |
 | bingo | `{ i: [prompt], n?: 3|4 }` (card size; omitted = 5; odd sizes have a FREE centre) | `{ m: [[cell index, name or '']] }`; each card is seeded from `gameId:KEY` (host `gameId:HOST`) |
 | draw (Prize Draw) | `{ p: [prize], n: [name] }` | host only: `{ w: [name index per drawn prize] }` |
+| crossword | `{ w: [[ANSWER, clue]] }` (A-Z, 2-15 letters; the grid is laid out from the words, the same on every phone) | `{ g: letters per cell, d?: 1 }` |
+| wordsearch | `{ w: [WORD], n?: 8|12|15, d?: 1 }` (grid size, omitted = 10; `d` = hard: diagonals and backwards); grid seeded from `gameId` | `{ f: [found word index] }` |
+| headbands | `{ w: [word], t?: 30|45|90|120 }` (omitted = 60) | `{ u: [used word index], s: [last 20 turn scores] }` |
+| mixer (Mixer Questions) | `{ q: [question] }`; order seeded per guest like bingo | `{ a: [[question index, name or '']], c?: current }` |
+| photobooth (Photo Booth) | `{ c?: caption }` | `{ p: [jpeg data URL] }` (at most 4, ≤600 px; the one game with big state) |
+| santa (Secret Santa, `personal`) | `{ b?: budget, d?: notes, x?: [[nameA, nameB]] }` (`x` = pairs who never draw each other); `secrets[gameId]` = recipient's name | `{ s: 1 }` once revealed |
+| spy (Spy Among Us, `personal`) | `{ p?: [place], r: [place index per round], s?: 2 }` (`p` omitted = built-in places; `s` spies, omitted = 1); `secrets[gameId]` = `'0'`/`'1'` per round (1 = spy) | `{ o: open round }` |
+| werewolf (`personal`) | `{ k: games dealt, n?: wolves, x?: extra role letters }` (W wolf, V villager, S seer, D doctor, H hunter, M mayor); `secrets[gameId]` = one role letter per game | guest `{ o }`; host also eliminated players |
+| wheel (Spin the Wheel) | `{ o: [option], r?: 1 }` (`r` = remove each result) | `{ h: [last results], g?: [removed] }` |
+| wyr (Would You Rather) | `{ q: [[a, b]] }`; order seeded per guest | `{ c: [[question index, 0 or 1]], i?: position }` |
 
 ### Party store: `js/data/party-store.js`
 
@@ -137,6 +151,7 @@ putParty(id, code, name), getPartyCode(id) -> code|null, listParties() -> [{id, 
 getLastPartyId(), setLastPartyId(id)
 getGuestKey(id), setGuestKey(id, key), clearGuestKey(id)
 getHostPin(id), setHostPin(id, pin), clearHostPin(id)
+isPlusOne(id), setPlusOne(id), clearPlusOne(id)    // joined as a plus-one
 getUnlocked(id) -> {[gameId]: code}, setUnlocked(id, gameId, code)
 getProgress(id, gameId, def) -> state|null   // null when the def changed since the state was saved
 setProgress(id, gameId, def, state), clearProgress(id, gameId)
@@ -163,10 +178,11 @@ How every party screen learns who this phone is. Views never call `openParty` or
 
 ```js
 loadSession(id) -> Promise<Session | null>   // null: party not on this phone, or its code no longer opens. Cached per id+code; applies the party theme.
-Session = { id, code, opened, party, role /* 'host' | 'guest' | null */, guest /* {name,key,secrets} | null */, isHost, pin /* host PIN when host, else null */ }
+Session = { id, code, opened, party, role /* 'host' | 'guest' | 'plus' | null */, guest /* {name,key,secrets} | null */, isHost, pin /* host PIN when host, else null */ }
 // session.party: host -> full host view; guest/visitor -> public view, with defs filled in for games this phone has unlocked
 enterAsGuest(session, key) -> Promise<boolean>   // false = wrong key; true = stored, session updated in place
 enterAsHost(session, pin)  -> Promise<boolean>
+enterAsPlusOne(session)                          // a plus-one: no key; guest = PLUS_ONE; the lobby shows only plusOnePlays(game) games and game.js refuses the rest
 leave(session)                                   // forget key and PIN on this phone (progress stays)
 findGame(session, gameId) -> game | null
 isPlayable(game) -> boolean                      // false = locked and not yet unlocked here
@@ -209,7 +225,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 2. Game CSS goes only in `css/games/<type>.css`, class names prefixed with the type (`.wordle-row`, `.slider-tile`). View CSS: `css/views-guest.css`, `css/views-host.css`, `css/wizard.css`. Colours only through tokens (list below).
 3. Defs must be compact: short keys, arrays over objects, no defaults stored, because every byte lands in the QR code.
 4. No network, no dependencies, no downloads.
-5. A new file under `js/`, `css/` or `icons/` goes into `sw.js` `ASSETS` (bump `CACHE`); a new stylesheet is linked in `index.html` and `dev/game.html`; a new test file is listed in `test/run.js`. Tests fail if the first or the last is forgotten.
+5. A new file under `js/`, `css/`, `icons/` or `img/` goes into `sw.js` `ASSETS` (bump `CACHE`); a new stylesheet is linked in `index.html` and `dev/game.html`; a new test file is listed in `test/run.js`. Tests fail if the first or the last is forgotten.
 6. Run `node test/run-node.mjs` and http://localhost:8123/test/ before finishing.
 
 ## File map
@@ -225,6 +241,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `index.html` | App page; links every stylesheet |
 | `manifest.webmanifest` | PWA manifest |
 | `sw.js` | Service worker, cache `party-vN`, explicit `ASSETS` |
+| `img/puzzles/*.jpg` | Built-in slider pictures: CC0 public-domain artworks from the Art Institute of Chicago, made by people (never AI-generated; credit each in README.md). Referenced in a def as `@<name>` |
 | `icons/*` | App icons (made by `node dev/icons.mjs`; edit the shapes there, never by hand) |
 | `css/app.css` | Tokens + shared chrome and components (starts with the Fredoka `@font-face`) |
 | `css/fonts/Fredoka.ttf`, `OFL.txt` | Bundled font and its licence (both in `ASSETS`) |
@@ -249,28 +266,29 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/core/time.js` | `dateStamp`, `dateTimeStamp`, `clockTime(ms)` |
 | `js/core/base41.js` | Base-41 text form |
 | `js/data/prefs.js` | `readPref`, `writePref`, `removePref`, `listPrefs` (prefix `party.`) |
+| `js/data/backup.js` | `makeBackup()` (text with every party link + host PIN on this phone), `readBackup`, `looksLikeBackup`, `restoreBackup(text)` (Join a party restores a pasted backup) |
 | `js/data/codec.js` | Party to code and back (API above) |
 | `js/data/party-store.js` | Parties, keys, PINs, unlocks, progress and the draft on this phone |
 | `js/data/session.js` | Who this phone is for a party (API above) |
 | `js/data/theme.js` | `THEMES`, `applyTheme` |
-| `js/data/juice.js` | `JUICE` (one celebration per theme id; `test/juice.test.js` checks all 12) and `celebrate()`, which games call when a guest wins or finishes |
+| `js/data/juice.js` | `JUICE` (one celebration per theme id; `test/juice.test.js` checks all 12) and `celebrate()` (plus a short vibration where supported), called on wins, party entry, theme picks, unlocks and finishing a party |
 | `js/components/modal.js` | `openModal`, `confirmDialog`, `promptNumber`, `attachDialog`, `openPopover`, `attachPopover` |
 | `js/components/toast.js` | `toast(text, action?)` |
 | `js/components/controls.js` | `segToggle`, `stepper`, `textField`, `selectPill` |
 | `js/components/rows.js` | `modalRow`, `choiceToggle`, `choiceRow`, `chipsRow`, `labeledField`, `accordionRow` |
 | `js/components/parts.js` | `screenHeader`, `card`, `emptyState`, `codeField`, `meter`, `mountNotFound`, `mountStub` |
-| `js/components/share.js` | `shareLink`, `copyText` |
+| `js/components/share.js` | `shareLink`, `shareText`, `copyText` |
 | `js/components/qr.js` | QR rendering and size (API above) |
 | `js/vendor/qrcode.js` | Vendored QR generator (MIT, Kazuhiko Arase) |
 | `js/vendor/jsQR.js`, `jsQR.LICENSE.txt` | Vendored QR reader (Apache-2.0, Cosmo Wolfe); loaded by `join.js` only when `BarcodeDetector` is missing |
 | `js/components/theme-picker.js` | `themePicker` |
 | `js/components/list-editor.js` | `listEditor` |
 | `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps, games step + game form, wizard rules |
-| `js/games/index.js` | `GAME_TYPES`, `gameType(type)` |
-| `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, hunt, trivia, agent, bingo, charades, scatter, elephant, draw, checklist, slider. The codec's `TYPES` table is append-only. |
+| `js/games/index.js` | `GAME_TYPES`, `gameType(type)`, `CATEGORIES` (host-only wizard grouping: Pastimes, Party games, Icebreakers, Extras; every type in exactly one), `categoryOf(type)`, `plusOnePlays(game)` |
+| `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, crossword, wordsearch, slider, trivia, charades, headbands, scatter, hunt, mixer, bingo, agent, photobooth, elephant, draw, checklist. The codec's `TYPES` table is append-only. |
 | `js/views/home.js`, `wizard.js` | Home (no header bar: centred title, Start / Join / Edit); wizard for `#/new` and `#/edit` |
 | `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, else jsQR) or paste the link |
-| `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome, key/PIN and lobby; game screen |
+| `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome (guest / host / plus-one), key/PIN and lobby (header button shares the party QR and link); game screen |
 | `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host menu and screens |
 | `dev/serve.mjs` | Static dev server |
 | `dev/game.html`, `dev/game.js`, `dev/samples.js` | Game harness + sample defs |
@@ -354,6 +372,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 - One `*.test.js` per logic module, importing from `../js/...` (or `../../js/...` from `test/games/`). Tests import DOM-free modules only.
 - Node finds new test files automatically; the browser runner needs them in `test/run.js` (`test/runner.test.js` checks).
 - Tests run in both runners: never import `node:` modules at the top of a test file; import them inside a test behind `if (!globalThis.document)`.
+- `test/screens.test.js` (browser only; skipped under Node) drives the real app in a hidden iframe: home, join, guest and host flows, every game opened as guest and host, the wizard, every add-game form, and backup restore. Any uncaught error in the frame fails the test. When you change a button label or screen flow, run http://localhost:8123/test/ and update it. It takes about 10 s in a visible tab (longer in a background tab).
 
 ## Code style
 

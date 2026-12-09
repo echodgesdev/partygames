@@ -235,6 +235,14 @@ export function gameProblems(party, game) {
   } catch {
     own = [STR.unknownType(name)];
   }
+  if (typeof mod.validateGuests === 'function') {
+    const guests = party.guests.map((g) => ({ name: g.name, key: g.key, secret: g.secrets?.[game.id] ?? '' }));
+    try {
+      own = [...own, ...mod.validateGuests(game.def ?? mod.blank(), guests)];
+    } catch {
+      own = [...own, STR.unknownType(name)];
+    }
+  }
   return [...problems, ...own];
 }
 

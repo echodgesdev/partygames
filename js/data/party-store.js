@@ -116,6 +116,19 @@ export function clearGuestKey(id) {
   updateAccess(id, { key: undefined });
 }
 
+// A plus-one: a guest without a key who plays the open games.
+export function isPlusOne(id) {
+  return readText(id, 'plus') === '1';
+}
+
+export function setPlusOne(id) {
+  writeText(id, 'plus', '1');
+}
+
+export function clearPlusOne(id) {
+  updateAccess(id, { plus: undefined });
+}
+
 export function getHostPin(id) {
   return readText(id, 'pin');
 }
@@ -154,7 +167,7 @@ export function getProgress(id, gameId, def) {
 }
 
 export function setProgress(id, gameId, def, state) {
-  writePref(progressKey(id, gameId), { h: hash(def), s: state ?? null });
+  return writePref(progressKey(id, gameId), { h: hash(def), s: state ?? null });
 }
 
 export function clearProgress(id, gameId) {

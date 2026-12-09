@@ -222,6 +222,7 @@ function answerKey(def, ctx) {
 
 export default {
   type: 'agent',
+  personal: true,
   label: 'Secret Agent',
   icon: '🕵️',
   blank,

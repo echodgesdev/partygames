@@ -10,6 +10,7 @@ export const strings = Object.freeze({
   save: 'Save',
   copyLink: 'Copy link',
   linkCopied: 'Link copied',
+  copied: 'Copied',
   couldNotShare: 'Could not share',
   copyByHand: 'Copy this link',
   loading: 'Loading...',

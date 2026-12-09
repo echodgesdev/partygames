@@ -1,10 +1,12 @@
 import { test, eq } from './harness.js';
 import { encodeParty, newPartyId } from '../js/data/codec.js';
-import { getGuestKey, getHostPin, putParty } from '../js/data/party-store.js';
+import { getGuestKey, getHostPin, isPlusOne, putParty } from '../js/data/party-store.js';
+import { plusOnePlays } from '../js/games/index.js';
 import {
   dropSession,
   enterAsGuest,
   enterAsHost,
+  enterAsPlusOne,
   findGame,
   gameCtx,
   isPlayable,
@@ -103,4 +105,25 @@ test('session: a stale key is dropped after the party changes', async () => {
   const next = await loadSession(p.id);
   eq(next.role, null);
   eq(getGuestKey(p.id), null);
+});
+
+test('session: a plus-one plays only open, non-personal games and survives a reload', async () => {
+  const p = await stored();
+  const s = await loadSession(p.id);
+  enterAsPlusOne(s);
+  eq(s.role, role.plus);
+  eq(s.guest.key, '');
+  eq(s.isHost, false);
+  eq(isPlusOne(p.id), true);
+  eq(s.party.games.filter(plusOnePlays).map((g) => g.id), ['a']);
+  eq(gameCtx(s, findGame(s, 'a')).guest.name, 'Plus-one');
+  dropSession(p.id);
+  const again = await loadSession(p.id);
+  eq(again.role, role.plus);
+  eq(await enterAsGuest(again, 'AAA'), true);
+  eq(isPlusOne(p.id), false);
+  enterAsPlusOne(again);
+  leave(again);
+  eq(isPlusOne(p.id), false);
+  eq(again.role, null);
 });

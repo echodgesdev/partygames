@@ -7,7 +7,7 @@ import { clockTime } from '../core/time.js';
 import { choiceToggle } from '../components/rows.js';
 import { textField } from '../components/controls.js';
 import { confirmDialog } from '../components/modal.js';
-import { SIZES, isSolved, isValidBoard, move, shuffleBoard, tileBackground } from './slider-logic.js';
+import { BUILT_INS, SIZES, builtIn, builtInRef, isPicture, isSolved, isValidBoard, move, pictureUrl, shuffleBoard, tileBackground } from './slider-logic.js';
 
 const STR = {
   puzzle: (n) => `Puzzle ${n}`,
@@ -38,6 +38,8 @@ const STR = {
   list: 'Puzzles',
   addPicture: 'Add picture',
   urlPlaceholder: 'Picture web address (https://...)',
+  pickLabel: 'Or pick a built-in picture',
+  pick: (label) => `Use ${label}`,
   sizeTitle: 'Grid size',
   remove: 'Remove picture',
   up: 'Move up',
@@ -45,14 +47,13 @@ const STR = {
   noPreview: 'Preview',
   cantLoad: "Can't load",
   chars: (n) => `${n} characters`,
-  total: (n) => `Picture addresses use ${n} characters of the QR code.`,
-  note: 'Pictures need the internet at the party. Long addresses use up QR-code space, so use a short link.',
+  total: (n) => `Pictures use ${n} characters of the QR code.`,
+  note: 'Pick one of the built-in pictures (they work offline and barely use any QR-code space), or paste a link to your own. Linked pictures need the internet at the party, and long links use up QR-code space, so use a short one.',
   validateNone: 'Add at least one picture',
-  validateUrl: (n) => `Picture ${n}: the address must start with http:// or https://`,
-  validateSize: (n) => `Picture ${n}: the grid size must be 3, 5 or 7`,
+  validateUrl: (n) => `Picture ${n}: pick a built-in picture or use an address starting with http:// or https://`,
+  validateSize: (n) => `Picture ${n}: the grid size must be 3, 4, 5, 6 or 7`,
 };
 
-const HTTP_URL = /^https?:\/\/\S+$/i;
 const LOAD_TIMEOUT_MS = 15000;
 const PEEK_TAP_MS = 1500;
 const NOTE_MS = 6000;
@@ -71,7 +72,7 @@ function validate(def) {
   if (!Array.isArray(rows) || !rows.length) return [STR.validateNone];
   const problems = [];
   rows.forEach((row, i) => {
-    if (typeof row?.[0] !== 'string' || !HTTP_URL.test(row[0].trim())) problems.push(STR.validateUrl(i + 1));
+    if (!isPicture(row?.[0])) problems.push(STR.validateUrl(i + 1));
     if (!SIZES.includes(row?.[1])) problems.push(STR.validateSize(i + 1));
   });
   return problems;
@@ -147,7 +148,11 @@ function play(root, ctx) {
   }
 
   function picture(index) {
-    if (!pictures.has(index)) pictures.set(index, loadPicture(rows[index][0], lifetime.signal));
+    if (!pictures.has(index)) {
+      const [name] = rows[index];
+      const known = builtIn(name);
+      pictures.set(index, known ? Promise.resolve({ w: known.w, h: known.h }) : loadPicture(name, lifetime.signal));
+    }
     return pictures.get(index);
   }
 
@@ -167,7 +172,7 @@ function play(root, ctx) {
     rows.forEach(([url, size], i) => {
       const entry = model.entries[i];
       const thumb = span({ class: 'slider-thumb', 'aria-hidden': 'true' });
-      thumb.style.backgroundImage = cssUrl(url);
+      thumb.style.backgroundImage = cssUrl(pictureUrl(url));
       const main = span('row-main');
       const sub = [STR.gridLabel(size), entry.done ? STR.best(entry.bm, entry.bt) : entry.tiles ? STR.inProgress : STR.notStarted];
       main.append(span('row-title', STR.puzzle(i + 1)), span('row-sub', sub.join(' · ')));
@@ -190,7 +195,8 @@ function play(root, ctx) {
   }
 
   function mountBoard(index) {
-    const [url, size] = rows[index];
+    const [picked, size] = rows[index];
+    const url = pictureUrl(picked);
     const entry = model.entries[index];
     const ac = new AbortController();
     const { signal } = ac;
@@ -476,7 +482,7 @@ function editor(def, onChange) {
         node.classList.add('bad');
         node.replaceChildren(span('slider-preview-text', STR.cantLoad));
       });
-      picture.src = trimmed;
+      picture.src = pictureUrl(trimmed);
       node.append(picture);
     }
     show(url);
@@ -495,12 +501,32 @@ function editor(def, onChange) {
     const url = textField(STR.urlPlaceholder, null, { type: 'url', inputmode: 'url', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false' });
     url.value = entry[0];
     const length = span('slider-chars muted', STR.chars(entry[0].length));
+    const chosen = builtIn(entry[0]);
+    if (chosen) {
+      url.value = chosen.label;
+      url.readOnly = true;
+    }
     url.addEventListener(evt.input, () => {
       entry[0] = url.value.trim();
       length.textContent = STR.chars(entry[0].length);
       preview.update(entry[0]);
       emit();
     });
+    const picker = div({ class: 'slider-picker', role: 'group', 'aria-label': STR.pickLabel });
+    for (const b of BUILT_INS) {
+      const pick = plainButton('', 'slider-pick');
+      const ref = builtInRef(b.name);
+      pick.title = STR.pick(b.label);
+      pick.setAttribute('aria-label', STR.pick(b.label));
+      pick.append(img({ src: pictureUrl(ref), alt: '' }));
+      setPressed(pick, entry[0] === ref);
+      pick.addEventListener(evt.click, () => {
+        entry[0] = entry[0] === ref ? '' : ref;
+        renderRows();
+        emit();
+      });
+      picker.append(pick);
+    }
     const sizes = choiceToggle(
       SIZES.map((n) => ({ id: n, label: STR.gridLabel(n), title: `${STR.sizeTitle} ${STR.gridLabel(n)}` })),
       entry[1],
@@ -532,7 +558,7 @@ function editor(def, onChange) {
     const tools = div('slider-edit-tools');
     tools.append(sizes, up, down, remove);
     fields.append(url, length, tools);
-    item.append(preview.node, fields);
+    item.append(preview.node, fields, picker);
     return item;
   }
 

@@ -1,0 +1,222 @@
+/* Headbands (class names prefixed .headbands-). Tokens only. */
+.headbands-play {
+  width: 100%;
+  gap: 16px;
+}
+
+.headbands-how {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.headbands-stats {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.headbands-result {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  text-align: center;
+  color: var(--accent);
+}
+
+.headbands-start {
+  width: 100%;
+  min-height: 72px;
+  font-size: 1.4rem;
+}
+
+.headbands-big {
+  font-family: var(--display);
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.headbands-count {
+  font-family: var(--display);
+  font-size: 8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.headbands-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.15s var(--ease);
+}
+
+.headbands-flash-ok {
+  background: var(--ok);
+  color: var(--on-status);
+}
+
+.headbands-flash-pass {
+  background: var(--warn);
+  color: var(--on-status);
+}
+
+.headbands-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 max(20px, env(safe-area-inset-bottom));
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.headbands-zone-pass {
+  left: 0;
+}
+
+.headbands-zone-ok {
+  right: 0;
+  border-left: 2px dashed var(--line);
+}
+
+.headbands-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.headbands-flash-ok .headbands-label,
+.headbands-flash-pass .headbands-label {
+  color: inherit;
+}
+
+.headbands-top {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.headbands-timer {
+  font-family: var(--display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.headbands-live {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.headbands-word {
+  position: relative;
+  max-width: 92%;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, min(15vw, 24vh), 9rem);
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.headbands-end {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.headbands-end .fa {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.headbands-results {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headbands-result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.headbands-result-word {
+  overflow-wrap: anywhere;
+}
+
+.headbands-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  background: var(--danger);
+  color: var(--on-status);
+}
+
+.headbands-mark.ok {
+  background: var(--ok);
+}
+
+.headbands-mark .fa {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.headbands-starter {
+  width: 100%;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .headbands-zone {
+    padding-bottom: 8px;
+  }
+
+  .headbands-timer {
+    font-size: 1.8rem;
+  }
+}

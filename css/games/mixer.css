@@ -1,0 +1,172 @@
+/* Mixer Questions (class names prefixed .mixer-). Tokens only. */
+.mixer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mixer-starters {
+  align-self: stretch;
+  min-height: 48px;
+}
+
+.mixer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: mixer-pop 0.4s var(--spring);
+}
+
+.mixer-card[hidden],
+.mixer-cheer[hidden] {
+  display: none;
+}
+
+.mixer-lead {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.mixer-question {
+  margin: 0;
+  min-height: 96px;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--tracking);
+  overflow-wrap: anywhere;
+}
+
+.mixer-who {
+  flex: none;
+  min-height: 44px;
+}
+
+.mixer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mixer-actions .btn {
+  min-height: 48px;
+}
+
+.mixer-asked {
+  flex: 2;
+}
+
+.mixer-skip {
+  flex: 1;
+}
+
+.mixer-cheer {
+  margin: 0;
+  padding: 18px 14px;
+  border-radius: var(--r-md);
+  background: var(--ok);
+  color: var(--on-status);
+  font-weight: 700;
+  text-align: center;
+}
+
+.mixer-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mixer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.3s var(--spring);
+}
+
+.mixer-item:active {
+  transform: scale(0.985);
+}
+
+.mixer-item.mixer-current {
+  border-color: var(--accent);
+  box-shadow: var(--elev-1);
+}
+
+.mixer-tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--on-status);
+}
+
+.mixer-tick .fa {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  opacity: 0;
+}
+
+.mixer-item.done {
+  border-color: var(--ok);
+}
+
+.mixer-item.done .mixer-tick {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.mixer-item.done .mixer-tick .fa {
+  opacity: 1;
+}
+
+.mixer-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mixer-item.done .mixer-text {
+  color: var(--muted);
+}
+
+.mixer-name {
+  display: block;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+@keyframes mixer-pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

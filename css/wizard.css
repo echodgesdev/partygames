@@ -17,6 +17,17 @@
   font-size: 14px;
 }
 
+.home-backup-row {
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.home-backup {
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+
 .home-action {
   min-height: 56px;
   font-size: 17px;
@@ -313,4 +324,28 @@
 
 .join-paste {
   resize: vertical;
+}
+
+.wizard-type-group {
+  margin-top: 10px;
+}
+
+.wizard-type-group:first-child {
+  margin-top: 0;
+}
+
+.wizard-mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wizard-mix-chip {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border: 1px solid var(--badge-line);
+  font-size: 14px;
+  font-weight: 600;
 }

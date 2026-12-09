@@ -1,0 +1,108 @@
+/* Word Search (class names prefixed .wordsearch-). Tokens only. */
+.wordsearch-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wordsearch-status {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.wordsearch-cheer {
+  margin: 0;
+  color: var(--ok);
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wordsearch-cheer[hidden] {
+  display: none;
+}
+
+.wordsearch-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--wordsearch-n), minmax(0, 1fr));
+  gap: 2px;
+  container-type: inline-size;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wordsearch-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: var(--r-sm);
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: calc(100cqw / var(--wordsearch-n) * 0.55);
+  font-weight: 600;
+  line-height: 1;
+  transition: background 0.15s var(--ease);
+}
+
+.wordsearch-sel {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.wordsearch-hit {
+  color: var(--fg);
+}
+
+.wordsearch-c0.wordsearch-hit { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.wordsearch-c1.wordsearch-hit { background: color-mix(in srgb, var(--accent-2) 45%, transparent); }
+.wordsearch-c2.wordsearch-hit { background: color-mix(in srgb, var(--ok) 50%, transparent); }
+.wordsearch-c3.wordsearch-hit { background: color-mix(in srgb, var(--warn) 50%, transparent); }
+.wordsearch-c4.wordsearch-hit { background: color-mix(in srgb, var(--danger) 40%, transparent); }
+
+.wordsearch-sel.wordsearch-hit {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.wordsearch-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wordsearch-word {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: var(--tracking);
+}
+
+.wordsearch-word.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.wordsearch-c0.done,
+.wordsearch-key .wordsearch-c0 { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.wordsearch-c1.done,
+.wordsearch-key .wordsearch-c1 { background: color-mix(in srgb, var(--accent-2) 45%, transparent); }
+.wordsearch-c2.done,
+.wordsearch-key .wordsearch-c2 { background: color-mix(in srgb, var(--ok) 50%, transparent); }
+.wordsearch-c3.done,
+.wordsearch-key .wordsearch-c3 { background: color-mix(in srgb, var(--warn) 50%, transparent); }
+.wordsearch-c4.done,
+.wordsearch-key .wordsearch-c4 { background: color-mix(in srgb, var(--danger) 40%, transparent); }

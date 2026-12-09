@@ -55,3 +55,41 @@
 .guest-home:hover {
   color: var(--fg);
 }
+
+.guest-plus-row {
+  justify-content: center;
+}
+
+.guest-plus {
+  background: transparent;
+  box-shadow: none;
+}
+
+.guest-plus-note {
+  text-align: center;
+  font-size: 14px;
+}
+
+.guest-share-qr {
+  display: flex;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--r-md);
+}
+
+.guest-share-qr svg {
+  width: min(100%, 300px);
+  height: auto;
+}
+
+.guest-share-note {
+  font-size: 14px;
+  text-align: center;
+}
+
+.guest-share-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

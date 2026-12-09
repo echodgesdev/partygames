@@ -16,8 +16,17 @@ export const JUICE = Object.freeze({
   candy: { motion: 'fall', glyphs: ['🍬', '🍭', '🎄', null, null], count: 36, size: [12, 28], duration: [1700, 2600] },
 });
 
-// Plays the celebration for the theme now on screen (data-theme on <html>, set by applyTheme).
+const BUZZ = [18, 40, 28]; // ms on, off, on: a short happy double tap
+
+// Plays the celebration for the theme now on screen (data-theme on <html>, set by applyTheme),
+// with a short buzz on phones that support vibration (Android; iPhones ignore it).
 export function celebrate() {
   const id = globalThis.document?.documentElement.dataset.theme;
   confetti(JUICE[id] ?? JUICE.confetti);
+  try {
+    const nav = globalThis.navigator;
+    if (nav?.userActivation?.hasBeenActive !== false) nav?.vibrate?.(BUZZ); // browsers refuse (and log) before the first tap
+  } catch {
+    // Vibration is best effort.
+  }
 }

@@ -1,8 +1,8 @@
 import { div } from '../core/dom.js';
 import { holdWakeLock } from '../core/wakelock.js';
 import { mountNotFound, screenHeader } from '../components/parts.js';
-import { findGame, gameCtx, isPlayable, loadSession } from '../data/session.js';
-import { gameType } from '../games/index.js';
+import { findGame, gameCtx, isPlayable, loadSession, role } from '../data/session.js';
+import { gameType, plusOnePlays } from '../games/index.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
@@ -31,7 +31,7 @@ export function mount(root, params) {
       mountNotFound(root, STR.gameNotFound);
       return;
     }
-    if (!isPlayable(game)) {
+    if (!isPlayable(game) || (session.role === role.plus && !plusOnePlays(game))) {
       location.replace(routes.party(params.id));
       return;
     }

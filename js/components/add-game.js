@@ -2,7 +2,7 @@
 import { classes, cls, div, iconButton, input, label, labeledButton, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { GAME_TYPES, gameType } from '../games/index.js';
+import { CATEGORIES, categoryOf, gameType } from '../games/index.js';
 import { textField } from './controls.js';
 import { confirmDialog, openModal } from './modal.js';
 import { card, codeField, emptyState, infoTip, tipLabel } from './parts.js';
@@ -37,7 +37,23 @@ const STR = {
     elephant: 'Gift swap: you keep the secret order.',
     checklist: 'The plan for the night, to tick off.',
     slider: 'Slide the tiles back into a picture.',
+    charades: 'Act it out on a timer while your team guesses.',
+    scatter: 'Roll a letter, fill the categories before time runs out.',
+    bingo: 'Find guests who match each square.',
+    draw: 'Randomly draw winners for each prize.',
+    crossword: 'Your own words and clues, crossed automatically.',
+    wordsearch: 'Find the hidden words in a grid of letters.',
+    headbands: 'Phone on your forehead; friends give clues.',
+    mixer: 'Questions to ask other guests while you mingle.',
+    photobooth: 'Guests keep four photos and save a keepsake strip.',
+    santa: 'Draw names; each guest sees only who they buy for.',
+    spy: 'Everyone knows the place except the spy. Find them!',
+    werewolf: 'Secret roles, a night and a day. You narrate.',
+    wheel: 'Spin for names, dares or prizes.',
+    wyr: 'Two choices, one card, lots of arguing.',
   },
+  breakdown: 'Party mix',
+  breakdownTip: 'How your games split across categories. Only you see this; guests just see the games.',
   noGames: 'No games yet. Add the first one.',
   count: (n) => `${n} game${n === 1 ? '' : 's'}`,
   needsWork: 'Needs work',
@@ -246,16 +262,19 @@ export function openGameForm({ draft, gameId = null, type = null, save, retired,
 export function openTypePicker(onPick) {
   const list = div('stack tight wizard-types');
   const modal = openModal(STR.pickTitle, list);
-  for (const mod of GAME_TYPES) {
-    list.append(card({
-      glyph: mod.icon,
-      title: mod.label,
-      sub: STR.describe[mod.type] ?? '',
-      onClick: () => {
-        modal.close();
-        onPick(mod.type);
-      },
-    }));
+  for (const category of CATEGORIES) {
+    list.append(div('section-label wizard-type-group', `${category.icon} ${category.label}`));
+    for (const mod of category.types.map(gameType)) {
+      list.append(card({
+        glyph: mod.icon,
+        title: mod.label,
+        sub: STR.describe[mod.type] ?? '',
+        onClick: () => {
+          modal.close();
+          onPick(mod.type);
+        },
+      }));
+    }
   }
   return modal;
 }
@@ -300,10 +319,11 @@ export function gamesStep(draft, { change, retired, track }) {
   function gameItem(game, index) {
     const mod = gameType(game.type);
     const problems = gameProblems(party, game);
+    const category = categoryOf(game.type);
     const node = card({
       glyph: mod?.icon ?? '',
       title: game.name,
-      sub: mod?.label ?? game.type,
+      sub: [mod?.label ?? game.type, category?.label].filter(Boolean).join(' · '),
       badge: problems.length ? `⚠ ${STR.needsWork}` : '',
       onClick: () => openForm({ gameId: game.id }),
     });
@@ -334,15 +354,32 @@ export function gamesStep(draft, { change, retired, track }) {
     return item;
   }
 
+  function renderBreakdown() {
+    const counts = new Map();
+    for (const game of party.games) {
+      const category = categoryOf(game.type);
+      if (category) counts.set(category, (counts.get(category) ?? 0) + 1);
+    }
+    const chips = div('wizard-mix');
+    for (const category of CATEGORIES) {
+      const n = counts.get(category) ?? 0;
+      if (n) chips.append(span('wizard-mix-chip', `${category.icon} ${category.label} ${n}`));
+    }
+    breakdown.replaceChildren(tipLabel(STR.breakdown, STR.breakdownTip), chips);
+    breakdown.hidden = !party.games.length;
+  }
+
   function render() {
     count.textContent = STR.count(party.games.length);
+    renderBreakdown();
     list.replaceChildren(...party.games.map(gameItem));
     if (!party.games.length) list.append(emptyState(STR.noGames));
     meterBox.update();
   }
 
   addBtn.addEventListener(evt.click, onAdd);
-  box.append(count, list, addBtn, meterBox.el);
+  const breakdown = div('stack tight wizard-breakdown');
+  box.append(count, list, addBtn, breakdown, meterBox.el);
   render();
   return { el: box, dispose: meterBox.dispose, refresh: render };
 }

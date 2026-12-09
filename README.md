@@ -2,7 +2,7 @@
 
 Party games on your guests' phones, with no app to install and no server. You build a party on your phone (games, answers, a key for each guest). The whole party goes into one link, printed as one QR code. Guests scan it, type their 3-character key and play. Nothing is sent anywhere: each phone keeps its own copy.
 
-Games: Wordle, Scavenger Hunt, Trivia, Secret Agent, White Elephant, Party Checklist and Puzzle Slider.
+Games, grouped for the host: Pastimes (Wordle, Crossword, Word Search, Puzzle Slider), Party games (Trivia, Charades, Headbands, Spy Among Us, Werewolf, Letter Categories, Scavenger Hunt), Icebreakers (Mixer Questions, Would You Rather, People Bingo, Secret Agent) and Extras (Secret Santa, Photo Booth, Spin the Wheel, White Elephant, Prize Draw, Party Checklist). Secret Santa, Spy Among Us and Werewolf are dealt in the wizard: if you add a guest later, deal again.
 
 ## Publish it on GitHub Pages
 
@@ -21,7 +21,7 @@ The party link uses whatever address the site is opened from. **Build the party 
    - **Lock behind an access key**: the game stays closed until you say its key out loud. Trivia is always locked, so everyone starts together.
    - Secret Agent needs guests: you write one mission per guest. Each guest sees only their own.
    - White Elephant: tap **Copy guest list**. On the night, your phone shows the gift order; guests only see the names.
-   - Puzzle Slider: paste a picture web address (`https://...`). Short addresses save QR space.
+   - Puzzle Slider: pick one of the six built-in artworks (they work offline), or paste a picture web address (`https://...`). Short addresses save QR space.
 5. **Finish**: choose a host PIN (4-6 characters). It opens the host screens on any phone. Do not share it.
 6. Watch the size meter: under 60% is easy to scan; over 60% print it large; over 100% will not fit, so trim the games.
 7. Tap **Finish**. You land on the QR page: **Print** gives a full-page sign with the party name. Print it, then **scan it with a phone before the party**.
@@ -46,7 +46,7 @@ Host tools → **Edit party games** (or Home → **Edit a party** and paste the 
 ## Limits
 
 - One QR code holds the whole party; the meter shows how full it is (roughly 2,800 bytes, about 4-5 thousand characters of text).
-- Puzzle pictures load from the internet at the party. Everything else works offline once the site has been opened.
+- Puzzle pictures from web addresses load from the internet at the party. Everything else, including the built-in artworks, works offline once the site has been opened.
 - Keys, PINs and access codes are party-grade, not bank-grade. The link is compressed and scrambled so nothing in it is readable, but a determined guest who decodes it on purpose could see the answers and every mission.
 - Each phone's progress lives only on that phone. Clearing the browser data clears it.
 
@@ -68,4 +68,11 @@ Contributor notes are in [CLAUDE.md](CLAUDE.md).
 - Font: [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) by The Fredoka Project Authors, SIL Open Font License 1.1 (`css/fonts/`, licence in `css/fonts/OFL.txt`).
 - QR code reader (Join a party, on browsers without a built-in reader): [jsQR](https://github.com/cozmo/jsQR) by Cosmo Wolfe, Apache License 2.0 (`js/vendor/jsQR.js`, licence in `js/vendor/jsQR.LICENSE.txt`).
 - QR code generator: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT licence (`js/vendor/qrcode.js`). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
-- Icons: [Font Awesome Free](https://fontawesome.com) 6.7.2 by Fonticons, Inc., CC BY 4.0. A few simple icons (chevron up, dice, copy, eye, gear, house, image, key, print, QR code, rotate, shuffle, users) are drawn by hand for this project. See `js/core/icons.js`.
+- Icons: [Font Awesome Free](https://fontawesome.com) 6.7.2 by Fonticons, Inc., CC BY 4.0. A few simple icons (chevron up, dice, copy, eye, gear, house, image, key, print, QR code, rotate, shuffle, users) were drawn as simple paths for this project with AI help. See `js/core/icons.js`. The app icon (`dev/icons.mjs`) was also drawn in code with AI help.
+- Built-in puzzle pictures (`img/puzzles/`): public-domain artworks from the [Art Institute of Chicago](https://www.artic.edu/open-access/open-access-images), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/):
+  - `fireworks.jpg`: Utagawa Hiroshige, [Fireworks at Ryōgoku](https://www.artic.edu/artworks/26522), 1858
+  - `picnic.jpg`: Georges Seurat, [A Sunday on La Grande Jatte — 1884](https://www.artic.edu/artworks/27992), 1884–86
+  - `wave.jpg`: Katsushika Hokusai, [Under the Wave off Kanagawa (The Great Wave)](https://www.artic.edu/artworks/24645), 1830/33
+  - `lilies.jpg`: Claude Monet, [Water Lily Pond](https://www.artic.edu/artworks/87088), 1900
+  - `bedroom.jpg`: Vincent van Gogh, [The Bedroom](https://www.artic.edu/artworks/28560), 1889
+  - `snow.jpg`: Claude Monet, [Stacks of Wheat (Sunset, Snow Effect)](https://www.artic.edu/artworks/81545), 1890–91

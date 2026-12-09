@@ -1,7 +1,7 @@
 import { test, eq } from './harness.js';
 
 const ROOT = new URL('../', import.meta.url);
-const CACHED_DIRS = ['js', 'css', 'icons'];
+const CACHED_DIRS = ['js', 'css', 'icons', 'img'];
 const PAGES = ['./', './index.html', './manifest.webmanifest'];
 
 async function readText(path) {
@@ -38,7 +38,7 @@ test('sw: ASSETS has no duplicates and starts with the page files', async () => 
   eq(assets.slice(0, PAGES.length), PAGES);
 });
 
-test('sw: ASSETS lists exactly the files under js/, css/ and icons/', async () => {
+test('sw: ASSETS lists exactly the files under js/, css/, icons/ and img/', async () => {
   const assets = assetList(await readText('sw.js'));
   if (globalThis.document) {
     for (const path of assets.slice(1)) {

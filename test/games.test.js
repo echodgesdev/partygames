@@ -1,7 +1,7 @@
 import { test, eq } from './harness.js';
-import { GAME_TYPES, gameType } from '../js/games/index.js';
+import { CATEGORIES, GAME_TYPES, categoryOf, gameType } from '../js/games/index.js';
 
-const TYPES = ['wordle', 'hunt', 'trivia', 'agent', 'bingo', 'charades', 'scatter', 'elephant', 'draw', 'checklist', 'slider'];
+const TYPES = ['wordle', 'crossword', 'wordsearch', 'slider', 'trivia', 'charades', 'headbands', 'spy', 'werewolf', 'scatter', 'hunt', 'mixer', 'wyr', 'bingo', 'agent', 'santa', 'photobooth', 'wheel', 'elephant', 'draw', 'checklist'];
 const METHODS = ['blank', 'validate', 'editor', 'play', 'answerKey', 'summary'];
 
 test('registry lists every game type in order', () => {
@@ -28,4 +28,10 @@ test('blank defs are JSON-safe and validate returns a list of strings', () => {
     eq(Array.isArray(problems) && problems.every((t) => typeof t === 'string'), true, `${g.type} validate`);
     eq(typeof g.summary(def, null), 'string', `${g.type} summary with no state`);
   }
+});
+
+test('every game type is in exactly one category, in display order', () => {
+  eq(CATEGORIES.flatMap((c) => c.types), TYPES);
+  for (const type of TYPES) eq(typeof categoryOf(type)?.label, 'string', type);
+  eq(categoryOf('nope'), null);
 });

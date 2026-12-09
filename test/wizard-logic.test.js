@@ -168,3 +168,18 @@ test('wizard: measurable party encodes while unfinished; revive repairs junk', a
   eq(reviveDraft(null), null);
   eq(reviveDraft({ party: { id: 'abc123' }, step: 'nope' }).step, 'name');
 });
+
+test('wizard: a game with validateGuests flags guests whose secrets no longer fit', () => {
+  const game = { id: 's1', type: 'santa', name: 'Santa', lock: null, def: {} };
+  const party = {
+    id: 'abc123', name: 'P', theme: 0, games: [game],
+    guests: [
+      { name: 'Ann', key: 'AAA', secrets: { s1: 'Bob' } },
+      { name: 'Bob', key: 'BBB', secrets: { s1: 'Cat' } },
+      { name: 'Cat', key: 'CCC', secrets: { s1: 'Ann' } },
+    ],
+  };
+  eq(gameProblems(party, game), []);
+  party.guests.push({ name: 'Dan', key: 'DDD', secrets: {} });
+  eq(gameProblems(party, game).length > 0, true, 'a new guest with no recipient needs a redraw');
+});

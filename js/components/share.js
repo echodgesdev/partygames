@@ -24,6 +24,19 @@ export async function copyText(text, done = strings.linkCopied) {
   }
 }
 
+// Share sheet with plain text (e.g. into Notes or an email); falls back to copying it.
+export async function shareText(title, text, done = strings.copied) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text });
+    } catch (err) {
+      if (err.name !== 'AbortError') toast(strings.couldNotShare);
+    }
+    return;
+  }
+  await copyText(text, done);
+}
+
 export async function shareLink(title, url) {
   if (navigator.share) {
     try {

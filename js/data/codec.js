@@ -18,7 +18,7 @@ import { toBase41, fromBase41, ALPHABET } from '../core/base41.js';
 
 const VERSION = 2;
 // Fixed table: never reorder, only append.
-const TYPES = ['wordle', 'hunt', 'trivia', 'agent', 'elephant', 'checklist', 'slider', 'charades', 'scatter', 'bingo', 'draw']; // order is permanent: append only
+const TYPES = ['wordle', 'hunt', 'trivia', 'agent', 'elephant', 'checklist', 'slider', 'charades', 'scatter', 'bingo', 'draw', 'crossword', 'wordsearch', 'headbands', 'mixer', 'photobooth', 'santa', 'spy', 'werewolf', 'wheel', 'wyr']; // order is permanent: append only
 const ID = 3;
 const SALT = 2;
 const HEADER = 1 + ID + SALT;

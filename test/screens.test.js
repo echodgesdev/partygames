@@ -1,0 +1,402 @@
+// Screen tests: drive the real app in a hidden same-origin iframe, click real buttons and read real text.
+// Browser only (open /test/). Each test loads its own frame; any uncaught error in the frame fails the test.
+import { eq, skipped, test } from './harness.js';
+import { backupText } from '../js/data/backup.js';
+import { encodeParty, newPartyId, partyUrl } from '../js/data/codec.js';
+import { getPartyCode, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setUnlocked, setDraft } from '../js/data/party-store.js';
+import { THEMES } from '../js/data/theme.js';
+import { GAME_TYPES, gameType } from '../js/games/index.js';
+import { routes } from '../js/routes.js';
+import { DEV_GAME_ID, GUESTS, SAMPLES, SECRETS } from '../dev/samples.js';
+
+const WAIT_MS = 5000;
+const POLL_MS = 20;
+const SETTLE_MS = 80;
+const PIN = 'HOST1';
+const BASE = 'https://example.test/';
+const PREFIX = 'party.';
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
+
+function clearParties() {
+  for (const store of [localStorage, sessionStorage]) {
+    const keys = [];
+    for (let i = 0; i < store.length; i++) {
+      if (store.key(i).startsWith(PREFIX)) keys.push(store.key(i));
+    }
+    keys.forEach((key) => store.removeItem(key));
+  }
+}
+
+// ---- the app in a frame ----
+
+function createApp() {
+  const errors = [];
+  let frame = null;
+
+  const doc = () => frame.contentDocument;
+  const text = () => clean(doc().body.textContent);
+  const query = (selector, root = doc()) => root.querySelector(selector);
+  const all = (selector, root = doc()) => [...root.querySelectorAll(selector)];
+
+  function checkErrors() {
+    if (errors.length) throw new Error(`The app raised an error: ${errors[0]}`);
+  }
+
+  function watch(win) {
+    win.addEventListener('error', (e) => errors.push(e.message || String(e.error)));
+    win.addEventListener('unhandledrejection', (e) => errors.push(e.reason?.message ?? String(e.reason)));
+  }
+
+  async function waitFor(check, what, ms = WAIT_MS) {
+    const end = Date.now() + ms;
+    for (;;) {
+      checkErrors();
+      let value = null;
+      try {
+        value = check();
+      } catch {
+        value = null;
+      }
+      if (value) return value;
+      if (Date.now() > end) throw new Error(`Timed out waiting for ${what}. The screen shows: "${text().slice(0, 240)}"`);
+      await sleep(POLL_MS);
+    }
+  }
+
+  async function open(hash = '#/') {
+    if (frame) {
+      frame.contentWindow.location.hash = hash;
+      return;
+    }
+    frame = document.createElement('iframe');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;left:-9999px;top:0;width:390px;height:800px;border:0;';
+    const loaded = new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }));
+    frame.src = `../index.html${hash}`;
+    document.body.append(frame);
+    await loaded;
+    watch(frame.contentWindow);
+    await waitFor(() => query('#app')?.children.length, 'the app to start');
+  }
+
+  function close() {
+    frame?.remove();
+    frame = null;
+  }
+
+  // Dialogs sit on top: when one is open, look only inside the newest one.
+  function scope() {
+    const dialogs = all('dialog[open]');
+    return dialogs.length ? dialogs[dialogs.length - 1] : doc();
+  }
+
+  function label(el) {
+    const title = el.classList.contains('card') ? query('.card-title', el) : null;
+    return clean((title ?? el).textContent);
+  }
+
+  // A button, link, card or summary by its visible text (cards by their title), else by aria-label.
+  function find(wanted) {
+    const items = all('button, a, summary', scope()).filter((el) => !el.disabled);
+    return items.find((el) => label(el) === wanted) ?? items.find((el) => el.getAttribute('aria-label') === wanted) ?? null;
+  }
+
+  async function click(wanted) {
+    const el = await waitFor(() => find(wanted), `a button called "${wanted}"`);
+    el.click();
+  }
+
+  function field(wanted) {
+    const items = all('input, textarea, select', scope());
+    return items.find((el) => el.getAttribute('aria-label') === wanted || el.placeholder === wanted) ?? null;
+  }
+
+  async function type(wanted, value) {
+    const el = await waitFor(() => field(wanted), `a field called "${wanted}"`);
+    el.value = value;
+    el.dispatchEvent(new el.ownerDocument.defaultView.Event('input', { bubbles: true }));
+    return el;
+  }
+
+  const waitText = (wanted) => waitFor(() => text().includes(wanted), `the text "${wanted}"`);
+  const seeButton = (wanted) => waitFor(() => find(wanted), `a button called "${wanted}"`);
+  const waitGone = (selector, what) => waitFor(() => !query(selector), what);
+  const back = () => waitFor(() => query('.hdr a'), 'the back link').then((link) => link.click());
+
+  async function settle() {
+    await sleep(SETTLE_MS);
+    checkErrors();
+  }
+
+  return { open, close, query, all, text, waitFor, waitText, waitGone, find, seeButton, click, type, field, back, settle, checkErrors };
+}
+
+function screenTest(name, fn) {
+  test(`screens: ${name}`, async () => {
+    clearParties();
+    const app = createApp();
+    try {
+      await fn(app);
+      await app.settle();
+    } finally {
+      app.close();
+      clearParties();
+    }
+  });
+}
+
+// ---- parties ----
+
+async function save(party, pin = PIN) {
+  const code = await encodeParty(party, pin);
+  putParty(party.id, code, party.name);
+  return code;
+}
+
+function smallParty(name = 'Small Party') {
+  return {
+    id: newPartyId(),
+    name,
+    theme: 2,
+    games: [
+      { id: 'a', type: 'hunt', name: 'Hunt', lock: null, def: { i: ['Sock', 'Hat'] } },
+      { id: 'b', type: 'trivia', name: 'Quiz', lock: 'QZ1', def: SAMPLES.trivia },
+      { id: 'c', type: 'agent', name: 'Spy', lock: null, def: SAMPLES.agent },
+    ],
+    guests: [
+      { name: 'Ann', key: 'AAA', secrets: { c: 'Wink twice' } },
+      { name: 'Bob', key: 'BBB', secrets: {} },
+    ],
+  };
+}
+
+// One game of every type, each from its sample def. Trivia (requiresLock) gets the code TRV.
+function everyGameParty() {
+  const games = GAME_TYPES.map((mod, i) => {
+    if (!SAMPLES[mod.type]) throw new Error(`dev/samples.js has no sample for "${mod.type}"`);
+    return {
+      id: String.fromCharCode(97 + i),
+      type: mod.type,
+      name: mod.label,
+      lock: mod.requiresLock ? 'TRV' : null,
+      def: SAMPLES[mod.type],
+    };
+  });
+  const guests = GUESTS.map((g, i) => {
+    const secrets = {};
+    for (const game of games) {
+      if (SECRETS[game.type]) secrets[game.id] = SECRETS[game.type][i];
+      else if (game.type === 'agent') secrets[game.id] = g.secrets[DEV_GAME_ID];
+    }
+    return { name: g.name, key: g.key, secrets };
+  });
+  return { id: newPartyId(), name: 'Every Game', theme: 5, games, guests };
+}
+
+// ---- tests ----
+
+function register() {
+  screenTest('home: title, buttons and the storage tip', async (app) => {
+    await app.open('#/');
+    await app.waitText('Party Games');
+    for (const wanted of ['Start a party', 'Join a party', 'Edit a party']) await app.seeButton(wanted);
+    await app.waitText('Saved in this browser');
+    await app.click('More info');
+    await app.waitFor(() => app.query('dialog.popover[open]')?.textContent.includes('this phone only'), 'the storage popover');
+  });
+
+  screenTest('join: junk shows an error, a real link opens the party', async (app) => {
+    const party = smallParty();
+    const code = await encodeParty(party, PIN);
+    await app.open('#/');
+    await app.click('Join a party');
+    await app.waitText('Join a party');
+    await app.type('https://.../#/p/...', 'hello there');
+    await app.click('Join');
+    await app.waitText('That is not a party link');
+    eq(listParties().length, 0, 'junk saves nothing');
+
+    await app.type('https://.../#/p/...', partyUrl(code, BASE));
+    await app.click('Join');
+    await app.waitText('Welcome to');
+    await app.waitText(party.name);
+    eq(listParties().map((p) => p.id), [party.id]);
+    eq(Boolean(getPartyCode(party.id)), true);
+  });
+
+  screenTest('guest: welcome, wrong key, lobby, locked game', async (app) => {
+    const party = smallParty();
+    await save(party);
+    await app.open(routes.party(party.id));
+    await app.waitText('Welcome to');
+    await app.waitText(party.name);
+    for (const wanted of ["I'm a guest", "I'm the host", 'Go home']) await app.seeButton(wanted);
+
+    await app.click("I'm a guest");
+    await app.type('Your key', 'zzz');
+    await app.waitText('That key is not right');
+    await app.type('Your key', 'aaa');
+    await app.waitText('Hi Ann');
+    eq(app.all('.card').length, party.games.length, 'one card per game');
+    for (const game of party.games) await app.seeButton(game.name);
+
+    await app.click('Quiz');
+    await app.waitText('Unlock Quiz');
+    await app.type('Access code', 'zzz');
+    await app.click('Unlock');
+    await app.waitText('That code is not right');
+    await app.type('Access code', 'qz1');
+    await app.click('Unlock');
+    await app.waitFor(() => app.query('.guest-game > *'), 'the Quiz screen');
+  });
+
+  screenTest('every game opens, as a guest and as the host', async (app) => {
+    const party = everyGameParty();
+    const trivia = party.games.find((g) => g.type === 'trivia');
+    await save(party);
+
+    async function openEach(hello) {
+      await app.open(routes.party(party.id));
+      await app.waitText(hello);
+      for (const game of party.games) {
+        await app.click(game.name);
+        await app.waitFor(() => app.query('.guest-game > *'), `the ${game.name} screen`);
+        await app.settle();
+        app.query('.hdr a').click();
+        await app.waitFor(() => !app.query('.guest-game') && app.query('.card'), `the lobby after ${game.name}`);
+      }
+    }
+
+    setGuestKey(party.id, party.guests[0].key);
+    if (trivia) setUnlocked(party.id, trivia.id, 'TRV');
+    await openEach(`Hi ${party.guests[0].name}`);
+
+    clearGuestKey(party.id);
+    setHostPin(party.id, PIN);
+    app.close();
+    await openEach("You're the host");
+  });
+
+  screenTest('host: PIN, guest list, answer keys and QR code', async (app) => {
+    const party = smallParty();
+    await save(party);
+    await app.open(routes.party(party.id));
+    await app.click("I'm the host");
+    await app.type('Host PIN', '0000');
+    await app.click('Enter');
+    await app.waitText('That PIN is not right');
+    await app.type('Host PIN', 'host1');
+    await app.click('Enter');
+    await app.waitText("You're the host");
+
+    await app.click('Host tools');
+    await app.click('Guest list');
+    await app.waitText('Ann');
+    await app.waitText('AAA');
+    await app.waitText('BBB');
+    await app.back();
+
+    await app.click('Answer keys & access codes');
+    await app.waitText(PIN);
+    await app.waitText('QZ1');
+    for (const row of app.all('details')) row.open = true;
+    await app.waitFor(() => app.all('.host-key-body').length === party.games.length, 'every answer key to open');
+    await app.back();
+
+    await app.click('Party QR code');
+    await app.waitFor(() => /\d+% full/.test(app.query('.meter')?.textContent ?? ''), 'the "% full" meter');
+    await app.waitFor(() => app.query('.qr-sheet svg'), 'the QR code picture');
+  });
+
+  screenTest('host: every game shows an answer key row', async (app) => {
+    const party = everyGameParty();
+    await save(party);
+    setHostPin(party.id, PIN);
+    await app.open(routes.hostKeys(party.id));
+    await app.waitText('Answer keys & access codes');
+    await app.waitText('TRV');
+    const rows = app.all('details');
+    eq(rows.length, party.games.length, 'one row per game');
+    for (const row of rows) row.open = true;
+    await app.waitFor(() => app.all('.host-key-body').length === party.games.length, 'every answer key to open');
+    await app.waitFor(() => app.all('.host-key-body').every((b) => b.textContent.trim()), 'every answer key to have text');
+  });
+
+  screenTest('wizard: start a party, add a game, finish on the QR page', async (app) => {
+    const hunt = gameType('hunt');
+    await app.open('#/');
+    await app.click('Start a party');
+    await app.type('Party name', 'Wizard Party');
+    await app.click(THEMES[2].name);
+    await app.click('Next');
+
+    await app.type('Guest name', 'Zed');
+    await app.click('Add guest');
+    await app.waitText('1 guest');
+    await app.click('Next');
+
+    await app.click('Add a game');
+    await app.waitText('Pick a game');
+    await app.click(hunt.label);
+    await app.waitText(`New ${hunt.label}`);
+    await app.type('Something to find', 'Sock');
+    await app.click('Save');
+    await app.waitGone('dialog[open]', 'the game form to close');
+    await app.waitText('1 game');
+    await app.click('Next');
+
+    await app.type('Host PIN', 'wiz1');
+    await app.click('Finish');
+    await app.waitText('Party saved');
+    await app.waitFor(() => /\d+% full/.test(app.query('.meter')?.textContent ?? ''), 'the "% full" meter');
+    await app.waitFor(() => app.query('.qr-sheet svg'), 'the QR code picture');
+    eq(listParties().map((p) => p.name), ['Wizard Party']);
+  });
+
+  screenTest('wizard: the add-game form opens for every game type', async (app) => {
+    setDraft({ party: { id: newPartyId(), name: 'Draft', theme: 0, games: [], guests: [] }, pin: '', editing: false, step: 'games' });
+    await app.open('#/new');
+    await app.waitText('0 games');
+    for (const mod of GAME_TYPES) {
+      await app.click('Add a game');
+      await app.waitText('Pick a game');
+      await app.click(mod.label);
+      const form = await app.waitFor(() => app.query('dialog.wizard-form-modal[open]'), `the ${mod.label} form`);
+      await app.waitFor(() => form.textContent.includes(`New ${mod.label}`), `the ${mod.label} form title`);
+      await app.waitFor(() => app.query('.wizard-game-editor > *', form), `the ${mod.label} editor`);
+      await app.settle();
+      await app.click('Cancel');
+      await app.waitGone('dialog[open]', `the ${mod.label} form to close`);
+    }
+    await app.waitText('0 games');
+  });
+
+  screenTest('backup: the button shows, and pasting a backup into Join restores both parties', async (app) => {
+    const one = smallParty('Party One');
+    const two = smallParty('Party Two');
+    const entries = [];
+    for (const [party, pin] of [[one, PIN], [two, '']]) {
+      const code = await save(party);
+      entries.push({ name: party.name, url: partyUrl(code, BASE), pin });
+    }
+    await app.open('#/');
+    await app.seeButton('Back up my parties');
+    await app.waitText('Party One');
+    await app.waitText('Party Two');
+
+    removeParty(one.id);
+    removeParty(two.id);
+    eq(listParties().length, 0);
+    await app.open(routes.join);
+    await app.waitText('Join a party');
+    await app.type('https://.../#/p/...', backupText(entries, '1 Jan 2030'));
+    await app.click('Join');
+    await app.waitFor(() => app.all('.home-party').length === 2, 'both parties on the home screen');
+    eq(listParties().map((p) => p.name).sort(), ['Party One', 'Party Two']);
+  });
+}
+
+if (!globalThis.document) skipped('screens', 'browser only');
+else register();

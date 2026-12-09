@@ -1,7 +1,9 @@
 import { confirmDialog } from '../components/modal.js';
 import { card, infoTip } from '../components/parts.js';
+import { shareText } from '../components/share.js';
+import { makeBackup } from '../data/backup.js';
 import { reviveDraft } from '../components/wizard-logic.js';
-import { a, classes, div, h2, iconButton, p, span } from '../core/dom.js';
+import { a, classes, div, h2, iconButton, labeledButton, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { getDraft, listParties, removeParty } from '../data/party-store.js';
@@ -12,7 +14,11 @@ const STR = {
   title: 'Party Games',
   pitch: 'Build a party of games on your phone, print one QR code, and your guests play on theirs.',
   storage: 'Saved in this browser',
-  storageMore: 'Your parties, keys and game progress are saved in this browser, on this phone only. Nothing is uploaded anywhere. Clearing your browser data, using a private window, or switching to another browser or phone starts you fresh. Hosts: keep your party link (Host tools, then QR code, then Copy link) so you can always open it again.',
+  storageMore: 'Your parties, keys and game progress are saved in this browser, on this phone only. Nothing is uploaded anywhere. Clearing your browser data, using a private window, or switching to another browser or phone starts you fresh. Tap "Back up my parties" and keep the text somewhere safe (Notes, email); paste it into Join a party to get them all back.',
+  backup: 'Back up my parties',
+  backupTitle: 'Party Games backup',
+  backupCopied: 'Backup copied. Paste it somewhere safe.',
+  backupTip: 'Makes one text with every party link on this phone, plus your host PINs. Save it in Notes or email it to yourself. To restore, paste it into Join a party. Keep it private: the PINs open host mode.',
   start: 'Start a party',
   join: 'Join a party',
   edit: 'Edit a party',
@@ -91,6 +97,11 @@ export function mount(root) {
       row.append(card({ glyph: '🎉', title: name, sub: STR.saved(savedDate(party.savedAt)), href: routes.party(party.id) }), del);
       listBox.append(row);
     }
+    const backup = labeledButton(iconId.arrowUpFromBracket, STR.backup, 'home-backup');
+    backup.addEventListener(evt.click, () => shareText(STR.backupTitle, makeBackup(), STR.backupCopied));
+    const backupRow = div('tip-label home-backup-row');
+    backupRow.append(backup, infoTip(STR.backupTip));
+    listBox.append(backupRow);
   }
 
   renderDraft();

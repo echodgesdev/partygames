@@ -1,0 +1,229 @@
+.wheel-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wheel-toggle {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.wheel-stage {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 12px auto 0;
+}
+
+.wheel-disc {
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wheel-disc[aria-disabled='true'] {
+  cursor: default;
+}
+
+.wheel-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+}
+
+.wheel-rim {
+  fill: var(--fg);
+}
+
+.wheel-seg {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.wheel-c0 { fill: var(--accent); }
+.wheel-c1 { fill: var(--accent-2); }
+.wheel-c2 { fill: var(--ok); }
+.wheel-c3 { fill: var(--warn); }
+.wheel-c4 { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+
+.wheel-seg.wheel-gone {
+  fill: var(--surface-2);
+}
+
+.wheel-hub {
+  fill: var(--surface);
+  stroke: var(--fg);
+  stroke-width: 3;
+}
+
+.wheel-num {
+  fill: var(--on-status);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin-left: -14px;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 28px solid var(--danger);
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--fg) 40%, transparent));
+  pointer-events: none;
+}
+
+.wheel-result {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 96px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: var(--accent-grad);
+  color: var(--on-accent);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.wheel-result.wheel-empty {
+  background: var(--surface-2);
+  color: var(--muted);
+  box-shadow: none;
+  align-content: center;
+}
+
+.wheel-result-num {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.wheel-result-num:empty {
+  display: none;
+}
+
+.wheel-result-text {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.wheel-empty .wheel-result-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.wheel-pop {
+  animation: wheel-pop 0.5s var(--spring);
+}
+
+@keyframes wheel-pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.wheel-go {
+  min-height: 56px;
+  font-size: 20px;
+}
+
+.wheel-done {
+  margin: 0;
+  text-align: center;
+  font-weight: 650;
+}
+
+.wheel-done[hidden],
+.wheel-chips[hidden],
+.wheel-box .btn[hidden] {
+  display: none;
+}
+
+.wheel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.wheel-chip {
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border: 1px solid var(--badge-line);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wheel-legend {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wheel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.wheel-swatch {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.wheel-swatch.wheel-c0 { background: var(--accent); }
+.wheel-swatch.wheel-c1 { background: var(--accent-2); }
+.wheel-swatch.wheel-c2 { background: var(--ok); }
+.wheel-swatch.wheel-c3 { background: var(--warn); }
+.wheel-swatch.wheel-c4 { background: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+
+.wheel-row-num {
+  flex: none;
+  min-width: 1.5em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.wheel-row-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wheel-row.done {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.wheel-row.done .wheel-swatch {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.wheel-row.done .wheel-row-text {
+  text-decoration: line-through;
+}

@@ -22,6 +22,7 @@ clearParties();
 
 // Browser runner (open /test/). node test/run-node.mjs finds test files by itself; list them here too.
 const files = [
+  './backup.test.js',
   './base41.test.js',
   './codec.test.js',
   './compress.test.js',
@@ -30,6 +31,7 @@ const files = [
   './qr.test.js',
   './routes.test.js',
   './runner.test.js',
+  './screens.test.js',
   './session.test.js',
   './store.test.js',
   './sw.test.js',
@@ -38,13 +40,23 @@ const files = [
   './games/bingo.test.js',
   './games/charades.test.js',
   './games/checklist.test.js',
+  './games/crossword.test.js',
   './games/draw.test.js',
   './games/elephant.test.js',
+  './games/headbands.test.js',
   './games/hunt.test.js',
+  './games/mixer.test.js',
+  './games/photobooth.test.js',
+  './games/santa.test.js',
   './games/scatter.test.js',
   './games/slider.test.js',
+  './games/spy.test.js',
   './games/trivia.test.js',
+  './games/werewolf.test.js',
+  './games/wheel.test.js',
   './games/wordle.test.js',
+  './games/wordsearch.test.js',
+  './games/wyr.test.js',
 ];
 
 for (const file of files) {

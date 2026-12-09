@@ -3,7 +3,7 @@ import { readPref, writePref, removePref } from '../js/data/prefs.js';
 import { applyTheme } from '../js/data/theme.js';
 import { GAME_TYPES, gameType } from '../js/games/index.js';
 import { screenHeader } from '../js/components/parts.js';
-import { DEV_GAME_ID, GUESTS, SAMPLES } from './samples.js';
+import { DEV_GAME_ID, GUESTS, SAMPLES, SECRETS } from './samples.js';
 
 const VIEWS = ['play', 'editor', 'key'];
 const query = new URLSearchParams(location.search);
@@ -36,8 +36,12 @@ function nav() {
 }
 
 function guestsCopy() {
-  return GUESTS.map((g) => ({ ...g, secrets: { ...g.secrets } }));
+  const own = SECRETS[new URLSearchParams(location.search).get('type')];
+  return GUESTS.map((g, i) => ({ ...g, secrets: own ? { [DEV_GAME_ID]: own[i] } : { ...g.secrets } }));
 }
+
+const plus = new URLSearchParams(location.search).get('plus') === '1';
+const PLUS_ONE = Object.freeze({ name: 'Plus-one', key: '', secrets: {} });
 
 function playCtx(def, guests, host, onSave = () => {}) {
   return {
@@ -45,12 +49,14 @@ function playCtx(def, guests, host, onSave = () => {}) {
     def,
     state: readPref(stateKey),
     save: (state) => {
-      writePref(stateKey, state);
+      const ok = writePref(stateKey, state);
       onSave(state);
+      return ok;
     },
-    guest: host ? null : guests[0],
+    guest: host ? null : plus ? PLUS_ONE : guests[0],
     isHost: host,
     guests: host ? guests : null,
+    partyName: 'Dev Party',
   };
 }
 

@@ -1,5 +1,6 @@
 import { test, eq } from '../harness.js';
-import { SIZES, canMove, isPermutation, isSolvable, isSolved, isValidBoard, move, tileBackground, shuffleBoard, solvedBoard, blankIndex } from '../../js/games/slider-logic.js';
+import slider from '../../js/games/slider.js';
+import { BUILT_INS, SIZES, isPicture, pictureUrl, canMove, isPermutation, isSolvable, isSolved, isValidBoard, move, tileBackground, shuffleBoard, solvedBoard, blankIndex } from '../../js/games/slider-logic.js';
 
 const RUNS = 200;
 
@@ -93,4 +94,28 @@ test('slider: tile backgrounds centre-crop non-square pictures', () => {
   eq(Math.round(tileBackground(5, 200, 100, 4, 0).x * 100) / 100, 72.22);
   const tall = tileBackground(3, 100, 300, 0, 0);
   eq([tall.width, tall.height, tall.x], [300, 900, 0]);
+});
+
+test('slider: built-in names resolve to the picture files and links pass through', () => {
+  eq(BUILT_INS.map((b) => b.name), ['fireworks', 'picnic', 'wave', 'lilies', 'bedroom', 'snow']);
+  for (const { name, label } of BUILT_INS) {
+    eq(pictureUrl(`@${name}`).endsWith(`img/puzzles/${name}.jpg`), true, name);
+    eq(typeof label === 'string' && label.length > 0, true);
+  }
+  eq(pictureUrl('https://example.com/a.png'), 'https://example.com/a.png');
+  eq(pictureUrl('@nope'), '@nope');
+});
+
+test('slider: validate accepts built-ins and links, rejects unknown @names', () => {
+  const ok = (p) => slider.validate({ p: [[p, 3]] });
+  eq(ok('@wave'), []);
+  eq(ok('https://example.com/a.png'), []);
+  eq(ok('@nope').length, 1);
+  eq(ok('@').length, 1);
+  eq(ok('cake').length, 1);
+  eq(isPicture('@lilies'), true);
+  eq(isPicture('@Lilies'), false);
+  eq(slider.validate({ p: [['@wave', 4]] }), []);
+  eq(slider.validate({ p: [['@wave', 6]] }), []);
+  eq(slider.validate({ p: [['@wave', 8]] }).length, 1);
 });
