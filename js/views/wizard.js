@@ -42,7 +42,7 @@ import {
   setLastPartyId,
 } from '../data/party-store.js';
 import { celebrate } from '../data/juice.js';
-import { applyTheme } from '../data/theme.js';
+import { applyTheme, partyGlyph } from '../data/theme.js';
 import { usage } from '../ui/qr.js';
 import { routes, wizardMode } from '../routes.js';
 import { strings } from '../strings.js';
@@ -219,7 +219,7 @@ export function mount(root, params) {
         restore();
         return;
       }
-      putParty(party.id, code, party.name, party.date);
+      putParty(party.id, code, party.name, party.date, partyGlyph(party));
       setHostPin(party.id, pin);
       setLastPartyId(party.id);
       finished = true;

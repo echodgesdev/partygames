@@ -71,8 +71,15 @@ function writeText(id, field, value) {
 }
 
 // date: the party's 'YYYY-MM-DD' or '' (kept here so lists can sort and split without opening every code).
-export function putParty(id, code, name, date = '') {
-  writePref(partyKey(id), { code: normalize(code), name: String(name ?? ''), date: String(date ?? ''), savedAt: Date.now() });
+// glyph: the party's emoji for lists (partyGlyph in theme.js); '' when not known yet.
+export function putParty(id, code, name, date = '', glyph = '') {
+  writePref(partyKey(id), { code: normalize(code), name: String(name ?? ''), date: String(date ?? ''), glyph: String(glyph ?? ''), savedAt: Date.now() });
+}
+
+// Fills in a stored party's emoji without changing when it was saved (parties saved before glyphs were kept).
+export function setPartyGlyph(id, glyph) {
+  const record = readObject(partyKey(id));
+  if (record) writePref(partyKey(id), { ...record, glyph: String(glyph ?? '') });
 }
 
 export function getPartyCode(id) {
@@ -90,6 +97,7 @@ export function listParties() {
       id,
       name: typeof record.name === 'string' ? record.name : '',
       date: typeof record.date === 'string' ? record.date : '',
+      glyph: typeof record.glyph === 'string' ? record.glyph : '',
       savedAt: Number.isFinite(record.savedAt) ? record.savedAt : 0,
     });
   }

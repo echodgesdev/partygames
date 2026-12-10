@@ -4,7 +4,7 @@ import { icon, iconId } from '../core/icons.js';
 import { textField } from '../ui/controls.js';
 import { card, codeField, emptyState, fieldError, infoTip, mountNotFound } from '../ui/parts.js';
 import { partyHeader } from '../components/party-bar.js';
-import { DEMO_ID, openDemo } from '../components/demo.js';
+import { DEMO_ID, demoLockedCard, openDemo } from '../components/demo.js';
 import { enterLine, lobbyTop, passportGames } from '../components/passport.js';
 import { isStamped } from '../components/passport-logic.js';
 import { showSplash } from '../components/splash.js';
@@ -285,7 +285,10 @@ export function mount(root, params) {
     const type = gameType(game.type);
     const playable = isPlayable(game);
     const base = { title: game.name, sub: type.label, glyph: type.icon };
-    if (!playable) return card({ ...base, locked: true, onClick: () => openUnlock(game) });
+    if (!playable) {
+      const lockedCard = card({ ...base, locked: true, onClick: () => openUnlock(game) });
+      return demo ? demoLockedCard(lockedCard) : lockedCard;
+    }
     const state = gameState(session, game);
     const badge = type.summary(game.def, state);
     const node = card({ ...base, badge, href: routes.game(id, game.id) });

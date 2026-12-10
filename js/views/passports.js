@@ -20,6 +20,8 @@ import { renderKeepsake } from '../games/photobooth-share.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
+const PAGE_TOP_GAP = 8;
+
 const STR = {
   empty: 'No passports yet. Join a party and play a game to start one.',
   join: 'Join A Party',
@@ -132,8 +134,16 @@ export function mount(root) {
     nav.append(prev, dots, count, next);
     let at = -1;
 
+    // Passports differ in height: a new page starts at its top (just under the sticky toolbar) when the screen was scrolled down.
+    function toTop() {
+      const bar = document.querySelector('.hdr')?.getBoundingClientRect().bottom ?? 0;
+      const top = pages.getBoundingClientRect().top - bar - PAGE_TOP_GAP;
+      if (top < 0) window.scrollBy({ top, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
+
     function show(i) {
       if (i === at) return;
+      if (at !== -1) toTop();
       at = i;
       count.textContent = STR.page(i + 1, total);
       dotButtons.forEach((dot, n) => dot.setAttribute('aria-current', String(n === i)));

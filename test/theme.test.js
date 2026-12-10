@@ -136,3 +136,12 @@ test('textures: every theme has one; a custom style picks one of ten looks, olde
   const tiki = css.match(/\[data-theme="tiki"\] \{[\s\S]*?\n  --texture: ([^\n]*);/)[1];
   eq(tiki, textureFor('tiki', 'dark'), 'themes.css matches textures.js (run node dev/textures.mjs after changing one)');
 });
+
+import { partyGlyph as glyphOf } from '../js/data/theme.js';
+test('theme: every theme has an emoji; partyGlyph uses a Custom party\'s first emoji', () => {
+  eq(THEMES.every((t) => typeof t.glyph === 'string' && t.glyph.length > 0), true);
+  eq(glyphOf({ theme: 4 }), '🦇');
+  eq(glyphOf({ theme: 14, style: { bg: '1d1b2e', main: 'ff5c93', second: 'ffc857', font: 0, emoji: ['🦄', '✨'] } }), '🦄');
+  eq(glyphOf({ theme: 14 }), glyphOf({ theme: 14, style: null }), 'Custom with no style: the default style\'s first emoji');
+  eq(glyphOf({ theme: 99 }), THEMES[0].glyph, 'an unknown theme falls back to the first');
+});

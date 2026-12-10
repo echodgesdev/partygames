@@ -3,6 +3,7 @@ import { enterLine } from '../components/passport.js';
 import { showSplash } from '../components/splash.js';
 import { extractCode, inviteKey, openParty } from '../data/codec.js';
 import { putParty, setLastPartyId } from '../data/party-store.js';
+import { partyGlyph } from '../data/theme.js';
 import { enterAsGuest, loadSession } from '../data/session.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
@@ -28,7 +29,7 @@ export function mount(root, params) {
       if (!code) throw new Error('bad code');
       const { party } = await openParty(code);
       if (disposed) return;
-      putParty(party.id, code, party.name, party.date);
+      putParty(party.id, code, party.name, party.date, partyGlyph(party));
       setLastPartyId(party.id);
       const key = inviteKey(params.code);
       const invited = key ? await enterInvite(party.id, key) : null;

@@ -28,6 +28,19 @@ test('store: party code, name and list', () => {
   eq(typeof list[0].savedAt, 'number');
 });
 
+test('store: a party keeps its emoji; setPartyGlyph fills it in without moving it', () => {
+  reset();
+  store.putParty('aaaaaa', 'abc', 'Old');
+  eq(store.listParties()[0].glyph, '', 'saved before glyphs were kept');
+  const saved = store.listParties()[0].savedAt;
+  store.setPartyGlyph('aaaaaa', '🦇');
+  eq([store.listParties()[0].glyph, store.listParties()[0].savedAt], ['🦇', saved]);
+  store.putParty('bbbbbb', 'def', 'New', '', '🌺');
+  eq(store.listParties().find((p) => p.id === 'bbbbbb').glyph, '🌺');
+  store.setPartyGlyph('cccccc', '🎈');
+  eq(store.listParties().length, 2, 'no record made for an unknown party');
+});
+
 test('store: listParties is newest first', () => {
   reset();
   localStorage.setItem('party.p.old000', JSON.stringify({ code: 'X', name: 'Old', savedAt: 100 }));

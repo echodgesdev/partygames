@@ -218,9 +218,10 @@
   }
 }
 
-/* Try A Demo Party (components/demo.js): one row docked at the bottom of every demo screen. */
+/* Try A Demo Party (components/demo.js): one row docked at the bottom of every demo screen, and the access-code tip
+   beside the locked Trivia card's lock. */
 :root:has(.demo-dock) #app {
-  padding-bottom: calc(var(--bar-h) + var(--dock-gap) * 2);
+  padding-bottom: calc(52px + var(--dock-gap) * 2);
 }
 
 .demo-dock {
@@ -229,13 +230,14 @@
   right: calc(env(safe-area-inset-right) + var(--dock-gap));
   bottom: calc(env(safe-area-inset-bottom) + var(--dock-gap));
   z-index: 10;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   max-width: 560px;
   min-height: 52px;
   margin: 0 auto;
-  padding: 4px;
+  padding: 6px;
   border: 1px solid var(--glass-edge);
   border-radius: var(--r-lg);
   background: var(--glass-nav);
@@ -245,44 +247,50 @@
   color: var(--nav-fg);
 }
 
-.demo-dock .btn {
-  min-height: 36px;
-  font-size: 13px;
-}
-
-.demo-dock .info-tip,
-.demo-dock .demo-reset {
-  flex: none;
-  min-width: 30px;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--nav-muted);
+.demo-dock .seg-toggle,
+.demo-dock .demo-start {
+  min-width: 0;
+  min-height: 38px;
 }
 
 .demo-dock .seg-toggle {
-  flex: none;
+  display: flex;
   background: color-mix(in srgb, var(--nav-fg) 10%, transparent);
 }
 
 .demo-dock .seg-toggle .btn {
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 32px;
-  padding: 0 8px;
+  padding: 0 6px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
 .demo-dock .demo-start {
-  flex: 1 1 auto;
-  min-width: 0;
   gap: 5px;
-  padding: 0 10px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
   background: var(--accent-grad);
   color: var(--on-accent);
+  font-size: 13px;
   white-space: nowrap;
 }
 
-@media (max-width: 400px) {
-  .demo-dock .demo-start .fa {
-    display: none;
-  }
+.demo-locked {
+  position: relative;
+}
+
+.demo-locked .card-lock {
+  margin-right: 36px;
+}
+
+.demo-locked .info-tip {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  transform: translateY(-50%);
 }

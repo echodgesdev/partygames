@@ -1,6 +1,7 @@
 // DOM-free Try A Demo Party data: a built-in sample party a visitor can play as a guest (or peek at as the host).
 import { encodeParty, openParty } from '../data/codec.js';
 import { DEMO_ID, getPartyCode, putParty } from '../data/party-store.js';
+import { partyGlyph } from '../data/theme.js';
 import { todayKey } from './parties-logic.js';
 
 export { DEMO_ID };
@@ -109,6 +110,6 @@ export async function storeDemo(today = todayKey()) {
     }
   }
   const code = await encodeParty(wanted, DEMO_PIN);
-  putParty(DEMO_ID, code, wanted.name, wanted.date);
+  putParty(DEMO_ID, code, wanted.name, wanted.date, partyGlyph(wanted));
   return getPartyCode(DEMO_ID);
 }

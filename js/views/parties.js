@@ -8,9 +8,12 @@ import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { makeBackup } from '../data/backup.js';
 import { listParties, removeParty } from '../data/party-store.js';
+import { fillPartyGlyphs } from '../data/session.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
+
+const DEFAULT_GLYPH = '🎉'; // until a party saved before glyphs were kept is filled in
 
 const STR = {
   upcoming: 'Upcoming',
@@ -51,7 +54,7 @@ export function mount(root) {
       const row = div({ class: 'parties-row', role: 'listitem' });
       const del = iconButton(iconId.trashCan, STR.remove(name));
       del.addEventListener(evt.click, () => remove(party));
-      row.append(card({ glyph: '🎉', title: name, sub: formatPartyDate(party.date) || STR.noDate, href: routes.party(party.id) }), del);
+      row.append(card({ glyph: party.glyph || DEFAULT_GLYPH, title: name, sub: formatPartyDate(party.date) || STR.noDate, href: routes.party(party.id) }), del);
       rows.append(row);
     }
     box.append(div({ class: 'section-label', id: labelId }, title), rows);
@@ -78,6 +81,9 @@ export function mount(root) {
   }
 
   render();
+  fillPartyGlyphs(listParties()).then((changed) => {
+    if (changed && !disposed) render();
+  });
   root.replaceChildren(screenHeader(strings.myParties, routes.home), page);
   return () => {
     disposed = true;

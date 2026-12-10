@@ -2,22 +2,23 @@ import { DEFAULT_STYLE, OWN_TEXTURE, cleanStyle, customTokens } from './custom-t
 import { TEXTURE_LOOKS, textureFor } from './textures.js';
 
 // The order of THEMES is permanent: the index is stored in the party QR code. Only append.
+// glyph: the theme's emoji, the party's icon in lists (the first emoji of its logo; a Custom party shows its own first emoji).
 export const THEMES = Object.freeze([
-  { id: 'midnight', name: 'Midnight', bar: '#0a1219' },
-  { id: 'confetti', name: 'Confetti', bar: '#2a1f3d' },
-  { id: 'tiki', name: 'Tiki', bar: '#081c20' },
-  { id: 'lodge', name: 'Winter Lodge', bar: '#0b1a12' },
-  { id: 'spooky', name: 'Spooky', bar: '#070510' },
-  { id: 'disco', name: 'Disco', bar: '#12062a' },
-  { id: 'garden', name: 'Garden Party', bar: '#26412e' },
-  { id: 'arcade', name: 'Arcade', bar: '#05050d' },
-  { id: 'champagne', name: 'Champagne', bar: '#3a2c14' },
-  { id: 'fiesta', name: 'Fiesta', bar: '#1f080c' },
-  { id: 'ocean', name: 'Ocean', bar: '#0b3550' },
-  { id: 'candy', name: 'Candy Cane', bar: '#8c0c22' },
-  { id: 'wedding', name: 'Wedding', bar: '#4a3439' },
-  { id: 'july4', name: 'Independence Day', bar: '#081330' },
-  { id: 'custom', name: 'Custom', bar: '#141320' },
+  { id: 'midnight', name: 'Midnight', bar: '#0a1219', glyph: '🌙' },
+  { id: 'confetti', name: 'Confetti', bar: '#2a1f3d', glyph: '🎈' },
+  { id: 'tiki', name: 'Tiki', bar: '#081c20', glyph: '🌺' },
+  { id: 'lodge', name: 'Winter Lodge', bar: '#0b1a12', glyph: '🌲' },
+  { id: 'spooky', name: 'Spooky', bar: '#070510', glyph: '🦇' },
+  { id: 'disco', name: 'Disco', bar: '#12062a', glyph: '🪩' },
+  { id: 'garden', name: 'Garden Party', bar: '#26412e', glyph: '🦋' },
+  { id: 'arcade', name: 'Arcade', bar: '#05050d', glyph: '👾' },
+  { id: 'champagne', name: 'Champagne', bar: '#3a2c14', glyph: '🥂' },
+  { id: 'fiesta', name: 'Fiesta', bar: '#1f080c', glyph: '🪅' },
+  { id: 'ocean', name: 'Ocean', bar: '#0b3550', glyph: '🌊' },
+  { id: 'candy', name: 'Candy Cane', bar: '#8c0c22', glyph: '🍬' },
+  { id: 'wedding', name: 'Wedding', bar: '#4a3439', glyph: '💍' },
+  { id: 'july4', name: 'Independence Day', bar: '#081330', glyph: '🎆' },
+  { id: 'custom', name: 'Custom', bar: '#141320', glyph: '🎉' },
 ].map((t) => Object.freeze(t)));
 
 export const THEME_COUNT = THEMES.length;
@@ -58,6 +59,13 @@ export function customTexture(style, scheme) {
 // The style a party shows: for the Custom theme its own style when valid, else the default; null for other themes.
 export function styleOf(index, style) {
   return index === CUSTOM_THEME ? cleanStyle(style) ?? cleanStyle(DEFAULT_STYLE) : null;
+}
+
+// The emoji that stands for a party in lists: its theme's glyph, or a Custom party's first chosen emoji.
+export function partyGlyph(party) {
+  const index = Number.isInteger(party?.theme) && THEMES[party.theme] ? party.theme : 0;
+  if (index === CUSTOM_THEME) return styleOf(index, party.style)?.emoji?.[0] ?? THEMES[index].glyph;
+  return THEMES[index].glyph;
 }
 
 // Sets data-theme on el and, for the Custom theme, the derived tokens as inline custom properties

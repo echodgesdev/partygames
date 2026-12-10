@@ -4,6 +4,7 @@ import { reviveDraft } from '../components/wizard-logic.js';
 import { a, classes, div, h1, iconLink, newId, p, span } from '../core/dom.js';
 import { icon, iconId } from '../core/icons.js';
 import { getDraft, listParties } from '../data/party-store.js';
+import { fillPartyGlyphs } from '../data/session.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
@@ -26,6 +27,7 @@ const STR = {
 };
 
 const COMING_MAX = 3;
+const DEFAULT_GLYPH = '🎉'; // until a party saved before glyphs were kept is filled in
 const SPARKLES = 4;
 
 function titleBlock() {
@@ -84,7 +86,7 @@ export function mount(root) {
       for (const party of shown) {
         const item = div({ role: 'listitem' });
         item.append(card({
-          glyph: '🎉',
+          glyph: party.glyph || DEFAULT_GLYPH,
           title: party.name || party.id,
           sub: formatPartyDate(party.date) || STR.noDate,
           href: routes.party(party.id),
@@ -103,5 +105,11 @@ export function mount(root) {
   renderDraft();
   renderComing();
   root.replaceChildren(page);
-  return () => {};
+  let disposed = false;
+  fillPartyGlyphs(listParties()).then((changed) => {
+    if (changed && !disposed) renderComing();
+  });
+  return () => {
+    disposed = true;
+  };
 }

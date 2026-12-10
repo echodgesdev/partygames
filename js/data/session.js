@@ -1,5 +1,5 @@
 import { openParty } from './codec.js';
-import { applyTheme } from './theme.js';
+import { applyTheme, partyGlyph } from './theme.js';
 import { randomInt } from '../core/math.js';
 import {
   clearGuestKey,
@@ -16,6 +16,7 @@ import {
   setGuestKey,
   setHostPin,
   setLastPartyId,
+  setPartyGlyph,
   setPlayerName,
   setPlusOne,
   setProgress,
@@ -263,4 +264,17 @@ export function gameCtx(session, game) {
     names: (session.opened?.names ?? []).filter((n) => n !== session.guest?.name), // other guests' names, for suggestions
     partyName: session.party.name,
   };
+}
+
+// Parties saved before their emoji was kept: opens each once and stores its partyGlyph. Resolves true when any changed.
+export async function fillPartyGlyphs(parties) {
+  let changed = false;
+  for (const { id, glyph } of parties) {
+    if (glyph) continue;
+    const session = await readSession(id).catch(() => null);
+    if (!session) continue;
+    setPartyGlyph(id, partyGlyph(session.party));
+    changed = true;
+  }
+  return changed;
 }

@@ -1,16 +1,13 @@
-// Try A Demo Party: open the built-in sample party as its guest, and the dock every demo screen shows at the bottom
-// (an info tip with the trivia access code, a Guest View / Host View switch, Reset Demo and Start Your Own).
-import { a, button, div, iconButton, setPressed } from '../core/dom.js';
+// Try A Demo Party: open the built-in sample party as its guest, the dock every demo screen shows at the bottom
+// (a Guest View / Host View switch and Start Your Own) and the access-code tip beside the locked Trivia card.
+import { a, button, div, setPressed } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { feel } from '../data/juice.js';
-import { clearPartyProgress } from '../data/party-store.js';
 import { enterAsGuest, enterAsHost, loadSession } from '../data/session.js';
 import { routes } from '../routes.js';
 import { segToggle } from '../ui/controls.js';
-import { confirmDialog } from '../ui/modal.js';
 import { infoTip } from '../ui/parts.js';
-import { toast } from '../ui/toast.js';
 import { DEMO_ID, DEMO_KEY, DEMO_LOCK, DEMO_PIN, storeDemo } from './demo-logic.js';
 
 export { DEMO_ID };
@@ -21,13 +18,8 @@ const STR = {
   guestView: 'Guest View',
   hostView: 'Host View',
   viewLabel: 'See the demo as',
-  hint: (code) => `A sample party to try. Trivia's access code is ${code}. Host View shows what a host sees: answer keys, the guest list and TV Mode.`,
-  hintLabel: 'About the demo',
-  reset: 'Reset Demo',
-  resetTitle: 'Reset The Demo?',
-  resetMessage: 'Every game in the demo starts over.',
-  resetGo: 'Reset',
-  resetDone: 'Demo reset',
+  lockHint: (code) => `The access code is ${code}. At a real party the host shares it when it's time to play.`,
+  lockHintLabel: 'Access code',
 };
 
 export function isDemo(session) {
@@ -66,22 +58,18 @@ function viewToggle(session) {
   return toggle;
 }
 
-async function resetDemo() {
-  const yes = await confirmDialog({ title: STR.resetTitle, message: STR.resetMessage, confirmLabel: STR.resetGo, danger: true });
-  if (!yes) return;
-  clearPartyProgress(DEMO_ID);
-  toast(STR.resetDone);
-  if (location.hash === routes.party(DEMO_ID)) redraw();
-  else location.hash = routes.party(DEMO_ID);
-}
-
 // The one-row dock fixed to the bottom of every demo screen.
 export function demoBanner(session) {
   const dock = div({ class: 'demo-dock', role: 'group', 'aria-label': STR.label });
-  const resetBtn = iconButton(iconId.rotateLeft, STR.reset, 'demo-reset');
-  resetBtn.addEventListener(evt.click, resetDemo);
   const start = a({ class: 'btn demo-start', href: routes.newParty });
   start.append(icon(iconId.wandMagicSparkles), STR.start);
-  dock.append(infoTip(STR.hint(DEMO_LOCK), STR.hintLabel), viewToggle(session), resetBtn, start);
+  dock.append(viewToggle(session), start);
   return dock;
+}
+
+// A locked demo game's card with an info tip beside its lock giving the access code (a tip cannot sit inside the card's button).
+export function demoLockedCard(cardNode) {
+  const wrap = div('demo-locked');
+  wrap.append(cardNode, infoTip(STR.lockHint(DEMO_LOCK), STR.lockHintLabel));
+  return wrap;
 }

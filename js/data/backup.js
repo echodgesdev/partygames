@@ -1,5 +1,6 @@
 import { extractCode, openParty, partyUrl } from './codec.js';
 import { getHostPin, getPartyCode, listParties, putParty, setHostPin } from './party-store.js';
+import { partyGlyph } from './theme.js';
 
 const STR = {
   heading: (count, date) => `Party Games backup: ${count} ${count === 1 ? 'party' : 'parties'}, ${date}.`,
@@ -59,7 +60,7 @@ export async function restoreBackup(text) {
   for (const { code, pin } of readBackup(text)) {
     try {
       const opened = await openParty(code);
-      putParty(opened.party.id, code, opened.party.name, opened.party.date);
+      putParty(opened.party.id, code, opened.party.name, opened.party.date, partyGlyph(opened.party));
       if (pin && await opened.asHost(pin)) setHostPin(opened.party.id, pin);
       names.push(opened.party.name);
     } catch {
