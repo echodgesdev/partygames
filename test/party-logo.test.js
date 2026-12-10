@@ -1,5 +1,6 @@
 import { test, eq } from './harness.js';
 import {
+  FONT_LOOKS,
   LOGOS,
   ORNAMENTS,
   SIZES,
@@ -18,6 +19,7 @@ import {
   splitName,
 } from '../js/components/party-logo.js';
 import { THEMES } from '../js/data/theme.js';
+import { FONTS } from '../js/data/custom-theme.js';
 
 const TOKEN = /^[a-z][a-z0-9-]*(\/\d{1,3}\/([a-z][a-z0-9-]*))?$/;
 
@@ -27,7 +29,7 @@ function ornaments(spec) {
 
 test('party-logo: one design per theme, and nothing extra', () => {
   eq(Object.keys(LOGOS).sort(), THEMES.map((t) => t.id).sort());
-  eq(Object.keys(LOGOS).length, 13);
+  eq(Object.keys(LOGOS).length, THEMES.length);
 });
 
 test('party-logo: every design is complete', () => {
@@ -135,4 +137,36 @@ test('party-logo: canvas font stacks resolve token fonts', () => {
   eq(resolveFont('var(--display)', read), 'Fredoka, sans-serif');
   eq(resolveFont('Didot, var(--serif)', read), 'Didot, sans-serif');
   eq(resolveFont('"Segoe Script", cursive', read), '"Segoe Script", cursive');
+});
+
+test('party-logo: a custom style swaps in its font and emoji', () => {
+  const style = (emoji, font = 0) => ({ bg: '000000', main: 'ffffff', second: '888888', font, emoji });
+  const glyphs = (row) => row?.map((o) => o.glyph);
+  const one = logoSpec('custom', style(['🦄']));
+  eq([glyphs(one.above), glyphs(one.sides), glyphs(one.below)], [undefined, ['🦄', '🦄'], undefined], 'one: both sides');
+  const two = logoSpec('custom', style(['🦄', '🌈']));
+  eq([glyphs(two.above), glyphs(two.sides)], [['🦄'], ['🌈', '🌈']], 'two: first above');
+  const three = logoSpec('custom', style(['🦄', '🌈', '⭐']));
+  eq([glyphs(three.above), glyphs(three.sides)], [['🦄'], ['🌈', '⭐']], 'three: the others as sides');
+  const four = logoSpec('custom', style(['🦄', '🌈', '⭐', '🎈']));
+  eq([glyphs(four.above), glyphs(four.sides), glyphs(four.below)], [['🦄'], ['🌈', '⭐'], ['🎈']], 'four: the last below');
+  FONTS.forEach((font, i) => {
+    const spec = logoSpec('custom', style(['🎉'], i));
+    eq([spec.font, spec.charEm], [font.stack, FONT_LOOKS[font.id].charEm], font.id);
+  });
+  eq(logoSpec('custom'), LOGOS.custom, 'no style: the base design');
+  eq(logoSpec('tiki', style(['🦄'])), LOGOS.tiki, 'other themes ignore a style');
+});
+
+test('party-logo: every custom font fits a 40-character name across a 375 px phone', () => {
+  const name = 'The Hodges Family Christmas Eve Party 26';
+  for (const [id, look] of Object.entries(FONT_LOOKS)) {
+    eq(FONTS.some((f) => f.id === id), true, `${id} is a font`);
+    eq(look.weight <= 700 && look.charEm > 0.4 && look.charEm < 0.9 && look.lh >= 1 && look.lh <= 1.4, true, `${id} look`);
+    const spec = logoSpec('custom', { bg: '000000', main: 'ffffff', second: '888888', font: FONTS.findIndex((f) => f.id === id), emoji: ['🎉', '✨', '🎈'] });
+    const lines = splitName(spec.upper ? name.toUpperCase() : name);
+    const px = Math.min(SIZES.lg, 343 / logoEms(lines, spec));
+    eq(px >= 16, true, `${id} stays readable (${px.toFixed(1)} px)`);
+  }
+  eq(Object.keys(FONT_LOOKS).length, FONTS.length);
 });

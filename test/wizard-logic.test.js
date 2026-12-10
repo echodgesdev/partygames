@@ -224,3 +224,23 @@ test('wizard: open party switching names what goes, removes it, and keeps open t
   eq('open' in draft.party, false);
   eq('open' in cleanParty(draft.party), false);
 });
+
+test('wizard: a custom style is kept only for the custom theme, through save, revive and edit', async () => {
+  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 3, emoji: ['🎂', '🥳'] };
+  const draft = sampleDraft();
+  draft.party.theme = 14;
+  draft.party.style = style;
+  eq(validateStep(draft, 'name'), [], 'theme 14 is valid');
+  eq(cleanParty(draft.party).style, style);
+  eq(reviveDraft(JSON.parse(JSON.stringify(draft))).party.style, style, 'revive keeps it');
+  const host = await (await openParty(await encodeParty(cleanParty(draft.party), draft.pin))).asHost(draft.pin);
+  eq(draftFromParty(host, draft.pin).party.style, style, 'edit keeps it');
+
+  eq(reviveDraft({ ...draft, party: { ...draft.party, style: { bg: 'bad' } } }).party.style, undefined, 'revive drops a bad style');
+  eq(cleanParty({ ...draft.party, style: { bg: 'bad' } }).style.bg, '1d1b2e', 'save gives a bad style the default');
+  draft.party.theme = 2;
+  eq('style' in cleanParty(draft.party), false, 'another theme drops it on save');
+  eq('style' in reviveDraft(JSON.parse(JSON.stringify(draft))).party, false, 'and on revive');
+  draft.party.theme = 15;
+  eq(validateStep(draft, 'name').length, 1, 'past the last theme');
+});

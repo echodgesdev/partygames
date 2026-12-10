@@ -38,6 +38,7 @@ const files = [
   './base41.test.js',
   './codec.test.js',
   './compress.test.js',
+  './custom-theme.test.js',
   './games.test.js',
   './invite.test.js',
   './juice.test.js',

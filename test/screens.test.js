@@ -491,6 +491,44 @@ function register() {
     eq(listParties().map((p) => ({ name: p.name, date: p.date })), [{ name: 'Wizard Party', date: '2030-05-04' }]);
   });
 
+  screenTest('wizard: a custom theme with picked colours, font and emoji dresses the lobby', async (app) => {
+    const hunt = gameType('hunt');
+    await app.open('#/');
+    await app.click('Start a party');
+    await app.type('Party name', 'Dream Party');
+    await app.click('Custom');
+    await app.waitFor(() => app.field('Background'), 'the style builder');
+    const bg = await app.type('Background', '#fff3e0');
+    bg.dispatchEvent(new bg.ownerDocument.defaultView.Event('change', { bubbles: true }));
+    await app.click('Classic');
+    await app.type('Type or paste emoji', 'x🦄');
+    await app.seeButton('Remove 🦄');
+    const html = app.query('html');
+    await app.waitFor(() => html.dataset.theme === 'custom' && html.style.getPropertyValue('--bg') === '#fff3e0', 'the page to take the picked background');
+    eq(app.find('Classic').getAttribute('aria-checked'), 'true', 'Classic is chosen');
+    await app.click('Next');
+
+    await app.click('Next');
+    await app.click('Add a game');
+    await app.waitText('Pick a game');
+    await app.click(hunt.label);
+    await app.waitText(`New ${hunt.label}`);
+    await app.type('Something to find', 'Sock');
+    await app.click('Save');
+    await app.waitGone('dialog[open]', 'the game form to close');
+    await app.click('Next');
+    await app.type('Host PIN', 'dream');
+    await app.click('Finish');
+    await app.waitText('Party saved');
+
+    const [saved] = listParties();
+    await app.open(routes.party(saved.id));
+    await app.waitFor(() => app.query('.party-logo')?.textContent.includes('Dream Party'), 'the lobby logo');
+    eq(html.dataset.theme, 'custom');
+    eq(html.style.getPropertyValue('--bg'), '#fff3e0');
+    eq(app.query('.party-logo').textContent.includes('🦄'), true, 'the emoji dress the logo');
+  });
+
   screenTest('wizard: switching to Open warns, removes guest-only games and guests; the picker greys them out', async (app) => {
     const party = smallParty('Switch Party');
     party.guests = [...party.guests, { name: 'Cy', key: 'CCC', secrets: {} }];

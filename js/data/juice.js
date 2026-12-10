@@ -2,6 +2,7 @@ import { confetti } from '../core/confetti.js';
 import { haptic } from '../core/feel.js';
 import { playSound } from '../core/sound.js';
 import { readPref, writePref } from './prefs.js';
+import { activeStyle } from './theme.js';
 
 const SOUND_PREF = 'sound';
 
@@ -20,6 +21,8 @@ export const JUICE = Object.freeze({
   ocean: { motion: 'rise', glyphs: ['🫧', '🫧', '🐠', '🐟'], count: 24, size: [18, 32], duration: [2200, 3200] },
   candy: { motion: 'fall', glyphs: ['🍬', '🍭', '🎄', null, null], count: 36, size: [12, 28], duration: [1700, 2600] },
   wedding: { motion: 'sway', glyphs: ['🤍', '🌸', '🕊️', null, null], count: 26, size: [14, 26], duration: [3000, 4000] },
+  july4: { motion: 'burst', glyphs: ['🎆', '🎇', '⭐', '✨', null, null], count: 40, size: [14, 30], duration: [1300, 2000] },
+  custom: { motion: 'fall', glyphs: ['🎉', '✨', null, null], count: 34, size: [16, 30], duration: [1800, 2800] },
 });
 
 // Sound is off until the player turns it on (the speaker button on game screens). Stored per phone.
@@ -38,10 +41,15 @@ export function feel(kind) {
   if (soundOn()) playSound(kind);
 }
 
+// A custom party's celebration: its own emoji falling, with a few paper pieces.
+export function customJuice(style) {
+  return style?.emoji?.length ? { ...JUICE.custom, glyphs: [...style.emoji, null, null] } : JUICE.custom;
+}
+
 // Plays the celebration for the theme now on screen (data-theme on <html>, set by applyTheme),
 // with the win haptic and sound.
 export function celebrate() {
   const id = globalThis.document?.documentElement.dataset.theme;
-  confetti(JUICE[id] ?? JUICE.confetti);
+  confetti(id === 'custom' ? customJuice(activeStyle()) : JUICE[id] ?? JUICE.confetti);
   feel('win');
 }

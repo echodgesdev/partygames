@@ -2,13 +2,12 @@
 // as HTML (partyLogo) or on a canvas (drawPartyLogo). Colours are theme tokens only.
 import { canvas, div, span } from '../core/dom.js';
 import { svg } from '../core/svg.js';
-import { THEMES } from '../data/theme.js';
+import { DIDONE, FONTS, SCRIPT } from '../data/custom-theme.js';
+import { CUSTOM_THEME, THEMES, activeStyle, paintTheme, styleOf } from '../data/theme.js';
 import { formatPartyDate } from './parties-logic.js';
 
 const STR = { fallback: 'Our party' };
 
-const SCRIPT = '"Snell Roundhand", "Segoe Script", "Brush Script MT", "Apple Chancery", cursive';
-const DIDONE = 'Didot, "Bodoni 72", "Bodoni MT", var(--serif)';
 const EMOJI = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
 
 export const SIZES = Object.freeze({ sm: 22, md: 34, lg: 54 });
@@ -182,12 +181,59 @@ export const LOGOS = Object.freeze({
     rule: { path: 'heart', color: 'accent-2', size: 0.2 },
     tagline: { font: 'var(--serif)', weight: 400, upper: true, track: 0.24, color: 'muted' },
   },
+  july4: {
+    font: 'var(--display)', weight: 700, upper: true, track: 0.04, charEm: 0.62, lh: 1.04,
+    fill: ['fg', 'fg', 'fg/82/accent-2'], angle: 180,
+    stroke: { color: 'accent', width: 0.04 },
+    drop: { color: 'accent-2', x: 0.06, y: 0.06 },
+    above: [{ path: 'star', color: 'accent', size: 0.3 }, { path: 'star', color: 'fg', size: 0.44 }, { path: 'star', color: 'accent', size: 0.3 }],
+    sides: [{ glyph: '🎆', size: 0.6 }, { glyph: '🎆', size: 0.6 }],
+    tagline: { font: 'var(--display)', weight: 700, upper: true, track: 0.2, color: 'muted' },
+  },
+  // The base of a custom party's logo; logoSpec swaps in the party's font and emoji.
+  custom: {
+    font: 'var(--display)', weight: 700, upper: false, track: 0.02, charEm: 0.56, lh: 1.08,
+    fill: ['accent', 'accent/60/fg'], angle: 180,
+    drop: { color: 'accent-2', x: 0.05, y: 0.05 },
+    above: [{ glyph: '🎉', size: 0.5 }],
+    sides: [{ glyph: '✨', size: 0.56 }, { glyph: '✨', size: 0.56 }],
+    tagline: { font: 'var(--display)', weight: 700, upper: true, track: 0.16, color: 'accent' },
+  },
 });
+
+// How each custom font (FONTS id) sets the name: weight, case, spacing and its average glyph width.
+export const FONT_LOOKS = Object.freeze({
+  playful: { weight: 700, upper: false, track: 0.02, charEm: 0.56, lh: 1.08 },
+  elegant: { weight: 400, upper: false, track: 0, charEm: 0.62, lh: 1.3, stroke: { color: 'accent/80/fg', width: 0.025 } },
+  classic: { weight: 700, upper: true, track: 0.08, charEm: 0.74, lh: 1.06 },
+  storybook: { weight: 700, italic: true, upper: false, track: 0.01, charEm: 0.6, lh: 1.1 },
+  typewriter: { weight: 700, upper: false, track: 0.02, charEm: 0.62, lh: 1.08 },
+});
+const ABOVE_EM = 0.5;
+const SIDE_EM = 0.58;
+const BELOW_EM = 0.4;
 
 // --- Pure helpers (tested) -----------------------------------------------------
 
-export function logoSpec(themeId) {
-  return LOGOS[themeId] ?? LOGOS.midnight;
+// The design for a theme id. For 'custom' with a style: the party's font, and its emoji as
+// ornaments (one: both sides; two: first above, second both sides; three: first above, the others
+// as sides; four: the last goes below).
+export function logoSpec(themeId, style) {
+  const spec = LOGOS[themeId] ?? LOGOS.midnight;
+  if (themeId !== 'custom' || !style) return spec;
+  const font = FONTS[style.font] ?? FONTS[0];
+  const emoji = style.emoji?.length ? style.emoji : [spec.sides[0].glyph];
+  const glyph = (text, size) => ({ glyph: text, size });
+  const [first, ...rest] = emoji;
+  const sides = emoji.length === 1 ? [first, first] : [rest[0], rest[1] ?? rest[0]];
+  return {
+    ...spec,
+    ...FONT_LOOKS[font.id],
+    font: font.stack,
+    above: emoji.length > 1 ? [glyph(first, ABOVE_EM)] : undefined,
+    sides: sides.map((text) => glyph(text, SIDE_EM)),
+    below: emoji.length > 3 ? [glyph(emoji[3], BELOW_EM)] : undefined,
+  };
 }
 
 export function logoName(party) {
@@ -320,12 +366,13 @@ function measuredEms(lines, spec) {
   }
 }
 
-// party: { name, theme (index), date }. options: size 'sm' | 'md' | 'lg', date: show the date line,
-// animate: twinkles, a shimmer and a slow breathe. The visible name is the accessible text;
+// party: { name, theme (index), date, style (custom theme) }. options: size 'sm' | 'md' | 'lg', date: show
+// the date line, animate: twinkles, a shimmer and a slow breathe. The visible name is the accessible text;
 // ornaments are hidden from screen readers.
 export function partyLogo(party, { size = 'md', date = false, animate = false } = {}) {
-  const theme = THEMES[party?.theme] ?? THEMES[0];
-  const spec = logoSpec(theme.id);
+  const index = THEMES[party?.theme] ? party.theme : 0;
+  const theme = THEMES[index];
+  const spec = logoSpec(theme.id, styleOf(index, party?.style));
   const name = logoName(party);
   const lines = splitName(name);
   const box = div({ class: 'party-logo', 'data-logo': theme.id, 'data-size': SIZES[size] ? size : 'md' });
@@ -379,9 +426,15 @@ function themeOf(theme) {
   return THEMES.find((t) => t.id === id) ?? THEMES[0];
 }
 
-// Reads the theme's tokens through a hidden element carrying data-theme, so any theme can be drawn.
-function tokenReader(themeId) {
-  const host = div({ 'data-theme': themeId, 'aria-hidden': 'true', class: 'party-logo-probe' });
+// The custom style to draw with: the one given, else (drawing the page's own theme) the page's, else the default.
+function styleFor(t, style, fromPage) {
+  return t.id === 'custom' ? styleOf(CUSTOM_THEME, style ?? (fromPage ? activeStyle() : null)) : null;
+}
+
+// Reads the theme's tokens through a hidden element carrying data-theme (and a custom style's tokens), so any theme can be drawn.
+function tokenReader(themeId, custom) {
+  const host = div({ 'aria-hidden': 'true', class: 'party-logo-probe' });
+  paintTheme(host, THEMES.findIndex((t) => t.id === themeId), custom);
   const probe = span(null);
   host.append(probe);
   document.body.append(host);
@@ -404,11 +457,12 @@ function fontString(spec, px, family) {
   return `${spec.italic ? 'italic ' : ''}${spec.weight} ${px}px ${family}`;
 }
 
-// Waits until the logo's fonts for a theme can be drawn on a canvas.
-export async function logoFontsReady(theme) {
+// Waits until the logo's fonts for a theme (and custom style) can be drawn on a canvas.
+export async function logoFontsReady(theme, style) {
   const t = themeOf(theme);
-  const spec = logoSpec(t.id);
-  const tokens = tokenReader(t.id);
+  const custom = styleFor(t, style, theme === undefined);
+  const spec = logoSpec(t.id, custom);
+  const tokens = tokenReader(t.id, custom);
   try {
     await Promise.all([
       document.fonts?.load(fontString(spec, 40, tokens.font(spec.font))),
@@ -506,12 +560,15 @@ function nameFill(pen, spec, tokens, box, px) {
 }
 
 // Draws the party logo centred in the box { x, y, width, height } of a 2D canvas context.
-// theme: a THEMES index or id; omitted = the theme on <html>. Resolves when drawn.
-export async function drawPartyLogo(pen, party, { x = 0, y = 0, width, height, theme, date = false } = {}) {
-  const t = themeOf(theme ?? party?.theme);
-  const spec = logoSpec(t.id);
-  await logoFontsReady(t.id);
-  const tokens = tokenReader(t.id);
+// theme: a THEMES index or id; omitted = the party's theme, else the theme on <html>.
+// style: a custom style; omitted = party.style, else the page's. Resolves when drawn.
+export async function drawPartyLogo(pen, party, { x = 0, y = 0, width, height, theme, style, date = false } = {}) {
+  const which = theme ?? party?.theme;
+  const t = themeOf(which);
+  const custom = styleFor(t, style ?? party?.style, which === undefined);
+  const spec = logoSpec(t.id, custom);
+  await logoFontsReady(t.id, custom);
+  const tokens = tokenReader(t.id, custom);
   try {
     const raw = logoName(party);
     const lines = splitName(raw).map((line) => (spec.upper ? line.toUpperCase() : line));

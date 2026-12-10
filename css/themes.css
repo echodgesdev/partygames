@@ -570,3 +570,75 @@
   font-size: 12px;
   font-weight: 800;
 }
+
+[data-theme="july4"] {
+  --bg: #0d1b3e;
+  --surface: #14264f;
+  --surface-2: #1c3163;
+  --fg: #f4f6fc;
+  --muted: #a3b0d1;
+  --line: #263a6e;
+  --accent: #d92b3a;
+  --accent-2: #3552c8;
+  --accent-grad: linear-gradient(135deg, var(--accent), var(--accent-2));
+  --on-accent: #ffffff;
+  --ok: #2fa36b;
+  --warn: #ffc43d;
+  --danger: #ff6b6b;
+  --on-status: #0a1430;
+  --badge-bg: rgba(217, 43, 58, 0.18);
+  --badge-fg: #ffb8be;
+  --badge-line: rgba(217, 43, 58, 0.45);
+  --nav-bg: #081330;
+  --nav-fg: #ffffff;
+  --nav-muted: #c0c9e4;
+  --nav-line: rgba(255, 255, 255, 0.1);
+  --nav-danger: #ff9aa2;
+  --hover: color-mix(in srgb, var(--fg) 7%, transparent);
+  --glass-nav: color-mix(in srgb, var(--nav-bg) 80%, transparent);
+  --glass-bg: color-mix(in srgb, var(--bg) 78%, transparent);
+  --glass-surface: color-mix(in srgb, var(--surface) 78%, transparent);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --elev-1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+  --texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27110%27%20height%3D%27110%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2718%27%20r%3D%271.2%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%279%27%20r%3D%270.8%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3Ccircle%20cx%3D%27101%27%20cy%3D%2730%27%20r%3D%271.5%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%2762%27%20r%3D%270.9%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%2771%27%20r%3D%271.1%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2788%27%20r%3D%270.7%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%27112%27%20r%3D%271.3%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%27124%27%20r%3D%270.9%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27128%27%20r%3D%271.2%27%20fill%3D%27white%27%20fill-opacity%3D%270.26%27%2F%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%200.07%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-theme="custom"] {
+  --bg: #1d1b2e;
+  --surface: #282638;
+  --surface-2: #343243;
+  --fg: #efeff0;
+  --muted: #919099;
+  --line: #3d3b4b;
+  --accent: #ff5c93;
+  --accent-2: #ffc857;
+  --accent-grad: linear-gradient(135deg, var(--accent-2), var(--accent));
+  --on-accent: #15121c;
+  --ok: #2fa36b;
+  --warn: #ffc43d;
+  --danger: #ff6b6b;
+  --on-status: #0c0b13;
+  --badge-bg: rgba(255, 92, 147, 0.16);
+  --badge-fg: #ff5c93;
+  --badge-line: rgba(255, 92, 147, 0.4);
+  --nav-bg: #141320;
+  --nav-fg: #ffffff;
+  --nav-muted: #b9b8bc;
+  --nav-line: rgba(255, 255, 255, 0.1);
+  --nav-danger: #ff9aa0;
+  --hover: color-mix(in srgb, var(--fg) 7%, transparent);
+  --glass-nav: color-mix(in srgb, var(--nav-bg) 80%, transparent);
+  --glass-bg: color-mix(in srgb, var(--bg) 78%, transparent);
+  --glass-surface: color-mix(in srgb, var(--surface) 78%, transparent);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --elev-1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+  --texture-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200.09%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+  --texture-dark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%200.07%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+  --texture: var(--texture-dark);
+}

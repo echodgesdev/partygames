@@ -1,0 +1,173 @@
+// The Custom theme builder under the theme grid: three colours, a logo font and up to 4 emoji.
+import { cls, div, input, label, labeledButton, plainButton, setPressed, span } from '../core/dom.js';
+import { evt, keys } from '../core/events.js';
+import { iconId } from '../core/icons.js';
+import { FONTS, MAX_EMOJI, cleanStyle, defaultStyle, emojiIn } from '../data/custom-theme.js';
+import { textField } from './controls.js';
+import { tipLabel } from './parts.js';
+
+const STR = {
+  title: 'Your style',
+  hint: 'Pick a background, two colours, a font for the party name and up to 4 emoji. Shades shift a little where needed so text stays easy to read; the colours you picked are kept.',
+  colours: { bg: 'Background', main: 'Main colour', second: 'Second colour' },
+  font: 'Font',
+  emoji: (n) => `Emoji (${n} of ${MAX_EMOJI})`,
+  chosen: 'Chosen emoji',
+  suggested: 'Suggested emoji',
+  addEmoji: 'Type or paste emoji',
+  remove: (e) => `Remove ${e}`,
+};
+
+export const SUGGESTED_EMOJI = Object.freeze(['🎉', '✨', '🎈', '🎂', '🥳', '💖', '🌟', '🔥', '🌈', '🍕', '🎶', '🏖️', '⚽', '🦄', '🍾', '🎁']);
+const COLOURS = ['bg', 'main', 'second'];
+const MOVES = { [keys.arrowLeft]: -1, [keys.arrowUp]: -1, [keys.arrowRight]: 1, [keys.arrowDown]: 1 };
+
+// getStyle() -> the current style; onStyle(style) saves a changed one (called at most once per frame while a colour is dragged).
+export function styleBuilder(getStyle, onStyle) {
+  let style = cleanStyle(getStyle()) ?? defaultStyle();
+  let frame = 0;
+  const box = div('style-builder stack');
+
+  function commit(now = true) {
+    cancelAnimationFrame(frame);
+    if (now) onStyle({ ...style, emoji: [...style.emoji] });
+    else frame = requestAnimationFrame(() => commit(true));
+  }
+
+  // Colours
+  const colourRow = div('style-colours');
+  const pickers = COLOURS.map((key) => {
+    const picker = input({ class: 'style-colour-input', type: 'color', 'aria-label': STR.colours[key] });
+    picker.value = `#${style[key]}`;
+    const onPick = () => {
+      style = { ...style, [key]: picker.value.slice(1).toLowerCase() };
+      commit(false);
+    };
+    picker.addEventListener(evt.input, onPick);
+    picker.addEventListener(evt.change, () => {
+      onPick();
+      commit(true);
+    });
+    const item = label('style-colour');
+    item.append(picker, span('style-colour-name', STR.colours[key]));
+    colourRow.append(item);
+    return picker;
+  });
+
+  // Font
+  const fontRow = div({ class: 'chips style-fonts', role: 'radiogroup', 'aria-label': STR.font });
+  const fonts = FONTS.map((font, i) => {
+    const chip = plainButton(font.name, 'btn chip style-font');
+    chip.setAttribute('role', 'radio');
+    chip.style.fontFamily = font.stack;
+    chip.addEventListener(evt.click, () => pickFont(i, false));
+    return chip;
+  });
+  fontRow.append(...fonts);
+
+  function pickFont(i, focus) {
+    if (style.font !== i) {
+      style = { ...style, font: i };
+      commit();
+    }
+    renderFonts();
+    if (focus) fonts[i].focus();
+  }
+
+  const onFontKey = (e) => {
+    const step = MOVES[e.key];
+    if (!step) return;
+    e.preventDefault();
+    pickFont((style.font + step + FONTS.length) % FONTS.length, true);
+  };
+  fontRow.addEventListener(evt.keydown, onFontKey);
+
+  function renderFonts() {
+    fonts.forEach((chip, i) => {
+      chip.setAttribute('aria-checked', String(i === style.font));
+      chip.classList.toggle(cls.active, i === style.font);
+      chip.tabIndex = i === style.font ? 0 : -1;
+    });
+  }
+
+  // Emoji
+  const emojiLabel = div('section-label');
+  const chosenRow = div({ class: 'chips style-chosen', role: 'group', 'aria-label': STR.chosen });
+  const field = textField(STR.addEmoji, 'style-emoji-field', { autocomplete: 'off', enterkeyhint: 'done' });
+  const suggestRow = div({ class: 'chips style-suggest', role: 'group', 'aria-label': STR.suggested });
+  const suggestions = SUGGESTED_EMOJI.map((emoji) => {
+    const chip = plainButton(emoji, 'btn chip style-emoji');
+    chip.addEventListener(evt.click, () => toggle(emoji));
+    return chip;
+  });
+  suggestRow.append(...suggestions);
+
+  function setEmoji(list) {
+    style = { ...style, emoji: list };
+    commit();
+    renderEmoji();
+  }
+
+  function add(list) {
+    const next = [...style.emoji];
+    for (const emoji of list) {
+      if (next.length < MAX_EMOJI && !next.includes(emoji)) next.push(emoji);
+    }
+    if (next.length !== style.emoji.length) setEmoji(next);
+  }
+
+  function remove(emoji) {
+    if (style.emoji.length > 1) setEmoji(style.emoji.filter((e) => e !== emoji));
+  }
+
+  function toggle(emoji) {
+    if (style.emoji.includes(emoji)) remove(emoji);
+    else add([emoji]);
+  }
+
+  const onField = (e) => {
+    if (e.isComposing) return;
+    const found = emojiIn(field.value);
+    field.value = '';
+    if (found.length) add(found);
+  };
+  field.addEventListener(evt.input, onField);
+
+  function chosenChip(emoji) {
+    const chip = labeledButton(iconId.xmark, span({ 'aria-hidden': 'true' }, emoji), 'chip style-emoji style-chosen-chip');
+    chip.setAttribute('aria-label', STR.remove(emoji));
+    chip.disabled = style.emoji.length === 1;
+    chip.addEventListener(evt.click, () => remove(emoji));
+    return chip;
+  }
+
+  function renderEmoji() {
+    const full = style.emoji.length >= MAX_EMOJI;
+    emojiLabel.textContent = STR.emoji(style.emoji.length);
+    chosenRow.replaceChildren(...style.emoji.map(chosenChip));
+    suggestions.forEach((chip, i) => {
+      const on = style.emoji.includes(SUGGESTED_EMOJI[i]);
+      setPressed(chip, on);
+      chip.disabled = on ? style.emoji.length === 1 : full;
+    });
+    field.disabled = full;
+  }
+
+  // Everything back from the current style (after the theme picker reopens the panel).
+  function sync() {
+    style = cleanStyle(getStyle()) ?? style;
+    pickers.forEach((picker, i) => {
+      picker.value = `#${style[COLOURS[i]]}`;
+    });
+    renderFonts();
+    renderEmoji();
+  }
+
+  const fontBox = div('stack tight');
+  fontBox.append(div('section-label', STR.font), fontRow);
+  const emojiBox = div('stack tight style-emoji-box');
+  emojiBox.append(emojiLabel, chosenRow, field, suggestRow);
+  box.append(tipLabel(STR.title, STR.hint), colourRow, fontBox, emojiBox);
+  sync();
+  return { el: box, sync };
+}

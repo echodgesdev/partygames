@@ -18,6 +18,7 @@
   --r-lg: 20px;
   --r-pill: 999px;
   --bar-h: 64px;
+  --hdr-h: 55px; /* the sticky toolbar's height, below the safe area */
   --dock-gap: 12px;
   --content-w: 760px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -129,10 +130,6 @@ summary:focus-visible,
   flex-direction: column;
   height: calc(100vh - env(safe-area-inset-bottom));
   height: calc(100dvh - env(safe-area-inset-bottom));
-}
-
-.with-bar {
-  padding-bottom: calc(var(--bar-h) + var(--dock-gap) * 2);
 }
 
 .btn {
@@ -887,6 +884,10 @@ textarea.field {
   max-width: var(--content-w);
   margin-inline: auto;
   padding: 16px 16px 32px;
+}
+
+.with-bar {
+  padding-bottom: calc(var(--bar-h) + var(--dock-gap) * 2);
 }
 
 .stack {

@@ -1,22 +1,10 @@
 // WCAG contrast check for css/themes.css. Run: node dev/contrast.mjs
 import { readFileSync } from 'node:fs';
+// The pairs live in js/data/custom-theme.js, which also holds every custom party's colours to them.
 import { THEME_COUNT } from '../js/data/theme.js';
+import { CONTRAST_CHECKS as CHECKS, DISTINCT_PAIRS as DISTINCT, WORDLE_GAP } from '../js/data/custom-theme.js';
 
 const CSS = new URL('../css/themes.css', import.meta.url);
-const TEXT = 4.5;
-const LARGE = 3;
-const WORDLE_GAP = 1.3;
-
-const CHECKS = [
-  ['fg', 'bg', TEXT], ['fg', 'surface', TEXT], ['fg', 'surface-2', TEXT],
-  ['on-accent', 'accent', TEXT], ['on-accent', 'accent-2', TEXT],
-  ['on-status', 'ok', TEXT], ['on-status', 'warn', TEXT], ['on-status', 'danger', TEXT],
-  ['nav-fg', 'nav-bg', TEXT], ['nav-muted', 'nav-bg', TEXT], ['nav-danger', 'nav-bg', LARGE],
-  ['muted', 'bg', LARGE], ['muted', 'surface', LARGE],
-  ['accent', 'bg', LARGE], ['accent', 'surface', LARGE],
-  ['badge-fg', 'surface', TEXT],
-];
-const DISTINCT = [['ok', 'warn'], ['ok', 'surface-2'], ['warn', 'surface-2']];
 
 function parseThemes(css) {
   const themes = [];

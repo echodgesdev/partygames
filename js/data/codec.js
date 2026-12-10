@@ -8,8 +8,9 @@
 // Payload: [check x2][flag 0 = raw UTF-8 JSON | 1 = deflate-raw of it][bytes], smaller wins.
 //   check = 16-bit FNV-1a of flag + bytes; a damaged code fails it.
 //   scramble = XOR with an xorshift32 stream seeded from the party id and salt.
-// JSON: [partyName, theme, hostPin, [game...], [guest...], date?, open?]
-//   date 'YYYY-MM-DD' or '' (left off when empty and the party is not open); open = 1 for an open party (left off otherwise)
+// JSON: [partyName, theme, hostPin, [game...], [guest...], date?, open?, style?]
+//   date 'YYYY-MM-DD' or '' (left off when empty and nothing follows); open = 1 for an open party, 0 when only a style follows
+//   style = [bg, main, second, font, emoji] (custom theme only: 'rrggbb' colours, font index, the emoji joined into one string)
 //   game  = [id, typeIndex, name, accessCode or 0, def]
 //   guest = [name, KEY] or [name, KEY, {gameId: secret}]
 // Text form: base41(container) + the version digit '2' as the last character.
@@ -17,6 +18,8 @@
 import { routes } from '../routes.js';
 import { compress, decompress } from '../core/compress.js';
 import { toBase41, fromBase41, ALPHABET } from '../core/base41.js';
+import { styleCode, styleFromCode } from './custom-theme.js';
+import { CUSTOM_THEME, styleOf } from './theme.js';
 
 const VERSION = 2;
 // Fixed table: never reorder, only append.
@@ -187,8 +190,10 @@ export async function encodeParty(party, hostPin) {
       return g.secrets && Object.keys(g.secrets).length ? [...head, g.secrets] : head;
     }),
   ];
-  if (party.date || party.open) value.push(party.date || '');
-  if (party.open) value.push(1);
+  const style = party.theme === CUSTOM_THEME ? styleCode(party.style) : null;
+  if (party.date || party.open || style) value.push(party.date || '');
+  if (party.open || style) value.push(party.open ? 1 : 0);
+  if (style) value.push(style);
   const head = new Uint8Array(HEADER);
   head[0] = VERSION;
   head.set(party.id.match(/../g).map((h) => parseInt(h, 16)), 1);
@@ -230,18 +235,21 @@ async function readCode(code) {
 // Same API as before the switch to one block: the async methods resolve null for a wrong key and never throw.
 export async function openParty(code) {
   const { id, value } = await readCode(code);
-  const [name, theme, pin, gameList, guestList, rawDate, rawOpen] = value;
+  const [name, theme, pin, gameList, guestList, rawDate, rawOpen, rawStyle] = value;
   const date = isPartyDate(rawDate) ? rawDate : '';
   const games = gameList.map(([gid, t, gname, lock, def]) => ({ id: gid, type: TYPES[t], name: gname, lock: lock || null, def: def ?? null }));
   const guests = guestList.map(([gname, key, secrets]) => ({ name: gname, key, secrets: secrets ?? {} }));
   const clone = (v) => JSON.parse(JSON.stringify(v));
 
+  const themeIndex = Number.isInteger(theme) ? theme : 0;
+  const style = themeIndex === CUSTOM_THEME ? styleOf(themeIndex, styleFromCode(rawStyle)) : null;
   const party = {
     id,
     name,
-    theme: Number.isInteger(theme) ? theme : 0,
+    theme: themeIndex,
     date,
     ...(rawOpen === 1 ? { open: true } : {}),
+    ...(style ? { style } : {}),
     games: games.map((g) => (g.lock ? { ...g, lock: true, def: null } : clone(g))),
     guests: [],
   };
@@ -259,7 +267,7 @@ export async function openParty(code) {
   }
 
   async function asHost(hostPin) {
-    return norm(hostPin) && norm(hostPin) === pin ? { ...party, games: clone(games), guests: clone(guests) } : null;
+    return norm(hostPin) && norm(hostPin) === pin ? { ...clone(party), games: clone(games), guests: clone(guests) } : null;
   }
 
   return { party, asGuest, unlockGame, asHost };

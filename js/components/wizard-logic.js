@@ -1,6 +1,7 @@
 // Pure wizard draft logic (no DOM). Draft shape: CLAUDE.md "Wizard draft". Functions that change a party mutate it in place.
 import { randomInt } from '../core/math.js';
-import { THEME_COUNT } from '../data/theme.js';
+import { cleanStyle } from '../data/custom-theme.js';
+import { CUSTOM_THEME, THEME_COUNT, styleOf } from '../data/theme.js';
 import { gameType } from '../games/index.js';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -100,6 +101,12 @@ export function makeGuestList(party) {
   delete party.open;
 }
 
+// { style } for a custom-theme party with a valid style, else {}: other themes never keep one.
+function keptStyle(party) {
+  const style = party.theme === CUSTOM_THEME ? cleanStyle(party.style) : null;
+  return style ? { style } : {};
+}
+
 export function newDraft(id) {
   return { party: { id, name: '', theme: 0, games: [], guests: [] }, pin: '', editing: false, step: STEPS[0] };
 }
@@ -111,6 +118,7 @@ export function draftFromParty(party, pin, step = 'games') {
       id: copy.id,
       name: copy.name ?? '',
       theme: Number.isInteger(copy.theme) ? copy.theme : 0,
+      ...keptStyle(copy),
       date: DATE_RE.test(copy.date ?? '') ? copy.date : '',
       ...(copy.open ? { open: true } : {}),
       games: (copy.games ?? []).map((g) => ({ id: g.id, type: g.type, name: g.name ?? '', lock: g.lock || null, def: g.def ?? null })),
@@ -131,6 +139,7 @@ export function reviveDraft(value) {
       id: party.id,
       name: typeof party.name === 'string' ? party.name : '',
       theme: Number.isInteger(party.theme) ? party.theme : 0,
+      ...keptStyle(party),
       date: DATE_RE.test(party.date ?? '') ? party.date : '',
       ...(party.open === true ? { open: true } : {}),
       games: Array.isArray(party.games) ? party.games.filter((g) => g && typeof g.id === 'string') : [],
@@ -338,6 +347,7 @@ export function firstInvalidStep(draft) {
 }
 
 // The party exactly as it goes into encodeParty: trimmed, uppercase codes, no empty or orphan secrets.
+// Only a custom-theme party keeps a style (a missing or bad one becomes the default).
 // An open party keeps `open: true` and drops its guest list (saves QR space).
 export function cleanParty(party) {
   const ids = new Set(party.games.map((g) => g.id));
@@ -345,6 +355,7 @@ export function cleanParty(party) {
     id: party.id,
     name: String(party.name ?? '').trim(),
     theme: party.theme,
+    ...(party.theme === CUSTOM_THEME ? { style: styleOf(party.theme, party.style) } : {}),
     date: DATE_RE.test(party.date ?? '') ? party.date : '',
     ...(party.open ? { open: true } : {}),
     games: party.games.map((g) => ({

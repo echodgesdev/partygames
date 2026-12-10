@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { JUICE } from '../js/data/juice.js';
+import { JUICE, customJuice } from '../js/data/juice.js';
 import { THEMES } from '../js/data/theme.js';
 
 const MOTIONS = ['fall', 'sway', 'rise', 'burst', 'pop', 'cannon'];
@@ -16,4 +16,10 @@ test('juice: each celebration uses a known motion and sane ranges', () => {
     }
     if (juice.count) eq(juice.count > 0 && juice.count <= 60, true, `${id} count`);
   }
+});
+
+test('juice: a custom party celebrates with its own emoji', () => {
+  eq(customJuice({ emoji: ['🦄', '🌈'] }).glyphs, ['🦄', '🌈', null, null]);
+  eq(customJuice(null), JUICE.custom);
+  eq(customJuice({ emoji: [] }), JUICE.custom);
 });

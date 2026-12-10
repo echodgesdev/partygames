@@ -1,5 +1,7 @@
 // Writes the --texture token of every theme in css/themes.css: subtle background textures drawn as tiny
 // SVG data URIs (noise, dots, lines), made in code with no image files. Run: node dev/textures.mjs
+// The custom theme gets plain paper grain in both schemes (--texture-light, --texture-dark); its
+// --texture points at the one for its scheme, and customTokens() repoints it for the party's colours.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const FILE = new URL('../css/themes.css', import.meta.url);
@@ -56,15 +58,22 @@ const TEXTURES = {
   fiesta: (s) => [stripes(s, { gap: 36, alpha: 0.04 }), grain(s)],
   ocean: (s) => [noise(s, { size: 420, freq: '0.003 0.04', octaves: 2, alpha: 0.06 }), grain(s, 0.07)],
   candy: (s) => [stripes(s, { gap: 30, alpha: 0.03 }), grain(s)],
+  july4: (s) => [specks(s, { size: 110, alpha: 0.26 }), grain(s)],
   wedding: (s) => [lines(s, { gap: 3, both: true, alpha: 0.016 }), grain(s, 0.08)],
+  custom: (s) => [grain(s)],
 };
+const BOTH = new Set(['custom']);
 
 let css = readFileSync(FILE, 'utf8');
-css = css.replace(/\n {2}--texture:[^\n]*;/g, '');
+css = css.replace(/\n {2}--texture(?:-light|-dark)?:[^\n]*;/g, '');
 css = css.replace(/\[data-theme="([\w-]+)"\] \{([\s\S]*?)\n\}/g, (block, id, body) => {
   const scheme = /color-scheme:\s*light/.test(body) ? 'light' : 'dark';
   const make = TEXTURES[id];
   if (!make) throw new Error(`no texture for theme ${id}`);
+  if (BOTH.has(id)) {
+    const both = ['light', 'dark'].map((s) => `\n  --texture-${s}: ${make(s).join(', ')};`).join('');
+    return `[data-theme="${id}"] {${body}${both}\n  --texture: var(--texture-${scheme});\n}`;
+  }
   return `[data-theme="${id}"] {${body}\n  --texture: ${make(scheme).join(', ')};\n}`;
 });
 writeFileSync(FILE, css);

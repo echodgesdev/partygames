@@ -19,7 +19,7 @@ A mobile-first, serverless party-game site for GitHub Pages. A host builds a par
 | Tests (Node 18) | `node test/run-node.mjs` (finds `test/**/*.test.js` itself, exits non-zero on failure) |
 | Tests (browser) | http://localhost:8123/test/ (files listed in `test/run.js`; `test/runner.test.js` fails if one is missing). The tests wipe `party.*` storage; `run.js` sets this origin's parties aside (also under `partytest.kept`, so an interrupted run restores them on the next run) and restores them after. |
 | Game harness | http://localhost:8123/dev/game.html?type=wordle (no `type` shows a picker) |
-| Harness switches | `&view=editor` (editor + live def JSON + `validate()`), `&view=key` (`answerKey()`), `&host=1` (`isHost`), `&plus=1` (play as a plus-one), `&theme=0..12` (`applyTheme`), `&reset=1` (clear saved state) |
+| Harness switches | `&view=editor` (editor + live def JSON + `validate()`), `&view=key` (`answerKey()`), `&host=1` (`isHost`), `&plus=1` (play as a plus-one), `&theme=0..14` (`applyTheme`; 14 = Custom with the default style), `&reset=1` (clear saved state) |
 
 The harness uses the sample def for the type from `dev/samples.js`, 4 fake guests with keys and one secret each (secrets keyed by `DEV_GAME_ID = 'g1'`), and saves play state in localStorage under `party.dev.<type>`. In the play view a guest (`GUESTS[0]`) is passed unless `host=1`; the key view always gets the host context.
 
@@ -54,7 +54,8 @@ Folders are layers, top to bottom. A module imports only from its own layer or b
 party = {
   id,        // 6 lowercase hex chars (3 random bytes), from newPartyId(); stable across edits
   name,      // party name
-  theme,     // 0-12, index into THEMES
+  theme,     // 0-14, index into THEMES (14 = Custom)
+  style,     // Custom theme only (omitted otherwise): { bg, main, second /* 'rrggbb' as picked */, font /* index into FONTS */, emoji /* 1-4 emoji strings */ }
   date,      // 'YYYY-MM-DD' (the party's day, local calendar) or '' for none; isPartyDate(text) in codec.js checks it
   open,      // true for an open party (anyone with the link plays, no keys, no guest list); omitted otherwise
   games: [{
@@ -91,7 +92,7 @@ inviteKey(text) -> KEY | null                // the '/KEY' of an invite link (3-
 
 Wrong keys never throw; they resolve `null`.
 
-Format (version 2, layout in the header of `codec.js`): JSON `[name, theme, pin, games, guests, date?, open?]` (an open party pushes `date || ''` then `1`; codes without the 7th item open as not open). The whole party is ONE JSON block, compressed with deflate-raw and scrambled (XOR keystream) so the link is not readable text. This replaced the earlier per-guest PBKDF2/AES sealing (in docs/plan.md), because many small sealed pieces barely compress: the typical party went from 75% to 52% of one QR. Scrambling is not security. Keys, the PIN and access codes are checked by the app; the guest's phone holds the whole party and the screens show only what that guest may see. Never add per-section encryption back without measuring the QR cost.
+Format (version 2, layout in the header of `codec.js`): JSON `[name, theme, pin, games, guests, date?, open?, style?]` (an open party pushes `date || ''` then `1`; codes without the 7th item open as not open). A Custom-theme party pushes `date || ''`, `open ? 1 : 0`, then `style` = `[bg, main, second, font, emojiJoined]` (about 50 bytes); a theme-14 code with no or a bad style opens with the default style. The whole party is ONE JSON block, compressed with deflate-raw and scrambled (XOR keystream) so the link is not readable text. This replaced the earlier per-guest PBKDF2/AES sealing (in docs/plan.md), because many small sealed pieces barely compress: the typical party went from 75% to 52% of one QR. Scrambling is not security. Keys, the PIN and access codes are checked by the app; the guest's phone holds the whole party and the screens show only what that guest may see. Never add per-section encryption back without measuring the QR cost.
 
 ### Game module contract: `js/games/<type>.js`
 
@@ -174,8 +175,10 @@ getDraft(), setDraft(draft), clearDraft()    // wizard draft
 
 | Module | Exports |
 |---|---|
-| `js/data/theme.js` | `THEMES` (13 × `{id, name, bar}`; the order is permanent, the index is stored in the code), `THEME_COUNT`, `applyTheme(index)` (sets `data-theme="<id>"` on `<html>` and the `theme-color` / `color-scheme` metas) |
-| `js/components/theme-picker.js` | `themePicker(value, onChange(index), getName?) -> HTMLElement` (the wizard passes `() => draft.party.name`) |
+| `js/data/theme.js` | `THEMES` (15 × `{id, name, bar}`; the order is permanent, the index is stored in the code), `THEME_COUNT`, `CUSTOM_THEME` (14), `applyTheme(index, style?)` (sets `data-theme="<id>"` on `<html>` and the `theme-color` / `color-scheme` metas; for Custom also the tokens from `customTokens(style)` as inline custom properties, removed for any other theme; every caller that shows a party passes `party.style`), `paintTheme(el, index, style?) -> tokens | null` (the same on any element carrying its own `data-theme`: picker swatches, logo preview, logo probe; `index` null clears), `styleOf(index, style)` (the style a party shows: its own when valid, else the default; null for other themes), `activeStyle()` (the custom style on the page, or null) |
+| `js/data/custom-theme.js` | DOM-free Custom theme rules, tested in `test/custom-theme.test.js`. `customTokens({ bg, main, second }) -> { '--bg': ..., 'color-scheme' }` (every token a theme block defines, light or dark from the background; main/second/background lightness is nudged, hue kept, until every `CONTRAST_CHECKS` / `DISTINCT_PAIRS` pair passes, so any colours read; the picked colours are stored unchanged), `CONTRAST_CHECKS`, `DISTINCT_PAIRS` (also used by `dev/contrast.mjs`), `FONTS` (permanent order: Playful, Elegant, Classic, Storybook, Typewriter; `{ id, name, stack }`), `DEFAULT_STYLE`, `defaultStyle()`, `cleanStyle(value) -> style | null`, `styleCode(style)` / `styleFromCode(value)` (the codec form), `emojiIn(text)` (emoji graphemes only), `cleanEmoji(list)`, `graphemes(text)`, `hex6`, `contrast`, `luminance` |
+| `js/components/theme-picker.js` | `themePicker(value, onChange(index), getName?, custom?) -> HTMLElement` (the wizard passes `() => draft.party.name` and `{ getStyle, onStyle(style) }`: the Custom tile (🎨, the draft's colours once picked) opens the style builder under the grid, first seeded from the theme chosen before: its colours, logo font and celebration emoji) |
+| `js/components/style-builder.js` | `styleBuilder(getStyle, onStyle(style)) -> { el, sync }`: Background / Main colour / Second colour pickers, a Font radio chip row (each name in its own font), up to 4 emoji (chosen chips "Remove 🎉", a "Type or paste emoji" field, `SUGGESTED_EMOJI` toggle chips); colour drags are saved once per frame. CSS in `css/wizard.css` |
 | `js/components/qr.js` | `renderQr(url) -> SVGElement`, `usage(url) -> number` (1 = full QR; >1 does not fit), `qrVersion(url) -> 1..40 or null`, `qrSheet({ title, url, note }) -> HTMLElement` (the printable `.qr-sheet`) |
 | `js/components/list-editor.js` | `listEditor({ items, onChange(items), placeholder, addLabel, maxLength, maxItems, secondary: { placeholder, maxLength } })` (items are strings, or `[secondary, text]` pairs with `secondary`), `cleanItems`, `pasteLines` |
 | `js/views/host-common.js` | `mountHostScreen(root, id, build(session, onCleanup) -> nodes)`: loads the session, sends non-hosts to the lobby, renders a host screen; `hostHeader(session, title, ...actions)` (back to the lobby) |
@@ -274,7 +277,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `css/result-card.css` | End-of-game card (`result-card.js`) |
 | `css/passport.css` | Lobby greeting and party passport (header button, badge sheet) |
 | `css/fonts/Fredoka.ttf`, `OFL.txt` | Bundled font and its licence (both in `ASSETS`) |
-| `css/themes.css` | 13 `:root[data-theme="<id>"]` token blocks, each with a `--texture` (the page background texture; written by `node dev/textures.mjs`, never by hand) |
+| `css/themes.css` | 15 `[data-theme="<id>"]` token blocks, each with a `--texture` (the page background texture; written by `node dev/textures.mjs`, never by hand). The `custom` block is the default style (`test/custom-theme.test.js` checks it matches `customTokens(DEFAULT_STYLE)`) and holds `--texture-light` / `--texture-dark` (plain paper grain), which a party's inline `--texture` points at |
 | `css/views-guest.css`, `views-host.css`, `wizard.css` | Guest flow, host screens, home + wizard |
 | `css/print.css` | Print layout for the QR page (`media="print"`) |
 | `css/games/<type>.css` | One per game |
@@ -302,8 +305,9 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/data/codec.js` | Party to code and back (API above) |
 | `js/data/party-store.js` | Parties, keys, PINs, unlocks, progress and the draft on this phone |
 | `js/data/session.js` | Who this phone is for a party (API above) |
-| `js/data/theme.js` | `THEMES`, `applyTheme` |
-| `js/data/juice.js` | `JUICE` (one celebration per theme id; `test/juice.test.js` checks all 13), `celebrate()` (confetti + `feel('win')`; real wins only), `feel(kind)` (haptic + sound when on), `soundOn()`, `setSoundOn(on)` (pref `sound`, default off; the speaker button on game screens) |
+| `js/data/theme.js` | `THEMES`, `applyTheme`, `paintTheme` (API above) |
+| `js/data/custom-theme.js` | Custom theme colours, fonts, emoji and style (API above) |
+| `js/data/juice.js` | `JUICE` (one celebration per theme id; `test/juice.test.js` checks every theme), `celebrate()` (confetti + `feel('win')`; real wins only; a Custom party's confetti is its own emoji via `customJuice(activeStyle())`), `feel(kind)` (haptic + sound when on), `soundOn()`, `setSoundOn(on)` (pref `sound`, default off; the speaker button on game screens) |
 | `js/components/modal.js` | `openModal`, `confirmDialog`, `promptNumber`, `attachDialog`, `openPopover`, `attachPopover` |
 | `js/components/toast.js` | `toast(text, action?)` |
 | `js/components/game-kit.js` | `liveRegion`, `endGame`, `paintTension` (API above) |
@@ -315,11 +319,11 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/vendor/qrcode.js` | Vendored QR generator (MIT, Kazuhiko Arase) |
 | `js/vendor/jsQR.js`, `jsQR.LICENSE.txt` | Vendored QR reader (Apache-2.0, Cosmo Wolfe); loaded by `join.js` only when `BarcodeDetector` is missing |
 | `js/components/theme-picker.js` | `themePicker` |
-| `js/components/party-logo.js` | `partyLogo(party, { size: 'sm'|'md'|'lg', date, animate }) -> HTMLElement` (the party name dressed up per theme, from the `LOGOS` table), `drawPartyLogo(pen, party, {...})` (the same on a canvas), `logoName(party)`, sizing helpers; tested in `test/party-logo.test.js` |
+| `js/components/party-logo.js` | `partyLogo(party, { size: 'sm'|'md'|'lg', date, animate }) -> HTMLElement` (the party name dressed up per theme, from the `LOGOS` table), `drawPartyLogo(pen, party, { theme, style, ... })` (the same on a canvas; no theme = the page's theme and custom style), `logoSpec(themeId, style?)` (Custom: `LOGOS.custom` with the party's font from `FONT_LOOKS` and its emoji as ornaments: one = both sides; first above, the next as sides, a fourth below), `logoName(party)`, sizing helpers; tested in `test/party-logo.test.js` |
 | `js/components/splash.js` | `showSplash(party) -> Promise`: full-screen party logo with the theme's celebration (calls `celebrate()` itself) when someone gets into a party; fades after ~2 s or on a tap |
 | `css/logo.css` | Party logo and splash styles |
 | `js/components/list-editor.js` | `listEditor` |
-| `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps (name step: party name, date, theme), games step + game form, wizard rules |
+| `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps (name step: party name, date, theme with the Custom style builder), games step + game form, wizard rules (`reviveDraft`, `draftFromParty` and `cleanParty` keep `style` only for theme 14) |
 | `js/components/parties-logic.js` | Upcoming/past split and date label for home and My parties |
 | `js/games/index.js` | `GAME_TYPES`, `gameType(type)`, `CATEGORIES` (host-only wizard grouping: Pastimes, Party games, Icebreakers, Extras; every type in exactly one), `categoryOf(type)`, `plusOnePlays(game)` |
 | `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, crossword, wordsearch, slider, trivia, charades, headbands, scatter, hunt, mixer, bingo, agent, photobooth, elephant, draw, checklist. The codec's `TYPES` table is append-only. |
@@ -332,8 +336,8 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host tools screen (same list as the ⋯ menu) and host screens. The guest list has a personal invite QR per guest (Share / Copy invite) |
 | `dev/serve.mjs` | Static dev server |
 | `dev/game.html`, `dev/game.js`, `dev/samples.js` | Game harness + sample defs |
-| `dev/contrast.mjs` | Theme contrast check |
-| `dev/textures.mjs` | Draws each theme's `--texture` (paper grain, linen, scanlines, stripes, bubbles...) as tiny SVG data URIs made in code, and writes them into `css/themes.css`. Edit a texture there and re-run it |
+| `dev/contrast.mjs` | Theme contrast check (pairs from `js/data/custom-theme.js`) |
+| `dev/textures.mjs` | Draws each theme's `--texture` (paper grain, linen, scanlines, stripes, bubbles...) as tiny SVG data URIs made in code, and writes them into `css/themes.css` (the `custom` block gets both `--texture-light` and `--texture-dark`). Edit a texture there and re-run it |
 | `dev/icons.mjs` | Draws the party-hat icon as SVG + PNGs (no dependencies) |
 | `test/harness.js` | `test`, `eq`, `fixture`, `skipped`, `run`, `report` |
 | `test/run.js`, `test/index.html` | Browser runner |
@@ -388,7 +392,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 
 ## CSS
 
-- Colours, radii, shadows and easing are tokens. Use tokens only, never raw colours, so all 13 themes work. Themes override tokens in `css/themes.css` with `:root[data-theme="<id>"]`; the dark set on `:root` is the fallback.
+- Colours, radii, shadows and easing are tokens. Use tokens only, never raw colours, so all 15 themes work. Themes override tokens in `css/themes.css` with `[data-theme="<id>"]`; the dark set on `:root` is the fallback. The Custom theme's tokens are inline custom properties on `<html>` (and on any element `paintTheme` paints), set by `applyTheme` from `customTokens(party.style)`; its CSS block is only the fallback.
 - Type: `--font` and `--display` use Fredoka, bundled in `css/fonts/` (variable, weights 300-700, so never ask for more than 700). The app should feel like a party (bouncy taps, cards that pop in, and a win celebration that matches the theme: `celebrate()` from `js/data/juice.js`), but text always sits straight: never rotate text.
 - Tokens: `--display`, `--tracking` (letter spacing for Fredoka; use it instead of negative letter-spacing), `--bg`, `--surface`, `--surface-2`, `--fg`, `--muted`, `--line`, `--accent`, `--accent-2`, `--accent-grad`, `--on-accent`, `--ok`, `--warn`, `--danger`, `--on-status` (text on ok/warn/danger fills), `--badge-bg`, `--badge-fg`, `--badge-line`, `--hover`, `--nav-bg`, `--nav-fg`, `--nav-muted`, `--nav-line`, `--nav-danger`, `--glass-nav`, `--glass-bg`, `--glass-surface`, `--glass-edge`, `--elev-1`, `--shadow`, `--shadow-lg`, `--r-sm`, `--r-md`, `--r-lg`, `--r-pill`, `--ease`, `--spring`, `--blur`, `--font`, `--serif`, `--mono`, `--content-w`, `--bar-h`, `--dock-gap`, `--texture` (background-image layers on `body`). Wordle-style colours: correct `--ok`, present `--warn`, absent `--surface-2`/`--muted`.
 - A global `prefers-reduced-motion` rule already shortens animations; don't add per-component overrides.

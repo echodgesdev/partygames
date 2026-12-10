@@ -50,7 +50,7 @@ function openGuest(id, key) {
 }
 
 function showTheme(session) {
-  if (globalThis.document) applyTheme(session.party.theme);
+  if (globalThis.document) applyTheme(session.party.theme, session.party.style);
 }
 
 function publicView(opened) {

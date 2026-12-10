@@ -1,4 +1,4 @@
-const CACHE = 'party-v25';
+const CACHE = 'party-v26';
 
 const ASSETS = [
   './',
@@ -66,6 +66,7 @@ const ASSETS = [
   './js/components/result-card.js',
   './js/components/share.js',
   './js/components/splash.js',
+  './js/components/style-builder.js',
   './js/components/theme-picker.js',
   './js/components/toast.js',
   './js/components/wizard-logic.js',
@@ -88,6 +89,7 @@ const ASSETS = [
   './js/core/wakelock.js',
   './js/data/backup.js',
   './js/data/codec.js',
+  './js/data/custom-theme.js',
   './js/data/juice.js',
   './js/data/party-store.js',
   './js/data/prefs.js',

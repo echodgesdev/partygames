@@ -2,6 +2,7 @@ import { test, eq } from './harness.js';
 import { newPartyId, encodeParty, openParty, partyUrl, extractCode, inviteKey, inviteUrl } from '../js/data/codec.js';
 import { fromBase41 } from '../js/core/base41.js';
 import { typicalParty, smallParty } from './fixtures/parties.js';
+import { defaultStyle } from '../js/data/custom-theme.js';
 
 const PIN = '4321';
 const QR_LIMIT = 4200;
@@ -224,4 +225,37 @@ test('codec invite links: extractCode ignores the /KEY suffix, inviteKey reads i
   eq(inviteKey(partyUrl(code, 'https://me.github.io/party/')), null, 'no key');
   eq(inviteKey(`${code}/A!`), null, 'bad key');
   eq(inviteKey('hello/AAA'), null, 'not a party code');
+});
+
+test('codec keeps a custom style, only for the custom theme', async () => {
+  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂', '🥳', '🏖️'] };
+  const custom = { ...party(), theme: 14, style };
+  const opened = await openParty(await encodeParty(custom, PIN));
+  eq([opened.party.theme, opened.party.style], [14, style], 'public view');
+  eq((await opened.asHost(PIN)).style, style, 'host view');
+  eq([opened.party.date, 'open' in opened.party], ['', false], 'placeholders for date and open read as none');
+  const both = await openParty(await encodeParty({ ...custom, date: '2026-12-19', open: true, guests: [] }, PIN));
+  eq([both.party.date, both.party.open, both.party.style], ['2026-12-19', true, style], 'with a date and open');
+  const other = await openParty(await encodeParty({ ...party(), theme: 3, style }, PIN));
+  eq('style' in other.party, false, 'other themes drop the style');
+});
+
+test('codec: a custom party with a missing or bad style opens with the default', async () => {
+  const missing = await openParty(await encodeParty({ ...party(), theme: 14 }, PIN));
+  eq(missing.party.style, defaultStyle(), 'no style given');
+  const bad = await openParty(await encodeParty({ ...party(), theme: 14, style: { bg: 'nope' } }, PIN));
+  eq(bad.party.style, defaultStyle(), 'bad style given');
+  const old = await openParty(await encodeParty({ ...party(), theme: 14, date: '2026-12-19' }, PIN));
+  eq(old.party.style.bg, defaultStyle().bg);
+});
+
+test('codec: a custom style costs little QR space', async () => {
+  const style = { bg: '1d1b2e', main: 'ff5c93', second: 'ffc857', font: 2, emoji: ['🎉', '✨', '🎈'] };
+  const plain = typicalParty();
+  const custom = { ...plain, theme: 14, style };
+  const size = async (p) => fromBase41((await encodeParty(p, '2468')).slice(0, -1)).length;
+  const [a, b] = [await size(plain), await size(custom)];
+  console.log(`codec custom style: +${b - a} bytes on the typical party (${a} -> ${b})`);
+  eq(b - a < 60, true, 'under 60 bytes');
+  eq((await (await openParty(await encodeParty(custom, '2468'))).asHost('2468')).style, style);
 });

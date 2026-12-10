@@ -3,7 +3,7 @@ import { a, classes, cls, div, iconButton, input, li, p, plainButton, span, ul }
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { encodeParty, partyUrl } from '../data/codec.js';
-import { THEMES, applyTheme } from '../data/theme.js';
+import { CUSTOM_THEME, THEMES, applyTheme } from '../data/theme.js';
 import { GAME_TYPES } from '../games/index.js';
 import { routes } from '../routes.js';
 import { textField } from './controls.js';
@@ -202,10 +202,17 @@ export function nameStep(draft, change) {
   });
   const picker = themePicker(draft.party.theme, (index) => {
     draft.party.theme = index;
-    applyTheme(index);
+    applyTheme(index, draft.party.style);
     celebrate();
     change();
-  }, () => draft.party.name);
+  }, () => draft.party.name, {
+    getStyle: () => draft.party.style ?? null,
+    onStyle: (style) => {
+      draft.party.style = style;
+      if (draft.party.theme === CUSTOM_THEME) applyTheme(CUSTOM_THEME, style);
+      change();
+    },
+  });
   const date = input({ class: 'field wizard-date', type: 'date', 'aria-label': STR.partyDate });
   date.value = draft.party.date || '';
   const onDate = () => {

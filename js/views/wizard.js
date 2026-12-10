@@ -143,7 +143,7 @@ export function mount(root, params) {
   function start(next) {
     draft = next;
     setDraft(clone(draft));
-    applyTheme(draft.party.theme);
+    applyTheme(draft.party.theme, draft.party.style);
     renderStep();
   }
 
@@ -243,8 +243,8 @@ export function mount(root, params) {
     const reset = iconButton(draft.editing ? iconId.xmark : iconId.rotateLeft, draft.editing ? STR.discard : STR.startOver);
     reset.addEventListener(evt.click, resetDraft);
     const page = div(classes('page', 'stack', 'with-bar', 'wizard'));
-    if (draft.editing) page.append(editWarning());
     page.append(stepIndicator(step, reachable, go));
+    if (draft.editing) page.append(editWarning());
 
     let focus = null;
     if (step === 'name') page.append(nameStep(draft, change));
