@@ -14,6 +14,7 @@ const STR = {
   storageMore: 'Your parties, keys and game progress are saved in this browser, on this phone only. Nothing is uploaded anywhere. Clearing your browser data, using a private window, or switching to another browser or phone starts you fresh. Tap "Back Up My Parties" on My Parties and keep the text somewhere safe (Notes, email); paste it into Join A Party to get them all back.',
   start: 'Start A Party',
   join: 'Join A Party',
+  demo: 'Try A Demo Party',
   resume: 'Pick Up Where You Left Off',
   continueTitle: (name) => `Continue Setting Up ${name}`,
   continueEdit: (name) => `Continue Editing ${name}`,
@@ -48,11 +49,13 @@ export function mount(root) {
   startBtn.append(icon(iconId.wandMagicSparkles), STR.start);
   const joinBtn = a({ class: 'btn home-action', href: routes.join });
   joinBtn.append(icon(iconId.qrcode), STR.join);
+  const demoBtn = a({ class: 'btn home-demo', href: routes.demo });
+  demoBtn.append(icon(iconId.play), STR.demo);
   const actions = div('stack tight home-actions');
   actions.append(startBtn, joinBtn);
   const draftBox = div('stack tight home-section');
   const comingBox = div('stack tight home-section home-coming');
-  page.append(top, intro, actions, draftBox, comingBox);
+  page.append(top, intro, actions, demoBtn, draftBox, comingBox);
 
   function renderDraft() {
     const draft = reviveDraft(getDraft());

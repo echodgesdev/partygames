@@ -72,6 +72,7 @@
 }
 
 .hdr-nav,
+.hdr-shared,
 .hdr-tools {
   display: flex;
   flex: none;
@@ -83,6 +84,16 @@
 
 .hdr-nav {
   background: color-mix(in srgb, var(--nav-fg) 10%, transparent);
+}
+
+/* Shared party tools (passport, Photo Booth, QR) are plain buttons, like Home's top links; the colourful .hdr-tools pill
+   holds only host actions. */
+.hdr-shared {
+  padding: 0;
+}
+
+.hdr-shared + .hdr-tools {
+  margin-left: 4px;
 }
 
 .hdr .hdr-nav .btn {
@@ -99,6 +110,7 @@
 }
 
 .hdr .hdr-nav .btn.icon,
+.hdr .hdr-shared .btn.icon,
 .hdr .hdr-tools .btn.icon {
   min-width: 42px;
   min-height: 42px;
@@ -200,18 +212,21 @@
   font-size: 17px;
 }
 
-/* The built-in Photo Booth button (party-bar.js): two glints twinkle on the camera until this phone has filled the reel once. */
-.hdr .hdr-booth {
+/* Sparkling party tools (party-bar.js): two glints twinkle on the Photo Booth camera until this phone has filled the reel
+   once, then on the passport until it is complete. */
+.hdr .hdr-booth,
+.hdr .passport-btn {
   position: relative;
 }
 
-.hdr-booth.sparkle .fa {
+.hdr-booth.sparkle .fa,
+.passport-btn.sparkle .passport-icon {
   animation: hdr-booth-glow 2.4s ease-in-out infinite;
 }
 
-.hdr-booth-glint {
+.hdr-glint {
   position: absolute;
-  color: var(--on-accent);
+  color: var(--accent-2);
   font-size: 10px;
   line-height: 1;
   pointer-events: none;
@@ -219,8 +234,8 @@
   animation: hdr-twinkle 2.4s ease-in-out infinite;
 }
 
-.hdr-booth-glint:nth-of-type(1) { top: 6px; right: 6px; }
-.hdr-booth-glint:nth-of-type(2) { bottom: 7px; left: 6px; font-size: 8px; animation-delay: 1.2s; }
+.hdr-glint:nth-of-type(1) { top: 6px; right: 6px; }
+.hdr-glint:nth-of-type(2) { bottom: 7px; left: 6px; font-size: 8px; animation-delay: 1.2s; }
 
 @keyframes hdr-booth-glow {
   0%,

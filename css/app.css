@@ -731,6 +731,41 @@ button.row:active {
   }
 }
 
+/* Closing (ui/modal.js closeSmoothly): the dialog leaves the way it came, then really closes. */
+.modal.closing,
+.popover.closing {
+  animation: modal-out 0.2s ease-in forwards;
+}
+
+.modal.closing::backdrop {
+  animation: fade-out 0.22s ease-in forwards;
+}
+
+@media (max-width: 600px) {
+  .modal.closing {
+    animation: sheet-out 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes sheet-in {
   from {
     transform: translateY(100%);

@@ -56,6 +56,7 @@ function playCtx(def, guests, host, onSave = () => {}) {
     guest: host ? null : plus ? PLUS_ONE : guests[0],
     isHost: host,
     guests: host ? guests : null,
+    names: guests.map((g) => g.name).filter((n) => host || plus || n !== guests[0].name),
     partyName: 'Dev Party',
   };
 }

@@ -1,4 +1,4 @@
-import { button, cls, div, labeledButton, li, p, plainButton, span, ul } from '../core/dom.js';
+import { button, div, labeledButton, li, p, plainButton, span, ul } from '../core/dom.js';
 import { feel } from '../data/juice.js';
 import { endGame, liveRegion } from '../ui/game-kit.js';
 import { evt } from '../core/events.js';
@@ -12,7 +12,6 @@ import {
   MAX_SIDE,
   cleanPairs,
   isDone,
-  leaning,
   mergeStarters,
   nextPosition,
   orderFor,
@@ -21,7 +20,6 @@ import {
   positionFrom,
   prevPosition,
   shareText,
-  sideCounts,
   stateFor,
   summaryText,
   togglePick,
@@ -72,14 +70,10 @@ const STR = {
   startersNone: 'Starter questions are already in the list',
   hint: 'Each row is a "would you rather" with two options, A and B. Add at least 3. Each guest sees them in their own order. Tap "Add Starter Questions" for a family-friendly set.',
   empty: 'This game has no questions yet.',
-  resultsTitle: 'Your Answers',
-  statAnswered: 'Answered',
-  statSideA: 'Went With A',
-  statSideB: 'Went With B',
-  leanA: "You're mostly an A-side person",
-  leanB: "You're mostly a B-side person",
-  leanNone: "You're split down the middle",
-  splitLabel: (a, b) => `A ${a}, B ${b}`,
+  resultsTitle: 'All Done',
+  resultsSub: 'Your picks stay on your phone. Compare out loud: who agrees with you?',
+  statPicked: 'Picked',
+  statSkipped: 'Skipped',
   lead: 'Would you rather…',
   or: 'or',
   optionLabel: (letter, text) => `Option ${letter}: ${text}`,
@@ -100,7 +94,6 @@ const STR = {
 };
 
 const LETTERS = ['A', 'B'];
-const SPLIT_DELAY_MS = 120;
 
 function blank() {
   return { q: [] };
@@ -166,7 +159,6 @@ function play(root, ctx) {
   const order = orderFor(count, wyrSeed(ctx.gameId, ctx.guest));
   let picks = picksFrom(ctx.state, count);
   let pos = positionFrom(ctx.state, count);
-  let splitTimer = 0;
 
   const bar = meter();
   const lead = span('wyr-lead', STR.lead);
@@ -189,45 +181,29 @@ function play(root, ctx) {
   const card = div('wyr-card');
   card.append(lead, sides[0].node, or, sides[1].node, result, actions);
 
-  const cheer = p('wyr-cheer', STR.allDone);
   const summaryHead = div('section-label', STR.summaryTitle);
   const list = ul('wyr-list');
   const again = button(STR.again, STR.again, 'wyr-again');
   const finish = div('wyr-finish');
   const cardSlot = div('wyr-card-slot');
-  const splitA = span('wyr-split-a');
-  const splitB = span('wyr-split-b');
-  const split = div({ class: 'wyr-split', role: 'img' });
-  split.append(splitA, splitB);
-  finish.append(cheer, cardSlot, summaryHead, list, again);
-  const LEAN = { a: STR.leanA, b: STR.leanB, '': STR.leanNone };
+  finish.append(cardSlot, summaryHead, list, again);
 
+  // Only this phone's picks exist (phones never talk), so the card counts picks and skips, nothing about the room.
   function renderCard(win) {
-    const [a, b] = sideCounts(picks);
-    const sum = a + b;
-    split.setAttribute('aria-label', STR.splitLabel(a, b));
-    splitA.style.flexGrow = '1';
-    splitB.style.flexGrow = '1';
+    const picked = picks.length;
+    const skipped = count - picked;
+    const stats = [{ label: STR.statPicked, value: picked }];
+    if (skipped > 0) stats.push({ label: STR.statSkipped, value: skipped });
     cardSlot.replaceChildren(
       endGame({
         win,
         glyph: '🤷',
         title: STR.resultsTitle,
-        sub: LEAN[leaning(picks)],
-        stats: [
-          { label: STR.statAnswered, value: sum },
-          { label: STR.statSideA, value: a },
-          { label: STR.statSideB, value: b },
-        ],
-        share: { title: STR.resultsTitle, text: shareText(ctx.partyName, sum) },
-        actions: [split],
+        sub: STR.resultsSub,
+        stats,
+        share: { title: STR.resultsTitle, text: shareText(ctx.partyName, picked) },
       }),
     );
-    clearTimeout(splitTimer);
-    splitTimer = setTimeout(() => {
-      splitA.style.flexGrow = String(sum ? a : 1);
-      splitB.style.flexGrow = String(sum ? b : 1);
-    }, SPLIT_DELAY_MS);
   }
 
   function renderSummary() {
@@ -249,6 +225,7 @@ function play(root, ctx) {
     const finished = pos >= count;
     card.hidden = finished;
     finish.hidden = !finished;
+    bar.el.hidden = finished;
     bar.set(Math.min(pos + 1, count) / count, finished ? STR.progress(count, count) : STR.progress(pos + 1, count));
     if (finished) {
       renderSummary();
@@ -313,7 +290,7 @@ function play(root, ctx) {
   box.append(live.el, bar.el, card, finish);
   root.replaceChildren(box);
   render(true);
-  return () => clearTimeout(splitTimer);
+  return () => {};
 }
 
 function answerKey() {

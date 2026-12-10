@@ -7,6 +7,7 @@ test('route builders', () => {
   eq(routes.editParty, '#/edit');
   eq(routes.parties, '#/parties');
   eq(routes.passports, '#/passports');
+  eq(routes.demo, '#/demo');
   eq(routes.importCode('AB-.:+$9'), '#/p/AB-.:+$9');
   eq(routes.invite('AB9', 'MN4'), '#/p/AB9/MN4');
   eq(routes.party('a1b2c3'), '#/party/a1b2c3');
@@ -23,6 +24,8 @@ test('parseRoute round-trips the builders', () => {
   eq(parseRoute(routes.home), { view: views.home, params: {} });
   eq(parseRoute(routes.newParty), { view: views.wizard, params: { mode: wizardMode.new } });
   eq(parseRoute(routes.editParty), { view: views.wizard, params: { mode: wizardMode.edit } });
+  eq(parseRoute(routes.demo), { view: views.demo, params: {} });
+  eq(parseRoute('#/demo/x'), { view: null, params: {} });
   eq(parseRoute(routes.join), { view: views.join, params: {} });
   eq(parseRoute('#/join/x'), { view: null, params: {} });
   eq(parseRoute(routes.parties), { view: views.parties, params: {} });

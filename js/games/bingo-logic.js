@@ -1,3 +1,5 @@
+import { randomInt } from '../core/math.js';
+
 export const SIZES = [3, 4, 5];
 export const DEFAULT_SIZE = 5;
 export const MAX_PROMPT = 60;
@@ -66,8 +68,23 @@ export function mulberry32(seed) {
   };
 }
 
-export function cardSeed(gameId, guest) {
-  return `${gameId}:${guest?.key ? String(guest.key).toUpperCase() : HOST_KEY}`;
+// A guest's card comes from their key; a plus-one (no key) from a random seed made on their phone and kept in the
+// saved state (state.s), so plus-ones don't all share the host's card; the host's from HOST_KEY.
+export function cardSeed(gameId, guest, phone = null) {
+  if (guest?.key) return `${gameId}:${String(guest.key).toUpperCase()}`;
+  return phone ? `${gameId}:~${phone}` : `${gameId}:${HOST_KEY}`;
+}
+
+const PHONE_SEED = /^[A-Z0-9]{6}$/;
+const SEED_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+// The plus-one seed saved in state, or null.
+export function phoneSeed(state) {
+  return typeof state?.s === 'string' && PHONE_SEED.test(state.s) ? state.s : null;
+}
+
+export function newPhoneSeed() {
+  return Array.from({ length: 6 }, () => SEED_CHARS[randomInt(SEED_CHARS.length)]).join('');
 }
 
 export function seededShuffle(list, rand) {
@@ -165,4 +182,18 @@ export function progress(def, state) {
   if (!marks.length) return 0;
   if (completedLines(n, marks).length) return 1;
   return Math.min(markedSet(marks, n).size / cellCount(n), 0.99);
+}
+
+// Guest names to suggest for "Who?": names with a word starting with what was typed first, then names containing it;
+// with nothing typed, names not yet on the card first. At most max, no repeats.
+export function matchNames(names, typed, used = [], max = 8) {
+  const all = [...new Set((names ?? []).map((n) => String(n).trim()).filter(Boolean))];
+  const want = String(typed ?? '').trim().toLowerCase();
+  if (!want) {
+    const taken = new Set(used.map((n) => String(n).toLowerCase()));
+    return [...all.filter((n) => !taken.has(n.toLowerCase())), ...all.filter((n) => taken.has(n.toLowerCase()))].slice(0, max);
+  }
+  const starts = all.filter((n) => n.toLowerCase().split(/\s+/).some((w) => w.startsWith(want)));
+  const contains = all.filter((n) => !starts.includes(n) && n.toLowerCase().includes(want));
+  return [...starts, ...contains].slice(0, max);
 }

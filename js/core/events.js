@@ -1,5 +1,6 @@
 export const evt = Object.freeze({
   abort: 'abort',
+  animationend: 'animationend',
   blur: 'blur',
   cancel: 'cancel',
   change: 'change',

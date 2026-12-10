@@ -46,6 +46,8 @@ const files = [
   './game-feel.test.js',
   './install.test.js',
   './tv.test.js',
+  './party-templates.test.js',
+  './demo.test.js',
   './feel.test.js',
   './party-logo.test.js',
   './parties-logic.test.js',

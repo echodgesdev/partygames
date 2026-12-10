@@ -4,6 +4,7 @@ import { icon, iconId } from '../core/icons.js';
 import { textField } from '../ui/controls.js';
 import { card, codeField, emptyState, fieldError, infoTip, mountNotFound } from '../ui/parts.js';
 import { partyHeader } from '../components/party-bar.js';
+import { DEMO_ID, openDemo } from '../components/demo.js';
 import { enterLine, lobbyTop, passportGames } from '../components/passport.js';
 import { isStamped } from '../components/passport-logic.js';
 import { showSplash } from '../components/splash.js';
@@ -72,10 +73,38 @@ const STR = {
   codeWrong: 'That code is not right.',
   unlock: 'Unlock',
   stamped: 'stamped',
+  demoLine: 'Welcome to the demo. Have a play!',
+  openingDemo: 'Opening the demo party…',
+  demoFailed: 'The demo party would not open.',
 };
+
+// #/demo: puts the built-in demo party on this phone, enters it as its guest and lands in its lobby with the splash.
+export function mountDemo(root) {
+  let disposed = false;
+  root.replaceChildren(div('status', STR.openingDemo));
+
+  async function start() {
+    const session = await openDemo();
+    if (disposed) return;
+    if (!session) {
+      const box = div('status');
+      box.append(p(null, STR.demoFailed), a({ class: 'btn', href: routes.home }, strings.backHome));
+      root.replaceChildren(box);
+      return;
+    }
+    location.replace(routes.party(DEMO_ID));
+    showSplash(session.party, { line: STR.demoLine });
+  }
+
+  start();
+  return () => {
+    disposed = true;
+  };
+}
 
 export function mount(root, params) {
   const { id } = params;
+  const demo = id === DEMO_ID;
   let disposed = false;
   let session = null;
   let step = 'choice';
@@ -280,8 +309,8 @@ export function mount(root, params) {
     if (games.length) body.append(...games.map(gameCard));
     else body.append(emptyState(STR.noGames));
     if (plus && games.length < listed.length) body.append(p('muted guest-plus-note', STR.plusOneNote));
-    body.append(leaveFooter());
-    if (stamps.some((g) => g.stamped)) {
+    if (!demo) body.append(leaveFooter());
+    if (!demo && stamps.some((g) => g.stamped)) {
       tipTimer = setTimeout(() => {
         if (disposed) return;
         const tip = installTip({ onClose: () => tip.remove() });
@@ -321,6 +350,10 @@ export function mount(root, params) {
     root.replaceChildren(div('status', strings.loading));
     session = await loadSession(id);
     if (disposed) return;
+    if (demo && !session?.role) {
+      location.replace(routes.demo);
+      return;
+    }
     if (!session) {
       mountNotFound(root, strings.partyNotFound);
       return;

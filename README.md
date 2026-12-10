@@ -14,7 +14,9 @@ The party link uses whatever address the site is opened from. **Build the party 
 
 ## Host a party, step by step
 
-1. Open the site and tap **Start A Party**.
+Not sure yet? Tap **Try A Demo Party** on Home: a sample party you can play as a guest, or switch to **Host View** to see the host's side. It stays out of your parties list.
+
+1. Open the site and tap **Start A Party**. Optional: pick a template under **Start From** (Birthday, Holiday, Game Night, Baby Shower, Wedding) to fill in a theme and ready-made games you can edit. Holiday and Game Night include Secret Santa and Spy Among Us: after adding guests, open each and tap **Draw Names** / **Deal Rounds**.
 2. **Name**: the party name and a color theme. The whole app takes these colors for your guests.
 3. **Guests**: add each guest (or paste a list, one name per line). Each gets a 3-character key. Add a few spare names ("Guest 1", "Guest 2") for plus-ones.
 4. **Games**: tap **Add A Game**, pick a type, give it a name and fill it in. You can add the same type more than once.

@@ -408,7 +408,7 @@ function register() {
     setGuestKey(party.id, 'BBB');
     await app.open(routes.party(party.id));
     await app.waitFor(() => app.query('.card'), "Bob's lobby");
-    const camera = await app.waitFor(() => app.query(`.hdr-tools a[aria-label="${BOOTH}"]`), 'the Photo Booth button');
+    const camera = await app.waitFor(() => app.query(`.hdr-shared a[aria-label="${BOOTH}"]`), 'the Photo Booth button');
     eq(camera.classList.contains('sparkle'), true, 'it sparkles before the reel is full');
     eq(app.all('.card-title').some((el) => [BOOTH, 'Old Booth'].includes(el.textContent)), false, 'no Photo Booth card');
     eq(app.all('.card').length, party.games.length - 1, 'one card per listed game');
@@ -425,8 +425,9 @@ function register() {
     app.close();
     await app.open(routes.party(party.id));
     await app.seeButton('Host Tools');
-    const plain = await app.waitFor(() => app.query(`.hdr-tools a[aria-label="${BOOTH}"]`), 'the host Photo Booth button');
-    eq([plain.classList.contains('sparkle'), app.all('.hdr-booth-glint').length], [false, 0], 'a plain icon once the reel was full');
+    const plain = await app.waitFor(() => app.query(`.hdr-shared a[aria-label="${BOOTH}"]`), 'the host Photo Booth button');
+    eq([plain.classList.contains('sparkle'), plain.querySelectorAll('.hdr-glint').length], [false, 0], 'a plain icon once the reel was full');
+    eq(app.query('.hdr .passport-btn')?.querySelectorAll('.hdr-glint').length, 2, 'then the passport sparkles');
     await app.seeButton('Party passport, 1 of 4 stamped');
     await app.click(BOOTH);
     await app.waitFor(() => app.query('.guest-game .photobooth'), 'the host Photo Booth screen');
@@ -539,7 +540,7 @@ function register() {
     await app.click('Guest List');
     await app.waitText('AAA');
     await app.waitText('BBB');
-    eq(app.openDialogs().length, 0, 'the menu closed');
+    await app.waitFor(() => app.openDialogs().length === 0, 'the menu to close (it slides away first)');
 
     const hideIcon = () => app.find('Hide Keys').querySelector('.fa path').getAttribute('d');
     const eyeOpen = hideIcon();

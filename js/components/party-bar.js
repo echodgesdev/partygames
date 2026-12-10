@@ -10,11 +10,13 @@ import { boothGame } from '../games/index.js';
 import { reelDone } from '../games/photobooth-logic.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
+import { demoBanner, isDemo } from './demo.js';
 import { partyMessage } from './invite-logic.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
 import { card, headerBar } from '../ui/parts.js';
 import { partyLogo } from './party-logo.js';
-import { passportButton } from './passport.js';
+import { passportButton, passportGames } from './passport.js';
+import { passport } from './passport-logic.js';
 import { openPrintDialog } from './print-pack.js';
 import { renderQr } from '../ui/qr.js';
 import { modalRow } from '../ui/rows.js';
@@ -115,18 +117,20 @@ async function leaveHost(session, onLeft) {
 }
 
 // Every host tool as card options ({ glyph, title, sub, href | onClick }): the Host tools screen and the ⋯ menu.
+// The demo cannot be edited or left: its banner switches between the guest and the host instead.
 export function hostToolList(session, { onLeft } = {}) {
   const { id, party } = session;
+  const demo = isDemo(session);
   return [
-    { glyph: '✏️', title: STR.edit, sub: STR.editSub, onClick: () => startEdit(session) },
+    demo ? null : { glyph: '✏️', title: STR.edit, sub: STR.editSub, onClick: () => startEdit(session) },
     { glyph: '🎟️', title: STR.guests, sub: party.open ? STR.openParty : STR.guestCount(party.guests.length), href: routes.hostGuests(id) },
     { glyph: '🔑', title: STR.keys, sub: STR.keysSub, href: routes.hostKeys(id) },
     { glyph: '📱', title: STR.qrPage, sub: STR.qrSub, href: routes.hostQr(id) },
     { glyph: '📺', title: STR.tv, sub: STR.tvSub, href: routes.tv(id) },
     { glyph: '🖨️', title: STR.print, sub: STR.printSub, onClick: () => openPrintDialog(session) },
     { glyph: '🎮', title: STR.play, sub: STR.playSub, href: routes.party(id) },
-    { glyph: '🚪', title: STR.leave, sub: STR.leaveSub, onClick: () => leaveHost(session, onLeft) },
-  ];
+    demo ? null : { glyph: '🚪', title: STR.leave, sub: STR.leaveSub, onClick: () => leaveHost(session, onLeft) },
+  ].filter(Boolean);
 }
 
 export function openHostMenu(session, options = {}) {
@@ -146,14 +150,15 @@ export function openHostMenu(session, options = {}) {
   return closeOnNavigate(modal);
 }
 
+function addGlints(btn) {
+  btn.classList.add(cls.sparkle);
+  for (let i = 0; i < GLINTS; i++) btn.append(span({ class: 'hdr-glint', 'aria-hidden': 'true' }, '✦'));
+}
+
 // The built-in Photo Booth: a camera that sparkles until this phone has filled the whole reel once.
-function boothButton(session) {
+function boothButton(session, sparkle) {
   const btn = iconLink(iconId.camera, STR.booth, routes.photos(session.id), 'hdr-booth');
-  const booth = boothGame(session.party);
-  if (!reelDone(gameState(session, booth))) {
-    btn.classList.add(cls.sparkle);
-    for (let i = 0; i < GLINTS; i++) btn.append(span({ class: 'hdr-booth-glint', 'aria-hidden': 'true' }, '✦'));
-  }
+  if (sparkle) addGlints(btn);
   return btn;
 }
 
@@ -161,23 +166,37 @@ function toolButtons(session, { lobby, compact, booth, onLeft }) {
   const qr = iconButton(iconId.qrcode, STR.qr);
   qr.addEventListener(evt.click, () => openPartyShare(session));
   const inParty = session.role && (lobby || compact);
+  // One thing sparkles at a time: the camera until the reel was filled once, then the passport until it is complete.
+  const boothSparkles = !reelDone(gameState(session, boothGame(session.party)));
   const stamps = inParty ? passportButton(session) : null;
-  const tools = [stamps, inParty && !booth ? boothButton(session) : null, qr].filter(Boolean);
-  if (!session.isHost || compact) return tools;
-  if (!session.party.open && (globalThis.location?.hash ?? '') !== routes.hostGuests(session.id)) tools.push(iconLink(iconId.users, STR.guests, routes.hostGuests(session.id)));
+  if (stamps && !boothSparkles && !passport(passportGames(session)).complete) addGlints(stamps);
+  const shared = [stamps, inParty && !booth ? boothButton(session, boothSparkles) : null, qr].filter(Boolean);
+  if (!session.isHost) return { shared, host: [] };
+  // Host-only actions, in the colourful pill. Game screens leave out Guest List (it is in the menu) to keep room for the sound toggle.
+  const host = [];
+  if (!compact && !session.party.open && (globalThis.location?.hash ?? '') !== routes.hostGuests(session.id)) host.push(iconLink(iconId.users, STR.guests, routes.hostGuests(session.id)));
+  host.push(iconLink(iconId.tv, STR.tv, routes.tv(session.id)));
   const more = iconButton(iconId.ellipsisVertical, STR.menu);
   more.setAttribute('aria-haspopup', 'dialog');
   more.addEventListener(evt.click, () => openHostMenu(session, { onLeft }));
-  return [...tools, more];
+  host.push(more);
+  return { shared, host };
+}
+
+function partyBar(session, { title, back, actions, end, lobby, compact, shared, tools }) {
+  if (compact) return headerBar({ title, back, actions, shared, tools, end, compact });
+  if (lobby) {
+    return headerBar({ title: session.party.name, heading: partyLogo(session.party, { size: 'md', animate: true }), back, actions, shared, tools, end });
+  }
+  return headerBar({ title, logo: partyLogo(session.party, { size: 'sm' }), back, actions, shared, tools, end });
 }
 
 // The header for a party screen. lobby: the party logo is the title. compact: one row (game screens, QR only).
 // booth: the Photo Booth screen itself (no camera button). end: buttons after the party tools (sound toggle). onLeft: called after "Leave host mode" instead of going to the lobby (the lobby itself re-renders).
+// In the demo party the header also carries the demo dock (fixed to the bottom of the screen).
 export function partyHeader(session, { title, back = null, actions = [], end = [], lobby = false, compact = false, booth = false, onLeft = null }) {
-  const tools = toolButtons(session, { lobby, compact, booth, onLeft });
-  if (compact) return headerBar({ title, back, actions, tools, end, compact });
-  if (lobby) {
-    return headerBar({ title: session.party.name, heading: partyLogo(session.party, { size: 'md', animate: true }), back, actions, tools, end });
-  }
-  return headerBar({ title, logo: partyLogo(session.party, { size: 'sm' }), back, actions, tools, end });
+  const { shared, host } = toolButtons(session, { lobby, compact, booth, onLeft });
+  const wrap = partyBar(session, { title, back, actions, end, lobby, compact, shared, tools: host });
+  if (isDemo(session)) wrap.append(demoBanner(session));
+  return wrap;
 }

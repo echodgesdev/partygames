@@ -1,4 +1,4 @@
-import { classes, dialog, div, h2, iconButton, labeledButton, p } from '../core/dom.js';
+import { classes, cls, dialog, div, h2, iconButton, labeledButton, p } from '../core/dom.js';
 import { strings } from '../strings.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
@@ -10,6 +10,38 @@ const POPOVER_GAP = 8;
 const POPOVER_EDGE = 16;
 
 let modalCount = 0;
+const CLOSE_ANIMATIONS = new Set(['modal-out', 'sheet-out']); // in app.css
+const CLOSE_FALLBACK_MS = 400; // if the animation never runs (hidden tab), close anyway
+
+// Gives a dialog an exit animation. Every way of closing it (the X, Escape, a tap outside, any caller's close())
+// first adds cls.closing, then really closes when the animation ends, so the close event comes after it.
+export function closeSmoothly(box) {
+  const close = HTMLDialogElement.prototype.close.bind(box);
+  let closing = false;
+  box.close = (value) => {
+    if (closing || !box.open) return;
+    closing = true;
+    box.classList.add(cls.closing);
+    let timer = 0;
+    const finish = () => {
+      clearTimeout(timer);
+      box.removeEventListener(evt.animationend, onEnd);
+      box.classList.remove(cls.closing);
+      closing = false;
+      close(value);
+    };
+    const onEnd = (e) => {
+      if (e.target === box && CLOSE_ANIMATIONS.has(e.animationName)) finish();
+    };
+    box.addEventListener(evt.animationend, onEnd);
+    timer = setTimeout(finish, CLOSE_FALLBACK_MS);
+  };
+  box.addEventListener(evt.cancel, (e) => {
+    e.preventDefault();
+    box.close();
+  });
+  return box;
+}
 
 export function openModal(title, ...rows) {
   const titleId = `modal-title-${++modalCount}`;
@@ -21,6 +53,7 @@ export function openModal(title, ...rows) {
 
   modal.append(head, ...rows);
   document.body.append(modal);
+  closeSmoothly(modal);
 
   closeBtn.addEventListener(evt.click, () => modal.close());
   modal.addEventListener(evt.click, (e) => {
@@ -38,6 +71,7 @@ function popoverAt(anchor, className, rows) {
   if (name) popover.setAttribute('aria-label', name);
   popover.append(...rows);
   document.body.append(popover);
+  closeSmoothly(popover);
   const placing = new AbortController();
 
   function place() {

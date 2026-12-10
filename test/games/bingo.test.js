@@ -3,11 +3,14 @@ import game from '../../js/games/bingo.js';
 import {
   buildCard,
   cardSeed,
+  newPhoneSeed,
+  phoneSeed,
   completedLines,
   defFrom,
   done,
   peopleMet,
   shareText,
+  matchNames,
   freeIndex,
   linesFor,
   markCell,
@@ -41,6 +44,9 @@ test('bingo: same seed gives the same card, other keys differ', () => {
   eq(buildCard(PROMPTS, 5, cardSeed('g1', { key: 'abc' })), a);
   eq(JSON.stringify(buildCard(PROMPTS, 5, cardSeed('g1', { key: 'XYZ' }))) === JSON.stringify(a), false);
   eq(cardSeed('g1', null), 'g1:HOST');
+  eq(cardSeed('g1', { key: '' }), 'g1:HOST', 'a plus-one with no seed yet');
+  eq(cardSeed('g1', { key: '' }, 'AB23CD'), 'g1:~AB23CD', 'a plus-one with their phone seed');
+  eq(cardSeed('g1', { key: 'abc' }, 'AB23CD'), 'g1:ABC', 'a key wins over a seed');
   eq(new Set(a.filter(Boolean)).size, 24);
 });
 
@@ -114,4 +120,26 @@ test('bingo: progress is 0 with no state, partial mid-game, 1 exactly when done'
   eq([game.progress(def, some), game.done(def, some)], [3 / 9, false]);
   const line = { m: [[0, ''], [1, ''], [2, '']] };
   eq([game.progress(def, line), game.done(def, line)], [1, true]);
+});
+
+test('bingo: matchNames suggests guest names as you type', () => {
+  const names = ['Ann Lee', 'Bob', 'Joanna', 'Dan', 'Bob'];
+  eq(matchNames(names, ''), ['Ann Lee', 'Bob', 'Joanna', 'Dan'], 'all, no repeats');
+  eq(matchNames(names, '', ['bob']), ['Ann Lee', 'Joanna', 'Dan', 'Bob'], 'names already on the card go last');
+  eq(matchNames(names, 'an'), ['Ann Lee', 'Joanna', 'Dan'], 'a word starting with it first, then containing it');
+  eq(matchNames(names, 'lee'), ['Ann Lee'], 'any word');
+  eq(matchNames(names, 'zz'), []);
+  eq(matchNames(null, 'a'), []);
+  eq(matchNames(['A', 'B', 'C'], '', [], 2), ['A', 'B'], 'at most max');
+});
+
+test('bingo: plus-ones get their own card from a per-phone seed', () => {
+  const seeds = new Set(Array.from({ length: 20 }, () => newPhoneSeed()));
+  eq(seeds.size > 15, true, 'seeds differ');
+  eq([...seeds].every((s) => phoneSeed({ s }) === s), true, 'every new seed is valid');
+  eq([phoneSeed(null), phoneSeed({ m: [] }), phoneSeed({ s: 'bad' }), phoneSeed({ s: 42 })], [null, null, null, null]);
+  const a = buildCard(PROMPTS, 5, cardSeed('g1', { key: '' }, 'AAAAAA'));
+  const b = buildCard(PROMPTS, 5, cardSeed('g1', { key: '' }, 'BBBBBB'));
+  eq(JSON.stringify(a) === JSON.stringify(b), false, 'two plus-ones, two cards');
+  eq(buildCard(PROMPTS, 5, cardSeed('g1', { key: '' }, 'AAAAAA')), a, 'the same phone keeps its card');
 });

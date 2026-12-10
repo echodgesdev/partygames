@@ -8,6 +8,10 @@ const KEY_LAST = 'last';
 const KEY_DRAFT = 'draft';
 const MAX_NAME = 30;
 
+// Try A Demo Party keeps its built-in sample party under this reserved id. It plays like any party but leaves no
+// trace: never listed (My Parties, Home, My Passport, backups) and never the last party.
+export const DEMO_ID = 'de0de0';
+
 function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -80,9 +84,10 @@ export function listParties() {
   const parties = [];
   for (const name of listPrefs(KEY_PARTY)) {
     const record = readObject(name);
-    if (!record || typeof record.code !== 'string') continue;
+    const id = name.slice(KEY_PARTY.length);
+    if (!record || typeof record.code !== 'string' || id === DEMO_ID) continue;
     parties.push({
-      id: name.slice(KEY_PARTY.length),
+      id,
       name: typeof record.name === 'string' ? record.name : '',
       date: typeof record.date === 'string' ? record.date : '',
       savedAt: Number.isFinite(record.savedAt) ? record.savedAt : 0,
@@ -101,10 +106,11 @@ export function removeParty(id) {
 
 export function getLastPartyId() {
   const id = readPref(KEY_LAST, null);
-  return typeof id === 'string' && id ? id : null;
+  return typeof id === 'string' && id && id !== DEMO_ID ? id : null;
 }
 
 export function setLastPartyId(id) {
+  if (id === DEMO_ID) return;
   if (id) writePref(KEY_LAST, String(id));
   else removePref(KEY_LAST);
 }

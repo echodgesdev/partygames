@@ -217,3 +217,72 @@
     animation: none;
   }
 }
+
+/* Try A Demo Party (components/demo.js): one row docked at the bottom of every demo screen. */
+:root:has(.demo-dock) #app {
+  padding-bottom: calc(var(--bar-h) + var(--dock-gap) * 2);
+}
+
+.demo-dock {
+  position: fixed;
+  left: calc(env(safe-area-inset-left) + var(--dock-gap));
+  right: calc(env(safe-area-inset-right) + var(--dock-gap));
+  bottom: calc(env(safe-area-inset-bottom) + var(--dock-gap));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 560px;
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 4px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-lg);
+  background: var(--glass-nav);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-lg);
+  color: var(--nav-fg);
+}
+
+.demo-dock .btn {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.demo-dock .info-tip,
+.demo-dock .demo-reset {
+  flex: none;
+  min-width: 30px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--nav-muted);
+}
+
+.demo-dock .seg-toggle {
+  flex: none;
+  background: color-mix(in srgb, var(--nav-fg) 10%, transparent);
+}
+
+.demo-dock .seg-toggle .btn {
+  min-height: 32px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.demo-dock .demo-start {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 5px;
+  padding: 0 10px;
+  background: var(--accent-grad);
+  color: var(--on-accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .demo-dock .demo-start .fa {
+    display: none;
+  }
+}

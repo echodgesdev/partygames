@@ -84,15 +84,9 @@ test('wyr: summary', () => {
   eq(game.summary(DEF, { c: [[0, 1]] }), '1/4');
 });
 
-import { isDone as wyrDone, leaning, shareText as wyrShare, sideCounts } from '../../js/games/wyr-logic.js';
+import { isDone as wyrDone, shareText as wyrShare } from '../../js/games/wyr-logic.js';
 
-test('wyr leaning, counts, done and share text', () => {
-  const picks = [[0, 0], [1, 0], [2, 1]];
-  eq(sideCounts(picks), [2, 1]);
-  eq(leaning(picks), 'a');
-  eq(leaning([[0, 1]]), 'b');
-  eq(leaning([]), '');
-  eq(leaning([[0, 0], [1, 1]]), '');
+test('wyr done and share text', () => {
   const def = { q: [['a', 'b'], ['c', 'd']] };
   eq(wyrDone(def, null), false);
   eq(wyrDone(def, { c: [], i: 2 }), true);

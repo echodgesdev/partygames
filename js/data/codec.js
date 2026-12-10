@@ -366,5 +366,7 @@ export async function openParty(code) {
     return norm(hostPin) && norm(hostPin) === pin ? { ...clone(party), games: clone(games), guests: clone(guests) } : null;
   }
 
-  return { party, asGuest, unlockGame, asHost };
+  // Every guest's name (never keys): games suggest them, e.g. People Bingo's "Who?". [] for an open party.
+  const names = guests.map((g) => g.name);
+  return { party, names, asGuest, unlockGame, asHost };
 }

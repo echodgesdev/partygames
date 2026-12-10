@@ -23,6 +23,9 @@ import {
   markCell,
   markedFrom,
   markedSet,
+  newPhoneSeed,
+  phoneSeed,
+  matchNames,
   promptsNeeded,
   sizeOf,
   summaryText,
@@ -51,6 +54,8 @@ const STR = {
   markTitle: 'Find Someone Who…',
   whoLabel: 'Who? (their name)',
   whoPlaceholder: 'Who? (their name)',
+  suggestions: 'Guests',
+  pickName: (name) => `Mark with ${name}`,
   mark: 'Mark It',
   foundTitle: 'Found!',
   foundBy: (name) => `Found: ${name}`,
@@ -129,8 +134,13 @@ function play(root, ctx) {
     return () => {};
   }
 
-  const card = buildCard(prompts, n, cardSeed(ctx.gameId, ctx.guest));
+  // A plus-one (a guest with no key) gets a card of their own from a seed kept with their marks.
+  const plusOne = !ctx.isHost && ctx.guest && !ctx.guest.key;
+  const phone = plusOne ? phoneSeed(ctx.state) ?? newPhoneSeed() : null;
+  const card = buildCard(prompts, n, cardSeed(ctx.gameId, ctx.guest, phone));
   let marks = markedFrom(ctx.state, n);
+  const saveMarks = () => ctx.save(phone ? { m: marks, s: phone } : { m: marks });
+  if (phone && !phoneSeed(ctx.state)) saveMarks();
   let lineCount = completedLines(n, marks).length;
   let stamped = -1;
   let results = null;
@@ -218,7 +228,7 @@ function play(root, ctx) {
     const before = completedLines(n, marks).map((line) => line.join());
     const added = next.find(([c]) => !marks.some(([m]) => m === c));
     marks = next;
-    ctx.save({ m: marks });
+    saveMarks();
     stamped = added ? added[0] : -1;
     render();
     const fresh = completedLines(n, marks).filter((line) => !before.includes(line.join()));
@@ -238,11 +248,31 @@ function play(root, ctx) {
     if (!on) {
       const who = input({ class: 'field', type: 'text', maxlength: MAX_NAME, placeholder: STR.whoPlaceholder, 'aria-label': STR.whoLabel, autocomplete: 'off' });
       const mark = button(STR.mark, STR.mark, 'primary');
-      const modal = openModal(STR.markTitle, p('bingo-prompt', text), modalRow(null, who), modalRow(null, mark));
+      // Guest names to tap, filtered as you type (names come from the party; an open party has none).
+      const names = div({ class: 'chips bingo-names', role: 'group', 'aria-label': STR.suggestions });
+      const namesRow = modalRow(null, names);
+      const used = marks.map(([, name]) => name).filter(Boolean);
       const submit = () => {
         modal.close();
         commit(markCell(marks, index, who.value), STR.markedLive(text, who.value.trim()));
       };
+      const drawNames = () => {
+        const found = matchNames(ctx.names, who.value, used);
+        names.replaceChildren(
+          ...found.map((name) => {
+            const chip = button(name, STR.pickName(name), 'chip');
+            chip.addEventListener(evt.click, () => {
+              who.value = name;
+              submit();
+            });
+            return chip;
+          }),
+        );
+        namesRow.hidden = !found.length;
+      };
+      drawNames();
+      who.addEventListener(evt.input, drawNames);
+      const modal = openModal(STR.markTitle, p('bingo-prompt', text), modalRow(null, who), namesRow, modalRow(null, mark));
       mark.addEventListener(evt.click, submit);
       who.addEventListener(evt.keydown, (e) => {
         if (e.key === keys.enter) submit();

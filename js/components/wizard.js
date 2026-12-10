@@ -13,7 +13,8 @@ import { choiceToggle } from '../ui/rows.js';
 import { codeField, infoTip, meter, tipLabel } from '../ui/parts.js';
 import { usage } from '../ui/qr.js';
 import { themePicker } from './theme-picker.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { BLANK, TEMPLATES, applyTemplate } from './party-templates.js';
 import { toast } from '../ui/toast.js';
 import {
   MAX_GUEST_NAME,
@@ -88,6 +89,13 @@ const STR = {
   caption: 'Party Tagline',
   captionField: 'Party tagline',
   captionPlaceholder: 'e.g. Merry Christmas!',
+  startFrom: 'Start From',
+  startFromHint: 'Fills in the theme, the Photo Booth tagline and some ready-made games. You can change everything afterward.',
+  startFromLabel: 'Start from',
+  blank: 'Blank',
+  replaceTitle: 'Replace Your Games?',
+  replaceMessage: (n) => `This swaps your ${n === 1 ? 'game' : `${n} games`}, the theme and the tagline for the template's.`,
+  replaceGo: 'Replace',
   captionHint: `Printed under the party name on the Photo Booth strip (the camera button at the top). Guests take ${MAX_PHOTOS} photos and save them with the party name, this tagline and the date. Optional.`,
   summary: 'Summary',
   sumName: 'Party',
@@ -108,6 +116,32 @@ const needLabels = GAME_TYPES.filter((g) => NEEDS_GUESTS.includes(g.type)).map((
 const personalLabels = GAME_TYPES.filter((g) => g.personal).map((g) => g.label).join(', ');
 const MODE_LIST = 'list';
 const MODE_OPEN = 'open';
+
+// The template picked in this wizard session (not stored with the party): { partyId, id }.
+let pickedTemplate = null;
+
+// "Start From": a sideways row of square tiles (Blank, then each template). onPick(id) runs after a tap.
+function templateRow(draft, onPick) {
+  const choices = [[BLANK, '✏️', STR.blank], ...TEMPLATES.map((t) => [t.id, t.glyph, t.name])];
+  const row = div({ class: 'template-row', role: 'group', 'aria-label': STR.startFromLabel });
+  const tiles = choices.map(([id, glyph, title]) => {
+    const tile = plainButton(span({ class: 'style-pill-glyph', 'aria-hidden': 'true' }, glyph), 'btn chip style-pill template-pill');
+    tile.append(span('style-pill-name', title));
+    tile.setAttribute('aria-label', title);
+    tile.addEventListener(evt.click, () => onPick(id));
+    return [id, tile];
+  });
+  row.append(...tiles.map(([, tile]) => tile));
+  const render = () => {
+    const picked = pickedTemplate?.partyId === draft.party.id ? pickedTemplate.id : draft.party.games.length ? null : BLANK;
+    for (const [id, tile] of tiles) {
+      tile.classList.toggle(cls.active, id === picked);
+      tile.setAttribute('aria-pressed', String(id === picked));
+    }
+  };
+  render();
+  return { row, render };
+}
 
 export function stepIndicator(current, reachable, go) {
   const list = div({ class: 'wizard-steps', role: 'group', 'aria-label': STR.stepsLabel });
@@ -222,13 +256,32 @@ export function setupStep(draft, change) {
     draft.party.caption = caption.value;
     change();
   });
+  let templates = null;
   if (!draft.editing) {
+    async function pick(id) {
+      const party = draft.party;
+      if (party.games.length) {
+        const ok = await confirmDialog({ title: STR.replaceTitle, message: STR.replaceMessage(party.games.length), confirmLabel: STR.replaceGo, danger: true });
+        if (!ok) return;
+      }
+      feel('tap');
+      const next = applyTemplate(party, id);
+      for (const key of Object.keys(party)) delete party[key];
+      Object.assign(party, next);
+      pickedTemplate = { partyId: party.id, id };
+      applyTheme(party.theme, party.style);
+      caption.value = party.caption ?? '';
+      templates.render();
+      change();
+    }
+    templates = templateRow(draft, pick);
     const edit = a({ class: 'btn wizard-switch-link', href: routes.editParty });
     edit.append(icon(iconId.penToSquare), STR.editParty);
     const row = div('wizard-switch');
     row.append(span('muted', STR.madeOne), edit);
     box.append(row);
   }
+  if (templates) box.append(labeledField(STR.startFrom, templates.row, STR.startFromHint));
   box.append(
     labeledField(STR.partyNameLabel, name, STR.partyNameHint),
     labeledField(STR.date, date, STR.dateHint),

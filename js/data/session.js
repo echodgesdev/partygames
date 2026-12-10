@@ -260,6 +260,7 @@ export function gameCtx(session, game) {
     guest: session.guest,
     isHost: session.isHost,
     guests: session.isHost ? session.party.guests : null,
+    names: (session.opened?.names ?? []).filter((n) => n !== session.guest?.name), // other guests' names, for suggestions
     partyName: session.party.name,
   };
 }

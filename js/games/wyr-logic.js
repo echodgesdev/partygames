@@ -111,18 +111,6 @@ export function isDone(def, state) {
   return count > 0 && positionFrom(state, count) >= count;
 }
 
-// Count of picks per side: [A, B].
-export function sideCounts(picks) {
-  return [picks.filter(([, s]) => s === 0).length, picks.filter(([, s]) => s === 1).length];
-}
-
-// 'a', 'b' or '' (no picks, or a tie).
-export function leaning(picks) {
-  const [a, b] = sideCounts(picks);
-  if (a === b) return '';
-  return a > b ? 'a' : 'b';
-}
-
 export function shareText(partyName, answered) {
   const where = String(partyName ?? '').trim();
   return `I answered ${answered} Would You Rather ${answered === 1 ? 'question' : 'questions'}${where ? ` at ${where}` : ''} 🤷`;

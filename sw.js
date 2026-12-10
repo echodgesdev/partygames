@@ -1,4 +1,4 @@
-const CACHE = 'party-v48';
+const CACHE = 'party-v56';
 
 const ASSETS = [
   './',
@@ -50,12 +50,15 @@ const ASSETS = [
   './img/puzzles/wave.jpg',
   './js/app.js',
   './js/components/add-game.js',
+  './js/components/demo-logic.js',
+  './js/components/demo.js',
   './js/components/invite-logic.js',
   './js/components/parties-logic.js',
   './js/components/party-bar.js',
   './js/components/passport-logic.js',
   './js/components/passport.js',
   './js/components/party-logo.js',
+  './js/components/party-templates.js',
   './js/components/print-pack.js',
   './js/components/splash.js',
   './js/components/style-builder.js',

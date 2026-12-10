@@ -92,6 +92,19 @@
   font-size: 18px;
 }
 
+/* Try A Demo Party: a small pill of its own under Start and Join. */
+.home .home-demo {
+  align-self: center;
+  min-height: 56px;
+  margin-top: 6px;
+  padding: 0 24px;
+  font-size: 17px;
+}
+
+.home-demo .fa {
+  font-size: 18px;
+}
+
 /* A soft light sweep across Start a party every few seconds. */
 .home-start {
   position: relative;
@@ -786,4 +799,24 @@
   top: calc(env(safe-area-inset-top) + var(--hdr-h) + var(--wizard-steps-h) + var(--wizard-stack-gap));
   z-index: 8;
   box-shadow: var(--shadow);
+}
+
+/* Templates */
+.template-row {
+  display: flex;
+  gap: 10px;
+  padding-block: 2px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, var(--fg) calc(100% - 24px), transparent);
+}
+
+.template-row::-webkit-scrollbar {
+  display: none;
+}
+
+.template-pill {
+  flex: 0 0 88px;
+  scroll-snap-align: start;
 }

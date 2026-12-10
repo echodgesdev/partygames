@@ -9,7 +9,8 @@ const METER_WARN = 0.6;
 
 const STR = {
   locked: 'locked',
-  tools: 'Party tools',
+  shared: 'Party tools',
+  tools: 'Host only',
   moreAbout: (topic) => `${strings.moreInfo}: ${topic}`,
 };
 
@@ -28,7 +29,8 @@ function juicedTitle(title) {
 //   logo: a node shown above the title; back: back link href; actions: neutral buttons; tools: party tool buttons;
 //   end: neutral buttons after the tools (the game screens' sound toggle);
 //   compact: a smaller one-line title (game screens, so the game keeps its room).
-export function headerBar({ title, heading = null, logo = null, back = null, actions = [], tools = [], end = [], compact = false }) {
+// shared: tools everyone has (a plain pill); tools: special actions only this user has (the colourful pill).
+export function headerBar({ title, heading = null, logo = null, back = null, actions = [], shared = [], tools = [], end = [], compact = false }) {
   const wrap = div(classes('hdr-wrap', compact && 'compact'));
   const bar = header('hdr');
   if (back) {
@@ -40,6 +42,11 @@ export function headerBar({ title, heading = null, logo = null, back = null, act
   if (actions.length) {
     const box = div('hdr-actions');
     box.append(...actions);
+    bar.append(box);
+  }
+  if (shared.length) {
+    const box = div({ class: 'hdr-shared', role: 'group', 'aria-label': STR.shared });
+    box.append(...shared);
     bar.append(box);
   }
   if (tools.length) {
