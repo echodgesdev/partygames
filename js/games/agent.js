@@ -135,10 +135,10 @@ function playMission(root, ctx, mission) {
   const ring = svg('svg', { viewBox: '0 0 44 44', class: 'agent-ring', 'aria-hidden': 'true' });
   ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'agent-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'agent-ring-fg' }));
   ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
-  const pad = plainButton(ring, 'agent-pad');
+  const pad = plainButton(ring, 'agent-pad game-focus');
   pad.append(span('agent-pad-label', STR.hold));
   pad.setAttribute('aria-label', STR.hold);
-  const peek = button(STR.showFive, STR.showFive, 'agent-peek');
+  const peek = button(STR.showFive, STR.showFive, 'agent-peek game-focus');
 
   const markSeen = () => {
     if (state.s) return;

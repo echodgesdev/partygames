@@ -1,5 +1,5 @@
 import { button, classes, div, iconButton, input, ol, li, p, span, strong } from '../core/dom.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { wait } from '../core/feel.js';
 import { celebrate, feel } from '../data/juice.js';
 import { evt, keys } from '../core/events.js';
@@ -155,10 +155,8 @@ function play(root, ctx) {
   let disposed = false;
   const abort = new AbortController();
   const box = div('wordle');
-  const live = p('wordle-sr');
-  live.setAttribute('aria-live', 'polite');
-  live.setAttribute('role', 'status');
-  root.replaceChildren(box, live);
+  const live = liveRegion();
+  root.replaceChildren(box, live.el);
 
   if (!def.w.length) {
     box.append(p('muted wordle-msg', STR.noWords));
@@ -178,13 +176,6 @@ function play(root, ctx) {
       }, MESSAGE_MS);
     }
     if (msg) msg.textContent = text;
-  }
-
-  function announce(text) {
-    live.textContent = '';
-    setTimeout(() => {
-      if (!disposed) live.textContent = text;
-    }, 50);
   }
 
   let msg = null;
@@ -295,7 +286,7 @@ function play(root, ctx) {
     const best = bestWord(def, state);
     const stats = [{ label: STR.statSolved, value: solved }, { label: STR.statGuesses, value: guessesUsed(def, state) }];
     if (best) stats.push({ label: STR.statBest, value: STR.best(best.word, best.guesses) });
-    wrap.append(resultCard({
+    wrap.append(endGame({
       glyph: solved === total ? '🏆' : '🔤',
       title: STR.solvedOf(solved, total),
       sub: ctx.partyName ?? '',
@@ -354,7 +345,7 @@ function play(root, ctx) {
     const next = cur.length === answer().length ? submitGuess(def, state, cur) : null;
     if (!next) {
       say(STR.tooShort);
-      announce(STR.tooShort);
+      live.say(STR.tooShort);
       feel('bad');
       const row = currentRowEl();
       if (row) {
@@ -375,7 +366,7 @@ function play(root, ctx) {
     let spoken = guessAnnouncement(rowNo, guess, scoreGuess(guess, answer()));
     if (status() === 'won') spoken += `. ${STR.won[rowNo - 1] ?? STR.won[0]}`;
     else if (status() === 'lost') spoken += `. ${STR.lost} ${answer()}`;
-    announce(spoken);
+    live.say(spoken);
     reveal(def.w[state.r].length, status());
   }
 

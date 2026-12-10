@@ -1,8 +1,8 @@
 import { button, classes, div, h2, iconButton, input, labeledButton, ol, li, p, plainButton, setPressed, span, strong, textarea } from '../core/dom.js';
-import { celebrate, feel } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { evt } from '../core/events.js';
 import { countUp, wait } from '../core/feel.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { iconId } from '../core/icons.js';
 import { clamp } from '../core/math.js';
 import { textField } from '../components/controls.js';
@@ -238,12 +238,7 @@ function play(root, ctx) {
   const reveal = showsAnswers(def);
   const life = new AbortController();
   const box = div('stack trivia-play');
-  const live = div({ class: 'trivia-sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
-
-  function announce(text) {
-    live.textContent = '';
-    live.textContent = text;
-  }
+  const live = liveRegion();
 
   function stateNow() {
     return { a: answers };
@@ -273,12 +268,13 @@ function play(root, ctx) {
     const done = div('trivia-done stack center');
     box.replaceChildren(scoreLine(), done);
     const title = h2({ class: 'trivia-done-title', tabindex: '-1' }, STR.doneTitle);
-    const showCard = () => {
+    const showCard = (win) => {
       if (life.signal.aborted) return;
-      title.classList.add('trivia-sr');
+      title.classList.add('sr-only');
       done.replaceChildren(
         title,
-        resultCard({
+        endGame({
+          win,
           glyph: TROPHY,
           title: STR.doneTitle,
           sub: STR.doneNote,
@@ -298,14 +294,13 @@ function play(root, ctx) {
       );
     };
     if (!beat) {
-      showCard();
+      showCard(false);
       return;
     }
     done.append(title, div({ class: 'trivia-adding', 'aria-hidden': 'true' }, STR.adding, span('trivia-dots', '')));
     wait(BEAT_MS, life.signal).then(() => {
-      showCard();
+      showCard(true);
       feel('reveal');
-      celebrate();
     });
   }
 
@@ -334,13 +329,13 @@ function play(root, ctx) {
     rollScore(before);
     if (ok) {
       feel('good');
-      announce(STR.correctAnnounce);
+      live.say(STR.correctAnnounce);
     } else if (reveal) {
       feel('bad');
-      announce(STR.wrongAnnounce(questions[i][1][questions[i][2]]));
+      live.say(STR.wrongAnnounce(questions[i][1][questions[i][2]]));
     } else {
       feel('stamp');
-      announce(STR.lockedAnnounce(answers.length, questions.length, pts));
+      live.say(STR.lockedAnnounce(answers.length, questions.length, pts));
     }
     box.querySelector('.trivia-next')?.focus();
   }
@@ -350,7 +345,7 @@ function play(root, ctx) {
     const finished = isFinished(def, stateNow());
     renderAll(finished, !finished);
     if (finished) {
-      announce(STR.doneAnnounce(score(def, stateNow()), maxScore(def)));
+      live.say(STR.doneAnnounce(score(def, stateNow()), maxScore(def)));
       box.querySelector('.trivia-done-title')?.focus();
     } else {
       box.querySelector('.trivia-question')?.focus();
@@ -421,7 +416,7 @@ function play(root, ctx) {
   }
 
   renderAll();
-  root.replaceChildren(box, live);
+  root.replaceChildren(box, live.el);
   return () => life.abort();
 }
 

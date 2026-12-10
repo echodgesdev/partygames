@@ -68,8 +68,3 @@
 .agent-hint { font-size: 13px; }
 .agent-hint[hidden] { display: none; }
 
-.agent-pad:focus-visible,
-.agent-peek:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}

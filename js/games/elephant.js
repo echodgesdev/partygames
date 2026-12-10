@@ -3,6 +3,7 @@ import { evt } from '../core/events.js';
 import { wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
 import { confirmDialog } from '../components/modal.js';
+import { liveRegion } from '../components/game-kit.js';
 import { feel } from '../data/juice.js';
 import { listEditor } from '../components/list-editor.js';
 import { isValidOrder, newOrder, nextUp, orderFrom, toggleGone } from './elephant-logic.js';
@@ -106,12 +107,12 @@ function playHost(root, ctx, people) {
   let busy = false;
   let disposed = false;
   const abort = new AbortController();
-  const live = p({ class: 'elephant-sr', role: 'status', 'aria-live': 'polite' });
+  const live = liveRegion();
 
   function announce(person) {
     const up = nextUp(state.o, state.d);
-    if (state.d.includes(person)) live.textContent = up === undefined || up === null || up < 0 ? `${STR.wentLive(people[person])}. ${STR.allWent}` : STR.wentLive(people[person], people[up]);
-    else live.textContent = STR.undoneLive(people[person]);
+    if (state.d.includes(person)) live.say(up === undefined || up === null || up < 0 ? `${STR.wentLive(people[person])}. ${STR.allWent}` : STR.wentLive(people[person], people[up]));
+    else live.say(STR.undoneLive(people[person]));
   }
 
   function render(focusPos = -1) {
@@ -181,7 +182,7 @@ function playHost(root, ctx, people) {
     if (!disposed) revealRows();
   });
 
-  box.append(p('muted', STR.hostNote), list, buttons, live);
+  box.append(p('muted', STR.hostNote), list, buttons, live.el);
   root.replaceChildren(box);
   render();
   return () => {

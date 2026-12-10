@@ -1,6 +1,6 @@
 import { button, classes, cls, div, h3, iconButton, input, labeledButton, li, ol, p, plainButton, span, strong } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
@@ -209,10 +209,8 @@ function editor(def, onChange) {
 function play(root, ctx) {
   const lay = layoutFor(ctx.def);
   const box = div('crossword');
-  const live = p('crossword-sr');
-  live.setAttribute('aria-live', 'polite');
-  live.setAttribute('role', 'status');
-  root.replaceChildren(box, live);
+  const live = liveRegion();
+  root.replaceChildren(box, live.el);
   if (!lay.entries.length) {
     box.append(p('muted', STR.empty));
     return () => {};
@@ -300,7 +298,7 @@ function play(root, ctx) {
     if (spent > 0) stats.push({ label: STR.statTime, value: clockTime(spent) });
     stats.push({ label: STR.statWords, value: lay.entries.length });
     if (checks) stats.push({ label: STR.statChecks, value: checks });
-    return resultCard({
+    return endGame({
       glyph: '✏️',
       title: STR.done,
       sub: STR.doneSub,
@@ -425,7 +423,7 @@ function play(root, ctx) {
       done = true;
       save();
       paint();
-      live.textContent = STR.solvedLive;
+      live.say(STR.solvedLive);
       celebrate();
       return;
     }

@@ -137,26 +137,6 @@
 .werewolf-out { background: var(--danger); color: var(--on-status); border-color: transparent; }
 .werewolf-restart { min-height: 44px; align-self: center; }
 
-.werewolf-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.werewolf-pad:focus-visible,
-.werewolf-game:focus-visible,
-.werewolf-player:focus-visible,
-.werewolf-back:focus-visible,
-.werewolf-next:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
 .werewolf-line-box.werewolf-in { animation: werewolf-fade 0.3s var(--ease); }
 
 @keyframes werewolf-fade {

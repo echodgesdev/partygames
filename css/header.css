@@ -1,0 +1,183 @@
+/* App header (components/parts.js headerBar): the sticky toolbar with its nav and tools pills, and the title row with sparkles. */
+.hdr {
+  --hover: rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: calc(env(safe-area-inset-top) + 4px) 8px 4px;
+  border-bottom: 1px solid var(--nav-line);
+  background: var(--glass-nav);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  color: var(--nav-fg);
+  view-transition-name: hdr;
+}
+
+.hdr-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hdr .btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: transparent;
+  box-shadow: none;
+  color: var(--nav-fg);
+}
+
+.hdr .btn.active {
+  background: var(--accent-grad);
+  color: var(--on-accent);
+}
+
+.hdr .btn.danger {
+  color: var(--nav-danger);
+}
+
+.hdr-alert {
+  color: var(--nav-danger);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hdr-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+}
+
+/* Header: a sticky toolbar row (.hdr) and a title row (.hdr-head) that scrolls away. The wrapper makes no box,
+   so the toolbar sticks to the whole screen, not just the header. */
+.hdr-wrap {
+  display: contents;
+}
+
+.hdr-gap {
+  flex: 1;
+}
+
+.hdr-nav,
+.hdr-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-pill);
+}
+
+.hdr-nav {
+  background: color-mix(in srgb, var(--nav-fg) 10%, transparent);
+}
+
+.hdr .hdr-nav .btn {
+  color: var(--nav-muted);
+}
+
+.hdr-tools {
+  background: var(--accent-grad);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.hdr .hdr-tools .btn {
+  color: var(--on-accent);
+}
+
+.hdr .hdr-nav .btn.icon,
+.hdr .hdr-tools .btn.icon {
+  min-width: 42px;
+  min-height: 42px;
+}
+
+.hdr-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  max-width: var(--content-w);
+  margin-inline: auto;
+  padding: 14px 16px 2px;
+  text-align: center;
+}
+
+.hdr-head .hdr-title {
+  flex: none;
+  max-width: 100%;
+  font-size: 26px;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hdr-juice {
+  position: relative;
+  max-width: 100%;
+  padding: 6px 24px;
+  animation: hdr-breathe 4s ease-in-out infinite alternate;
+}
+
+.hdr-juice .hdr-title {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hdr-sparkle {
+  position: absolute;
+  color: var(--accent-2);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  animation: hdr-twinkle 2.6s ease-in-out infinite;
+}
+
+.hdr-sparkle:nth-of-type(1) { top: 0; left: 4px; }
+.hdr-sparkle:nth-of-type(2) { top: 2px; right: 2px; color: var(--accent); font-size: 10px; animation-delay: 0.9s; }
+.hdr-sparkle:nth-of-type(3) { bottom: 0; right: 10px; font-size: 15px; animation-delay: 1.7s; }
+
+.hdr-logo-title {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+}
+
+@keyframes hdr-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+@keyframes hdr-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hdr .btn.icon {
+  padding: 0;
+  font-size: 17px;
+}

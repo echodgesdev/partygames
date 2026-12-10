@@ -109,16 +109,6 @@
 .trivia-ed-foot .trivia-ed-points { flex: none; width: 5.5em; }
 .trivia-ed-foot .btn { white-space: nowrap; }
 
-.trivia-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .trivia-starter { align-self: flex-start; }
 .trivia-choice:focus-visible,
 .trivia-lock:focus-visible,

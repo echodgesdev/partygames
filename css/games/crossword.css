@@ -429,21 +429,3 @@
   }
 }
 
-.crossword-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.crossword-cell:focus-visible,
-.crossword-key:focus-visible,
-.crossword-clue-item:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}

@@ -1,28 +1,26 @@
-import { addScore, markUsed, pickWord, scoresFrom, unusedIndices } from './charades-logic.js';
+import { addScore, bestTurn, markUsed, pickWord, unusedIndices } from './word-turns-logic.js';
 
 export {
-  DANGER_SECONDS,
   DEFAULT_SECONDS,
   KEEP_SCORES,
   MAX_WORD,
   MAX_WORDS,
   MIN_WORDS,
   SECONDS,
-  WARN_SECONDS,
   addScore,
   bestTurn,
+  done,
   filledCount,
   markUsed,
   normaliseState,
   scoresFrom,
-  tensionOf,
-  tensionTick,
   turnSeconds,
   unusedIndices,
   usedFrom,
   validateDef,
   wordsOf,
-} from './charades-logic.js';
+} from './word-turns-logic.js';
+export { DANGER_SECONDS, WARN_SECONDS, tensionOf, tensionTick } from '../core/turn-timer.js';
 
 export const TRIGGER_DEG = 35;
 export const REARM_DEG = 15;
@@ -81,9 +79,7 @@ export function turnScore(results) {
   return results.filter((r) => r.ok).length;
 }
 
-export function bestScore(scores) {
-  return scores.length ? Math.max(...scores) : 0;
-}
+export const bestScore = bestTurn;
 
 export function recordTurn(state, results) {
   return { u: state.u, s: addScore(state.s, turnScore(results)) };
@@ -92,10 +88,6 @@ export function recordTurn(state, results) {
 export function summaryText(state) {
   const best = bestScore(Array.isArray(state?.s) ? state.s.filter((n) => Number.isInteger(n)) : []);
   return best > 0 ? `Best ${best}` : '';
-}
-
-export function done(state) {
-  return scoresFrom(state).length > 0;
 }
 
 export function shareText(partyName, best) {

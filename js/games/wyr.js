@@ -1,6 +1,6 @@
 import { button, cls, div, labeledButton, li, p, plainButton, span, ul } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { confirmDialog } from '../components/modal.js';
@@ -183,7 +183,7 @@ function play(root, ctx) {
   const nextBtn = labeledButton(null, STR.skip, 'wyr-next');
   const actions = div('wyr-actions');
   actions.append(backBtn, nextBtn);
-  const live = div({ class: 'wyr-sr', role: 'status', 'aria-live': 'polite' });
+  const live = liveRegion();
   const card = div('wyr-card');
   card.append(lead, sides[0].node, or, sides[1].node, result, actions);
 
@@ -207,7 +207,7 @@ function play(root, ctx) {
     splitA.style.flexGrow = '1';
     splitB.style.flexGrow = '1';
     cardSlot.replaceChildren(
-      resultCard({
+      endGame({
         glyph: '🤷',
         title: STR.resultsTitle,
         sub: LEAN[leaning(picks)],
@@ -278,7 +278,7 @@ function play(root, ctx) {
     pos = nextPos;
     ctx.save(stateFor(picks, pos));
     render(moved);
-    if (moved) live.textContent = pos >= count ? STR.allDone : STR.progress(pos + 1, count);
+    if (moved) live.say(pos >= count ? STR.allDone : STR.progress(pos + 1, count));
     if (moved && pos >= count) celebrate();
   }
 
@@ -287,7 +287,7 @@ function play(root, ctx) {
     feel('tap');
     const next = togglePick(picks, order[pos], s);
     commit(next, pos);
-    live.textContent = pickOf(next, order[pos]) === null ? STR.cleared : STR.picked(pairs[order[pos]][s]);
+    live.say(pickOf(next, order[pos]) === null ? STR.cleared : STR.picked(pairs[order[pos]][s]));
   }
 
   const onNext = () => {
@@ -304,7 +304,7 @@ function play(root, ctx) {
   backBtn.addEventListener(evt.click, onBack);
   again.addEventListener(evt.click, onAgain);
 
-  box.append(live, bar.el, card, finish);
+  box.append(live.el, bar.el, card, finish);
   root.replaceChildren(box);
   render(true);
   return () => {};

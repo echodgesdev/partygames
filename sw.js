@@ -1,4 +1,4 @@
-const CACHE = 'party-v22';
+const CACHE = 'party-v25';
 
 const ASSETS = [
   './',
@@ -28,8 +28,11 @@ const ASSETS = [
   './css/games/wordle.css',
   './css/games/wordsearch.css',
   './css/games/wyr.css',
+  './css/header.css',
   './css/logo.css',
+  './css/passport.css',
   './css/print.css',
+  './css/result-card.css',
   './css/themes.css',
   './css/views-guest.css',
   './css/views-host.css',
@@ -47,6 +50,7 @@ const ASSETS = [
   './js/app.js',
   './js/components/add-game.js',
   './js/components/controls.js',
+  './js/components/game-kit.js',
   './js/components/invite-logic.js',
   './js/components/list-editor.js',
   './js/components/modal.js',
@@ -80,6 +84,7 @@ const ASSETS = [
   './js/core/sound.js',
   './js/core/svg.js',
   './js/core/time.js',
+  './js/core/turn-timer.js',
   './js/core/wakelock.js',
   './js/data/backup.js',
   './js/data/codec.js',
@@ -93,6 +98,8 @@ const ASSETS = [
   './js/games/bingo.js',
   './js/games/charades-logic.js',
   './js/games/charades.js',
+  './js/games/word-turns.js',
+  './js/games/word-turns-logic.js',
   './js/games/checklist.js',
   './js/games/crossword-logic.js',
   './js/games/crossword.js',
@@ -109,6 +116,7 @@ const ASSETS = [
   './js/games/mixer.js',
   './js/games/photobooth-logic.js',
   './js/games/photobooth.js',
+  './js/games/photobooth-share.js',
   './js/games/santa-logic.js',
   './js/games/santa.js',
   './js/games/scatter-logic.js',

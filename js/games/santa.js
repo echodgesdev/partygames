@@ -83,7 +83,7 @@ function textBox(label, hint, value, rows, onValue) {
 }
 
 function guestSelect(guests, label, value) {
-  const node = select({ class: 'field santa-select', 'aria-label': label });
+  const node = select({ class: 'field santa-select game-focus', 'aria-label': label });
   node.append(option({ value: '' }, label));
   for (const g of guests) node.append(option({ value: g.name }, g.name));
   node.value = value;
@@ -140,7 +140,7 @@ function editor(def, onChange, ctx) {
     (current.x ?? []).forEach(([a, b], i) => {
       const row = div('santa-pair');
       row.append(span('santa-pair-text', `${a} + ${b}`));
-      const del = iconButton(iconId.xmark, STR.remove, 'santa-pair-del');
+      const del = iconButton(iconId.xmark, STR.remove, 'santa-pair-del game-focus');
       del.addEventListener(evt.click, () => removePair(i));
       row.append(del);
       rows.push(row);
@@ -149,7 +149,7 @@ function editor(def, onChange, ctx) {
     const second = guestSelect(ctx.guests, STR.pickSecond, '');
     const msg = p('status text-warn santa-msg');
     msg.hidden = true;
-    const add = labeledButton(iconId.plus, STR.add, 'santa-add');
+    const add = labeledButton(iconId.plus, STR.add, 'santa-add game-focus');
     add.addEventListener(evt.click, () => {
       const a = first.value;
       const b = second.value;
@@ -186,7 +186,7 @@ function editor(def, onChange, ctx) {
       renderDraw();
       drawBox.querySelector('.santa-draw-btn')?.focus();
     };
-    const drawBtn = labeledButton(iconId.dice, drawn ? STR.redraw : STR.draw, 'primary santa-draw-btn');
+    const drawBtn = labeledButton(iconId.dice, drawn ? STR.redraw : STR.draw, 'primary santa-draw-btn game-focus');
     drawBtn.title = STR.drawTitle;
     drawBtn.addEventListener(evt.click, doDraw);
 
@@ -205,7 +205,7 @@ function editor(def, onChange, ctx) {
     if (!drawn) return;
 
     const head = div('santa-list-head');
-    const toggle = labeledButton(revealed ? iconId.eyeSlash : iconId.eye, revealed ? STR.hide : STR.show, 'santa-toggle');
+    const toggle = labeledButton(revealed ? iconId.eyeSlash : iconId.eye, revealed ? STR.hide : STR.show, 'santa-toggle game-focus');
     toggle.title = revealed ? STR.hideTitle : STR.showTitle;
     setPressed(toggle, revealed);
     toggle.addEventListener(evt.click, () => {
@@ -221,7 +221,7 @@ function editor(def, onChange, ctx) {
       main.append(div('row-title', g.name), div('row-sub', STR.gives));
       row.append(main);
       if (revealed) {
-        const pickRecipient = select({ class: 'field santa-select', 'aria-label': STR.change(g.name) });
+        const pickRecipient = select({ class: 'field santa-select game-focus', 'aria-label': STR.change(g.name) });
         for (const other of ctx.guests) if (other.name !== g.name) pickRecipient.append(option({ value: other.name }, other.name));
         pickRecipient.value = map[g.name];
         pickRecipient.addEventListener(evt.change, () => {
@@ -275,10 +275,10 @@ function playPerson(root, ctx, person) {
   const ring = svg('svg', { viewBox: '0 0 44 44', class: 'santa-ring', 'aria-hidden': 'true' });
   ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'santa-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'santa-ring-fg' }));
   ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
-  const pad = plainButton(ring, 'santa-pad');
+  const pad = plainButton(ring, 'santa-pad game-focus');
   pad.append(label);
   pad.setAttribute('aria-label', STR.hold);
-  const peek = button(STR.showFive, STR.showFive, 'santa-peek');
+  const peek = button(STR.showFive, STR.showFive, 'santa-peek game-focus');
 
   const show = () => {
     if (shown) return;
@@ -388,7 +388,7 @@ function pairsList(ctx) {
       list.append(row);
     }
     const head = div('santa-list-head');
-    const toggle = labeledButton(revealed ? iconId.eyeSlash : iconId.eye, revealed ? STR.hide : STR.show, 'santa-toggle');
+    const toggle = labeledButton(revealed ? iconId.eyeSlash : iconId.eye, revealed ? STR.hide : STR.show, 'santa-toggle game-focus');
     toggle.title = revealed ? STR.hideTitle : STR.showTitle;
     setPressed(toggle, revealed);
     toggle.addEventListener(evt.click, () => {

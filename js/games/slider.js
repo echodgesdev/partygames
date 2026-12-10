@@ -2,7 +2,7 @@ import { button, classes, cls, div, iconButton, img, p, plainButton, setPressed,
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { clamp } from '../core/math.js';
 import { clockTime } from '../core/time.js';
 import { choiceToggle } from '../components/rows.js';
@@ -145,8 +145,8 @@ function play(root, ctx) {
   const lifetime = new AbortController();
   const pictures = new Map();
   const box = div('stack slider');
-  const live = p({ class: 'slider-sr', role: 'status', 'aria-live': 'polite' });
-  root.replaceChildren(box, live);
+  const live = liveRegion();
+  root.replaceChildren(box, live.el);
   let disposeBoard = () => {};
   let disposed = false;
 
@@ -298,7 +298,7 @@ function play(root, ctx) {
         actions.push(again);
         const sub = next === NO_VIEW && rows.length > 1 ? STR.allDone : ctx.partyName ?? '';
         const result = div('slider-result');
-        result.append(resultCard({
+        result.append(endGame({
           glyph: '🧩',
           title: STR.solvedTitle,
           sub,
@@ -344,7 +344,7 @@ function play(root, ctx) {
 
     function reshuffle() {
       stopClock();
-      live.textContent = '';
+      live.say('');
       entry.tiles = shuffleBoard(size);
       entry.moves = 0;
       entry.ms = 0;
@@ -364,7 +364,7 @@ function play(root, ctx) {
       entry.bt = entry.bt ? Math.min(entry.bt, Math.round(entry.ms)) : Math.round(entry.ms);
       persist();
       board.classList.add('solved');
-      live.textContent = STR.done(entry.moves, entry.ms);
+      live.say(STR.done(entry.moves, entry.ms));
       celebrate();
       renderFoot();
       paintStats();
@@ -478,7 +478,7 @@ function play(root, ctx) {
 
   return () => {
     disposed = true;
-    live.remove();
+    live.el.remove();
     disposeBoard();
     lifetime.abort();
     box.replaceChildren();

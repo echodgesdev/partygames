@@ -1,6 +1,6 @@
 import { button, classes, cls, div, input, p, plainButton, span } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../components/list-editor.js';
@@ -136,7 +136,7 @@ function play(root, ctx) {
 
   const banner = div({ class: 'bingo-banner', 'aria-hidden': 'true' }, STR.bingo);
   const count = span('bingo-lines');
-  const live = p({ class: 'bingo-sr', role: 'status', 'aria-live': 'polite' });
+  const live = liveRegion();
   const head = div('bingo-head');
   head.append(banner, count);
   const grid = div({ class: 'bingo-grid', style: `--bingo-n: ${n}` });
@@ -188,7 +188,7 @@ function play(root, ctx) {
     const people = peopleMet(marks);
     const stats = [{ label: STR.statSquares, value: squares }, { label: STR.statLines, value: lines }];
     if (people) stats.push({ label: STR.statPeople, value: people });
-    results = resultCard({
+    results = endGame({
       glyph: '🎯',
       title: STR.resultTitle,
       sub: ctx.partyName ?? '',
@@ -222,7 +222,7 @@ function play(root, ctx) {
     render();
     const fresh = completedLines(n, marks).filter((line) => !before.includes(line.join()));
     const lines = completedLines(n, marks).length;
-    live.textContent = lines > lineCount ? `${spoken}. ${STR.bingoLive(lines)}` : spoken;
+    live.say(lines > lineCount ? `${spoken}. ${STR.bingoLive(lines)}` : spoken);
     if (fresh.length) glow(fresh);
     if (lines > lineCount && lineCount === 0) celebrate();
     else if (lines > lineCount) feel('good');
@@ -257,7 +257,7 @@ function play(root, ctx) {
     }
   }
 
-  box.append(head, live, grid);
+  box.append(head, live.el, grid);
   root.replaceChildren(box);
   render();
   return () => {};

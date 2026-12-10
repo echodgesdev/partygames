@@ -1,6 +1,6 @@
-import { cls, div, li, p, plainButton, span, ul } from '../core/dom.js';
+import { cls, div, li, plainButton, span, ul } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { countUp } from '../core/feel.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
@@ -53,7 +53,7 @@ function play(root, ctx) {
   let shown = checked.length;
   let card = null;
   const list = ul('hunt-items');
-  const live = p({ class: 'hunt-sr', role: 'status', 'aria-live': 'polite' });
+  const live = liveRegion();
   bar.el.setAttribute('aria-label', STR.progressLabel);
   const rows = items.map((text, index) => {
     const tick = span('hunt-tick');
@@ -74,7 +74,7 @@ function play(root, ctx) {
         row.classList.add(DRAW_CLASS);
       }
       const finished = allChecked({ c: checked }, items.length);
-      live.textContent = finished ? `${STR.found(checked.length, items.length)}. ${STR.cheer}` : STR.found(checked.length, items.length);
+      live.say(finished ? `${STR.found(checked.length, items.length)}. ${STR.cheer}` : STR.found(checked.length, items.length));
       if (finished) celebrate();
       else feel(on ? 'good' : 'tap');
     });
@@ -98,7 +98,7 @@ function play(root, ctx) {
     }
     const finished = allChecked({ c: checked }, items.length);
     if (finished && !card) {
-      card = resultCard({ glyph: '🔍', title: STR.cheer, sub: ctx.partyName ?? '', stats: [{ label: STR.statFound, value: checked.length }] });
+      card = endGame({ glyph: '🔍', title: STR.cheer, sub: ctx.partyName ?? '', stats: [{ label: STR.statFound, value: checked.length }] });
       list.after(card);
     } else if (!finished && card) {
       card.remove();
@@ -106,7 +106,7 @@ function play(root, ctx) {
     }
   }
 
-  box.append(bar.el, list, live);
+  box.append(bar.el, list, live.el);
   root.replaceChildren(box);
   refresh();
   return () => {};

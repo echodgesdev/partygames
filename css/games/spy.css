@@ -81,12 +81,6 @@
 .spy-stepper-value { min-width: 96px; text-align: center; font-weight: 600; }
 .spy-status { margin: 0; }
 .spy-builtin[hidden] { display: none; }
-.spy-pad:focus-visible,
-.spy-round:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
 .spy-pad { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .spy-ring { width: 40px; height: 40px; transform: rotate(-90deg); }
 .spy-ring circle { fill: none; stroke-width: 4; }

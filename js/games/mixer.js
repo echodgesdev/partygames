@@ -1,7 +1,7 @@
 import { button, cls, div, input, li, p, plainButton, span, ul } from '../core/dom.js';
-import { celebrate, feel } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { wait } from '../core/feel.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../components/list-editor.js';
@@ -154,7 +154,7 @@ function play(root, ctx) {
   const skipBtn = button(STR.skip, STR.skip, 'mixer-skip');
   const actions = div('mixer-actions');
   actions.append(askedBtn, skipBtn);
-  const live = div({ class: 'mixer-sr', role: 'status', 'aria-live': 'polite' });
+  const live = liveRegion();
   const card = div('mixer-card');
   card.append(lead, text, who, actions);
   const cheer = p('mixer-cheer', STR.allDone);
@@ -204,17 +204,17 @@ function play(root, ctx) {
     current = nextCurrent;
     ctx.save(stateFor(asked, current));
     render();
-    if (asked.length > before) live.textContent = STR.announceAsked(STR.progress(asked.length, questions.length), current === null ? '' : questions[current]);
+    if (asked.length > before) live.say(STR.announceAsked(STR.progress(asked.length, questions.length), current === null ? '' : questions[current]));
     if (asked.length > before && asked.length === questions.length) {
-      showResults();
-      celebrate();
+      showResults(true);
     }
   }
 
-  function showResults() {
+  function showResults(win = false) {
     const met = peopleMet(asked);
     cardSlot.replaceChildren(
-      resultCard({
+      endGame({
+        win,
         glyph: '💬',
         title: STR.resultsTitle,
         stats: [
@@ -274,7 +274,7 @@ function play(root, ctx) {
     if (e.key === keys.enter) onAsked();
   });
 
-  box.append(live, bar.el, card, cheer, cardSlot, div('section-label', STR.listTitle), list);
+  box.append(live.el, bar.el, card, cheer, cardSlot, div('section-label', STR.listTitle), list);
   root.replaceChildren(box);
   render();
   if (current === null) showResults();

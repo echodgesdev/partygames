@@ -121,7 +121,7 @@ export default {
 - `dev/samples.js` `SECRETS[type]` gives the harness and screen tests one secret per sample guest for such games.
 - `play` gets `guest: null` when the host plays. `state` is whatever the game last passed to `save`; keep it JSON-safe and small. The store drops it when the def changed (`getProgress` returns null).
 - `play` renders inside the game view's own header and padding (`.guest-game`); do not render a `.hdr` or a `.page`. The game header (`.hdr.game-hdr`) shows the type's emoji and a sound toggle.
-- When a game ends, show `resultCard(...)` and use `feel(kind)` for haptics and sounds (see Game feel).
+- When a game ends, show `endGame(...)` from `js/components/game-kit.js` (wraps `resultCard`) and use `feel(kind)` for haptics and sounds (see Game feel).
 - `GAME_TYPES` in `js/games/index.js` is display order only. Never store an index into it; the codec maps `type` strings with its own fixed table.
 - Pure logic (scoring, shuffles, solvability) goes in `js/games/<type>-logic.js`, tested in `test/games/<type>.test.js`.
 
@@ -186,7 +186,9 @@ getDraft(), setDraft(draft), clearDraft()    // wizard draft
 | `js/components/party-bar.js` | `partyHeader(session, { title, back, actions, lobby, compact, onLeft })`: the header of every party screen (lobby: the party logo is the h1; host screens: small logo over the title; compact: game screens, one row, QR only). Party tools: party passport button (lobby and game screens), QR code (everyone), Guest list (host, guest-list parties) and ⋯ Host tools (host). Also `openPartyShare(session)`, `openHostMenu(session, { onLeft })`, `hostToolList(session, { onLeft })` (card options shared by the menu and `#/party/<id>/host`), `startEdit(session)` |
 | `js/components/print-pack.js` | `openPrintDialog(session)`, `removePrintPack()`, `answerKeyNode(session, game)`: the printable host pack (QR poster, guest key slips, guest list, answer keys) |
 | `js/components/invite-logic.js` | DOM-free share text: `partyLabel(party)` ('Christmas Party (Sat 19 Dec)'), `partyMessage(party, link)` (the party QR's Copy link; no key sentence for open parties), `inviteMessage(party, guest, link)` (a guest's personal invite, with the generic party link); tested in `test/invite.test.js` |
-| `js/components/result-card.js` | `resultCard({ glyph, title, sub, stats: [{ label, value, format?, countUp? }], share: { title, text }?, actions: [node] })`: the end-of-game card; number stats count up with soft ticks, then `feel('good')`. CSS at the end of `app.css` |
+| `js/components/game-kit.js` | Shared game parts; games use these instead of their own copies. `liveRegion() -> { el, say(text) }` (polite `.sr-only` status region, `aria-atomic`; `say` clears, then speaks after 50 ms so repeats are heard; `''` clears); `endGame({ win, ...resultCard options }) -> HTMLElement` (`resultCard` + `celebrate()` when `win`; pass `win: true` only at the moment of the win, never on a re-render); `paintTension(node, secs)` (turn clock: toggles `.warn` / `.danger` / `.tense` from `tensionOf` and plays `feel(tensionTick(secs))`; call from `onTick`) |
+| `js/core/turn-timer.js` | DOM-free turn countdown, tested in `test/turn-timer.test.js`. `turnTimer({ seconds, onTick(secs, msLeft), onWarn(secs), onEnd(), signal, pauseWhenHidden, warnAt = 10, tickMs = 250, now }) -> { start, pause, resume, stop, tick, msLeft, state }`: `onTick` on start and whenever the whole seconds left (rounded up) change, ending with `onTick(0)` then `onEnd()`; `onWarn` once per run when ≤ `warnAt` s are left (only for turns longer than `warnAt`); `stop`/abort never call `onEnd`; `state()` is `'idle' | 'running' | 'paused' | 'done'`. Also `WARN_SECONDS` (10), `DANGER_SECONDS` (3), `tensionOf(secs)`, `tensionTick(secs)`, `secondsLeft(ms)` |
+| `js/components/result-card.js` | `resultCard({ glyph, title, sub, stats: [{ label, value, format?, countUp? }], share: { title, text }?, actions: [node] })`: the end-of-game card; number stats count up with soft ticks, then `feel('good')`. CSS in `css/result-card.css` |
 | `js/components/passport.js` | The party passport. `passportGames(session)` -> `[{ id, name, glyph, stamped, playable }]`; `passportButton(session)` -> the header button (stamp icon in a progress ring, aria-label "Party passport, 3 of 10 stamped", drawn from state each time) or null; `openPassport(session)` (badge sheet: big ring with 'stamped/total' inside, one badge per game linking to it, "Passport complete!"); `lobbyTop({ partyId, who, name, date, games }) -> { el, play(btn), stop }`: `el` is the greeting line, `play(headerBtn)` animates the button for stamps not yet shown (ring fills ~600 ms, icon thud, `feel('stamp')`, "+N" bubble), saves them with `setStamps` and `celebrate()`s once when the passport is first completed |
 | `js/components/passport-logic.js` | DOM-free: `greeting({ who, name, date, today, firstVisit })`, `daysToGo(date, today)`, `isStamped(module, def, state)`, `passport(entries) -> { total, count, complete, ids }`, `newStamps(ids, seen)`, `percent(stamped, total)`, `passportCount`, `passportLabel`; tested in `test/passport.test.js` |
 | `js/components/parties-logic.js` | DOM-free parties-list rules: `todayKey(now)` (local `'YYYY-MM-DD'`), `splitParties(list, today)` → `{ upcoming, past }` (upcoming soonest first, then undated; past most recent first), `formatPartyDate(date)` (`'Sat 19 Dec 2026'` or `''`); tested in `test/parties-logic.test.js` |
@@ -246,10 +248,10 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 ## Working rules
 
 1. Each view and game keeps its UI strings in `const STR = { ... }` at the top of its module; shared chrome text goes in `js/strings.js`.
-2. Game CSS goes only in `css/games/<type>.css`, class names prefixed with the type (`.wordle-row`, `.slider-tile`). View CSS: `css/views-guest.css`, `css/views-host.css`, `css/wizard.css`. Colours only through tokens (list below).
+2. Game CSS goes only in `css/games/<type>.css`, class names prefixed with the type (`.wordle-row`, `.slider-tile`). View CSS: `css/views-guest.css`, `css/views-host.css`, `css/wizard.css`. Shared chrome: `css/app.css`, except the header (`css/header.css`), result card (`css/result-card.css`) and party passport (`css/passport.css`). Colours only through tokens (list below).
 3. Defs must be compact: short keys, arrays over objects, no defaults stored, because every byte lands in the QR code.
 4. No network, no dependencies, no downloads.
-5. A new file under `js/`, `css/`, `icons/` or `img/` goes into `sw.js` `ASSETS` (bump `CACHE`); a new stylesheet is linked in `index.html` and `dev/game.html`; a new test file is listed in `test/run.js`. Tests fail if the first or the last is forgotten.
+5. A new file under `js/`, `css/`, `icons/` or `img/` goes into `sw.js` `ASSETS` (bump `CACHE`); a new stylesheet is linked in `index.html` and `dev/game.html` (shared chrome files right after `app.css`, before `themes.css`); a new test file is listed in `test/run.js`. Tests fail if the first or the last is forgotten.
 6. Run `node test/run-node.mjs` and http://localhost:8123/test/ before finishing.
 
 ## File map
@@ -267,7 +269,10 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `sw.js` | Service worker, cache `party-vN`, explicit `ASSETS` |
 | `img/puzzles/*.jpg` | Built-in slider pictures: CC0 public-domain artworks from the Art Institute of Chicago, made by people (never AI-generated; credit each in README.md). Referenced in a def as `@<name>` |
 | `icons/*` | App icons (made by `node dev/icons.mjs`; edit the shapes there, never by hand) |
-| `css/app.css` | Tokens + shared chrome and components (starts with the Fredoka `@font-face`) |
+| `css/app.css` | Tokens, reset, layout and shared components (starts with the Fredoka `@font-face`) |
+| `css/header.css` | Header: sticky toolbar (`.hdr`), nav and tools pills, title row with sparkles |
+| `css/result-card.css` | End-of-game card (`result-card.js`) |
+| `css/passport.css` | Lobby greeting and party passport (header button, badge sheet) |
 | `css/fonts/Fredoka.ttf`, `OFL.txt` | Bundled font and its licence (both in `ASSETS`) |
 | `css/themes.css` | 13 `:root[data-theme="<id>"]` token blocks, each with a `--texture` (the page background texture; written by `node dev/textures.mjs`, never by hand) |
 | `css/views-guest.css`, `views-host.css`, `wizard.css` | Guest flow, host screens, home + wizard |
@@ -290,6 +295,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/core/smooth-height.js` | `smoothHeight(box, content)` |
 | `js/core/wakelock.js` | `holdWakeLock(signal)` |
 | `js/core/time.js` | `dateStamp`, `dateTimeStamp`, `clockTime(ms)` |
+| `js/core/turn-timer.js` | `turnTimer` countdown, `tensionOf`, `tensionTick`, `secondsLeft` (API above) |
 | `js/core/base41.js` | Base-41 text form |
 | `js/data/prefs.js` | `readPref`, `writePref`, `removePref`, `listPrefs` (prefix `party.`) |
 | `js/data/backup.js` | `makeBackup()` (text with every party link + host PIN on this phone), `readBackup`, `looksLikeBackup`, `restoreBackup(text)` (Join a party restores a pasted backup) |
@@ -300,6 +306,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/data/juice.js` | `JUICE` (one celebration per theme id; `test/juice.test.js` checks all 13), `celebrate()` (confetti + `feel('win')`; real wins only), `feel(kind)` (haptic + sound when on), `soundOn()`, `setSoundOn(on)` (pref `sound`, default off; the speaker button on game screens) |
 | `js/components/modal.js` | `openModal`, `confirmDialog`, `promptNumber`, `attachDialog`, `openPopover`, `attachPopover` |
 | `js/components/toast.js` | `toast(text, action?)` |
+| `js/components/game-kit.js` | `liveRegion`, `endGame`, `paintTension` (API above) |
 | `js/components/controls.js` | `segToggle`, `stepper`, `textField`, `selectPill` |
 | `js/components/rows.js` | `modalRow`, `choiceToggle`, `choiceRow`, `chipsRow`, `labeledField`, `accordionRow` |
 | `js/components/parts.js` | `screenHeader`, `headerBar` (nav group: back, Home and My parties, minus a link to the current screen or one the back link covers), `card`, `emptyState`, `codeField`, `meter(label, name)`, `fieldError(field)` (an error line linked to the field and announced), `mountNotFound`, `mountStub` |
@@ -316,6 +323,8 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/components/parties-logic.js` | Upcoming/past split and date label for home and My parties |
 | `js/games/index.js` | `GAME_TYPES`, `gameType(type)`, `CATEGORIES` (host-only wizard grouping: Pastimes, Party games, Icebreakers, Extras; every type in exactly one), `categoryOf(type)`, `plusOnePlays(game)` |
 | `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, crossword, wordsearch, slider, trivia, charades, headbands, scatter, hunt, mixer, bingo, agent, photobooth, elephant, draw, checklist. The codec's `TYPES` table is append-only. |
+| `js/games/word-turns.js`, `word-turns-logic.js` | Shared by Charades and Headbands: `validateWords(def, STR)`, `wordsEditor({ type, def, onChange, STR, starters })`, `swapWord`, `shakeTimeUp`, `rollScore`; DOM-free word pile, turn length, saved state and scores (tested in `test/games/word-turns.test.js`) |
+| `js/games/photobooth-share.js` | Photo Booth keepsake: `createSharer({ root, signal, isDisposed }) -> { openSave({ photos, layout, title, caption, onLayout, onSaved }) -> dialog, dispose() }` (draws the strip/collage, save/share, share-to-app, print) |
 | `js/views/home.js`, `wizard.js` | Home (no header bar: My parties link top right, sparkly title, Start / Join, unfinished draft, up to 3 Coming up parties); wizard for `#/new` (name step links to Edit a party) and `#/edit` |
 | `js/views/parties.js` | My parties: every party on this phone, Upcoming and Past, remove, Back up my parties |
 | `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, else jsQR) or paste the link |
@@ -373,6 +382,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `.modal-*`, `.popover` | Dialog parts (built by `modal.js`) |
 | `toast(text, { label, run }?)` → `.toast` | Transient message, optional action |
 | `.status`, `.muted`, `.text-ok`, `.text-warn`, `.text-danger` | Status/secondary text |
+| `.sr-only`, `.game-focus` | Visually hidden text (screen readers only); heavier 3px `:focus-visible` ring for big game pads |
 | `mountNotFound(root, message)` | Full-screen not-found with a link home |
 | `shareLink(title, url)`, `copyText(text)` | Share sheet, falls back to clipboard + toast |
 
@@ -391,8 +401,9 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 Quiet, tactile, well timed; not more confetti.
 
 - `feel(kind)` from `js/data/juice.js` for every feedback moment: kinds `tap`, `tick`, `good`, `bad`, `win`, `warn`, `stamp`, `reveal` (haptic always where supported, sound only when the player turned it on). Never call `haptic`/`playSound` directly from games.
-- `countUp(el, to, ...)` for scores; `resultCard(...)` for end screens.
+- `countUp(el, to, ...)` for scores; `endGame(...)` (game kit) for end screens.
 - Timers tense up in the last 10 s (`warn` ticks, a visual pulse); reveals get a short anticipation beat (`wait(...)` then `feel('reveal')`).
+- Turn clocks use `turnTimer` (`js/core/turn-timer.js`) with `paintTension` (game kit) in `onTick`, never their own `setInterval` countdown or tension code.
 - Correct key/PIN/code: `feel('good')`; wrong: `feel('bad')` and a short shake (`.guest-code.over`).
 - Confetti (`celebrate()`) for real wins (solving, winning, completing the passport) and for unlocking a game. Getting into a party (guest key, host PIN, plus-one, open party, invite link) shows `showSplash(party)` instead, which celebrates itself. Not for everyday taps.
 - Finished games stamp the party passport through `done(def, state)` (game contract).
@@ -422,8 +433,9 @@ Quiet, tactile, well timed; not more confetti.
 ## Accessibility
 
 - Icon-only buttons get an `aria-label` that names the item ("Remove Ann"); decorative emoji are `aria-hidden`.
-- Results (guesses, scores, timers, reveals) go to a polite live region in the game; timers announce milestones only, never every tick.
-- Each game has a visually hidden `.<type>-sr` class for screen-reader-only text, and a `:focus-visible` outline on its controls.
+- Results (guesses, scores, timers, reveals) go to the game's `liveRegion()` (game kit), never a hand-made `aria-live` node; timers announce milestones only, never every tick.
+- Screen-reader-only text uses the shared `.sr-only` class (`app.css`), never a per-game `.<type>-sr` class.
+- Focus: `app.css` already outlines `button`, `a`, `input`, `select`, `textarea`, `summary` and `[tabindex]` on `:focus-visible` (2px, offset 2px), so games add no rule for that. Big pads and cards that want the heavier ring add the `game-focus` class (3px, offset 3px); only a different look (e.g. an inset ring) gets a rule in the game's CSS.
 - Pure label builders (e.g. `tileLabel` in `wordle-logic.js`) live in the logic file and are tested.
 - Never change visible button text just for accessibility: the screen tests click by it.
 

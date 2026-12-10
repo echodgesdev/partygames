@@ -3,19 +3,15 @@ import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { holdWakeLock } from '../core/wakelock.js';
-import { countUp, wait } from '../core/feel.js';
-import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from '../components/result-card.js';
-import { choiceToggle } from '../components/rows.js';
-import { listEditor } from '../components/list-editor.js';
+import { countUp } from '../core/feel.js';
+import { feel } from '../data/juice.js';
+import { turnTimer } from '../core/turn-timer.js';
+import { endGame, liveRegion, paintTension } from '../components/game-kit.js';
+import { rollScore, shakeTimeUp, swapWord, validateWords, wordsEditor } from './word-turns.js';
 import {
   ANSWER,
-  DEFAULT_SECONDS,
   MAX_WORD,
-  MAX_WORDS,
   MIN_WORDS,
-  SECONDS,
-  WARN_SECONDS,
   bestScore,
   done as turnsDone,
   drawWord,
@@ -26,12 +22,9 @@ import {
   shareText,
   stepDetector,
   summaryText,
-  tensionOf,
-  tensionTick,
   turnScore,
   turnSeconds,
   unusedIndices,
-  validateDef,
   wordsOf,
 } from './headbands-logic.js';
 
@@ -79,13 +72,8 @@ const STARTERS = [
 
 const ORIENTATION_EVENT = 'deviceorientation';
 const COUNTDOWN_FROM = 3;
-const TICK_MS = 250;
 const MS = 1000;
 const FLASH_MS = 450;
-const TICK_EVERY = 3;
-const BEAT_MS = 600;
-const SHAKE_MS = 500;
-const COUNT_MS = 700;
 const SCORE_MS = 300;
 const RESULT_GLYPH = '🤔';
 const PHASE = Object.freeze({ ready: 'ready', count: 'count', turn: 'turn', shake: 'shake', end: 'end' });
@@ -95,56 +83,11 @@ function blank() {
 }
 
 function validate(def) {
-  const problems = validateDef(def);
-  const out = [];
-  if (problems.words) out.push(STR.tooFew);
-  if (problems.long) out.push(STR.tooLong);
-  if (problems.seconds) out.push(STR.badSeconds);
-  return out;
+  return validateWords(def, STR);
 }
 
 function editor(def, onChange) {
-  let words = def?.w ?? [];
-  let seconds = turnSeconds(def);
-  const emit = () => {
-    const next = { w: words };
-    if (seconds !== DEFAULT_SECONDS) next.t = seconds;
-    onChange(next);
-  };
-  const box = div('stack tight headbands-editor');
-  const slot = div('headbands-list');
-  const options = SECONDS.map((n) => ({ id: n, label: STR.seconds(n) }));
-  const toggle = choiceToggle(options, seconds, (n) => {
-    if (n === seconds) return;
-    seconds = n;
-    emit();
-  });
-
-  function renderList() {
-    slot.replaceChildren(listEditor({
-      items: words,
-      placeholder: STR.placeholder,
-      addLabel: STR.add,
-      maxLength: MAX_WORD,
-      maxItems: MAX_WORDS,
-      onChange: (items) => {
-        words = items;
-        emit();
-      },
-    }));
-  }
-
-  const starter = button(STR.starter, STR.starter, 'headbands-starter');
-  starter.addEventListener(evt.click, () => {
-    const have = new Set(words.map((w) => w.toLowerCase()));
-    const added = STARTERS.filter((w) => !have.has(w.toLowerCase()));
-    words = [...words, ...added].slice(0, MAX_WORDS);
-    renderList();
-    emit();
-  });
-  renderList();
-  box.append(span('section-label', STR.secondsLabel), toggle, slot, starter);
-  return box;
+  return wordsEditor({ type: 'headbands', def, onChange, STR, starters: STARTERS });
 }
 
 function play(root, ctx) {
@@ -156,31 +99,23 @@ function play(root, ctx) {
   let phase = PHASE.ready;
   let current = -1;
   let results = [];
-  let endAt = 0;
-  let timer = 0;
   let flashTimer = 0;
   let countTimer = 0;
   let turnLife = null;
   let detector = newDetector();
   let disposed = false;
-  let lastSecs = Infinity;
   const box = div('stack center headbands-play');
-  const announcer = div({ class: 'headbands-sr', role: 'status', 'aria-live': 'polite' });
-  root.replaceChildren(box, announcer);
-
-  function say(text) {
-    announcer.textContent = text;
-  }
+  const live = liveRegion();
+  root.replaceChildren(box, live.el);
 
   function persist() {
     ctx.save({ u: saved.u, s: saved.s });
   }
 
   function stopAll() {
-    clearInterval(timer);
+    clock.stop();
     clearTimeout(flashTimer);
     clearTimeout(countTimer);
-    timer = 0;
     turnLife?.abort();
     turnLife = null;
   }
@@ -196,7 +131,7 @@ function play(root, ctx) {
     const parts = [p('headbands-how', STR.how1), p('headbands-how', STR.how2)];
     if (saved.s.length) {
       const best = bestScore(saved.s);
-      parts.push(resultCard({
+      parts.push(endGame({
         glyph: RESULT_GLYPH,
         title: STR.resultsTitle,
         stats: [
@@ -233,7 +168,7 @@ function play(root, ctx) {
     const num = div({ class: 'headbands-count', role: 'timer' }, String(n));
     num.setAttribute('aria-hidden', 'true');
     box.replaceChildren(p('headbands-how', STR.getReady), num);
-    if (n === COUNTDOWN_FROM) say(STR.getReady);
+    if (n === COUNTDOWN_FROM) live.say(STR.getReady);
     countTimer = setTimeout(() => {
       if (n > 1) countdown(n - 1);
       else startTurn();
@@ -257,19 +192,17 @@ function play(root, ctx) {
   const timerNode = div({ class: 'headbands-timer', role: 'timer', 'aria-label': STR.timerLabel });
   const scoreNode = div({ class: 'headbands-live', 'aria-hidden': 'true' });
   const stage = div('headbands-stage');
+  const clock = turnTimer({
+    seconds: length,
+    signal: life.signal,
+    onTick: (secs) => {
+      timerNode.textContent = String(secs);
+      paintTension(timerNode, secs);
+    },
+    onEnd: timeUp,
+  });
 
   function refresh() {
-    const secs = Math.max(0, Math.ceil((endAt - Date.now()) / MS));
-    timerNode.textContent = String(secs);
-    if (secs !== lastSecs) {
-      lastSecs = secs;
-      const tension = tensionOf(secs);
-      timerNode.classList.toggle('warn', tension === 'warn');
-      timerNode.classList.toggle('danger', tension === 'danger');
-      timerNode.classList.toggle('tense', tension !== '');
-      const kind = tensionTick(secs);
-      if (kind && length > WARN_SECONDS) feel(kind);
-    }
     wordNode.textContent = words[current] ?? '';
     scoreNode.textContent = String(turnScore(results));
   }
@@ -291,21 +224,16 @@ function play(root, ctx) {
 
   function startTurn() {
     phase = PHASE.turn;
-    lastSecs = Infinity;
     timerNode.className = 'headbands-timer';
     results = [];
     detector = newDetector();
     const first = drawWord(words, saved.u, -1, randomInt);
     current = first.index;
     saved = { u: first.used, s: saved.s };
-    endAt = Date.now() + length * MS;
-    say(STR.goSay);
+    live.say(STR.goSay);
     buildStage();
     refresh();
-    timer = setInterval(() => {
-      if (Date.now() >= endAt) timeUp();
-      else refresh();
-    }, TICK_MS);
+    clock.start();
   }
 
   function flash(ok) {
@@ -320,28 +248,20 @@ function play(root, ctx) {
     results.push({ w: words[current], ok });
     flash(ok);
     feel(ok ? 'good' : 'bad');
-    say(ok ? STR.announceCorrect(turnScore(results)) : STR.announcePass);
+    live.say(ok ? STR.announceCorrect(turnScore(results)) : STR.announcePass);
     const next = drawWord(words, saved.u, current, randomInt);
     current = next.index;
     saved = { u: next.used, s: saved.s };
     persist();
     refresh();
-    wordNode.classList.remove('headbands-swap');
-    void wordNode.offsetWidth;
-    wordNode.classList.add('headbands-swap');
+    swapWord(wordNode, 'headbands');
     if (ok) countUp(scoreNode, turnScore(results), { from: turnScore(results) - 1, ms: SCORE_MS, signal: life.signal });
   }
 
   async function timeUp() {
     if (phase !== PHASE.turn) return;
     phase = PHASE.shake;
-    clearInterval(timer);
-    timer = 0;
-    timerNode.textContent = '0';
-    timerNode.classList.remove('warn');
-    timerNode.classList.add('danger', 'shake');
-    feel('bad');
-    await wait(SHAKE_MS, life.signal);
+    await shakeTimeUp(timerNode, life.signal);
     if (disposed) return;
     phase = PHASE.turn;
     endTurn();
@@ -354,7 +274,7 @@ function play(root, ctx) {
     saved = recordTurn(saved, results);
     persist();
     renderEnd();
-    say(STR.announceEnd(turnScore(results)));
+    live.say(STR.announceEnd(turnScore(results)));
   }
 
   function renderEnd() {
@@ -379,24 +299,7 @@ function play(root, ctx) {
       list,
       next,
     );
-    rollScore(big, score);
-  }
-
-  async function rollScore(node, to) {
-    await wait(BEAT_MS, life.signal);
-    if (disposed || !node.isConnected) return;
-    let steps = 0;
-    await countUp(node, to, {
-      ms: COUNT_MS,
-      onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
-      signal: life.signal,
-    });
-    if (disposed || !node.isConnected) return;
-    node.textContent = String(to);
-    if (to > 0) {
-      feel('good');
-      celebrate();
-    }
+    rollScore(big, score, { signal: life.signal, alive: () => !disposed && big.isConnected });
   }
 
   renderReady();

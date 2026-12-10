@@ -214,7 +214,7 @@ function roundPicker(count, onPick) {
   row.setAttribute('role', 'group');
   row.setAttribute('aria-label', STR.pickRound);
   const buttons = Array.from({ length: count }, (_, i) => {
-    const b = plainButton(String(i + 1), 'spy-round');
+    const b = plainButton(String(i + 1), 'spy-round game-focus');
     b.setAttribute('aria-label', STR.roundN(i + 1));
     b.addEventListener(evt.click, () => onPick(i));
     row.append(b);
@@ -275,7 +275,7 @@ function playGuest(root, ctx) {
   const ring = svg('svg', { viewBox: '0 0 44 44', class: 'spy-ring', 'aria-hidden': 'true' });
   ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'spy-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'spy-ring-fg' }));
   ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
-  const pad = plainButton(ring, 'spy-pad');
+  const pad = plainButton(ring, 'spy-pad game-focus');
   pad.append(span('spy-pad-label', STR.hold));
   pad.setAttribute('aria-label', STR.holdLabel);
   const reveal = div('spy-reveal');

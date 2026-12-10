@@ -1,7 +1,8 @@
 import { button, classes, div, input, li, ol, p, plainButton, span, strong } from '../core/dom.js';
-import { celebrate, feel } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { countUp, wait } from '../core/feel.js';
-import { resultCard } from '../components/result-card.js';
+import { turnTimer } from '../core/turn-timer.js';
+import { endGame, liveRegion, paintTension } from '../components/game-kit.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
@@ -32,7 +33,6 @@ import {
   totalScore,
   usedLetters,
 } from './scatter-logic.js';
-import { tensionOf, tensionTick } from './charades-logic.js';
 
 const STR = {
   help: 'One player rolls the letter and reads it out, so everyone uses the same one (or types it in below). Everyone writes one answer per category that starts with it, then you compare out loud.',
@@ -84,9 +84,7 @@ const STR = {
 
 const FLICK_MS = 70;
 const ROLL_MS = 600;
-const TICK_MS = 250;
 const SECOND_MS = 1000;
-const WARN_S = 10;
 const TICK_EVERY = 3;
 const SHAKE_MS = 500;
 const COUNT_MS = 700;
@@ -149,15 +147,14 @@ function play(root, ctx) {
   let counts = current ? defaultCounts(current[1], current[0]) : [];
   let lastScore = 0;
   let rolling = false;
-  let endAt = 0;
   let flickTimer = 0;
   let landTimer = 0;
-  let tickTimer = 0;
+  let clock = null;
   let disposed = false;
   const life = new AbortController();
   const box = div('stack scatter');
-  const live = p({ class: 'scatter-sr', role: 'status', 'aria-live': 'polite' });
-  root.replaceChildren(box, live);
+  const live = liveRegion();
+  root.replaceChildren(box, live.el);
 
   function persist() {
     ctx.save(serialiseState(rounds, current));
@@ -166,10 +163,9 @@ function play(root, ctx) {
   function stopTimers() {
     clearInterval(flickTimer);
     clearTimeout(landTimer);
-    clearInterval(tickTimer);
+    clock?.stop();
     flickTimer = 0;
     landTimer = 0;
-    tickTimer = 0;
   }
 
   function bigLetter(letter) {
@@ -227,7 +223,7 @@ function play(root, ctx) {
         pending = pickLetter(usedLetters(rounds), randomInt);
         feel('reveal');
         render();
-        live.textContent = STR.rolled(pending);
+        live.say(STR.rolled(pending));
       }, ROLL_MS);
     });
     entry.addEventListener(evt.input, () => {
@@ -249,10 +245,9 @@ function play(root, ctx) {
     current = [letter, categories.map(() => '')];
     counts = [];
     phase = PHASE.round;
-    endAt = Date.now() + seconds * SECOND_MS;
     persist();
     render();
-    live.textContent = STR.roundStarted(letter);
+    live.say(STR.roundStarted(letter));
   }
 
   function finishRound() {
@@ -263,46 +258,29 @@ function play(root, ctx) {
   }
 
   function renderRound() {
-    const clock = div({ class: 'scatter-clock', role: 'timer' });
-    const said = new Set();
-    const warn = (key, text) => {
-      if (said.has(key)) return;
-      said.add(key);
-      live.textContent = text;
-    };
-    let lastLeft = Infinity;
-    let ending = false;
+    const face = div({ class: 'scatter-clock', role: 'timer' });
     const timeUp = async () => {
-      ending = true;
-      clearInterval(tickTimer);
-      tickTimer = 0;
-      clock.classList.remove('warn');
-      clock.classList.add('danger', 'shake');
-      live.textContent = STR.timeUp;
+      face.classList.remove('warn');
+      face.classList.add('danger', 'shake');
+      live.say(STR.timeUp);
       feel('bad');
       await wait(SHAKE_MS, life.signal);
       if (!disposed) finishRound();
     };
-    const paint = () => {
-      if (ending) return;
-      const left = Math.max(0, Math.ceil((endAt - Date.now()) / SECOND_MS));
-      clock.textContent = clockTime(left * SECOND_MS);
-      clock.setAttribute('aria-label', STR.timeLeft(left));
-      if (left !== lastLeft) {
-        lastLeft = left;
-        const tension = tensionOf(left);
-        clock.classList.toggle('warn', tension === 'warn');
-        clock.classList.toggle('danger', tension === 'danger');
-        clock.classList.toggle('tense', tension !== '');
-        const kind = tensionTick(left);
-        if (kind && seconds > WARN_S) feel(kind);
-      }
-      if (left === 60 && seconds > 60) warn(60, STR.oneMinute);
-      else if (left === WARN_S && seconds > WARN_S) warn(WARN_S, STR.tenSeconds);
-      if (left <= 0) timeUp();
-    };
+    clock = turnTimer({
+      seconds,
+      signal: life.signal,
+      onTick: (left) => {
+        face.textContent = clockTime(left * SECOND_MS);
+        face.setAttribute('aria-label', STR.timeLeft(left));
+        paintTension(face, left);
+        if (left === 60 && seconds > 60) live.say(STR.oneMinute);
+      },
+      onWarn: () => live.say(STR.tenSeconds),
+      onEnd: timeUp,
+    });
     const head = div('scatter-head');
-    head.append(bigLetter(current[0]), clock);
+    head.append(bigLetter(current[0]), face);
     const list = div('stack tight scatter-fields');
     categories.forEach((cat, i) => {
       const field = input({
@@ -325,8 +303,7 @@ function play(root, ctx) {
     const done = button(STR.done, STR.doneTitle, 'primary scatter-go');
     done.addEventListener(evt.click, finishRound);
     box.replaceChildren(head, list, done);
-    tickTimer = setInterval(paint, TICK_MS);
-    paint();
+    clock.start();
   }
 
   function renderScore() {
@@ -351,7 +328,7 @@ function play(root, ctx) {
         toggle.classList.toggle('active', counts[i]);
         toggle.setAttribute('aria-pressed', String(counts[i]));
         paint();
-        live.textContent = line.textContent;
+        live.say(line.textContent);
       });
       const text = div('scatter-answer');
       text.append(span('scatter-cat', cat), span(answer ? 'scatter-text' : 'scatter-text muted', answer || STR.noAnswer));
@@ -367,7 +344,7 @@ function play(root, ctx) {
       persist();
       phase = PHASE.saved;
       render();
-      live.textContent = STR.saved(lastScore, total);
+      live.say(STR.saved(lastScore, total));
       feel('stamp');
     });
     paint();
@@ -398,7 +375,8 @@ function play(root, ctx) {
     });
     if (disposed || !result.isConnected) return;
     result.textContent = STR.saved(to, total);
-    slot.replaceChildren(resultCard({
+    slot.replaceChildren(endGame({
+      win: isGoodScore(to, total),
       glyph: RESULT_GLYPH,
       title: STR.resultsTitle,
       stats: [
@@ -408,7 +386,6 @@ function play(root, ctx) {
       ],
       share: { title: STR.resultsTitle, text: shareText(ctx.partyName, rounds.length, totalScore(rounds)) },
     }));
-    if (isGoodScore(to, total)) celebrate();
   }
 
   function render() {
@@ -427,7 +404,7 @@ function play(root, ctx) {
     life.abort();
     stopTimers();
     box.replaceChildren();
-    live.remove();
+    live.el.remove();
   };
 }
 

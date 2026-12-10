@@ -1,6 +1,6 @@
-import { cls, div, li, p, plainButton, span, ul } from '../core/dom.js';
+import { cls, div, li, plainButton, span, ul } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { countUp } from '../core/feel.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
@@ -64,7 +64,7 @@ function play(root, ctx) {
   const box = div('checklist-box');
   const bar = meter();
   const list = ul('checklist-items');
-  const live = p({ class: 'checklist-sr', role: 'status', 'aria-live': 'polite' });
+  const live = liveRegion();
   bar.el.setAttribute('aria-label', STR.progressLabel);
   const meterText = bar.el.querySelector('.meter-text');
   let shown = checked.length;
@@ -90,7 +90,7 @@ function play(root, ctx) {
         void row.offsetWidth;
         row.classList.add(DRAW_CLASS);
       }
-      live.textContent = STR.done(checked.length, all.length);
+      live.say(STR.done(checked.length, all.length));
       if (allChecked({ c: checked }, all.length)) celebrate();
       else feel(on ? 'good' : 'tap');
     });
@@ -114,7 +114,7 @@ function play(root, ctx) {
     }
     const finished = allChecked({ c: checked }, all.length);
     if (finished && !card) {
-      card = resultCard({ glyph: '📋', title: STR.allDone, sub: ctx.partyName ?? '', stats: [{ label: STR.statDone, value: checked.length }] });
+      card = endGame({ glyph: '📋', title: STR.allDone, sub: ctx.partyName ?? '', stats: [{ label: STR.statDone, value: checked.length }] });
       list.after(card);
     } else if (!finished && card) {
       card.remove();
@@ -122,7 +122,7 @@ function play(root, ctx) {
     }
   }
 
-  box.append(bar.el, list, live);
+  box.append(bar.el, list, live.el);
   root.replaceChildren(box);
   refresh();
   return () => {};

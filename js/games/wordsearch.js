@@ -1,6 +1,6 @@
 import { classes, cls, div, li, p, span, ul } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from '../components/result-card.js';
+import { endGame, liveRegion } from '../components/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { listEditor } from '../components/list-editor.js';
@@ -153,7 +153,7 @@ function wordList(grid, words) {
   const items = new Map();
   for (const entry of grid.placed) {
     const item = li(classes('wordsearch-word', colorOf(entry.index)), words[entry.index]);
-    item.append(span('wordsearch-sr'));
+    item.append(span('sr-only'));
     list.append(item);
     items.set(entry.index, item);
   }
@@ -191,8 +191,7 @@ function play(root, ctx) {
   let drawUntil = 0;
 
   const status = div({ class: 'wordsearch-status', role: 'status' });
-  const live = p('wordsearch-sr');
-  live.setAttribute('aria-live', 'polite');
+  const live = liveRegion();
   const { board, cells } = buildCells(grid, n);
   const { list, items } = wordList(grid, words);
 
@@ -220,7 +219,7 @@ function play(root, ctx) {
   function resultsPanel() {
     const stats = [{ label: STR.statWords, value: total }];
     if (spent > 0) stats.push({ label: STR.statTime, value: clockTime(spent) });
-    return resultCard({
+    return endGame({
       glyph: '🔍',
       title: STR.cheer,
       sub: ctx.partyName ?? '',
@@ -251,10 +250,6 @@ function play(root, ctx) {
     render();
   }
 
-  function announce(text) {
-    live.textContent = text;
-  }
-
   function nameOf(cell) {
     return cellName(n, cell, grid.cells[cell]);
   }
@@ -270,7 +265,7 @@ function play(root, ctx) {
     const ms = Math.round(elapsed());
     ctx.save(ms ? { f: found, t: ms } : { f: found });
     feel('good');
-    announce(found.length >= total ? `${STR.wordFound(words[index])}. ${STR.allFound}` : STR.wordFound(words[index]));
+    live.say(found.length >= total ? `${STR.wordFound(words[index])}. ${STR.allFound}` : STR.wordFound(words[index]));
     selection = [];
     drawIndex = index;
     drawUntil = Date.now() + DRAW_GRACE_MS;
@@ -330,17 +325,17 @@ function play(root, ctx) {
       if (row < 0 || row >= n || col < 0 || col >= n) return;
       cursor = row * n + col;
       show(tapStart, tapStart === NO_CELL ? NO_CELL : cursor);
-      announce(nameOf(cursor));
+      live.say(nameOf(cursor));
     } else if (e.key === keys.enter || e.key === keys.space) {
       e.preventDefault();
       if (tapStart === NO_CELL || tapStart === cursor) {
         tapStart = tapStart === cursor ? NO_CELL : cursor;
         show(tapStart, tapStart);
-        if (tapStart !== NO_CELL) announce(STR.startSet(nameOf(cursor)));
+        if (tapStart !== NO_CELL) live.say(STR.startSet(nameOf(cursor)));
       } else {
         const ok = attempt(tapStart, cursor);
         tapStart = ok ? NO_CELL : cursor;
-        if (!ok) announce(`${STR.noWord}. ${STR.startSet(nameOf(cursor))}`);
+        if (!ok) live.say(`${STR.noWord}. ${STR.startSet(nameOf(cursor))}`);
         show(tapStart, tapStart);
       }
     } else if (e.key === keys.escape && tapStart !== NO_CELL) {
@@ -359,7 +354,7 @@ function play(root, ctx) {
   board.addEventListener(evt.pointerup, onUp);
   board.addEventListener(evt.pointercancel, onCancel);
 
-  box.append(status, live, board, list);
+  box.append(status, live.el, board, list);
   root.replaceChildren(box);
   render();
   return () => {};

@@ -123,23 +123,6 @@
 .wordsearch-c4.done,
 .wordsearch-key .wordsearch-c4 { background: color-mix(in srgb, var(--danger) 40%, transparent); }
 
-.wordsearch-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.wordsearch-grid:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .wordsearch-cursor {
   box-shadow: none;
 }
