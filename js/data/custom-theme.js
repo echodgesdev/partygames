@@ -35,7 +35,7 @@ export const FONTS = Object.freeze([
 
 export const MAX_EMOJI = 4;
 const MAX_GRAPHEME = 20; // UTF-16 units: long enough for flags and family sequences, short enough for the QR
-// Explosion style: 0 = the party's own emoji falling; n = the celebration of built-in theme n - 1 (JUICE in data/juice.js).
+// Transition: 0 = the party's own emoji falling; n = the celebration motion of built-in theme n - 1 (TRANSITIONS in data/juice.js).
 export const OWN_BURST = 0;
 export const MAX_BURST = 31; // 5 bits in the party code
 export const OWN_TEXTURE = 0;

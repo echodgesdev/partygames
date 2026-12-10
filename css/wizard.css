@@ -634,38 +634,42 @@
   width: 44px;
 }
 
-/* Explosion style and texture: the theme grid's columns and spacing, each a two-line pill (emoji or swatch over name). */
+/* Transitions and texture: the theme grid's columns and spacing; each square is an emoji or swatch over its name. */
 .style-pills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
+/* No box until picked: the whole square is still the tap target, and the picked one gets the accent box. */
 .style-pill {
   flex-direction: column;
-  gap: 4px;
-  min-height: 60px;
-  padding: 8px 10px;
-  border-radius: var(--r-pill);
+  gap: 6px;
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 8px;
+  border-radius: var(--r-md);
+  background: transparent;
+  box-shadow: none;
+}
+
+.style-pill:hover:not(.active) {
+  background: var(--hover);
 }
 
 .style-pill-glyph {
-  font-size: 22px;
+  font-size: 30px;
   line-height: 1;
 }
 
 .style-pill-swatch {
-  align-self: stretch;
-  height: 30px;
+  width: 100%;
+  max-width: 56px;
+  aspect-ratio: 1;
   border: 1px solid var(--line);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
 }
 
-/* The texture pill is the swatch: it fills the pill's top, so the pattern shows at a readable size. */
-.style-pill:has(> .style-pill-swatch) {
-  padding: 6px 6px 8px;
-  border-radius: var(--r-lg);
-}
 
 .style-pill-name {
   font-size: 12px;

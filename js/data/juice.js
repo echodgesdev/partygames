@@ -42,16 +42,26 @@ export function feel(kind) {
   if (soundOn()) playSound(kind);
 }
 
-// The built-in themes whose celebration a custom party can borrow, as [burst number, theme].
-export const BURSTS = Object.freeze(THEMES.map((theme, i) => [i + 1, theme]).filter(([, theme]) => JUICE[theme.id] && theme.id !== THEMES[CUSTOM_THEME].id));
+// A Custom party's transitions (style.burst): one per celebration motion, as [burst number, motion]. Fall is
+// the party's own (OWN_BURST); the others borrow one built-in theme's timing. Any other stored number shows as
+// the transition with the same motion as its theme, so codes from before the list was trimmed keep their feel.
+const TRANSITION_FROM = [['fall', null], ['sway', 'garden'], ['rise', 'ocean'], ['burst', 'disco'], ['pop', 'arcade'], ['cannon', 'fiesta']];
+export const TRANSITIONS = Object.freeze(TRANSITION_FROM.map(([motion, id]) => [id ? THEMES.findIndex((t) => t.id === id) + 1 : OWN_BURST, motion]));
 
-// A custom party's celebration, always with its own emoji: the motion, count, sizes and timing of
-// the built-in theme its explosion style names (each of that theme's emoji swapped for the party's,
-// its paper pieces kept), else its own emoji falling with a few paper pieces.
+// The transition a stored burst number shows as (its burst number).
+export function transitionOf(burst) {
+  const theme = burst > OWN_BURST && burst - 1 !== CUSTOM_THEME ? THEMES[burst - 1] : null;
+  const motion = theme ? JUICE[theme.id]?.motion : null;
+  return (TRANSITIONS.find(([, m]) => m === motion) ?? TRANSITIONS[0])[0];
+}
+
+// A custom party's celebration, always with its own emoji: its transition's motion, count, sizes and timing
+// (each of the borrowed theme's emoji swapped for the party's, its paper pieces kept), or for Fall its own
+// emoji falling with a few paper pieces.
 export function customJuice(style) {
   const emoji = style?.emoji?.length ? style.emoji : null;
-  const borrowed = style?.burst > OWN_BURST ? THEMES[style.burst - 1] : null;
-  const base = borrowed && borrowed.id !== THEMES[CUSTOM_THEME].id ? JUICE[borrowed.id] : null;
+  const n = transitionOf(style?.burst);
+  const base = n > OWN_BURST ? JUICE[THEMES[n - 1].id] : null;
   if (!base) return emoji ? { ...JUICE.custom, glyphs: [...emoji, null, null] } : JUICE.custom;
   if (!emoji) return base;
   const { look, ...rest } = base;

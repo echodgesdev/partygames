@@ -28,7 +28,7 @@ import {
 import { createAutosave } from '../core/autosave.js';
 import { classes, cls, div, footer, iconButton, labeledButton, newId, p, textarea } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
-import { iconId } from '../core/icons.js';
+import { icon, iconId } from '../core/icons.js';
 import { encodeParty, extractCode, newPartyId, openParty, partyUrl } from '../data/codec.js';
 import {
   clearDraft,
@@ -278,7 +278,8 @@ export function mount(root, params) {
     back.disabled = step === STEPS[0];
     back.addEventListener(evt.click, onBack);
     const last = step === STEPS[STEPS.length - 1];
-    const next = labeledButton(last ? iconId.check : iconId.chevronRight, last ? STR.finish : STR.next);
+    const next = last ? labeledButton(iconId.check, STR.finish) : labeledButton(null, STR.next);
+    if (!last) next.append(icon(iconId.chevronRight)); // the arrow points the way: after the word
     next.classList.add(cls.active);
     next.addEventListener(evt.click, () => (last ? finish(next) : onNext()));
     bar.append(back, next);

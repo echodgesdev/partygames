@@ -1,5 +1,5 @@
 import { DEFAULT_STYLE, OWN_TEXTURE, cleanStyle, customTokens } from './custom-theme.js';
-import { textureFor } from './textures.js';
+import { TEXTURE_LOOKS, textureFor } from './textures.js';
 
 // The order of THEMES is permanent: the index is stored in the party QR code. Only append.
 export const THEMES = Object.freeze([
@@ -36,13 +36,23 @@ function themeIndex(index) {
   return Number.isInteger(index) && index >= 0 && index < THEME_COUNT ? index : 0;
 }
 
-// The built-in themes whose texture a custom party can borrow, as [texture number, theme].
-export const TEXTURE_THEMES = Object.freeze(THEMES.map((theme, i) => [i + 1, theme]).filter(([n]) => n - 1 !== CUSTOM_THEME));
+// A Custom party's textures (style.texture), one per look, as [texture number, look]: 0 = plain paper grain,
+// n = the texture of built-in theme n - 1. Any other stored number shows as the look its theme's texture
+// belongs to, so codes from before the list was trimmed keep their pattern.
+const textureNumber = (id) => (id === 'custom' ? OWN_TEXTURE : THEMES.findIndex((t) => t.id === id) + 1);
+export const TEXTURE_CHOICES = Object.freeze(Object.entries(TEXTURE_LOOKS).map(([look, [id]]) => [textureNumber(id), look]));
+
+// The texture a stored number shows as (its texture number).
+export function textureChoice(texture) {
+  const id = texture > OWN_TEXTURE && texture - 1 !== CUSTOM_THEME ? THEMES[texture - 1]?.id : null;
+  const family = Object.values(TEXTURE_LOOKS).find((ids) => ids.includes(id));
+  return family ? textureNumber(family[0]) : OWN_TEXTURE;
+}
 
 // A custom style's page texture in a scheme: the borrowed theme's texture, or '' for its own paper grain.
 export function customTexture(style, scheme) {
-  const n = style?.texture ?? OWN_TEXTURE;
-  return n > OWN_TEXTURE && n - 1 !== CUSTOM_THEME && THEMES[n - 1] ? textureFor(THEMES[n - 1].id, scheme) : '';
+  const n = textureChoice(style?.texture);
+  return n > OWN_TEXTURE ? textureFor(THEMES[n - 1].id, scheme) : '';
 }
 
 // The style a party shows: for the Custom theme its own style when valid, else the default; null for other themes.

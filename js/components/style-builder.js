@@ -1,18 +1,19 @@
-// The Custom theme builder under the theme grid: three colours, a logo font, up to 4 emoji, an explosion style and a texture.
-import { cls, div, input, label, labeledButton, plainButton, setPressed, span } from '../core/dom.js';
+// The Custom theme builder under the theme grid: three colours, a logo font, up to 4 emoji, a transition and a texture.
+import { cls, div, iconButton, input, label, labeledButton, plainButton, setPressed, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { confetti } from '../core/confetti.js';
 import { iconId } from '../core/icons.js';
-import { FONTS, MAX_EMOJI, OWN_BURST, OWN_TEXTURE, cleanStyle, customTokens, defaultStyle, emojiIn } from '../data/custom-theme.js';
-import { BURSTS, JUICE, customJuice } from '../data/juice.js';
-import { TEXTURE_THEMES, customTexture } from '../data/theme.js';
+import { shuffle } from '../core/math.js';
+import { FONTS, MAX_EMOJI, cleanStyle, customTokens, defaultStyle, emojiIn } from '../data/custom-theme.js';
+import { TRANSITIONS, customJuice, transitionOf } from '../data/juice.js';
+import { TEXTURE_CHOICES, THEMES, textureChoice } from '../data/theme.js';
 import { textureFor } from '../data/textures.js';
 import { textField } from '../ui/controls.js';
 import { tipLabel } from '../ui/parts.js';
 
 const STR = {
-  title: 'Your Style',
-  hint: 'Pick a background, two colors, a font for the party name, up to 4 emoji, an explosion style and a texture. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
+  title: 'Custom',
+  hint: 'Pick a background, two colors, a font for the party name, up to 4 emoji, a transition and a texture. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
   colours: { bg: 'Background', main: 'Main Color', second: 'Second Color' },
   font: 'Font',
   emoji: (n) => `Emoji (${n} of ${MAX_EMOJI})`,
@@ -20,28 +21,29 @@ const STR = {
   suggested: 'Suggested Emoji',
   addEmoji: 'Type or paste emoji',
   remove: (e) => `Remove ${e}`,
-  burst: 'Explosion Style',
-  burstHint: 'How your emoji burst across the screen when someone wins. Tap one to see it.',
-  ownBurst: 'Default',
+  burst: 'Transitions',
+  burstHint: 'How your emoji fly across the screen when someone wins. Tap one to see it.',
+  motions: { fall: 'Fall', sway: 'Sway', rise: 'Float', burst: 'Burst', pop: 'Pop', cannon: 'Cannon' },
   texture: 'Texture',
   textureHint: 'The pattern behind every screen, in your colors.',
-  ownTexture: 'Default',
+  looks: {
+    plain: 'Plain', stars: 'Stars', bubbles: 'Bubbles', dots: 'Dots', crosshatch: 'Crosshatch',
+    grid: 'Grid', scanlines: 'Scanlines', stripes: 'Stripes', clouds: 'Clouds', waves: 'Waves',
+  },
+  shuffle: 'Shuffle emoji',
 };
-const PAPER = '🎊';
+// The top line of each transition pill: a hint of the motion (the celebration itself uses the party's emoji).
+const MOTION_GLYPHS = { fall: '🌧️', sway: '🍃', rise: '🎈', burst: '💥', pop: '✨', cannon: '🎉' };
 
-// [burst number, chip glyph, name]: the party's own emoji first, then each built-in theme's celebration.
-const BURST_CHOICES = [
-  [OWN_BURST, '🎉', STR.ownBurst],
-  ...BURSTS.map(([n, theme]) => [n, JUICE[theme.id].glyphs?.find(Boolean) ?? PAPER, theme.name]),
-];
-// [texture number, theme id, name]: plain paper grain first, then each built-in theme's texture.
-const TEXTURE_CHOICES = [
-  [OWN_TEXTURE, 'custom', STR.ownTexture],
-  ...TEXTURE_THEMES.map(([n, theme]) => [n, theme.id, theme.name]),
-];
-
-// 11: a row of 6 over a row of 5.
-export const SUGGESTED_EMOJI = Object.freeze(['🎉', '🥳', '🎈', '🎂', '🎁', '✨', '💖', '🌈', '🎶', '🦄', '🍾']);
+// The emoji keyboard draws SUGGESTED of these at random each time it opens, and again on Shuffle.
+export const EMOJI_POOL = Object.freeze([
+  '🎉', '🥳', '🎈', '🎂', '🎁', '✨', '💖', '🌈', '🎶', '🦄', '🍾', '🎊', '🪩', '🎆', '🎇', '⭐', '🌟', '💫', '🔥', '💜',
+  '💙', '💚', '🧡', '💛', '🌸', '🌺', '🌻', '🌼', '🍀', '🌴', '🌊', '🌙', '❄️', '⛄', '🎃', '👻', '🦇', '🍕', '🌮', '🍩',
+  '🧁', '🍰', '🍭', '🍬', '🍓', '🍉', '🍹', '🥂', '🍻', '🎮', '👾', '🎲', '🎯', '🏆', '⚽', '🏀', '🎸', '🎤', '🎧', '💃',
+  '🕺', '👑', '💎', '🦋', '🐝', '🐶', '🐱', '🦊', '🐼', '🐸', '🐙', '🦖', '🚀', '🛸', '🌍', '🏖️', '🎄', '🌵', '🍁', '🫧',
+]);
+const SUGGESTED = 11; // a row of 6, then 5 and the Shuffle button
+const SWATCH_BOLD = 4; // swatches draw each texture this much stronger than the page does, so a small tile reads
 const COLOURS = ['bg', 'main', 'second'];
 const MOVES = { [keys.arrowLeft]: -1, [keys.arrowUp]: -1, [keys.arrowRight]: 1, [keys.arrowDown]: 1 };
 
@@ -156,11 +158,11 @@ export function styleBuilder(getStyle, onStyle) {
     });
   }
 
-  // Explosion style (tapping one plays it with the party's emoji)
+  // Transitions (tapping one plays it with the party's emoji)
   const bursts = pillGrid(
     STR.burst,
-    BURST_CHOICES.map(([n, glyph, name]) => [n, span({ class: 'style-pill-glyph', 'aria-hidden': 'true' }, glyph), name]),
-    () => style.burst,
+    TRANSITIONS.map(([n, motion]) => [n, span({ class: 'style-pill-glyph', 'aria-hidden': 'true' }, MOTION_GLYPHS[motion]), STR.motions[motion]]),
+    () => transitionOf(style.burst),
     (n) => {
       if (style.burst !== n) {
         style = { ...style, burst: n };
@@ -170,12 +172,12 @@ export function styleBuilder(getStyle, onStyle) {
     },
   );
 
-  // Texture (each swatch shows it on the party's background)
+  // Texture (each swatch shows a bold version of it on the party's background)
   const swatches = TEXTURE_CHOICES.map(() => span({ class: 'style-pill-swatch', 'aria-hidden': 'true' }));
   const textures = pillGrid(
     STR.texture,
-    TEXTURE_CHOICES.map(([n, , name], i) => [n, swatches[i], name]),
-    () => style.texture,
+    TEXTURE_CHOICES.map(([n, look], i) => [n, swatches[i], STR.looks[look]]),
+    () => textureChoice(style.texture),
     (n) => {
       if (style.texture === n) return;
       style = { ...style, texture: n };
@@ -187,9 +189,9 @@ export function styleBuilder(getStyle, onStyle) {
     const tokens = customTokens(style);
     const scheme = tokens['color-scheme'];
     swatches.forEach((swatch, i) => {
-      const [n, id] = TEXTURE_CHOICES[i];
       swatch.style.backgroundColor = tokens['--bg'];
-      swatch.style.backgroundImage = customTexture({ texture: n }, scheme) || textureFor(id, scheme);
+      const n = TEXTURE_CHOICES[i][0];
+      swatch.style.backgroundImage = textureFor(n ? THEMES[n - 1].id : 'custom', scheme, { bold: SWATCH_BOLD });
     });
   }
 
@@ -198,12 +200,25 @@ export function styleBuilder(getStyle, onStyle) {
   const chosenRow = div({ class: 'chips style-chosen', role: 'group', 'aria-label': STR.chosen });
   const field = textField(STR.addEmoji, 'style-emoji-field', { autocomplete: 'off', enterkeyhint: 'done' });
   const suggestRow = div({ class: 'chips style-suggest', role: 'group', 'aria-label': STR.suggested });
-  const suggestions = SUGGESTED_EMOJI.map((emoji) => {
-    const chip = plainButton(emoji, 'btn chip style-emoji');
-    chip.addEventListener(evt.click, () => toggle(emoji));
-    return chip;
+  const shuffleBtn = iconButton(iconId.shuffle, STR.shuffle, 'chip style-emoji style-shuffle');
+  let suggested = [];
+  let suggestions = [];
+
+  // A fresh random set on the keyboard (when the builder opens, and on Shuffle).
+  function drawSuggestions() {
+    suggested = shuffle(EMOJI_POOL).slice(0, SUGGESTED);
+    suggestions = suggested.map((emoji) => {
+      const chip = plainButton(emoji, 'btn chip style-emoji');
+      chip.addEventListener(evt.click, () => toggle(emoji));
+      return chip;
+    });
+    suggestRow.replaceChildren(...suggestions, shuffleBtn);
+  }
+
+  shuffleBtn.addEventListener(evt.click, () => {
+    drawSuggestions();
+    renderEmoji();
   });
-  suggestRow.append(...suggestions);
 
   function setEmoji(list) {
     style = { ...style, emoji: list };
@@ -249,16 +264,17 @@ export function styleBuilder(getStyle, onStyle) {
     emojiLabel.textContent = STR.emoji(style.emoji.length);
     chosenRow.replaceChildren(...style.emoji.map(chosenChip));
     suggestions.forEach((chip, i) => {
-      const on = style.emoji.includes(SUGGESTED_EMOJI[i]);
+      const on = style.emoji.includes(suggested[i]);
       setPressed(chip, on);
       chip.disabled = on ? style.emoji.length === 1 : full;
     });
     field.disabled = full;
   }
 
-  // Everything back from the current style (after the theme picker reopens the panel).
+  // Everything back from the current style (after the theme picker reopens the panel), with a new emoji keyboard.
   function sync() {
     style = cleanStyle(getStyle()) ?? style;
+    drawSuggestions();
     pickers.forEach((picker, i) => {
       picker.value = `#${style[COLOURS[i]]}`;
     });

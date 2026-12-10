@@ -7,7 +7,7 @@
 // Container: [version 3][party id x3][salt x2] then the scrambled payload. Version 2 codes still open.
 // Payload: [check x2][settings, v3 only: 1-5 byte varint][flag 0 = raw UTF-8 JSON | 1 = deflate-raw of it][bytes], smaller wins.
 //   check = 16-bit FNV-1a of everything after it; a damaged code fails it.
-//   settings = bit fields (SETTINGS below): theme, open, font, explosion style, date, texture. Unsigned LEB128, so
+//   settings = bit fields (SETTINGS below): theme, open, font, transition, date, texture. Unsigned LEB128, so
 //   a party with only a theme spends 1 byte, one with a date 4, a Custom one with a texture 5.
 //   scramble = XOR with an xorshift32 stream seeded from the party id and salt.
 // JSON (v3): [partyName, hostPin, [game...], [guest...], style?, caption?]

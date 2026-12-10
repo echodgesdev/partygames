@@ -1,6 +1,6 @@
 import { test, eq } from './harness.js';
-import { CUSTOM_THEME, TEXTURE_THEMES, THEMES, THEME_COUNT, activeStyle, applyTheme, customTexture, paintTheme, styleOf } from '../js/data/theme.js';
-import { TEXTURES, textureFor } from '../js/data/textures.js';
+import { CUSTOM_THEME, TEXTURE_CHOICES, THEMES, THEME_COUNT, activeStyle, applyTheme, customTexture, paintTheme, styleOf, textureChoice } from '../js/data/theme.js';
+import { TEXTURES, TEXTURE_LOOKS, textureFor } from '../js/data/textures.js';
 import { DEFAULT_STYLE } from '../js/data/custom-theme.js';
 
 async function readCss() {
@@ -122,9 +122,14 @@ test('styleOf: only the custom theme has a style', () => {
   eq(styleOf(CUSTOM_THEME, { bg: 'nope' }).bg, DEFAULT_STYLE.bg);
 });
 
-test('textures: every theme has one, and a custom style can borrow each built-in one', async () => {
+test('textures: every theme has one; a custom style picks one of ten looks, older numbers map onto them', async () => {
+  const n = (id) => THEMES.findIndex((t) => t.id === id) + 1;
   eq(THEMES.every((t) => TEXTURES[t.id]), true, 'a texture per theme');
-  eq(TEXTURE_THEMES.map(([n]) => n), THEMES.map((_, i) => i + 1).filter((n) => n - 1 !== CUSTOM_THEME), 'numbers are theme index + 1, Custom left out');
+  eq(Object.values(TEXTURE_LOOKS).flat().sort(), THEMES.map((t) => t.id).sort(), 'every theme texture is in exactly one look');
+  eq(TEXTURE_CHOICES.map(([, look]) => look), ['plain', 'stars', 'bubbles', 'dots', 'crosshatch', 'grid', 'scanlines', 'stripes', 'clouds', 'waves']);
+  eq([textureChoice(n('disco')), textureChoice(n('july4')), textureChoice(n('candy')), textureChoice(n('wedding')), textureChoice(n('garden'))],
+    [n('midnight'), n('midnight'), n('fiesta'), n('lodge'), n('spooky')], 'look-alikes map onto the look drawn');
+  eq(customTexture({ texture: n('candy') }, 'light'), textureFor('fiesta', 'light'), 'an old Candy Cane code shows Stripes');
   eq([customTexture({ texture: 0 }, 'dark'), customTexture({ texture: CUSTOM_THEME + 1 }, 'dark'), customTexture({ texture: 31 }, 'dark')], ['', '', ''], 'own grain for 0, Custom or unknown');
   eq(customTexture({ texture: 3 }, 'dark'), textureFor('tiki', 'dark'));
   const css = await readCss();

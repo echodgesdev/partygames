@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { BURSTS, JUICE, customJuice } from '../js/data/juice.js';
+import { JUICE, TRANSITIONS, customJuice, transitionOf } from '../js/data/juice.js';
 import { THEMES } from '../js/data/theme.js';
 
 const MOTIONS = ['fall', 'sway', 'rise', 'burst', 'pop', 'cannon'];
@@ -22,15 +22,27 @@ test('juice: a custom party celebrates with its own emoji', () => {
   eq(customJuice({ emoji: ['🦄', '🌈'] }).glyphs, ['🦄', '🌈', null, null]);
   eq(customJuice(null), JUICE.custom);
   eq(customJuice({ emoji: [] }), JUICE.custom);
-  const { glyphs, ...motion } = customJuice({ emoji: ['🦄', '🌈'], burst: 5 });
-  const { glyphs: spookyGlyphs, ...spooky } = JUICE.spooky;
-  eq(motion, spooky, 'explosion 5 borrows theme 4 (Spooky): its motion, count, sizes and timing');
-  eq(glyphs, ['🦄', '🌈', '🦄', '🌈'], 'the party emoji in place of the bats and ghosts');
-  eq(customJuice({ emoji: ['🦄'], burst: 2 }).glyphs, ['🦄', null], 'a paper-only theme (Confetti) mixes the emoji in');
-  eq(customJuice({ emoji: ['🦄'], burst: 9 }).look, undefined, 'no tint or bubble look on emoji (Champagne)');
-  eq(customJuice({ emoji: ['🦄', '🌈', '🎶'], burst: 10 }).glyphs, ['🦄', '🌈', '🎶', null, null, null], 'every emoji shows, paper pieces kept (Fiesta)');
-  eq(customJuice({ emoji: [], burst: 5 }), JUICE.spooky, 'no emoji: the theme as it is');
+  const { glyphs, ...motion } = customJuice({ emoji: ['🦄', '🌈'], burst: n('ocean') });
+  const { glyphs: oceanGlyphs, ...ocean } = JUICE.ocean;
+  eq(motion, ocean, 'Float borrows Ocean: its motion, count, sizes and timing');
+  eq(glyphs, ['🦄', '🌈', '🦄', '🌈'], 'the party emoji in place of the bubbles and fish');
+  eq(customJuice({ emoji: ['🦄'], burst: n('disco') }).look, undefined, 'no tint or bubble look on emoji');
+  eq(customJuice({ emoji: ['🦄', '🌈', '🎶'], burst: n('fiesta') }).glyphs, ['🦄', '🌈', '🎶', null, null, null], 'every emoji shows, paper pieces kept (Cannon)');
+  eq(customJuice({ emoji: [], burst: n('ocean') }), JUICE.ocean, 'no emoji: the theme as it is');
   eq(customJuice({ emoji: ['🦄'], burst: 15 }).glyphs, ['🦄', null, null], 'the Custom theme itself is not borrowable');
-  eq(customJuice({ emoji: ['🦄'], burst: 31 }).glyphs, ['🦄', null, null], 'an unknown theme falls back to the emoji');
-  eq(BURSTS.length, 14, 'every built-in theme');
+  eq(customJuice({ emoji: ['🦄'], burst: 31 }).glyphs, ['🦄', null, null], 'an unknown number falls back to Fall');
 });
+
+test('juice: six transitions, one per motion; older explosion numbers map onto them', () => {
+  eq(TRANSITIONS.map(([, motion]) => motion), ['fall', 'sway', 'rise', 'burst', 'pop', 'cannon']);
+  eq(TRANSITIONS.every(([b, motion]) => b === 0 || JUICE[THEMES[b - 1].id].motion === motion), true, 'each borrows a theme with that motion');
+  eq(['midnight', 'confetti', 'candy'].map((id) => transitionOf(n(id))), [0, 0, 0], 'falling themes are Fall');
+  eq(['tiki', 'lodge', 'wedding'].map((id) => transitionOf(n(id))), [n('garden'), n('garden'), n('garden')], 'swaying themes are Sway');
+  eq(['spooky', 'champagne'].map((id) => transitionOf(n(id))), [n('ocean'), n('ocean')], 'rising themes are Float');
+  eq(transitionOf(n('july4')), n('disco'), 'Independence Day is Burst');
+  eq(customJuice({ emoji: ['🦄'], burst: n('spooky') }), customJuice({ emoji: ['🦄'], burst: n('ocean') }), 'an old Spooky code plays Float');
+});
+
+function n(id) {
+  return THEMES.findIndex((t) => t.id === id) + 1;
+}
