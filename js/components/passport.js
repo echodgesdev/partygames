@@ -82,8 +82,8 @@ function badge(game) {
   return node;
 }
 
-// The sheet: the count, a big ring with the percentage and one badge per game (tap one to go to that game).
 // The sheet: a big ring with 'stamped/total' inside and one badge per game (tap one to go to that game).
+export function openPassport(session) {
   const games = passportGames(session).map((game) => ({ ...game, partyId: session.id }));
   const book = passport(games);
   const big = div({ class: 'passport-big', role: 'img', 'aria-label': passportLabel(book.count, book.total) });
