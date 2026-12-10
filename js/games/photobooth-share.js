@@ -1,4 +1,4 @@
-import { canvas, cls, div, img, labeledButton, p } from '../core/dom.js';
+import { canvas, cls, div, img, labeledButton, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { saveFile, safeFileName } from '../core/files.js';
@@ -21,6 +21,7 @@ const STR = {
   saveImage: 'Save Or Share…',
   saveImageTitle: 'Opens your share sheet to reach any app, or saves the picture to this device',
   shareLabel: 'Share To',
+  appIcons: { [APPS.instagram]: iconId.instagram, [APPS.facebook]: iconId.facebook, [APPS.whatsapp]: iconId.whatsapp, [APPS.messages]: iconId.comment },
   apps: { [APPS.instagram]: 'Instagram', [APPS.facebook]: 'Facebook', [APPS.whatsapp]: 'WhatsApp', [APPS.messages]: 'Messages' },
   copiedFor: (app) => `Picture copied. Paste it into ${app}.`,
   chooseApp: (app) => `Choose ${app} in the list`,
@@ -336,7 +337,7 @@ export function createSharer({ root, signal, isDisposed }) {
       const printBtn = labeledButton(iconId.print, STR.print, 'photobooth-save game-focus');
       const coarse = globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
       const appButtons = appsFor(coarse).map((id) => {
-        const b = labeledButton(iconId.arrowUpFromBracket, STR.apps[id], 'photobooth-app game-focus');
+        const b = labeledButton(STR.appIcons[id], span('photobooth-app-name', STR.apps[id]), 'photobooth-app game-focus');
         b.setAttribute('aria-label', STR.shareTo(STR.apps[id]));
         b.addEventListener(evt.click, () => onApp(id));
         return b;

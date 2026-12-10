@@ -437,7 +437,8 @@ Quiet, tactile, well timed; not more confetti.
 ## Icons
 
 - Font Awesome Free 6.7.2 solid paths in `js/core/icons.js` as `[iconId.name]: [viewBox, path, fillRule?]`, plus a few hand-drawn 24×24 ones (`calendar`, `camera`, `chevronUp`, `circleInfo`, `dice`, `copy`, `eye`, `eyeSlash`, `gear`, `house`, `image`, `key`, `print`, `qrcode`, `rotateLeft`, `shuffle`, `users`).
-- Use only through `iconId`. Need another icon? Hand-draw a simple 24×24 path; never download one.
+- Font Awesome Free 6.7.2 brand paths for share buttons only: `facebook`, `instagram`, `whatsapp` (plus solid `comment` for Messages).
+- Use only through `iconId`. Need another icon? Hand-draw a simple 24×24 path; never download one without asking.
 
 ## Service worker
 
