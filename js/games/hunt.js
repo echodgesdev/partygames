@@ -6,7 +6,7 @@ import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../ui/list-editor.js';
 import { meter } from '../ui/parts.js';
-import { allChecked, checkedFrom, progressText, toggleChecked } from './hunt-logic.js';
+import { allChecked, checkedFrom, progress as progressOf, progressText, toggleChecked } from './hunt-logic.js';
 
 const DRAW_CLASS = 'hunt-draw';
 const COUNT_MS = 350;
@@ -124,6 +124,10 @@ function done(def, state) {
   return allChecked(state, def?.i?.length ?? 0);
 }
 
+function progress(def, state) {
+  return progressOf(state, def?.i?.length ?? 0);
+}
+
 export default {
   type: 'hunt',
   label: 'Scavenger Hunt',
@@ -136,4 +140,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

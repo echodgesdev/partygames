@@ -169,7 +169,7 @@ test('codec extractCode', async () => {
   eq(extractCode('hello'), null, 'junk');
   eq(extractCode(''), null, 'empty');
   eq(extractCode(null), null, 'null');
-  eq(extractCode(code.slice(0, -1)), null, 'no version digit');
+  eq(extractCode(code.slice(0, -1) + '9'), null, 'unknown version digit');
   eq(extractCode(code + '!'), null, 'bad character');
   eq(partyUrl('ABC1', 'https://x.test/'), 'https://x.test/#/p/ABC1');
 });

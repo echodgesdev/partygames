@@ -93,3 +93,9 @@ export function shareText(partyName, asked, met) {
   const people = met ? ` and met ${met} ${met === 1 ? 'person' : 'people'}` : '';
   return `I asked ${asked} mixer ${asked === 1 ? 'question' : 'questions'}${people}${where ? ` at ${where}` : ''} 💬`;
 }
+
+// Questions asked out of all questions; 1 exactly when done.
+export function progress(def, state) {
+  const count = cleanQuestions(def).length;
+  return count > 0 ? askedFrom(state, count).length / count : 0;
+}

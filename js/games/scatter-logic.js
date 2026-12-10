@@ -97,3 +97,12 @@ export function shareText(partyName, rounds, total) {
   const where = String(partyName ?? '').trim();
   return `I scored ${total} over ${rounds} ${rounds === 1 ? 'round' : 'rounds'} of Letter Categories${where ? ` at ${where}` : ''} 🗂️`;
 }
+
+// 1 once a round was played (done); before that, answers typed in the open round out of all categories.
+export function progress(def, state) {
+  const s = normaliseState(state, def);
+  if (s.r.length > 0) return 1;
+  const total = cleanCategories(def).length;
+  if (!total || !s.a) return 0;
+  return Math.min(s.a[1].filter((t) => t.trim()).length / total, 0.99);
+}

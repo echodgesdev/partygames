@@ -90,3 +90,10 @@ test('charades best turn, done and share text', () => {
   eq(game.done({ w: ['a', 'b', 'c'] }, { s: [3] }), true);
   eq(charadesShare('Quiz Night', 6), 'My best turn in Charades was 6 at Quiz Night 🎭');
 });
+
+test('charades: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { w: ['a', 'b', 'c', 'd'] };
+  eq(game.progress(def, null), 0);
+  eq([game.progress(def, { u: [0, 1], s: [] }), game.done(def, { u: [0, 1], s: [] })], [0.5, false]);
+  eq([game.progress(def, { u: [0, 1], s: [3] }), game.done(def, { u: [0, 1], s: [3] })], [1, true]);
+});

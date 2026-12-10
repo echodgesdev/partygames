@@ -157,3 +157,12 @@ export function shareText(partyName, lines, squares, people) {
   if (people) parts.push(`${people} ${people === 1 ? 'person' : 'people'} met`);
   return `${head}: ${parts.join(', ')}`;
 }
+
+// Marked squares (FREE included) out of all squares; 1 once a line is complete (done).
+export function progress(def, state) {
+  const n = sizeOf(def);
+  const marks = markedFrom(state, n);
+  if (!marks.length) return 0;
+  if (completedLines(n, marks).length) return 1;
+  return Math.min(markedSet(marks, n).size / cellCount(n), 0.99);
+}

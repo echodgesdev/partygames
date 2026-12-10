@@ -1,5 +1,6 @@
 import { test, eq } from '../harness.js';
 import { allChecked, checkedFrom, progressText, toggleChecked } from '../../js/games/hunt-logic.js';
+import huntGame from '../../js/games/hunt.js';
 
 test('hunt: checkedFrom drops junk and duplicates', () => {
   eq(checkedFrom({ c: [3, 1, 1, 9, -1, 'x'] }, 5), [1, 3]);
@@ -29,4 +30,12 @@ test('hunt: allChecked and the done rule', async () => {
   const list = (await import('../../js/games/checklist.js')).default;
   eq(list.done({ i: [['', 'a']] }, { c: [0] }), true);
   eq(list.done(null, null), false);
+});
+
+test('hunt: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { i: ['a', 'b', 'c', 'd'] };
+  eq(huntGame.progress(def, null), 0);
+  eq([huntGame.progress(def, { c: [0, 1] }), huntGame.done(def, { c: [0, 1] })], [0.5, false]);
+  eq([huntGame.progress(def, { c: [0, 1, 2, 3] }), huntGame.done(def, { c: [0, 1, 2, 3] })], [1, true]);
+  eq(huntGame.progress({ i: [] }, { c: [0] }), 0);
 });

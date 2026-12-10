@@ -1,4 +1,5 @@
 import { a, div, p } from '../core/dom.js';
+import { enterLine } from '../components/passport.js';
 import { showSplash } from '../components/splash.js';
 import { extractCode, inviteKey, openParty } from '../data/codec.js';
 import { putParty, setLastPartyId } from '../data/party-store.js';
@@ -32,8 +33,9 @@ export function mount(root, params) {
       const key = inviteKey(params.code);
       const invited = key ? await enterInvite(party.id, key) : null;
       if (disposed) return;
+      const line = invited ? enterLine(invited) : '';
       location.replace(routes.party(party.id));
-      if (invited) showSplash(invited.party);
+      if (invited) showSplash(invited.party, { line });
     } catch {
       if (disposed) return;
       const box = div('status');

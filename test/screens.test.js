@@ -4,7 +4,7 @@ import { eq, skipped, test } from './harness.js';
 import { backupText } from '../js/data/backup.js';
 import { todayKey } from '../js/components/parties-logic.js';
 import { encodeParty, inviteUrl, newPartyId, openParty, partyUrl } from '../js/data/codec.js';
-import { getDraft, getGuestKey, getHostPin, getPartyCode, getProgress, getStamps, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setProgress, setUnlocked, setDraft } from '../js/data/party-store.js';
+import { getDraft, getGuestKey, getHostPin, getLastPartyId, getPartyCode, getProgress, getStamps, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setProgress, setUnlocked, setDraft } from '../js/data/party-store.js';
 import { THEMES } from '../js/data/theme.js';
 import { gameCtx } from '../js/data/session.js';
 import { GAME_TYPES, boothGame, categoryOf, gameType } from '../js/games/index.js';
@@ -131,6 +131,11 @@ function createApp() {
   const waitGone = (selector, what) => waitFor(() => !query(selector), what);
   const openDialogs = () => all('dialog[open]:not(.splash)');
   const back = () => waitFor(() => query('.hdr a'), 'the back link').then((link) => link.click());
+  // The greeting on the entry splash (it closes itself after about 2 s, so check it right after entering).
+  const splashLine = (check, what) => waitFor(() => {
+    const line = query('.splash .splash-line')?.textContent ?? '';
+    return typeof check === 'string' ? line === check : check(line);
+  }, `the splash to say ${what ?? `"${check}"`}`);
 
   async function settle() {
     await sleep(SETTLE_MS);
@@ -146,7 +151,7 @@ function createApp() {
     return () => copied || clean(query('dialog[open] textarea')?.value);
   }
 
-  return { open, close, query, all, text, waitFor, waitText, waitGone, openDialogs, find, seeButton, click, type, field, back, settle, checkErrors, catchClipboard };
+  return { open, close, query, all, text, waitFor, waitText, waitGone, openDialogs, find, seeButton, click, type, field, back, splashLine, settle, checkErrors, catchClipboard };
 }
 
 function screenTest(name, fn) {
@@ -193,6 +198,17 @@ function saveBooth(party, state) {
   gameCtx({ id: party.id, party, guest: null, isHost: false }, boothGame(party)).save(state);
 }
 
+// A real (tiny) JPEG data URL, so the keepsake can be drawn from it.
+function jpeg() {
+  const board = document.createElement('canvas');
+  board.width = 40;
+  board.height = 30;
+  const pen = board.getContext('2d');
+  pen.fillStyle = '#d04060';
+  pen.fillRect(0, 0, 40, 30);
+  return board.toDataURL('image/jpeg', 0.8);
+}
+
 // One game of every type the host can add, each from its sample def. Trivia (requiresLock) gets the code TRV.
 function everyGameParty() {
   const games = ADDABLE.map((mod, i) => {
@@ -222,7 +238,7 @@ function register() {
   screenTest('home: title, buttons and the storage tip', async (app) => {
     await app.open('#/');
     await app.waitText('Party Games');
-    for (const wanted of ['Start A Party', 'Join A Party', 'My Parties']) await app.seeButton(wanted);
+    for (const wanted of ['Start A Party', 'Join A Party', 'My Parties', 'My Passport']) await app.seeButton(wanted);
     eq(app.find('Edit A Party'), null, 'Edit a party lives in the wizard now');
     await app.waitText('Games for your party, on every phone.');
     await app.click('More info');
@@ -261,6 +277,7 @@ function register() {
     const screens = [
       [routes.join, 'Join A Party', routes.home],
       [routes.parties, 'My Parties', routes.home],
+      [routes.passports, 'My Passport', routes.home],
       [routes.newParty, 'Start A Party', routes.home],
       [routes.party(party.id), party.name, routes.home],
       [routes.game(party.id, 'a'), 'Hunt', routes.party(party.id)],
@@ -314,15 +331,18 @@ function register() {
     await app.type('Your key', 'zzz');
     await app.waitText('That key is not right');
     await app.type('Your key', 'aaa');
-    await app.waitText('Welcome, Ann!');
+    await app.splashLine('Welcome, Ann!');
     await app.seeButton('Party passport, 0 of 4 stamped');
+    eq(app.query('.passport-hello'), null, 'no greeting in the lobby: it is on the splash');
     eq(app.all('.passport-slot').length, 0, 'no passport strip in the lobby body');
     await app.click('Party passport, 0 of 4 stamped');
     await app.waitFor(() => app.query('dialog.passport-modal[open]'), 'the passport sheet');
     await app.waitText('0/4');
-    eq(app.all('.passport-badge').length, party.games.length + 1, 'one badge per game, plus the Photo Booth');
-    eq(app.query('.passport-badge:last-child')?.getAttribute('href'), routes.photos(party.id), 'the Photo Booth badge opens the booth');
-    eq(app.all('.passport-badge.done').length, 0, 'no stamped badges yet');
+    eq(app.query('dialog.passport-modal .modal-head .passport-title')?.textContent, 'Party Passport', 'the title row in the sheet header');
+    eq(Boolean(app.query('dialog.passport-modal .passport-cover .party-logo')), true, 'the party logo on the cover');
+    eq(app.all('.passport-stamp').length, party.games.length + 1, 'one stamp per game, plus the Photo Booth');
+    eq(app.query('.passport-stamp:last-child')?.getAttribute('href'), routes.photos(party.id), 'the Photo Booth stamp opens the booth');
+    eq(app.all('.passport-stamp.done').length, 0, 'no stamped stamps yet');
     app.query('dialog.passport-modal .modal-close').click();
     await app.waitGone('dialog.passport-modal[open]', 'the passport sheet to close');
     eq(app.all('.card').length, party.games.length, 'one card per game');
@@ -344,13 +364,14 @@ function register() {
     setGuestKey(party.id, 'AAA');
     setProgress(party.id, 'a', party.games[0].def, { c: [0, 1] }); // every item found: stamped with or without hunt.done
     await app.open(routes.party(party.id));
-    await app.waitText("It's party day, Ann!");
     await app.seeButton('Party passport, 1 of 4 stamped');
+    eq(app.query('.passport-hello'), null, 'no greeting in the lobby');
     eq(app.all('.card.done').length, 1, 'one stamped card');
     eq(getStamps(party.id), ['a'], 'the stamp is remembered');
     await app.click('Party passport, 1 of 4 stamped');
     await app.waitText('1/4');
-    eq(app.all('.passport-badge.done').length, 1, 'one stamped badge');
+    eq(app.all('.passport-stamp.done').length, 1, 'one stamped stamp');
+    eq(app.query('.passport-stamp.done')?.style.getPropertyValue('--pct'), '100', 'a stamped ring is full');
     app.query('dialog.passport-modal .modal-close').click();
     await app.waitGone('dialog.passport-modal[open]', 'the passport sheet to close');
 
@@ -376,7 +397,8 @@ function register() {
     await app.seeButton('Party passport, 0 of 4 stamped');
     eq(app.all('.card.done').length, 0, 'no stamped cards after the reset');
     eq(getProgress(party.id, 'a', party.games[0].def), null, 'game progress cleared');
-    await app.waitText("It's party day, Ann!"); // still signed in as the same guest
+    await app.waitFor(() => app.all('.card').length === party.games.length, 'the lobby after the reset');
+    eq(getGuestKey(party.id), 'AAA', 'still signed in as the same guest');
   });
 
   screenTest('photo booth: the toolbar camera sparkles until the reel is full, for a guest and the host; never a lobby card', async (app) => {
@@ -385,7 +407,7 @@ function register() {
     await save(party);
     setGuestKey(party.id, 'BBB');
     await app.open(routes.party(party.id));
-    await app.waitText('Welcome, Bob!');
+    await app.waitFor(() => app.query('.card'), "Bob's lobby");
     const camera = await app.waitFor(() => app.query(`.hdr-tools a[aria-label="${BOOTH}"]`), 'the Photo Booth button');
     eq(camera.classList.contains('sparkle'), true, 'it sparkles before the reel is full');
     eq(app.all('.card-title').some((el) => [BOOTH, 'Old Booth'].includes(el.textContent)), false, 'no Photo Booth card');
@@ -402,7 +424,7 @@ function register() {
     setHostPin(party.id, PIN);
     app.close();
     await app.open(routes.party(party.id));
-    await app.waitText('Welcome back, host');
+    await app.seeButton('Host Tools');
     const plain = await app.waitFor(() => app.query(`.hdr-tools a[aria-label="${BOOTH}"]`), 'the host Photo Booth button');
     eq([plain.classList.contains('sparkle'), app.all('.hdr-booth-glint').length], [false, 0], 'a plain icon once the reel was full');
     await app.seeButton('Party passport, 1 of 4 stamped');
@@ -412,14 +434,64 @@ function register() {
     await app.waitFor(() => app.query('.guest-game .photobooth') && app.query('html').ownerDocument.defaultView.location.hash === routes.photos(party.id), 'the old booth link to land on the built-in booth');
   });
 
+  screenTest('my passports: every joined party as a keepsake in its own theme, stamps are not links, booth prints', async (app) => {
+    const played = { ...smallParty('Played Party'), date: '2026-01-02', caption: 'Best night ever' };
+    const hosted = { ...smallParty('Hosted Party'), theme: 5, date: '2026-06-01' };
+    const stranger = smallParty('Never Joined');
+    for (const party of [played, hosted, stranger]) await save(party);
+    setGuestKey(played.id, 'AAA');
+    setProgress(played.id, 'a', played.games[0].def, { c: [0, 1] });
+    saveBooth(played, { p: [jpeg()] });
+    setHostPin(hosted.id, PIN);
+    await app.open('#/');
+    await app.click('My Passport');
+    await app.waitFor(() => app.all('.passport-book').length === 2, 'two passports');
+    eq(app.query('.hdr-head .hdr-title')?.textContent, 'My Passport');
+    const books = app.all('.passport-book');
+    eq(books.map((el) => el.getAttribute('aria-label')), ['1 of 2: Hosted Party', '2 of 2: Played Party'], 'newest party first, one per page; a party never joined is left out');
+    const [host, book] = books;
+    eq([host.dataset.theme, book.dataset.theme], [THEMES[hosted.theme].id, THEMES[played.theme].id], 'each in its own theme');
+    eq(app.query('html').dataset.theme, THEMES[0].id, 'the page keeps the home theme');
+    eq(getLastPartyId(), null, 'looking at passports is not visiting a party');
+    eq(app.query('.passport-tagline', book)?.textContent, 'Best night ever', 'the tagline on the cover');
+    eq(app.all('.passport-stamp', book).length, played.games.length + 1, 'one stamp per game, plus the Photo Booth');
+    eq(app.all('.passport-stamp', book).every((el) => el.tagName === 'DIV'), true, 'stamps are not links');
+    eq(app.all('a, button, [tabindex]', app.query('.passport-stamps', book)).length, 0, 'nothing to tap in the stamps');
+    eq(app.all('.passport-stamp.done', book).some((el) => el.getAttribute('aria-label') === 'Hunt, stamped'), true, 'the played game is stamped');
+    eq(app.find('Reset Passport'), null, 'no reset on a keepsake');
+    eq([app.query('.passport-title', book), Boolean(app.query('.passport-bar', book))], [null, true], 'no "Party Passport" title on a card, just the progress bar');
+    eq(app.query('.passport-page-count')?.textContent, '1 of 2', 'one passport per page');
+    eq([host.inert, book.inert, app.query('.passport-turn[aria-label="Previous passport"]').disabled], [false, true, true], 'only the page in view is live');
+    await app.click('Next passport');
+    await app.waitFor(() => app.query('.passport-page-count')?.textContent === '2 of 2', 'the next page');
+    eq([host.inert, book.inert, app.query('.passport-turn[aria-label="Next passport"]').disabled], [true, false, true], 'turned to the second passport');
+    eq(app.all('.passport-dot-btn').map((el) => el.getAttribute('aria-current')), ['false', 'true'], 'the second dot is current');
+    const thumb = await app.waitFor(() => app.query('.passport-print img[src^="blob:"]', book), 'the Prints thumbnail');
+    eq(Boolean(thumb), true);
+    eq(app.query('.passport-print', host), null, 'no prints without booth photos');
+    await app.click('View prints from Played Party');
+    await app.waitFor(() => app.query('dialog.passport-print-modal[open] .passport-print-full'), 'the print viewer');
+    await app.seeButton('Save Image');
+    app.query('dialog.passport-print-modal .modal-close').click();
+    await app.waitGone('dialog.passport-print-modal[open]', 'the viewer to close');
+  });
+
+  screenTest('my passports: empty when this phone joined no party', async (app) => {
+    await save(smallParty('Not Mine'));
+    await app.open(routes.passports);
+    await app.waitText('No passports yet.');
+    await app.seeButton('Join A Party');
+  });
+
   screenTest('every game opens, as a guest and as the host', async (app) => {
     const party = everyGameParty();
     const trivia = party.games.find((g) => g.type === 'trivia');
     await save(party);
 
-    async function openEach(hello) {
+    async function openEach(asHost) {
       await app.open(routes.party(party.id));
-      await app.waitText(hello);
+      await app.waitFor(() => app.all('.card').length === party.games.length, 'the lobby');
+      eq(Boolean(app.find('Host Tools')), asHost, asHost ? 'the host lobby' : 'the guest lobby');
       for (const game of party.games) {
         await app.click(game.name);
         await app.waitFor(() => app.query('.guest-game > *'), `the ${game.name} screen`);
@@ -437,12 +509,12 @@ function register() {
 
     setGuestKey(party.id, party.guests[0].key);
     if (trivia) setUnlocked(party.id, trivia.id, 'TRV');
-    await openEach(`Welcome, ${party.guests[0].name}!`);
+    await openEach(false);
 
     clearGuestKey(party.id);
     setHostPin(party.id, PIN);
     app.close();
-    await openEach('Welcome back, host');
+    await openEach(true);
   });
 
   screenTest('host: PIN, the ⋯ menu, guest list with invite QR, answer keys and QR code', async (app) => {
@@ -455,7 +527,8 @@ function register() {
     await app.waitText('That PIN is not right');
     await app.type('Host PIN', 'host1');
     await app.click('Enter');
-    await app.waitFor(() => app.query('.passport-hello')?.textContent.includes('host'), 'the host lobby');
+    await app.splashLine((line) => line.includes('host'), 'a greeting for the host');
+    await app.seeButton('Host Tools');
     eq(app.all('.page a, .page button').some((el) => el.textContent.trim() === 'Host Tools'), false, 'no Host tools button in the lobby');
     eq(Boolean(app.query('.hdr-tools [aria-label="Guest List"]')), true, 'a Guest list icon in the toolbar');
     eq(app.all('.hdr-nav a').map((el) => [el.getAttribute('aria-label'), el.getAttribute('href')]), [['Back', routes.home]], 'only Back, to home, on the left');
@@ -482,8 +555,9 @@ function register() {
     await app.waitFor(() => app.query('dialog.host-guest-modal[open] .qr-box svg'), 'the invite QR on the guest card');
     eq(app.query('dialog[open] .host-guest-key').textContent, 'AAA', 'the big key under the QR');
     await app.click('Copy Invite');
-    await app.waitFor(() => copied().startsWith('Hi Ann! Here are the games for Small Party (Sat 19 Dec). Your key is AAA'), 'the invite message');
-    eq(copied().endsWith(`AAA — enter it after you tap the link: ${partyUrl(code, new URL('../index.html', location.href).href)}`), true, 'the generic party link');
+    await app.waitFor(() => copied().startsWith('Hi Ann! Here are the games for Small Party (Sat 19 Dec). Tap to join: '), 'the invite message');
+    eq(copied().endsWith(inviteUrl(code, 'AAA', new URL('../index.html', location.href).href)), true, "Ann's own invite link");
+    eq(copied().includes('Your key'), false, 'no key to type');
     app.query('dialog[open] .modal-close').click();
     await app.back();
 
@@ -491,7 +565,7 @@ function register() {
     await app.waitText('Share This Party');
     await app.click('Copy Link');
     await app.waitFor(() => copied().startsWith("You're invited to Small Party (Sat 19 Dec)! Tap to see tonight's games: "), 'the party message');
-    eq(copied().endsWith('Ask the host for your key.'), true);
+    eq(copied().endsWith('You need your own guest key to join: get it from the host.'), true);
     app.query('dialog[open] .modal-close').click();
 
     await app.click('Host Tools');
@@ -518,7 +592,7 @@ function register() {
     const party = smallParty();
     const code = await encodeParty(party, PIN);
     await app.open(routes.invite(code, 'bbb'));
-    await app.waitText('Welcome, Bob!');
+    await app.splashLine('Welcome, Bob!');
     eq(getGuestKey(party.id), 'BBB');
     eq(listParties().map((p) => p.id), [party.id]);
     eq(inviteUrl(code, 'bbb', BASE), `${BASE}#/p/${code}/BBB`);
@@ -534,7 +608,7 @@ function register() {
     await app.seeButton("I'm The Host");
     await app.type('Your first name', 'Monica');
     await app.click("Let's Play");
-    await app.waitText('Welcome, Monica!');
+    await app.splashLine('Welcome, Monica!');
     eq(/^[0-9][A-Z0-9]{3}$/.test(getGuestKey(party.id) ?? ''), true, 'a per-phone key');
     await app.click('Quiz');
     await app.type('Access code', 'qz1');

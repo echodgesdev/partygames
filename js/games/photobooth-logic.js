@@ -267,3 +267,9 @@ export function confettiBits(width, height, count, seed = 7) {
     Math.floor(next() * 2),
   ]);
 }
+
+// Photos out of MAX_PHOTOS; 1 once the reel was full or the keepsake was saved or shared (done).
+export function progress(state) {
+  if (state?.d || reelDone(state)) return 1;
+  return photosOf(state).length / MAX_PHOTOS;
+}

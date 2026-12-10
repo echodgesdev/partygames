@@ -1,4 +1,4 @@
-const CACHE = 'party-v32';
+const CACHE = 'party-v36';
 
 const ASSETS = [
   './',
@@ -154,6 +154,7 @@ const ASSETS = [
   './js/views/import.js',
   './js/views/join.js',
   './js/views/parties.js',
+  './js/views/passports.js',
   './js/views/party.js',
   './js/views/wizard.js',
 ];

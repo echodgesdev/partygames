@@ -98,3 +98,11 @@ test('mixer people met, done and share text', () => {
   eq(mixerShare('Do', 3, 2), 'I asked 3 mixer questions and met 2 people at Do 💬');
   eq(mixerShare('', 1, 0), 'I asked 1 mixer question 💬');
 });
+
+test('mixer: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { q: ['a', 'b', 'c', 'd'] };
+  eq(game.progress(def, null), 0);
+  eq([game.progress(def, { a: [[0, ''], [1, 'Ann']] }), game.done(def, { a: [[0, ''], [1, 'Ann']] })], [0.5, false]);
+  const all = { a: [[0, ''], [1, ''], [2, ''], [3, '']] };
+  eq([game.progress(def, all), game.done(def, all)], [1, true]);
+});

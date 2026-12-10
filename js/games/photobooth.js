@@ -26,6 +26,7 @@ import {
   removePhoto,
   summaryText,
   validateDef,
+  progress,
 } from './photobooth-logic.js';
 
 const STR = {
@@ -459,9 +460,14 @@ export function done(def, state) {
   return Boolean(state?.d) || reelDone(state);
 }
 
+function progressOf(def, state) {
+  return progress(state);
+}
+
 export default {
   type: 'photobooth',
   done,
+  progress: progressOf,
   label: 'Photo Booth',
   icon: '📸',
   blank,

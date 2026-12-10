@@ -8,7 +8,7 @@ import { clockTime } from '../core/time.js';
 import { choiceToggle } from '../ui/rows.js';
 import { textField } from '../ui/controls.js';
 import { confirmDialog } from '../ui/modal.js';
-import { BUILT_INS, SIZES, builtIn, builtInRef, done, isPicture, isSolved, isValidBoard, move, pictureUrl, shareText, shuffleBoard, tileBackground, tileLabel } from './slider-logic.js';
+import { BUILT_INS, SIZES, builtIn, builtInRef, done, isPicture, isSolved, isValidBoard, move, pictureUrl, progress, shareText, shuffleBoard, tileBackground, tileLabel } from './slider-logic.js';
 
 const STR = {
   puzzle: (n) => `Puzzle ${n}`,
@@ -634,4 +634,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

@@ -6,7 +6,7 @@ import { copyText, shareText } from '../ui/share.js';
 import { classes, div, labeledButton, newId, p, plainButton, setPressed, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { inviteUrl, partyUrl } from '../data/codec.js';
+import { inviteUrl } from '../data/codec.js';
 import { hostHeader, mountHostScreen } from './host-common.js';
 
 const STR = {
@@ -27,9 +27,10 @@ const STR = {
 // One full-screen card per guest: name, invite QR, key, and Share / Copy Invite.
 function showGuest(session, guest) {
   const nameId = newId('guest');
-  const message = inviteMessage(session.party, guest, partyUrl(session.code));
+  const link = inviteUrl(session.code, guest.key);
+  const message = inviteMessage(session.party, guest, link);
   const qr = div('qr-box host-guest-qr');
-  qr.append(renderQr(inviteUrl(session.code, guest.key)));
+  qr.append(renderQr(link));
   const shareBtn = labeledButton(iconId.arrowUpFromBracket, STR.share, 'primary');
   const copyBtn = labeledButton(iconId.copy, STR.copyInvite);
   shareBtn.addEventListener(evt.click, () => shareText(STR.inviteTitle(guest.name), message, STR.copied));

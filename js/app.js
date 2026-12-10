@@ -3,6 +3,7 @@ import { mount as mountWizard } from './views/wizard.js';
 import { mount as mountImport } from './views/import.js';
 import { mount as mountJoin } from './views/join.js';
 import { mount as mountParties } from './views/parties.js';
+import { mount as mountPassports } from './views/passports.js';
 import { mount as mountParty } from './views/party.js';
 import { mount as mountGame } from './views/game.js';
 import { mount as mountHost } from './views/host.js';
@@ -27,6 +28,7 @@ const MOUNTS = {
   [views.import]: mountImport,
   [views.join]: mountJoin,
   [views.parties]: mountParties,
+  [views.passports]: mountPassports,
   [views.party]: mountParty,
   [views.game]: mountGame,
   [views.photos]: mountGame, // the built-in Photo Booth: game.js without a gameId

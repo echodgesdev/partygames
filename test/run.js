@@ -68,6 +68,7 @@ const files = [
   './games/hunt.test.js',
   './games/mixer.test.js',
   './games/photobooth.test.js',
+  './games/progress.test.js',
   './games/santa.test.js',
   './games/scatter.test.js',
   './games/slider.test.js',

@@ -13,6 +13,7 @@ import {
   filledCount,
   isSolved,
   layout,
+  layoutFor,
   letterTotal,
   normalizeGuess,
   normalizeState,
@@ -204,4 +205,17 @@ test('crossword: shareText', () => {
   eq(shareText('Ann', 125000, 0), 'Ann Crossword solved in 2:05');
   eq(shareText('', 0, 1), 'Crossword solved (1 check)');
   eq(shareText('Ann', 61000, 3), 'Ann Crossword solved in 1:01 (3 checks)');
+});
+
+test('crossword: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { w: SAMPLE };
+  const lay = layoutFor(def);
+  const first = lay.cells.findIndex(Boolean);
+  const partial = { g: setLetter(normalizeGuess(lay, ''), first, 'A') };
+  const answer = { g: lay.cells.map((x) => x ?? ' ').join('') };
+  eq(game.progress(def, null), 0);
+  eq([game.progress(def, partial), game.done(def, partial)], [1 / letterTotal(lay), false]);
+  eq([game.progress(def, answer), game.done(def, answer)], [1, true]);
+  const wrong = { g: lay.cells.map((x) => (x ? (x === 'A' ? 'B' : 'A') : ' ')).join('') };
+  eq(game.progress(def, wrong) < 1, true);
 });

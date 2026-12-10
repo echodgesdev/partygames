@@ -145,3 +145,10 @@ export function shareText(partyName, puzzles, moves, ms) {
   const what = puzzles === 1 ? 'solved' : `${puzzles} puzzles solved`;
   return `${head}: ${what} in ${moves} ${moves === 1 ? 'move' : 'moves'}, ${clockTime(ms)}`;
 }
+
+// Puzzles solved out of all puzzles; 1 exactly when done.
+export function progress(def, state) {
+  const count = Array.isArray(def?.p) ? def.p.length : 0;
+  if (!count || !Array.isArray(state?.s) || state.s.length !== count) return 0;
+  return state.s.filter((e) => Array.isArray(e) && e[DONE_AT] === 1).length / count;
+}

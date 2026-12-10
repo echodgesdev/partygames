@@ -39,7 +39,7 @@ export function mount(root) {
 
   const page = div(classes('page', 'stack', 'home'));
   const top = div('home-top');
-  top.append(iconLink(iconId.calendar, strings.myParties, routes.parties));
+  top.append(iconLink(iconId.stamp, strings.myPassport, routes.passports), iconLink(iconId.calendar, strings.myParties, routes.parties));
   const intro = div('stack tight home-intro');
   const note = div('tip-label home-note');
   note.append(p('muted', STR.tagline), infoTip(STR.storageMore));

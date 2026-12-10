@@ -8,7 +8,7 @@ import { toast } from '../ui/toast.js';
 import {
   DIRS, EMPTY, MAX_CLUE, MAX_LEN, MAX_WORDS, MIN_LEN, MIN_WORDS,
   cellLabel, cleanAnswer, done as isDone, entriesAt, entryAt, entryCorrect, entryFilled, filledCount, isSolved, layout, layoutFor, letterTotal,
-  normalizeState, setLetter, shareText, summaryText, validateDef, wrongCells,
+  normalizeState, progress, setLetter, shareText, summaryText, validateDef, wrongCells,
 } from './crossword-logic.js';
 
 const STR = {
@@ -555,4 +555,5 @@ export default {
   answerKey,
   summary,
   done: isDone,
+  progress,
 };

@@ -137,3 +137,10 @@ test('wordsearch: done, timeFrom, shareText', () => {
   eq(shareText('Ann', 8, 192000), 'Ann Word Search: found 8 words in 3:12');
   eq(shareText('', 1, 0), 'Word Search: found 1 word');
 });
+
+test('wordsearch: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { w: ['CAT', 'DOG', 'BIRD', 'FISH'] };
+  eq(game.progress(def, null), 0);
+  eq([game.progress(def, { f: [0, 1] }), game.done(def, { f: [0, 1] })], [0.5, false]);
+  eq([game.progress(def, { f: [0, 1, 2, 3] }), game.done(def, { f: [0, 1, 2, 3] })], [1, true]);
+});

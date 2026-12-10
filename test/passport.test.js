@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { daysToGo, greeting, isStamped, newStamps, passport, passportCount, passportLabel, percent } from '../js/components/passport-logic.js';
+import { daysToGo, greeting, isStamped, newStamps, passport, passportCount, passportLabel, passportParties, percent, STARTED, stampProgress } from '../js/components/passport-logic.js';
 
 const TODAY = '2026-12-09';
 
@@ -66,4 +66,38 @@ test('passport: percent', () => {
   eq(percent(10, 10), 100);
   eq(percent(5, 0), 0);
   eq(percent(12, 10), 100);
+});
+
+test('passport: stampProgress uses the module, clamps, and never throws', () => {
+  const def = { w: ['A'] };
+  const half = { progress: () => 0.5 };
+  eq(stampProgress(half, def, { x: 1 }, false), 0.5);
+  eq(stampProgress(half, def, { x: 1 }, true), 1, 'stamped is always full');
+  eq(stampProgress({ progress: () => 3 }, def, null, false), 1, 'clamped high');
+  eq(stampProgress({ progress: () => -2 }, def, null, false), 0, 'clamped low');
+  eq(stampProgress({ progress: () => { throw new Error('x'); } }, def, { x: 1 }, false), STARTED, 'a throw falls back');
+  eq(stampProgress({ progress: () => 'lots' }, def, null, false), 0, 'no number falls back');
+  eq(stampProgress({ progress: () => NaN }, def, { x: 1 }, false), STARTED);
+  eq(stampProgress({}, def, { x: 1 }, false), STARTED, 'saved state without progress: a sliver');
+  eq(stampProgress({}, def, null, false), 0);
+  eq(stampProgress(null, def, null, true), 1);
+  eq(stampProgress(half, null, { x: 1 }, false), 0, 'locked: empty');
+  let seen = 'unset';
+  stampProgress({ progress: (_, state) => { seen = state; return 0; } }, def, undefined, false);
+  eq(seen, null, 'progress gets null for no state');
+});
+
+test('passport: passportParties keeps joined parties, newest date first, undated last', () => {
+  const list = [
+    { id: 'a', date: '2026-01-05', savedAt: 5 },
+    { id: 'b', date: '', savedAt: 9 },
+    { id: 'c', date: '2026-12-24', savedAt: 1 },
+    { id: 'd', date: '2026-06-01', savedAt: 3 },
+    { id: 'e', date: '', savedAt: 2 },
+    { id: 'f', date: '2026-06-01', savedAt: 7 },
+  ];
+  const joined = (id) => id !== 'd';
+  eq(passportParties(list, joined).map((p) => p.id), ['c', 'f', 'a', 'b', 'e']);
+  eq(passportParties(list, () => false), []);
+  eq(passportParties([], () => true), []);
 });

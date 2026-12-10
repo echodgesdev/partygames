@@ -3,8 +3,8 @@ import { formatPartyDate } from './parties-logic.js';
 
 const STR = {
   invited: (party, link) => `You're invited to ${party}! Tap to see tonight's games: ${link}.`,
-  askKey: 'Ask the host for your key.',
-  personal: (name, party, key, link) => `Hi ${name}! Here are the games for ${party}. Your key is ${key} — enter it after you tap the link: ${link}`,
+  askKey: 'You need your own guest key to join: get it from the host.',
+  personal: (name, party, link) => `Hi ${name}! Here are the games for ${party}. Tap to join: ${link}`,
 };
 
 // 'Christmas Party (Sat 19 Dec)', or just the name without a date.
@@ -20,8 +20,8 @@ export function partyMessage(party, link) {
   return party?.open ? text : `${text} ${STR.askKey}`;
 }
 
-// A guest's personal invite message. `link` is the generic party link (the key is typed after tapping it).
+// A guest's personal invite message. `link` is their invite link (inviteUrl): it opens the party as them, so no key to type.
 export function inviteMessage(party, guest, link) {
   const first = String(guest?.name ?? '').trim().split(/\s+/)[0] ?? '';
-  return STR.personal(first, partyLabel(party), String(guest?.key ?? '').toUpperCase(), link);
+  return STR.personal(first, partyLabel(party), link);
 }

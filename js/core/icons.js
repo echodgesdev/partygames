@@ -1,5 +1,5 @@
 // Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com (icons: CC BY 4.0). Brands (share buttons only): facebook, instagram, whatsapp.
-// Hand-drawn on a 24x24 grid (no Font Awesome source copied): calendar, chevronUp, circleInfo, dice, copy, eye, eyeSlash, gear, house, image, key, print, qrcode, rotateLeft, shuffle, users
+// Hand-drawn on a 24x24 grid (no Font Awesome source copied): calendar, chevronUp, circleInfo, dice, copy, eye, eyeSlash, gear, house, image, key, print, qrcode, rotateLeft, shuffle, stamp, users
 import { svg } from './svg.js';
 
 export const iconId = Object.freeze({
@@ -49,6 +49,7 @@ export const iconId = Object.freeze({
   qrcode: 'qrcode',
   rotateLeft: 'rotate-left',
   shuffle: 'shuffle',
+  stamp: 'stamp',
   stop: 'stop',
   sun: 'sun',
   trashCan: 'trash-can',
@@ -109,6 +110,8 @@ const ICONS = {
   [iconId.qrcode]: ['0 0 24 24', 'M3 3h8v8H3zM5 5v4h4V5zM6 6h2v2H6zM13 3h8v8h-8zM15 5v4h4V5zM16 6h2v2h-2zM3 13h8v8H3zM5 15v4h4v-4zM6 16h2v2H6zM13 13h3v3h-3zM18 13h3v3h-3zM16 16h2v2h-2zM13 18h3v3h-3zM18 18h3v3h-3z', 'evenodd'],
   [iconId.rotateLeft]: ['0 0 24 24', 'M12 4a8 8 0 1 1-7.4 11h2.2A6 6 0 1 0 12 6v3L7 5l5-4z'],
   [iconId.shuffle]: ['0 0 24 24', 'M2 6h4l9 12h3v-3l4 4-4 4v-3h-4L5 8H2zM2 18h3l3-4 1.3 1.7L6 20H2zM14 6h4V3l4 4-4 4V8h-3l-2.3 3-1.3-1.7z'],
+  // A rubber stamp: knob, neck, flared head and base.
+  [iconId.stamp]: ['0 0 24 24', 'M12 2.5a3.2 3.2 0 0 0-1.4 6.1V12H7a3 3 0 0 0-3 3v1.5h16V15a3 3 0 0 0-3-3h-3.6V8.6A3.2 3.2 0 0 0 12 2.5zM4 18.5h16v2.5H4z'],
   [iconId.stop]: ['0 0 384 512', 'M0 128C0 92.7 28.7 64 64 64l256 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z'],
   [iconId.sun]: ['0 0 512 512', 'M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z'],
   [iconId.trashCan]: ['0 0 448 512', 'M135.2 17.7C140.6 6.8 151.7 0 163.8 0L284.2 0c12.1 0 23.2 6.8 28.6 17.7L320 32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l96 0 7.2-14.3zM32 128l384 0 0 320c0 35.3-28.7 64-64 64L96 512c-35.3 0-64-28.7-64-64l0-320zm96 64c-8.8 0-16 7.2-16 16l0 224c0 8.8 7.2 16 16 16s16-7.2 16-16l0-224c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16l0 224c0 8.8 7.2 16 16 16s16-7.2 16-16l0-224c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16l0 224c0 8.8 7.2 16 16 16s16-7.2 16-16l0-224c0-8.8-7.2-16-16-16z'],

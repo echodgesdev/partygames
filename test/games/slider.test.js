@@ -137,3 +137,12 @@ test('slider: done and shareText', () => {
   eq(shareText('Ann', 1, 24, 83000), 'Ann Puzzle Slider: solved in 24 moves, 1:23');
   eq(shareText('', 3, 1, 5000), 'Puzzle Slider: 3 puzzles solved in 1 move, 0:05');
 });
+
+test('slider: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { p: [['@picnic', 3], ['@wave', 3]] };
+  const open = [0, 0, 0, 0, 0, 0];
+  const solved = [0, 0, 0, 1, 0, 0];
+  eq(slider.progress(def, null), 0);
+  eq([slider.progress(def, { s: [solved, open] }), slider.done(def, { s: [solved, open] })], [0.5, false]);
+  eq([slider.progress(def, { s: [solved, solved] }), slider.done(def, { s: [solved, solved] })], [1, true]);
+});

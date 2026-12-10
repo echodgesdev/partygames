@@ -27,6 +27,7 @@ import {
   summaryText,
   unmarkAsked,
   validateDef,
+  progress,
 } from './mixer-logic.js';
 
 const SLIDE_MS = 220;
@@ -305,4 +306,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

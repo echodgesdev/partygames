@@ -15,6 +15,7 @@ export {
   mergeStarters,
   normaliseState,
   pickWord,
+  progress,
   scoresFrom,
   turnSeconds,
   unusedIndices,

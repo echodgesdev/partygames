@@ -2,6 +2,7 @@ export const strings = Object.freeze({
   appName: 'Party Games',
   back: 'Back',
   myParties: 'My Parties',
+  myPassport: 'My Passport',
   cancel: 'Cancel',
   confirm: 'Confirm',
   delete: 'Delete',

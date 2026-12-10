@@ -6,6 +6,7 @@ test('route builders', () => {
   eq(routes.newParty, '#/new');
   eq(routes.editParty, '#/edit');
   eq(routes.parties, '#/parties');
+  eq(routes.passports, '#/passports');
   eq(routes.importCode('AB-.:+$9'), '#/p/AB-.:+$9');
   eq(routes.invite('AB9', 'MN4'), '#/p/AB9/MN4');
   eq(routes.party('a1b2c3'), '#/party/a1b2c3');
@@ -25,6 +26,8 @@ test('parseRoute round-trips the builders', () => {
   eq(parseRoute('#/join/x'), { view: null, params: {} });
   eq(parseRoute(routes.parties), { view: views.parties, params: {} });
   eq(parseRoute('#/parties/x'), { view: null, params: {} });
+  eq(parseRoute(routes.passports), { view: views.passports, params: {} });
+  eq(parseRoute('#/passports/x'), { view: null, params: {} });
   eq(parseRoute(routes.party('a1')), { view: views.party, params: { id: 'a1' } });
   eq(parseRoute(routes.game('a1', 'g2')), { view: views.game, params: { id: 'a1', gameId: 'g2' } });
   eq(parseRoute(routes.photos('a1')), { view: views.photos, params: { id: 'a1' } });

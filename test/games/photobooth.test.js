@@ -256,3 +256,11 @@ test('photobooth: a full reel is remembered (r) after photos are deleted, and ke
   eq(boothState([url], { reel: true }), { p: [url], r: 1 }, 'r stays after a delete');
   eq(boothDone({}, { p: [], r: 1 }), true);
 });
+
+test('photobooth: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const url = 'data:image/jpeg;base64,AAAA';
+  eq(game.progress({}, null), 0);
+  eq([game.progress({}, { p: [url] }), game.done({}, { p: [url] })], [1 / 3, false]);
+  eq([game.progress({}, { p: [url, url, url] }), game.done({}, { p: [url, url, url] })], [1, true]);
+  eq([game.progress({}, { p: [], r: 1 }), game.done({}, { p: [], r: 1 })], [1, true]);
+});

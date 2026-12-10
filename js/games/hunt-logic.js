@@ -18,3 +18,8 @@ export function progressText(state, count) {
 export function allChecked(state, count) {
   return count > 0 && checkedFrom(state, count).length === count;
 }
+
+// Items ticked out of all items; 1 exactly when allChecked.
+export function progress(state, count) {
+  return count > 0 ? checkedFrom(state, count).length / count : 0;
+}

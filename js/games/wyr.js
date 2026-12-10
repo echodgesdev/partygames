@@ -27,6 +27,7 @@ import {
   togglePick,
   validateDef,
   wyrSeed,
+  progress,
 } from './wyr-logic.js';
 
 const STARTERS = [
@@ -334,4 +335,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

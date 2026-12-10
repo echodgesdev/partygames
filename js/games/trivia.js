@@ -23,6 +23,7 @@ import {
   shareText,
   validAnswers,
   validatePoints,
+  progress,
 } from './trivia-logic.js';
 
 const STR = {
@@ -466,4 +467,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

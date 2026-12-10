@@ -154,3 +154,14 @@ export function shareText(def, state, partyName = '') {
   const blocks = def.w.map((word, i) => (state.g[i] ?? []).map((g) => scoreGuess(g, word).map((m) => EMOJI[m]).join('')).join('\n'));
   return [head, ...blocks.filter(Boolean)].join('\n\n');
 }
+
+// Rounds finished (solved or out of guesses) out of all rounds; 1 exactly when done.
+export function progress(def, state) {
+  try {
+    const words = Array.isArray(def?.w) ? def.w : [];
+    if (!words.length || !state) return 0;
+    return normalizeState({ w: words }, state).r / words.length;
+  } catch {
+    return 0;
+  }
+}

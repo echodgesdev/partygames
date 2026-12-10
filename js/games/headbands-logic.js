@@ -13,6 +13,7 @@ export {
   filledCount,
   markUsed,
   normaliseState,
+  progress,
   scoresFrom,
   turnSeconds,
   unusedIndices,

@@ -6,7 +6,7 @@ import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import {
   MARK, MAX_GUESSES, MAX_LEN, MIN_LEN,
-  bestWord, cleanWord, currentStatus, done, guessesUsed, shareText, guessAnnouncement, keyMarksFor, nextRound, normalizeState, scoreGuess, solvedCount, submitGuess,
+  bestWord, cleanWord, currentStatus, done, guessesUsed, shareText, guessAnnouncement, keyMarksFor, nextRound, normalizeState, progress, scoreGuess, solvedCount, submitGuess,
   summaryText, tileLabel, validateWords,
 } from './wordle-logic.js';
 
@@ -442,4 +442,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

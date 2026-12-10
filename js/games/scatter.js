@@ -32,6 +32,7 @@ import {
   shareText,
   totalScore,
   usedLetters,
+  progress,
 } from './scatter-logic.js';
 
 const STR = {
@@ -433,4 +434,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

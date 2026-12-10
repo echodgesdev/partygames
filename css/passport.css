@@ -1,19 +1,5 @@
-/* Lobby greeting (passport.js). */
-.passport-top {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.passport-hello {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: var(--tracking);
-}
-
-/* Party passport: the header button (stamp icon in a progress ring) and its badge sheet. */
+/* Party passport (passport.js): the header button (stamp icon in a progress ring), the passport page (lobby sheet and
+   My Passports keepsakes) and the passport books on My Passports. */
 .hdr .hdr-tools .btn.passport-btn {
   position: relative;
   width: 44px;
@@ -73,101 +59,204 @@
   animation: stamp-bubble 1s var(--ease) both;
 }
 
-.passport-sum {
+/* The passport page (passportPage): title row with a slim bar, the cover, the donut stamps. */
+.passport-page {
+  --stamp-bg: var(--surface);
+  --track: color-mix(in srgb, var(--muted) 24%, transparent);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
   width: 100%;
 }
 
-.passport-big {
-  position: relative;
-  flex: none;
-  width: 96px;
-  height: 96px;
-}
-
-.passport-big .passport-ring-bar {
-  transition: stroke-dashoffset 0.6s var(--ease);
-}
-
-.passport-pct {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: var(--display);
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.passport-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.passport-head {
+  --track: color-mix(in srgb, var(--muted) 24%, transparent);
+  display: flex;
+  flex: 1;
+  align-items: center;
   gap: 10px;
-  width: 100%;
+  min-width: 0;
 }
 
-.passport-badge {
-  position: relative;
+.passport-title {
+  margin: 0;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.passport-bar {
+  flex: 1;
+  min-width: 40px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--track);
+}
+
+.passport-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ok);
+  transition: width 0.6s var(--ease);
+}
+
+.passport-count {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The cover: like a passport's ID page, a stitched frame around the party logo, tagline and date. */
+.passport-cover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 4px;
-  min-height: 84px;
-  padding: 10px 4px;
-  border: 1.5px dashed var(--line);
+  padding: 18px 14px 16px;
+  border: 2px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  box-shadow:
+    inset 0 0 0 5px var(--stamp-bg),
+    inset 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent);
+  text-align: center;
+}
+
+.passport-tagline {
+  margin: 6px 0 0;
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: var(--tracking);
+}
+
+.passport-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.passport-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 4px;
+  width: 100%;
+}
+
+/* One stamp: a donut gauge (conic fill, middle cut out) with the game's emoji inside and its name under it. */
+.passport-stamp {
+  --ring: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 90px;
   border-radius: var(--r-md);
   color: var(--muted);
   text-align: center;
   text-decoration: none;
 }
 
-.passport-badge-glyph {
-  font-size: 28px;
-  line-height: 1;
-  opacity: 0.45;
-  filter: grayscale(1);
-}
-
-.passport-badge-name {
-  max-width: 100%;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.passport-badge.done {
-  border: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+.passport-stamp.done {
+  --ring: var(--ok);
   color: var(--fg);
 }
 
-.passport-badge.done .passport-badge-glyph {
+.passport-stamp-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  transition: transform 0.25s var(--spring);
+}
+
+.passport-stamp-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(var(--ring) calc(var(--pct, 0) * 1%), var(--track) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), var(--fg) calc(100% - 8px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 9px), var(--fg) calc(100% - 8px));
+}
+
+/* A perforated rim, like a postage stamp's edge. */
+.passport-stamp-ring::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1.5px dashed color-mix(in srgb, var(--ring) 35%, transparent);
+  border-radius: inherit;
+}
+
+.passport-stamp.done .passport-stamp-ring::after {
+  border-color: color-mix(in srgb, var(--ring) 70%, transparent);
+}
+
+.passport-stamp-glyph {
+  position: relative;
+  font-size: 30px;
+  line-height: 1;
+  opacity: 0.55;
+  filter: grayscale(0.7);
+}
+
+.passport-stamp.done .passport-stamp-glyph {
   opacity: 1;
   filter: none;
 }
 
-.passport-badge-mark {
+.passport-stamp-mark {
   position: absolute;
-  top: -6px;
-  right: -6px;
+  top: -4px;
+  right: -4px;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: var(--r-pill);
   background: var(--ok);
-  box-shadow: 0 0 0 2px var(--surface);
+  box-shadow: 0 0 0 2px var(--stamp-bg);
   color: var(--on-status);
   font-size: 12px;
   font-weight: 700;
 }
 
-.passport-badge:focus-visible {
+.passport-stamp-name {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+a.passport-stamp:active .passport-stamp-ring {
+  transform: scale(0.93);
+}
+
+.passport-stamp:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .passport-stamp {
+    animation: stamp-drop 0.45s var(--spring) calc(var(--i, 0) * 35ms) both;
+  }
 }
 
 .passport-complete {
@@ -181,6 +270,77 @@
   width: 100%;
 }
 
+/* My Passports: one passport book per party, painted in that party's theme, with a spine down the left. */
+.passports.stack {
+  gap: 20px;
+}
+
+.passport-book {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 16px 20px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background-color: var(--bg);
+  background-image: var(--texture, none);
+  box-shadow:
+    inset 10px 0 0 color-mix(in srgb, var(--accent) 85%, transparent),
+    var(--shadow);
+  color: var(--fg);
+  font-family: var(--font);
+}
+
+.passport-book .passport-page {
+  --stamp-bg: var(--bg);
+}
+
+.passport-prints {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.passport-prints > .section-label {
+  justify-content: center;
+}
+
+.passport-print {
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  box-shadow: var(--shadow);
+  line-height: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s var(--spring);
+}
+
+.passport-print:active {
+  transform: scale(0.96);
+}
+
+.passport-print img {
+  display: block;
+  width: auto;
+  height: 150px;
+}
+
+.passport-print-full {
+  display: block;
+  width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+  border-radius: var(--r-md);
+}
+
+.passport-print-save {
+  width: 100%;
+}
+
 @keyframes stamp-thud {
   0% { transform: scale(1.3); }
   100% { transform: scale(1); }
@@ -190,4 +350,109 @@
   0% { opacity: 0; transform: translate(-50%, 10px); }
   25% { opacity: 1; }
   100% { opacity: 0; transform: translate(-50%, -14px); }
+}
+
+@keyframes stamp-drop {
+  0% { opacity: 0; transform: translateY(-14px) scale(1.3); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* My Passport with several parties: one passport per page, swiped sideways. */
+.passport-pages {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-inline: -16px;
+  padding: 4px 16px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+
+.passport-pages::-webkit-scrollbar {
+  display: none;
+}
+
+.passport-pages:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.passport-pages > .passport-book {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.passport-nav {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  padding: 4px 6px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+}
+
+.passport-turn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: var(--r-pill);
+  background: transparent;
+  box-shadow: none;
+}
+
+.passport-dots {
+  display: flex;
+  align-items: center;
+}
+
+.passport-dot-btn {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.passport-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--fg) 30%, transparent);
+  transition: width 0.25s var(--ease), background-color 0.25s;
+}
+
+.passport-dot-btn[aria-current="true"] .passport-dot {
+  width: 18px;
+  background: var(--accent);
+}
+
+.passport-page-count {
+  min-width: 48px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passport-dot {
+    transition: none;
+  }
 }

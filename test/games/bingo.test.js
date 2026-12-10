@@ -106,3 +106,12 @@ test('bingo: done, peopleMet, shareText', () => {
   eq(shareText('Ann', 2, 11, 7), 'Ann People Bingo: 2 lines, 11 squares, 7 people met');
   eq(shareText('', 1, 1, 0), 'People Bingo: 1 line, 1 square');
 });
+
+test('bingo: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { i: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], n: 3 };
+  eq(game.progress(def, null), 0);
+  const some = { m: [[0, ''], [5, '']] };
+  eq([game.progress(def, some), game.done(def, some)], [3 / 9, false]);
+  const line = { m: [[0, ''], [1, ''], [2, '']] };
+  eq([game.progress(def, line), game.done(def, line)], [1, true]);
+});

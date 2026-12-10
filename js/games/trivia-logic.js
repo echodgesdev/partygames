@@ -93,3 +93,9 @@ export function shareText(partyName, points, max) {
   const where = String(partyName ?? '').trim();
   return `I scored ${points} out of ${max} in trivia${where ? ` at ${where}` : ''} 🎉`;
 }
+
+// Questions answered out of all questions; 1 exactly when finished.
+export function progress(def, state) {
+  const n = questions(def).length;
+  return n > 0 ? Math.min(currentIndex(def, state), n) / n : 0;
+}

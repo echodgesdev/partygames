@@ -124,18 +124,13 @@ async function restore(session) {
   return asVisitor(session);
 }
 
-// Session = { id, code, opened, party, role: 'host' | 'guest' | 'plus' | null, guest, isHost, pin /* host PIN, host only, else null */ }.
-// party is the best view this phone may see: the full host view, or the public view
-// with the defs of games this guest has unlocked filled in. Resolves null when the
-// party is not stored on this phone or its code no longer opens.
-export async function loadSession(id) {
+// The cache entry { code, session, seen } for a party, opening and restoring it on a miss; null when the party is
+// not stored on this phone or its code no longer opens. seen: loadSession has shown it (set it as the last party).
+async function openSession(id) {
   const code = getPartyCode(id);
   if (!code) return null;
   const hit = cache.get(id);
-  if (hit?.code === code) {
-    showTheme(hit.session);
-    return hit.session;
-  }
+  if (hit?.code === code) return hit;
   let opened;
   try {
     opened = await openParty(code);
@@ -144,10 +139,31 @@ export async function loadSession(id) {
   }
   const session = { id, code, opened };
   await restore(session);
-  cache.set(id, { code, session });
-  setLastPartyId(id);
-  showTheme(session);
-  return session;
+  const entry = { code, session, seen: false };
+  cache.set(id, entry);
+  return entry;
+}
+
+// Session = { id, code, opened, party, role: 'host' | 'guest' | 'plus' | null, guest, isHost, pin /* host PIN, host only, else null */ }.
+// party is the best view this phone may see: the full host view, or the public view
+// with the defs of games this guest has unlocked filled in. Resolves null when the
+// party is not stored on this phone or its code no longer opens.
+export async function loadSession(id) {
+  const entry = await openSession(id);
+  if (!entry) return null;
+  if (!entry.seen) {
+    entry.seen = true;
+    setLastPartyId(id);
+  }
+  showTheme(entry.session);
+  return entry.session;
+}
+
+// The same Session as loadSession (same cache) for looking at a party from elsewhere (My Passport):
+// it neither becomes the last party nor themes the page.
+export async function readSession(id) {
+  const entry = await openSession(id);
+  return entry?.session ?? null;
 }
 
 export function dropSession(id) {

@@ -105,3 +105,12 @@ test('scatter best round, done and share text', () => {
   eq(game.done(def, null), false);
   eq(scatterShare('Pub', 1, 5), 'I scored 5 over 1 round of Letter Categories at Pub 🗂️');
 });
+
+test('scatter: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { c: ['Animal', 'Food'] };
+  eq(game.progress(def, null), 0);
+  const mid = { a: ['A', ['ant', '']] };
+  eq([game.progress(def, mid), game.done(def, mid)], [0.5, false]);
+  const played = { r: [['A', 1]] };
+  eq([game.progress(def, played), game.done(def, played)], [1, true]);
+});

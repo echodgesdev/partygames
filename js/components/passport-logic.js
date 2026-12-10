@@ -1,7 +1,10 @@
 // DOM-free rules for the lobby greeting and the party passport (one stamp per finished game, shown as a header ring).
+import { clamp } from '../core/math.js';
 import { isPartyDate } from '../data/codec.js';
 
 const DAY_MS = 86400000;
+// The ring sliver a game with saved state shows when its module cannot say how far along it is.
+export const STARTED = 0.12;
 
 const STR = {
   host: 'host',
@@ -80,4 +83,38 @@ export function passportCount(count, total) {
 
 export function passportLabel(count, total) {
   return STR.passportLabel(count, total);
+}
+
+// The module's own progress(def, state) as 0..1, or null when it has none, throws or gives no number.
+function ownProgress(mod, def, state) {
+  if (typeof mod?.progress !== 'function') return null;
+  try {
+    const value = mod.progress(def, state ?? null);
+    return typeof value === 'number' && Number.isFinite(value) ? clamp(value, 0, 1) : null;
+  } catch {
+    return null;
+  }
+}
+
+// How full a passport stamp's ring is (0..1): stamped is always 1; else the module's progress(def, state);
+// else a small "started" sliver when there is saved state, else 0. A game with no def (locked) is 0.
+export function stampProgress(mod, def, state, stamped) {
+  if (stamped) return 1;
+  if (def == null) return 0;
+  const own = ownProgress(mod, def, state);
+  if (own !== null) return own;
+  return state != null ? STARTED : 0;
+}
+
+function bySavedAt(x, y) {
+  return (y.savedAt || 0) - (x.savedAt || 0);
+}
+
+// Parties for My Passport: only those this phone joined (joined(id) -> boolean), most recent party date first,
+// then undated ones (latest saved first). list: listParties() entries.
+export function passportParties(list, joined) {
+  const mine = list.filter((party) => joined(party.id));
+  const dated = mine.filter((party) => isPartyDate(party.date)).sort((x, y) => y.date.localeCompare(x.date) || bySavedAt(x, y));
+  const undated = mine.filter((party) => !isPartyDate(party.date)).sort(bySavedAt);
+  return [...dated, ...undated];
 }

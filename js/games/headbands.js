@@ -26,6 +26,7 @@ import {
   turnSeconds,
   unusedIndices,
   wordsOf,
+  progress,
 } from './headbands-logic.js';
 
 const STR = {
@@ -334,4 +335,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

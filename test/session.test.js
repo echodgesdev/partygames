@@ -1,6 +1,6 @@
 import { test, eq } from './harness.js';
 import { encodeParty, newPartyId } from '../js/data/codec.js';
-import { getGuestKey, getHostPin, getPlayerName, getProgress, getStamps, isPlusOne, putParty, setProgress, setStamps } from '../js/data/party-store.js';
+import { getGuestKey, getHostPin, getLastPartyId, setLastPartyId, getPlayerName, getProgress, getStamps, isPlusOne, putParty, setProgress, setStamps } from '../js/data/party-store.js';
 import { boothGame, plusOnePlays } from '../js/games/index.js';
 import {
   BOOTH_ID,
@@ -16,6 +16,7 @@ import {
   isPlayable,
   leave,
   loadSession,
+  readSession,
   role,
   unlock,
 } from '../js/data/session.js';
@@ -203,4 +204,20 @@ test('session: an old photobooth game hands its photos and seen stamp to the bui
   await loadSession(p.id);
   eq(gameState(s, booth), { p: [] }, 'copied once: later booth saves are not overwritten');
   eq(getProgress(p.id, 'pb', old.def), saved, 'the old record stays');
+});
+
+test('session: readSession gives the same session without changing the last party', async () => {
+  const p = await stored();
+  setLastPartyId('abcdef');
+  const read = await readSession(p.id);
+  eq(read.party.name, 'Test Party');
+  eq(read.role, null);
+  eq(getLastPartyId(), 'abcdef', 'reading is not visiting');
+  const loaded = await loadSession(p.id);
+  eq(loaded === read, true, 'one cached session');
+  eq(getLastPartyId(), p.id, 'loadSession still sets the last party, even from the cache');
+  setLastPartyId('abcdef');
+  await loadSession(p.id);
+  eq(getLastPartyId(), 'abcdef', 'only on the first load, as before');
+  eq(await readSession('ffffff'), null);
 });

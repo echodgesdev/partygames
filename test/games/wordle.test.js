@@ -4,6 +4,7 @@ import {
   currentStatus, summaryText, validateWords, cleanWord, solvedCount, isFinished, tileLabel, guessAnnouncement,
   done, guessesUsed, bestWord, shareText,
 } from '../../js/games/wordle-logic.js';
+import wordleGame from '../../js/games/wordle.js';
 
 const str = (guess, answer) => scoreGuess(guess, answer).join('');
 const DEF = { w: ['CRANE', 'CAKE'] };
@@ -124,4 +125,15 @@ test('wordle: shareText emoji grid', () => {
   const s = { r: 2, g: [['BUILD', 'CRANE'], ['CAKE']] };
   eq(shareText(def, s, 'Ann'), 'Ann Wordle 2/2\n\n⬛⬛⬛⬛⬛\n🟩🟩🟩🟩🟩\n\n🟩🟩🟩🟩');
   eq(shareText(def, s).split('\n')[0], 'Wordle 2/2');
+});
+
+test('wordle: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { w: ['APPLE', 'PLUMB'] };
+  eq(wordleGame.progress(def, null), 0);
+  eq(wordleGame.progress(def, { r: 0, g: [[], []] }), 0);
+  const half = { r: 1, g: [['APPLE'], []] };
+  eq([wordleGame.progress(def, half), wordleGame.done(def, half)], [0.5, false]);
+  const all = { r: 2, g: [['APPLE'], ['PLUMB']] };
+  eq([wordleGame.progress(def, all), wordleGame.done(def, all)], [1, true]);
+  eq(wordleGame.progress(null, all), 0);
 });

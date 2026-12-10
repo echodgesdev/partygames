@@ -221,3 +221,9 @@ export function shareText(partyName, count, ms) {
 export function cellName(n, cell, letter) {
   return `Row ${Math.floor(cell / n) + 1}, column ${(cell % n) + 1}, ${letter}`;
 }
+
+// Words found out of all words; 1 exactly when done.
+export function progress(def, state) {
+  const total = wordsOf(def).length;
+  return total > 0 ? Math.min(foundFrom(state, total).length, total) / total : 0;
+}

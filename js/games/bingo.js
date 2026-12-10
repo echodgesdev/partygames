@@ -27,6 +27,7 @@ import {
   summaryText,
   unmarkCell,
   validateDef,
+  progress,
 } from './bingo-logic.js';
 
 const STAMP_CLASS = 'bingo-stamp';
@@ -283,4 +284,5 @@ export default {
   answerKey,
   summary,
   done: isDone,
+  progress,
 };

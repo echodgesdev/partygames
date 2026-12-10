@@ -4,7 +4,7 @@ import { icon, iconId } from '../core/icons.js';
 import { textField } from '../ui/controls.js';
 import { card, codeField, emptyState, fieldError, infoTip, mountNotFound } from '../ui/parts.js';
 import { partyHeader } from '../components/party-bar.js';
-import { lobbyTop, passportGames } from '../components/passport.js';
+import { enterLine, lobbyTop, passportGames } from '../components/passport.js';
 import { isStamped } from '../components/passport-logic.js';
 import { showSplash } from '../components/splash.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
@@ -86,7 +86,7 @@ export function mount(root, params) {
     const ok = await enterAsGuest(session, value);
     if (disposed) return;
     if (ok) {
-      showSplash(session.party);
+      showSplash(session.party, { line: enterLine(session) });
       renderLobby();
       return;
     }
@@ -104,7 +104,7 @@ export function mount(root, params) {
     const ok = await enterAsHost(session, value);
     if (disposed) return;
     if (ok) {
-      showSplash(session.party);
+      showSplash(session.party, { line: enterLine(session) });
       renderLobby();
       return;
     }
@@ -126,7 +126,7 @@ export function mount(root, params) {
     if (disposed) return;
     btn.disabled = false;
     if (!ok) return;
-    showSplash(session.party);
+    showSplash(session.party, { line: enterLine(session) });
     renderLobby();
   }
 
@@ -172,7 +172,7 @@ export function mount(root, params) {
         const plusBtn = labeledButton(iconId.plus, STR.plusOne, 'guest-plus');
         plusBtn.addEventListener(evt.click, () => {
           enterAsPlusOne(session);
-          showSplash(session.party);
+          showSplash(session.party, { line: enterLine(session) });
           renderLobby();
         });
         const plusRow = div('tip-label guest-plus-row');
@@ -270,14 +270,7 @@ export function mount(root, params) {
     const listed = session.party.games.filter(isListed);
     const games = plus ? listed.filter(plusOnePlays) : listed;
     top?.stop();
-    top = lobbyTop({
-      partyId: id,
-      who: session.role,
-      name: session.guest?.name ?? '',
-      date: session.party.date,
-      games: passportGames(session),
-    });
-    body.append(top.el);
+    top = lobbyTop({ partyId: id, games: passportGames(session) });
     if (games.length) body.append(...games.map(gameCard));
     else body.append(emptyState(STR.noGames));
     if (plus && games.length < listed.length) body.append(p('muted guest-plus-note', STR.plusOneNote));

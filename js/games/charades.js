@@ -23,6 +23,7 @@ import {
   turnSeconds,
   unusedIndices,
   wordsOf,
+  progress,
 } from './charades-logic.js';
 
 const STR = {
@@ -308,4 +309,5 @@ export default {
   answerKey,
   summary,
   done,
+  progress,
 };

@@ -81,3 +81,9 @@ test('trivia right-answer option: logic and def', () => {
   eq(trivia.validate({ ...DEF, r: 1 }), []);
   eq(trivia.blank(), { q: [] });
 });
+
+test('trivia: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  eq(trivia.progress(DEF, null), 0);
+  eq([trivia.progress(DEF, { a: [1] }), trivia.done(DEF, { a: [1] })], [1 / 3, false]);
+  eq([trivia.progress(DEF, { a: [1, 0, 3] }), trivia.done(DEF, { a: [1, 0, 3] })], [1, true]);
+});

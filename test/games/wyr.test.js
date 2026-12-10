@@ -100,3 +100,10 @@ test('wyr leaning, counts, done and share text', () => {
   eq(game.done(def, null), false);
   eq(wyrShare('Do', 1), 'I answered 1 Would You Rather question at Do 🤷');
 });
+
+test('wyr: progress is 0 with no state, partial mid-game, 1 exactly when done', () => {
+  const def = { q: [['a', 'b'], ['c', 'd']] };
+  eq(game.progress(def, null), 0);
+  eq([game.progress(def, { c: [[0, 1]], i: 1 }), game.done(def, { c: [[0, 1]], i: 1 })], [0.5, false]);
+  eq([game.progress(def, { c: [[0, 1], [1, 0]], i: 2 }), game.done(def, { c: [[0, 1], [1, 0]], i: 2 })], [1, true]);
+});

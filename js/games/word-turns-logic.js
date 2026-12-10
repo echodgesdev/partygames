@@ -83,3 +83,13 @@ export function bestTurn(scores) {
 export function done(state) {
   return scoresFrom(state).length > 0;
 }
+
+// 1 once a turn was played (done); before that, words already shown out of the pile.
+export function progress(def, state) {
+  if (done(state)) return 1;
+  const words = wordsOf(def);
+  const total = words.filter(Boolean).length;
+  if (!total) return 0;
+  const used = usedFrom(state, words.length).filter((i) => words[i]).length;
+  return Math.min(used / total, 0.99);
+}

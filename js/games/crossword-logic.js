@@ -324,3 +324,14 @@ export function cellLabel(lay, cell, dir, letter) {
   if (!entry) return `Square, ${state}`;
   return `${entry.number} ${entry.dir}, letter ${entry.cells.indexOf(cell) + 1}, ${state}`;
 }
+
+// Filled cells out of all letter cells; 1 exactly when done, never 1 while a letter is wrong.
+export function progress(def, state) {
+  if (!state) return 0;
+  const lay = layoutFor(def);
+  const total = letterTotal(lay);
+  if (!total || !lay.entries.length) return 0;
+  const { g, done } = normalizeState(lay, state);
+  if (done) return 1;
+  return Math.min(filledCount(lay, g) / total, 0.99);
+}

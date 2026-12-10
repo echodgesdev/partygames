@@ -127,3 +127,9 @@ export function shareText(partyName, answered) {
   const where = String(partyName ?? '').trim();
   return `I answered ${answered} Would You Rather ${answered === 1 ? 'question' : 'questions'}${where ? ` at ${where}` : ''} 🤷`;
 }
+
+// Position in the guest's order out of all questions; 1 exactly when done.
+export function progress(def, state) {
+  const count = cleanPairs(def).length;
+  return count > 0 ? positionFrom(state, count) / count : 0;
+}

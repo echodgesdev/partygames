@@ -4,7 +4,7 @@ import { iconId } from '../core/icons.js';
 import { saveFile, safeFileName } from '../core/files.js';
 import { dateStamp } from '../core/time.js';
 import { celebrate } from '../data/juice.js';
-import { activeStyle } from '../data/theme.js';
+import { THEMES, activeStyle, styleOf } from '../data/theme.js';
 import { openModal } from '../ui/modal.js';
 import { drawPartyLogo, logoSpec } from '../components/party-logo.js';
 import { choiceToggle, modalRow } from '../ui/rows.js';
@@ -45,8 +45,9 @@ const CONFETTI = Object.freeze({ strip: 90, collage: 120 });
 
 // --- Keepsake drawing ---------------------------------------------------------
 
-function readTokens() {
-  const style = getComputedStyle(document.documentElement);
+// Theme tokens as seen on `from` (the page, or an element painted with a party's theme).
+function readTokens(from = document.documentElement) {
+  const style = getComputedStyle(from);
   const read = (name, fallback) => style.getPropertyValue(name).trim() || fallback;
   return {
     accent: read('--accent', '#29a9dc'),
@@ -159,16 +160,18 @@ function drawBackground(pen, plan, t, layout) {
   pen.stroke();
 }
 
-// The page theme's logo already ends in a divider or an ornament row.
-function logoHasRule() {
-  const id = document.documentElement.dataset.theme;
-  const spec = logoSpec(id, id === 'custom' ? activeStyle() : undefined);
+// The logo (of the page theme, or of look.theme with look.style) already ends in a divider or an ornament row.
+function logoHasRule(look) {
+  const theme = Number.isInteger(look.theme) ? THEMES[look.theme] : null;
+  const id = theme?.id ?? document.documentElement.dataset.theme;
+  const own = theme ? styleOf(look.theme, look.style) ?? undefined : activeStyle() ?? undefined;
+  const spec = logoSpec(id, id === 'custom' ? own : undefined);
   return Boolean(spec?.rule || spec?.below);
 }
 
 // The party card in the last cell: a plate in the page colour with an accent frame, the party logo,
-// a short divider, the caption and the date.
-async function drawCard(pen, plan, t, title, caption, date) {
+// a short divider, the caption and the date. look: { theme, style } to draw the logo in (empty = the page's).
+async function drawCard(pen, plan, t, { title, caption, date, look }) {
   const box = plan.card;
   const frame = Math.max(3, box.w / 110);
   pen.save();
@@ -197,11 +200,11 @@ async function drawCard(pen, plan, t, title, caption, date) {
   const lines = captionLines(pen, caption, probe.caption, t.font);
   const captionFont = pen.font;
   const spec = cardLayout(box, lines.length);
-  await drawPartyLogo(pen, { name: title }, { x: spec.logo.x, y: spec.logo.y, width: spec.logo.w, height: spec.logo.h });
+  await drawPartyLogo(pen, { name: title }, { x: spec.logo.x, y: spec.logo.y, width: spec.logo.w, height: spec.logo.h, ...look });
 
   pen.textAlign = 'center';
   pen.textBaseline = 'middle';
-  if (lines.length && !logoHasRule()) {
+  if (lines.length && !logoHasRule(look)) {
     pen.save();
     pen.strokeStyle = t.accent;
     pen.lineWidth = Math.max(2, frame * 0.6);
@@ -284,8 +287,16 @@ function readDataUrl(blob) {
   });
 }
 
-async function renderKeepsake({ photos, layout, title, caption, type = MIME.jpeg }) {
-  const t = readTokens();
+function todayLabel() {
+  return new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+// Draws the keepsake (film strip or collage of the photos, the party card, the credit) and resolves a picture Blob.
+// By default it wears the page's theme and today's date. For a party seen from elsewhere (My Passport) pass
+// tokensFrom (an element painted with the party's theme), theme and style (for the logo) and date (its date label).
+export async function renderKeepsake({ photos, layout = LAYOUTS.strip, title, caption = '', date = '', type = MIME.jpeg, tokensFrom, theme, style }) {
+  const t = readTokens(tokensFrom);
+  const look = Number.isInteger(theme) ? { theme, style } : {};
   try {
     await document.fonts?.load(FONT_SPEC);
   } catch {
@@ -301,11 +312,10 @@ async function renderKeepsake({ photos, layout, title, caption, type = MIME.jpeg
   board.width = plan.width;
   board.height = plan.height;
   const pen = board.getContext('2d');
-  const date = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
   drawBackground(pen, plan, t, layout);
   if (layout === LAYOUTS.collage) drawCollage(pen, plan, t, pictures);
   else drawStrip(pen, plan, t, pictures);
-  await drawCard(pen, plan, t, title, caption, date);
+  await drawCard(pen, plan, t, { title, caption, date: date || todayLabel(), look });
   drawFooter(pen, plan, t, logo);
   const blob = await new Promise((resolve, reject) => {
     board.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob'))), type, OUTPUT_QUALITY);

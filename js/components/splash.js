@@ -18,14 +18,14 @@ function fade(node, from, to, ms) {
 }
 
 // Shows the party logo over the whole screen with the theme's celebration, then fades away after
-// about 2 s (or on a tap / Escape). Resolves once it has closed.
-export function showSplash(party) {
+// about 2 s (or on a tap / Escape). line: the text under the logo (default "Let’s party!"). Resolves once it has closed.
+export function showSplash(party, { line = '' } = {}) {
   return new Promise((resolve) => {
     const before = document.activeElement;
     const box = dialog({ class: 'splash', 'aria-label': logoName(party), 'aria-modal': 'true', tabindex: '-1' });
     const logo = div('splash-logo');
     logo.append(partyLogo(party, { size: 'lg', date: true, animate: true }));
-    box.append(logo, p('splash-line', STR.line));
+    box.append(logo, p('splash-line', line || STR.line));
     let closing = false;
     let timer = 0;
 

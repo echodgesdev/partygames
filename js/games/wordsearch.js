@@ -25,6 +25,7 @@ import {
   timeFrom,
   validateDef,
   wordsOf,
+  progress,
 } from './wordsearch-logic.js';
 
 const COLORS = 5;
@@ -386,4 +387,5 @@ export default {
   answerKey,
   summary,
   done: isDone,
+  progress,
 };
