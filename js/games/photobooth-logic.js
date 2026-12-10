@@ -149,7 +149,9 @@ function stripLayout(count) {
     holes,
     photos,
     title: { x: s.width / 2, y: 118, maxW: s.width - 70, size: 72 },
-    caption: { x: s.width / 2, y: 182, maxW: s.width - 60, size: 32 },
+    logo: { x: 44, y: 30, w: s.width - 88, h: 126 },
+    logoSolo: { x: 44, y: 30, w: s.width - 88, h: s.head - 54 },
+    caption: { x: s.width / 2, y: 192, maxW: s.width - 60, size: 32 },
     foot: { x: 30, y: height - s.foot / 2, w: s.width - 60, logo: 52, size: 26 },
   };
 }
@@ -179,7 +181,9 @@ function collageLayout(count) {
     area,
     photos: gridCells(count, area, c.gap),
     title: { x: c.width / 2, y: 140, maxW: c.width - 120, size: 104 },
-    caption: { x: c.width / 2, y: 236, maxW: c.width - 120, size: 50 },
+    logo: { x: 90, y: 40, w: c.width - 180, h: 160 },
+    logoSolo: { x: 90, y: 40, w: c.width - 180, h: c.head - 76 },
+    caption: { x: c.width / 2, y: 258, maxW: c.width - 120, size: 50 },
     foot: { x: c.margin, y: c.height - c.foot / 2, w: c.width - 2 * c.margin, logo: 76, size: 38 },
   };
 }

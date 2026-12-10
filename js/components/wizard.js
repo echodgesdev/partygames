@@ -8,6 +8,7 @@ import { GAME_TYPES } from '../games/index.js';
 import { routes } from '../routes.js';
 import { textField } from './controls.js';
 import { confirmDialog } from './modal.js';
+import { choiceToggle } from './rows.js';
 import { codeField, infoTip, meter, tipLabel } from './parts.js';
 import { usage } from './qr.js';
 import { themePicker } from './theme-picker.js';
@@ -21,6 +22,10 @@ import {
   STEPS,
   addGuests,
   isLocked,
+  makeGuestList,
+  makeOpen,
+  openSwitchLoss,
+  openSwitchMessage,
   measurableParty,
   regenerateKey,
   removeGuest,
@@ -66,6 +71,15 @@ const STR = {
   removeTitle: (name) => `Remove ${name}?`,
   removeMessage: 'Their key stops working and any secret missions written for them are deleted.',
   removeGo: 'Remove',
+  mode: 'Who can play',
+  modeHint: 'Guest list: each guest gets a key, so you can add secret games (missions, Secret Santa, roles). Open party: anyone with the link plays, no keys to hand out.',
+  modeList: 'Guest list',
+  modeOpen: 'Open party',
+  openLine: 'Anyone with the link can play; no keys.',
+  openMore: (games) => `Games that need a guest list (${games}) cannot be added.`,
+  openTitle: 'Switch to an open party?',
+  openGo: 'Switch',
+  sumOpen: 'Open party',
   pin: 'Host PIN',
   pinPlaceholder: '4-6 characters',
   pinHint: 'You type this PIN to open the host screens: answer keys, missions and access keys. Do not share it.',
@@ -85,6 +99,9 @@ export const SIZE_MAX = 0.97;
 const PIN_PLACEHOLDER = 'XXXX';
 
 const needLabels = GAME_TYPES.filter((g) => NEEDS_GUESTS.includes(g.type)).map((g) => g.label).join(', ');
+const personalLabels = GAME_TYPES.filter((g) => g.personal).map((g) => g.label).join(', ');
+const MODE_LIST = 'list';
+const MODE_OPEN = 'open';
 
 export function stepIndicator(current, reachable, go) {
   const list = div({ class: 'wizard-steps', role: 'group', 'aria-label': STR.stepsLabel });
@@ -188,7 +205,7 @@ export function nameStep(draft, change) {
     applyTheme(index);
     celebrate();
     change();
-  });
+  }, () => draft.party.name);
   const date = input({ class: 'field wizard-date', type: 'date', 'aria-label': STR.partyDate });
   date.value = draft.party.date || '';
   const onDate = () => {
@@ -213,9 +230,16 @@ export function nameStep(draft, change) {
   return box;
 }
 
-export function guestsStep(draft, change) {
+// The guests step: Guest list (names and keys) or Open party (no keys). retired collects ids of games an Open switch removes.
+export function guestsStep(draft, change, { retired = [] } = {}) {
   const party = draft.party;
   const box = div('stack wizard-step-body');
+  const modeBox = div('stack tight wizard-mode');
+  const openBox = div({ class: 'wizard-open-note', role: 'note' });
+  const openText = div('stack tight');
+  openText.append(p(null, STR.openLine), p('muted', STR.openMore(personalLabels)));
+  openBox.append(icon(iconId.lockOpen), openText);
+  const listBox = div('stack wizard-guest-list-box');
   const field = textField(STR.guestName, 'wizard-guest-field', { maxlength: MAX_GUEST_NAME, enterkeyhint: 'enter', autocomplete: 'off', autocapitalize: 'words' });
   const addBtn = iconButton(iconId.plus, STR.addTitle, 'primary wizard-guest-add');
   const entry = div('wizard-guest-entry');
@@ -297,11 +321,44 @@ export function guestsStep(draft, change) {
     needed.hidden = !(needy && !party.guests.length);
   }
 
+  const onMode = async (id) => {
+    const open = id === MODE_OPEN;
+    if (open === Boolean(party.open)) return;
+    if (open) {
+      const message = openSwitchMessage(openSwitchLoss(party));
+      if (message) {
+        const ok = await confirmDialog({ title: STR.openTitle, message, confirmLabel: STR.openGo, danger: true });
+        if (!ok) {
+          renderMode();
+          return;
+        }
+      }
+      makeOpen(party, retired);
+    } else makeGuestList(party);
+    change();
+    renderMode();
+  };
+
+  function renderMode() {
+    const options = [
+      { id: MODE_LIST, label: STR.modeList, icon: iconId.users },
+      { id: MODE_OPEN, label: STR.modeOpen, icon: iconId.lockOpen },
+    ];
+    const toggle = choiceToggle(options, party.open ? MODE_OPEN : MODE_LIST, onMode, STR.mode);
+    toggle.classList.add('wizard-mode-toggle');
+    modeBox.replaceChildren(tipLabel(STR.mode, STR.modeHint), toggle);
+    openBox.hidden = !party.open;
+    listBox.hidden = Boolean(party.open);
+    feedback.hidden = true;
+    renderList();
+  }
+
   field.addEventListener(evt.keydown, onKey);
   field.addEventListener(evt.paste, onPaste);
   addBtn.addEventListener(evt.click, onAdd);
-  box.append(tipLabel(STR.addGuests, STR.guestsHint(needLabels)), entry, feedback, needed, count, list);
-  renderList();
+  listBox.append(tipLabel(STR.addGuests, STR.guestsHint(needLabels)), entry, feedback, needed, count, list);
+  box.append(modeBox, openBox, listBox);
+  renderMode();
   return box;
 }
 
@@ -321,7 +378,7 @@ export function finishStep(draft, change) {
   const rows = [
     [STR.sumName, party.name.trim()],
     [STR.sumTheme, THEMES[party.theme]?.name ?? ''],
-    [STR.sumGuests, String(party.guests.length)],
+    [STR.sumGuests, party.open ? STR.sumOpen : String(party.guests.length)],
     [STR.sumGames, String(party.games.length)],
     [STR.sumLocked, locked.length ? STR.lockedList(locked) : STR.none],
   ];

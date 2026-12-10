@@ -1,15 +1,27 @@
-import { a, classes, cls, div, h1, iconButton, labeledButton, p, plainButton, span } from '../core/dom.js';
+import { a, classes, cls, div, h1, labeledButton, p, plainButton, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { card, codeField, emptyState, fieldError, infoTip, mountNotFound, screenHeader } from '../components/parts.js';
-import { lobbyTop } from '../components/passport.js';
+import { textField } from '../components/controls.js';
+import { card, codeField, emptyState, fieldError, infoTip, mountNotFound } from '../components/parts.js';
+import { partyHeader } from '../components/party-bar.js';
+import { lobbyTop, passportGames } from '../components/passport.js';
 import { isStamped } from '../components/passport-logic.js';
-import { renderQr } from '../components/qr.js';
-import { copyText, shareLink } from '../components/share.js';
-import { partyUrl } from '../data/codec.js';
+import { showSplash } from '../components/splash.js';
 import { confirmDialog, openModal } from '../components/modal.js';
 import { modalRow } from '../components/rows.js';
-import { enterAsGuest, enterAsHost, enterAsPlusOne, gameState, isPlayable, leave, loadSession, role, unlock } from '../data/session.js';
+import {
+  enterAsGuest,
+  enterAsHost,
+  enterAsPlusOne,
+  enterOpen,
+  gameState,
+  isPlayable,
+  leave,
+  loadSession,
+  role,
+  savedName,
+  unlock,
+} from '../data/session.js';
 import { celebrate, feel } from '../data/juice.js';
 import { gameType, plusOnePlays } from '../games/index.js';
 import { routes } from '../routes.js';
@@ -32,10 +44,10 @@ const STR = {
   switchKeyTitle: 'Enter a key?',
   switchKeyMessage: 'Your game progress stays on this phone.',
   switchKeyConfirm: 'Enter key',
-  share: 'Share party',
-  shareTitle: 'Share this party',
-  shareNote: 'Let someone at the party scan this, or send them the link. They need their own key from the host, or they can join as a plus-one.',
-  shareSend: 'Share link',
+  play: "Let's play",
+  openNote: 'Anyone with the link can play. No keys needed.',
+  firstName: 'Your first name (optional)',
+  firstNameLabel: 'Your first name',
   goHome: 'Go home',
   keyPrompt: 'Ask your host for your key',
   keyPlaceholder: 'Your key',
@@ -44,7 +56,6 @@ const STR = {
   pinWrong: 'That PIN is not right.',
   enter: 'Enter',
   back: 'Back',
-  hostTools: 'Host tools',
   notYou: 'Not you? Switch',
   leaveHost: 'Leave host mode',
   switchTitle: 'Switch user?',
@@ -75,7 +86,7 @@ export function mount(root, params) {
     const ok = await enterAsGuest(session, value);
     if (disposed) return;
     if (ok) {
-      celebrate();
+      showSplash(session.party);
       renderLobby();
       return;
     }
@@ -93,7 +104,7 @@ export function mount(root, params) {
     const ok = await enterAsHost(session, value);
     if (disposed) return;
     if (ok) {
-      celebrate();
+      showSplash(session.party);
       renderLobby();
       return;
     }
@@ -109,6 +120,29 @@ export function mount(root, params) {
     renderWelcome();
   }
 
+  async function playOpen(field, btn) {
+    btn.disabled = true;
+    const ok = await enterOpen(session, field.value);
+    if (disposed) return;
+    btn.disabled = false;
+    if (!ok) return;
+    showSplash(session.party);
+    renderLobby();
+  }
+
+  function openChoice() {
+    const name = textField(STR.firstName, 'guest-name', { 'aria-label': STR.firstNameLabel, maxlength: 30, autocomplete: 'given-name', autocapitalize: 'words', enterkeyhint: 'go' });
+    name.value = savedName(session);
+    const playBtn = labeledButton(iconId.play, STR.play, 'primary');
+    playBtn.addEventListener(evt.click, () => playOpen(name, playBtn));
+    name.addEventListener(evt.keydown, (e) => {
+      if (e.key !== keys.enter) return;
+      e.preventDefault();
+      playOpen(name, playBtn);
+    });
+    return [p('muted', STR.openNote), name, playBtn];
+  }
+
   function backButton() {
     const back = labeledButton(null, STR.back, 'guest-back');
     back.addEventListener(evt.click, goBack);
@@ -121,27 +155,30 @@ export function mount(root, params) {
     const wrap = div('stack');
     box.append(p('muted', STR.welcome), h1('guest-party-name', session.party.name));
     if (step === 'choice') {
-      const guestBtn = labeledButton(iconId.users, STR.guest, 'primary');
       const hostBtn = labeledButton(iconId.key, STR.host);
-      guestBtn.addEventListener(evt.click, () => {
-        step = 'guest';
-        renderWelcome();
-      });
       hostBtn.addEventListener(evt.click, () => {
         step = 'host';
         renderWelcome();
       });
-      const plusBtn = labeledButton(iconId.plus, STR.plusOne, 'guest-plus');
-      plusBtn.addEventListener(evt.click, () => {
-        enterAsPlusOne(session);
-        celebrate();
-        renderLobby();
-      });
-      const plusRow = div('tip-label guest-plus-row');
-      plusRow.append(plusBtn, infoTip(STR.plusOneTip, `${strings.moreInfo}: ${STR.plusOne}`));
       const home = a({ class: 'guest-home', href: routes.home });
       home.append(icon(iconId.house), STR.goHome);
-      wrap.append(guestBtn, hostBtn, plusRow, home);
+      if (session.party.open) wrap.append(...openChoice(), hostBtn, home);
+      else {
+        const guestBtn = labeledButton(iconId.users, STR.guest, 'primary');
+        guestBtn.addEventListener(evt.click, () => {
+          step = 'guest';
+          renderWelcome();
+        });
+        const plusBtn = labeledButton(iconId.plus, STR.plusOne, 'guest-plus');
+        plusBtn.addEventListener(evt.click, () => {
+          enterAsPlusOne(session);
+          showSplash(session.party);
+          renderLobby();
+        });
+        const plusRow = div('tip-label guest-plus-row');
+        plusRow.append(plusBtn, infoTip(STR.plusOneTip, `${strings.moreInfo}: ${STR.plusOne}`));
+        wrap.append(guestBtn, hostBtn, plusRow, home);
+      }
     } else if (step === 'guest') {
       const field = codeField(STR.keyPlaceholder, KEY_LENGTH);
       field.classList.add('guest-code');
@@ -227,19 +264,6 @@ export function mount(root, params) {
     return node;
   }
 
-  function openShare() {
-    const url = partyUrl(session.code);
-    const qr = div('guest-share-qr');
-    qr.append(renderQr(url));
-    const copyBtn = labeledButton(iconId.copy, strings.copyLink);
-    const sendBtn = labeledButton(iconId.arrowUpFromBracket, STR.shareSend, 'primary');
-    copyBtn.addEventListener(evt.click, () => copyText(url));
-    sendBtn.addEventListener(evt.click, () => shareLink(session.party.name, url));
-    const actions = div('guest-share-actions');
-    actions.append(sendBtn, copyBtn);
-    openModal(STR.shareTitle, modalRow(null, qr), modalRow(null, p('muted guest-share-note', STR.shareNote)), modalRow(null, actions));
-  }
-
   function renderLobby() {
     const plus = session.role === role.plus;
     const body = div(classes('page', 'stack'));
@@ -250,23 +274,20 @@ export function mount(root, params) {
       who: session.role,
       name: session.guest?.name ?? '',
       date: session.party.date,
-      games: games.map((game) => ({ id: game.id, name: game.name, glyph: gameType(game.type).icon, stamped: stampedGame(game) })),
+      games: passportGames(session),
     });
     body.append(top.el);
-    if (session.isHost) body.append(hostTools());
     if (games.length) body.append(...games.map(gameCard));
     else body.append(emptyState(STR.noGames));
     if (plus && games.length < session.party.games.length) body.append(p('muted guest-plus-note', STR.plusOneNote));
     body.append(leaveFooter());
-    const shareBtn = iconButton(iconId.qrcode, STR.share);
-    shareBtn.addEventListener(evt.click, openShare);
-    root.replaceChildren(screenHeader(session.party.name, session.isHost ? routes.home : null, shareBtn), body);
-  }
-
-  function hostTools() {
-    const link = a({ class: 'btn', href: routes.host(id) });
-    link.append(icon(iconId.gear), STR.hostTools);
-    return link;
+    const onLeft = () => {
+      step = 'choice';
+      renderWelcome();
+    };
+    const header = partyHeader(session, { lobby: true, back: session.isHost ? routes.home : null, onLeft });
+    root.replaceChildren(header, body);
+    top.play(header.querySelector('.passport-btn'));
   }
 
   function leaveFooter() {

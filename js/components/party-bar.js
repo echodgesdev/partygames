@@ -1,0 +1,163 @@
+// The party toolbar for every party screen: the party QR for everyone; Guest list and the host tools menu (⋯) for the host.
+import { div, iconButton, iconLink, labeledButton, p } from '../core/dom.js';
+import { evt } from '../core/events.js';
+import { iconId } from '../core/icons.js';
+import { partyUrl } from '../data/codec.js';
+import { getDraft, getHostPin, setDraft } from '../data/party-store.js';
+import { leave } from '../data/session.js';
+import { routes } from '../routes.js';
+import { strings } from '../strings.js';
+import { partyMessage } from './invite-logic.js';
+import { confirmDialog, openModal } from './modal.js';
+import { card, headerBar } from './parts.js';
+import { partyLogo } from './party-logo.js';
+import { passportButton } from './passport.js';
+import { openPrintDialog } from './print-pack.js';
+import { renderQr } from './qr.js';
+import { modalRow } from './rows.js';
+import { copyText, shareText } from './share.js';
+
+const STR = {
+  qr: 'Show party QR code',
+  guests: 'Guest list',
+  menu: 'Host tools',
+  shareTitle: 'Share this party',
+  shareNote: 'Let someone at the party scan this, or send them the link. They need their own key from the host, or they can join as a plus-one.',
+  shareNoteOpen: 'Let someone at the party scan this, or send them the link. Anyone with the link can play.',
+  shareSend: 'Share link',
+  inviteCopied: 'Invite copied',
+  edit: 'Edit party games',
+  editSub: 'Add, change or remove games',
+  guestCount: (n) => (n === 1 ? '1 guest' : `${n} guests`),
+  openParty: 'Open party: no keys',
+  keys: 'Answer keys & access codes',
+  keysSub: 'Codes to start locked games, and the answers',
+  qrPage: 'QR code & print',
+  qrSub: 'Show, print or share the door sign',
+  print: 'Print host pack',
+  printSub: 'QR poster, key slips, guest list, answers',
+  play: 'Play / view the games',
+  playSub: 'Go to the party lobby',
+  leave: 'Leave host mode',
+  leaveSub: 'You need the host PIN to come back',
+  leaveTitle: 'Leave host mode?',
+  leaveMessage: 'You will need the host PIN to come back.',
+  leaveConfirm: 'Leave',
+  replaceTitle: 'Replace unfinished draft?',
+  replaceMessage: 'You have another party draft that is not finished. Starting this edit will discard it.',
+  replaceConfirm: 'Replace draft',
+};
+
+const STEP_GAMES = 'games';
+
+// A dialog opened from a screen closes when the screen changes (back button, a link inside it).
+function closeOnNavigate(modal) {
+  const watch = new AbortController();
+  window.addEventListener(evt.hashchange, () => modal.close(), { signal: watch.signal });
+  modal.addEventListener(evt.close, () => watch.abort());
+  return modal;
+}
+
+// The party QR and link, with "Copy link" copying a friendly invite message.
+export function openPartyShare(session) {
+  const url = partyUrl(session.code);
+  const message = partyMessage(session.party, url);
+  const qr = div('guest-share-qr');
+  qr.append(renderQr(url));
+  const copyBtn = labeledButton(iconId.copy, strings.copyLink);
+  const sendBtn = labeledButton(iconId.arrowUpFromBracket, STR.shareSend, 'primary');
+  copyBtn.addEventListener(evt.click, () => copyText(message, STR.inviteCopied));
+  sendBtn.addEventListener(evt.click, () => shareText(session.party.name, message, STR.inviteCopied));
+  const actions = div('guest-share-actions');
+  actions.append(sendBtn, copyBtn);
+  const note = session.party.open ? STR.shareNoteOpen : STR.shareNote;
+  return closeOnNavigate(openModal(STR.shareTitle, modalRow(null, qr), modalRow(null, p('muted guest-share-note', note)), modalRow(null, actions)));
+}
+
+function isEditOf(draft, id) {
+  return Boolean(draft?.editing && draft.party?.id === id);
+}
+
+// Opens the wizard on this party (host only), after asking before it replaces another unfinished draft.
+export async function startEdit(session) {
+  const draft = getDraft();
+  if (draft && !isEditOf(draft, session.id)) {
+    const ok = await confirmDialog({
+      title: STR.replaceTitle,
+      message: STR.replaceMessage,
+      confirmLabel: STR.replaceConfirm,
+      danger: true,
+    });
+    if (!ok) return;
+  }
+  setDraft({
+    party: structuredClone(session.party),
+    pin: getHostPin(session.id) ?? '',
+    editing: true,
+    step: STEP_GAMES,
+  });
+  location.hash = routes.editParty;
+}
+
+async function leaveHost(session, onLeft) {
+  const ok = await confirmDialog({ title: STR.leaveTitle, message: STR.leaveMessage, confirmLabel: STR.leaveConfirm });
+  if (!ok) return;
+  leave(session);
+  if (onLeft) onLeft();
+  else location.hash = routes.party(session.id);
+}
+
+// Every host tool as card options ({ glyph, title, sub, href | onClick }): the Host tools screen and the ⋯ menu.
+export function hostToolList(session, { onLeft } = {}) {
+  const { id, party } = session;
+  return [
+    { glyph: '✏️', title: STR.edit, sub: STR.editSub, onClick: () => startEdit(session) },
+    { glyph: '🎟️', title: STR.guests, sub: party.open ? STR.openParty : STR.guestCount(party.guests.length), href: routes.hostGuests(id) },
+    { glyph: '🔑', title: STR.keys, sub: STR.keysSub, href: routes.hostKeys(id) },
+    { glyph: '📱', title: STR.qrPage, sub: STR.qrSub, href: routes.hostQr(id) },
+    { glyph: '🖨️', title: STR.print, sub: STR.printSub, onClick: () => openPrintDialog(session) },
+    { glyph: '🎮', title: STR.play, sub: STR.playSub, href: routes.party(id) },
+    { glyph: '🚪', title: STR.leave, sub: STR.leaveSub, onClick: () => leaveHost(session, onLeft) },
+  ];
+}
+
+export function openHostMenu(session, options = {}) {
+  const list = div('stack tight host-menu');
+  const modal = openModal(STR.menu, list);
+  modal.classList.add('host-menu-modal');
+  for (const tool of hostToolList(session, options)) {
+    const node = card({
+      ...tool,
+      onClick: () => {
+        modal.close();
+        tool.onClick?.();
+      },
+    });
+    list.append(node);
+  }
+  return closeOnNavigate(modal);
+}
+
+function toolButtons(session, { lobby, compact, onLeft }) {
+  const qr = iconButton(iconId.qrcode, STR.qr);
+  qr.addEventListener(evt.click, () => openPartyShare(session));
+  const stamps = session.role && (lobby || compact) ? passportButton(session) : null;
+  const tools = stamps ? [stamps, qr] : [qr];
+  if (!session.isHost || compact) return tools;
+  if (!session.party.open && (globalThis.location?.hash ?? '') !== routes.hostGuests(session.id)) tools.push(iconLink(iconId.users, STR.guests, routes.hostGuests(session.id)));
+  const more = iconButton(iconId.ellipsisVertical, STR.menu);
+  more.setAttribute('aria-haspopup', 'dialog');
+  more.addEventListener(evt.click, () => openHostMenu(session, { onLeft }));
+  return [...tools, more];
+}
+
+// The header for a party screen. lobby: the party logo is the title. compact: one row (game screens, QR only).
+// onLeft: called after "Leave host mode" instead of going to the lobby (the lobby itself re-renders).
+export function partyHeader(session, { title, back = null, actions = [], lobby = false, compact = false, onLeft = null }) {
+  const tools = toolButtons(session, { lobby, compact, onLeft });
+  if (compact) return headerBar({ title, back, actions, tools, compact });
+  if (lobby) {
+    return headerBar({ title: session.party.name, heading: partyLogo(session.party, { size: 'md', animate: true }), back, actions, tools });
+  }
+  return headerBar({ title, logo: partyLogo(session.party, { size: 'sm' }), back, actions, tools });
+}

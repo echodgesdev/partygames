@@ -1,5 +1,5 @@
 import { test, eq } from '../harness.js';
-import { STARTERS, currentIndex, isFinished, maxScore, mergeStarters, score, validAnswers } from '../../js/games/trivia-logic.js';
+import { STARTERS, choiceLabel, correctCount, currentIndex, isCorrect, showsAnswers, isFinished, maxScore, mergeStarters, score, validAnswers } from '../../js/games/trivia-logic.js';
 import trivia from '../../js/games/trivia.js';
 
 const DEF = { q: [['A?', ['a', 'b', 'c'], 1, 10], ['B?', ['a', 'b'], 0, 20], ['C?', ['a', 'b', 'c', 'd'], 3, 5]] };
@@ -63,4 +63,21 @@ test('trivia share text and done contract', () => {
   eq(trivia.done(DEF, null), false);
   eq(trivia.done(DEF, { a: [1, 0] }), false);
   eq(trivia.done(DEF, { a: [1, 0, 3] }), true);
+});
+
+test('trivia right-answer option: logic and def', () => {
+  eq(showsAnswers(DEF), false);
+  eq(showsAnswers({ ...DEF, r: 1 }), true);
+  eq(isCorrect(DEF, 0, 1), true);
+  eq(isCorrect(DEF, 0, 0), false);
+  eq(isCorrect(DEF, 9, 0), false);
+  eq(isCorrect(DEF, 0, null), false);
+  eq(correctCount(DEF, null), 0);
+  eq(correctCount(DEF, { a: [1, 1, 3] }), 2);
+  eq(correctCount(DEF, { a: [9] }), 0);
+  eq(choiceLabel('A', 'x', 'ok'), 'A: x, correct');
+  eq(choiceLabel('B', 'y', 'reveal'), 'B: y, the right answer');
+  eq(choiceLabel('C', 'z', ''), 'C: z');
+  eq(trivia.validate({ ...DEF, r: 1 }), []);
+  eq(trivia.blank(), { q: [] });
 });

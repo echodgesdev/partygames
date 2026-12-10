@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { newPartyId, encodeParty, openParty, partyUrl, extractCode } from '../js/data/codec.js';
+import { newPartyId, encodeParty, openParty, partyUrl, extractCode, inviteKey, inviteUrl } from '../js/data/codec.js';
 import { fromBase41 } from '../js/core/base41.js';
 import { typicalParty, smallParty } from './fixtures/parties.js';
 
@@ -198,4 +198,30 @@ test('codec keeps the party date, and old codes open with none', async () => {
     threw = true;
   }
   eq(threw, true, 'bad date rejected');
+});
+
+test('codec keeps an open party, and old codes open as not open', async () => {
+  const open = { ...party(), open: true, guests: [] };
+  const opened = await openParty(await encodeParty(open, PIN));
+  eq(opened.party.open, true, 'public view');
+  eq((await opened.asHost(PIN)).open, true, 'host view');
+  const dated = await openParty(await encodeParty({ ...open, date: '2026-12-19' }, PIN));
+  eq([dated.party.date, dated.party.open], ['2026-12-19', true], 'open with a date');
+  const closed = await openParty(await encodeParty({ ...party(), date: '2026-12-19' }, PIN));
+  eq('open' in closed.party, false, 'a guest-list party has no open flag');
+  eq('open' in (await closed.asHost(PIN)), false, 'nor in the host view');
+});
+
+test('codec invite links: extractCode ignores the /KEY suffix, inviteKey reads it', async () => {
+  const code = await encodeParty(party(), PIN);
+  const url = inviteUrl(code, 'a1b', 'https://me.github.io/party/');
+  eq(url, `https://me.github.io/party/#/p/${code}/A1B`);
+  eq(extractCode(url), code, 'code from an invite link');
+  eq(extractCode(url.toLowerCase()), code, 'lowercase invite link');
+  eq(inviteKey(url), 'A1B');
+  eq(inviteKey(`${url}/`), 'A1B', 'trailing slash');
+  eq(inviteKey(`${code}/a1b`), 'A1B', 'bare code with key');
+  eq(inviteKey(partyUrl(code, 'https://me.github.io/party/')), null, 'no key');
+  eq(inviteKey(`${code}/A!`), null, 'bad key');
+  eq(inviteKey('hello/AAA'), null, 'not a party code');
 });

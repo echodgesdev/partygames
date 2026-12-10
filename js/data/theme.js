@@ -12,11 +12,12 @@ export const THEMES = Object.freeze([
   { id: 'fiesta', name: 'Fiesta', bar: '#1f080c' },
   { id: 'ocean', name: 'Ocean', bar: '#0b3550' },
   { id: 'candy', name: 'Candy Cane', bar: '#8c0c22' },
+  { id: 'wedding', name: 'Wedding', bar: '#4a3439' },
 ].map((t) => Object.freeze(t)));
 
 export const THEME_COUNT = THEMES.length;
 
-const LIGHT_IDS = new Set(['confetti', 'garden', 'champagne', 'ocean', 'candy']);
+const LIGHT_IDS = new Set(['confetti', 'garden', 'champagne', 'ocean', 'candy', 'wedding']);
 
 export function applyTheme(index) {
   const i = Number.isInteger(index) && index >= 0 && index < THEME_COUNT ? index : 0;

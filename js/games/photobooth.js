@@ -6,6 +6,7 @@ import { dateStamp } from '../core/time.js';
 import { celebrate, feel } from '../data/juice.js';
 import { openModal } from '../components/modal.js';
 import { textField } from '../components/controls.js';
+import { drawPartyLogo } from '../components/party-logo.js';
 import { choiceToggle, modalRow } from '../components/rows.js';
 import { toast } from '../components/toast.js';
 import {
@@ -145,6 +146,7 @@ function readTokens() {
     accent: read('--accent', '#29a9dc'),
     accent2: read('--accent-2', '#c6d74c'),
     onAccent: read('--on-accent', '#0a1219'),
+    bg: read('--bg', '#0f1923'),
     ink: read('--nav-bg', '#0a1219'),
     paper: read('--nav-fg', '#ffffff'),
     spark: read('--warn', '#ffc43d'),
@@ -230,17 +232,22 @@ function drawBackground(pen, plan, t, layout) {
   pen.stroke();
 }
 
-function drawHeader(pen, plan, t, title, caption) {
-  pen.textAlign = 'center';
-  pen.textBaseline = 'alphabetic';
+// The party logo for the theme on a plate in the page colour, then the caption under it.
+async function drawHeader(pen, plan, t, title, caption) {
+  const box = caption ? plan.logo : plan.logoSolo;
+  const pad = box.h * 0.08;
   pen.save();
-  pen.shadowColor = withAlpha(t.paper, 0.6);
-  pen.shadowBlur = plan.title.size / 4;
-  pen.fillStyle = t.onAccent;
-  const shown = fitText(pen, title, plan.title, 700, t.font);
-  pen.fillText(shown, plan.title.x, plan.title.y);
+  pen.shadowColor = withAlpha(t.ink, 0.3);
+  pen.shadowBlur = box.h / 6;
+  pen.shadowOffsetY = box.h / 30;
+  pen.fillStyle = withAlpha(t.bg, 0.94);
+  roundRect(pen, box.x, box.y, box.w, box.h, box.h / 5);
+  pen.fill();
   pen.restore();
+  await drawPartyLogo(pen, { name: title }, { x: box.x + pad, y: box.y + pad * 0.7, width: box.w - 2 * pad, height: box.h - 1.4 * pad });
   if (caption) {
+    pen.textAlign = 'center';
+    pen.textBaseline = 'alphabetic';
     pen.fillStyle = t.onAccent;
     const line = fitText(pen, caption, plan.caption, 500, t.font);
     pen.fillText(line, plan.caption.x, plan.caption.y);
@@ -329,7 +336,7 @@ async function renderKeepsake({ photos, layout, title, caption, type = MIME.jpeg
   const pen = board.getContext('2d');
   const date = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
   drawBackground(pen, plan, t, layout);
-  drawHeader(pen, plan, t, title, caption);
+  await drawHeader(pen, plan, t, title, caption);
   if (layout === LAYOUTS.collage) drawCollage(pen, plan, t, pictures);
   else drawStrip(pen, plan, t, pictures);
   drawFooter(pen, plan, t, logo, date);

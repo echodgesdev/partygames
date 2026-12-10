@@ -28,6 +28,24 @@ export function score(def, state) {
   return validAnswers(def, state).reduce((sum, c, i) => sum + (c === q[i][2] ? q[i][3] : 0), 0);
 }
 
+export function showsAnswers(def) {
+  return Boolean(def?.r);
+}
+
+export function isCorrect(def, index, choice) {
+  const item = questions(def)[index];
+  return Boolean(item) && Number.isInteger(choice) && choice === item[2];
+}
+
+export function correctCount(def, state) {
+  return validAnswers(def, state).filter((c, i) => isCorrect(def, i, c)).length;
+}
+
+export function choiceLabel(letter, text, status) {
+  const note = { ok: ', correct', bad: ', your answer, not correct', reveal: ', the right answer', picked: ', your answer' }[status] ?? '';
+  return `${letter}: ${text}${note}`;
+}
+
 export function maxScore(def) {
   return questions(def).reduce((sum, item) => sum + item[3], 0);
 }

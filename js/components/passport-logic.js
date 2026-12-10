@@ -1,4 +1,4 @@
-// DOM-free rules for the top of the lobby: the personal greeting and the party passport (one stamp per finished game).
+// DOM-free rules for the lobby greeting and the party passport (one stamp per finished game, shown as a header ring).
 import { isPartyDate } from '../data/codec.js';
 
 const DAY_MS = 86400000;
@@ -14,8 +14,8 @@ const STR = {
   thanksHost: 'Thanks for hosting!',
   welcome: (who) => `Welcome, ${who}!`,
   welcomeBack: (who) => `Welcome back, ${who}`,
-  passport: (count, total) => `Party passport · ${count} of ${total}`,
-  passportLabel: (count, total) => `Party passport: ${count} of ${total} games stamped`,
+  count: (count, total) => `${count} of ${total}`,
+  passportLabel: (count, total) => `Party passport, ${count} of ${total} stamped`,
 };
 
 function dayNumber(key) {
@@ -68,8 +68,14 @@ export function newStamps(ids, seen) {
   return ids.filter((id) => !shown.has(id));
 }
 
-export function passportTitle(count, total) {
-  return STR.passport(count, total);
+// Whole percent stamped (0 for an empty passport).
+export function percent(stamped, total) {
+  if (!(total > 0)) return 0;
+  return Math.round((Math.min(Math.max(stamped, 0), total) / total) * 100);
+}
+
+export function passportCount(count, total) {
+  return STR.count(count, total);
 }
 
 export function passportLabel(count, total) {

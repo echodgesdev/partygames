@@ -1,4 +1,4 @@
-const CACHE = 'party-v19';
+const CACHE = 'party-v22';
 
 const ASSETS = [
   './',
@@ -28,6 +28,7 @@ const ASSETS = [
   './css/games/wordle.css',
   './css/games/wordsearch.css',
   './css/games/wyr.css',
+  './css/logo.css',
   './css/print.css',
   './css/themes.css',
   './css/views-guest.css',
@@ -46,16 +47,21 @@ const ASSETS = [
   './js/app.js',
   './js/components/add-game.js',
   './js/components/controls.js',
+  './js/components/invite-logic.js',
   './js/components/list-editor.js',
   './js/components/modal.js',
   './js/components/parties-logic.js',
   './js/components/parts.js',
+  './js/components/party-bar.js',
   './js/components/passport-logic.js',
   './js/components/passport.js',
+  './js/components/party-logo.js',
+  './js/components/print-pack.js',
   './js/components/qr.js',
   './js/components/rows.js',
   './js/components/result-card.js',
   './js/components/share.js',
+  './js/components/splash.js',
   './js/components/theme-picker.js',
   './js/components/toast.js',
   './js/components/wizard-logic.js',

@@ -23,6 +23,10 @@ const STR = {
   gameProblem: (game, problem) => `${game}: ${problem}`,
   unknownType: (game) => `${game}: unknown game type.`,
   pinBad: 'Choose a host PIN of 4 to 6 letters or numbers.',
+  needsList: (game) => `${game} needs a guest list. Remove it or switch to Guest list.`,
+  loseGames: (names, many) => `${names} ${many ? 'need' : 'needs'} a guest list and will be removed.`,
+  loseGuests: (n, too) => `Your ${n === 1 ? '1 guest' : `${n} guests`} will be removed${too ? ' too' : ''}.`,
+  and: ' and ',
 };
 
 // No 0 O 1 I L: easy to read aloud and to type from a printed card.
@@ -58,6 +62,44 @@ export function randomCode(length = KEY_LENGTH, taken = new Set()) {
   }
 }
 
+// "A", "A and B", "A, B and C".
+export function joinNames(names) {
+  if (names.length < 2) return names.join('');
+  return `${names.slice(0, -1).join(', ')}${STR.and}${names[names.length - 1]}`;
+}
+
+// Games that need a guest identity (`personal` in their module) cannot be in an open party.
+export function needsGuestList(type) {
+  return Boolean(gameType(type)?.personal);
+}
+
+// What switching the party to Open would remove: { games: [game], guests: count }.
+export function openSwitchLoss(party) {
+  return { games: party.games.filter((g) => needsGuestList(g.type)), guests: party.guests.length };
+}
+
+// The warning for openSwitchLoss, or '' when nothing would be removed.
+export function openSwitchMessage(loss) {
+  const parts = [];
+  if (loss.games.length) parts.push(STR.loseGames(joinNames(loss.games.map((g) => g.name || gameType(g.type)?.label || g.type)), loss.games.length > 1));
+  if (loss.guests) parts.push(STR.loseGuests(loss.guests, parts.length > 0));
+  return parts.join(' ');
+}
+
+// Open party: anyone with the link plays, no keys. Removes the games that need a guest list, and the guests.
+export function makeOpen(party, retired = []) {
+  for (const game of openSwitchLoss(party).games) {
+    removeGame(party, game.id);
+    retired.push(game.id);
+  }
+  party.guests = [];
+  party.open = true;
+}
+
+export function makeGuestList(party) {
+  delete party.open;
+}
+
 export function newDraft(id) {
   return { party: { id, name: '', theme: 0, games: [], guests: [] }, pin: '', editing: false, step: STEPS[0] };
 }
@@ -69,6 +111,8 @@ export function draftFromParty(party, pin, step = 'games') {
       id: copy.id,
       name: copy.name ?? '',
       theme: Number.isInteger(copy.theme) ? copy.theme : 0,
+      date: DATE_RE.test(copy.date ?? '') ? copy.date : '',
+      ...(copy.open ? { open: true } : {}),
       games: (copy.games ?? []).map((g) => ({ id: g.id, type: g.type, name: g.name ?? '', lock: g.lock || null, def: g.def ?? null })),
       guests: (copy.guests ?? []).map((g) => ({ name: g.name ?? '', key: normalizeCode(g.key), secrets: { ...(g.secrets ?? {}) } })),
     },
@@ -88,6 +132,7 @@ export function reviveDraft(value) {
       name: typeof party.name === 'string' ? party.name : '',
       theme: Number.isInteger(party.theme) ? party.theme : 0,
       date: DATE_RE.test(party.date ?? '') ? party.date : '',
+      ...(party.open === true ? { open: true } : {}),
       games: Array.isArray(party.games) ? party.games.filter((g) => g && typeof g.id === 'string') : [],
       guests: Array.isArray(party.guests)
         ? party.guests.filter((g) => g && typeof g.key === 'string').map((g) => ({ ...g, secrets: g.secrets ?? {} }))
@@ -216,6 +261,7 @@ export function needsGuests(type) {
 }
 
 function guestDemand(party) {
+  if (party.open) return party.games.filter((g) => needsGuestList(g.type)).map((g) => STR.needsList(g.name || gameType(g.type)?.label || g.type));
   if (party.guests.length) return [];
   const game = party.games.find((g) => needsGuests(g.type));
   return game ? [STR.needsGuests(game.name || gameType(game.type)?.label || game.type)] : [];
@@ -257,6 +303,8 @@ export function validateStep(draft, step) {
     if (!name) problems.push(STR.nameMissing);
     else if (name.length > MAX_PARTY_NAME) problems.push(STR.nameLong(MAX_PARTY_NAME));
     if (!Number.isInteger(party.theme) || party.theme < 0 || party.theme >= THEME_COUNT) problems.push(STR.themeBad);
+  } else if (step === 'guests' && party.open) {
+    problems.push(...guestDemand(party));
   } else if (step === 'guests') {
     const seen = new Set();
     for (const guest of party.guests) {
@@ -290,6 +338,7 @@ export function firstInvalidStep(draft) {
 }
 
 // The party exactly as it goes into encodeParty: trimmed, uppercase codes, no empty or orphan secrets.
+// An open party keeps `open: true` and drops its guest list (saves QR space).
 export function cleanParty(party) {
   const ids = new Set(party.games.map((g) => g.id));
   return {
@@ -297,6 +346,7 @@ export function cleanParty(party) {
     name: String(party.name ?? '').trim(),
     theme: party.theme,
     date: DATE_RE.test(party.date ?? '') ? party.date : '',
+    ...(party.open ? { open: true } : {}),
     games: party.games.map((g) => ({
       id: g.id,
       type: g.type,
@@ -304,7 +354,7 @@ export function cleanParty(party) {
       lock: isLocked(g) ? normalizeCode(g.lock) : null,
       def: g.def ?? gameType(g.type)?.blank() ?? null,
     })),
-    guests: party.guests.map((g) => {
+    guests: (party.open ? [] : party.guests).map((g) => {
       const secrets = {};
       for (const [gameId, text] of Object.entries(g.secrets ?? {})) {
         if (ids.has(gameId) && String(text ?? '').trim()) secrets[gameId] = String(text).trim();

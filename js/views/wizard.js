@@ -248,7 +248,7 @@ export function mount(root, params) {
 
     let focus = null;
     if (step === 'name') page.append(nameStep(draft, change));
-    else if (step === 'guests') page.append(guestsStep(draft, change));
+    else if (step === 'guests') page.append(guestsStep(draft, change, { retired }));
     else if (step === 'games') {
       const games = gamesStep(draft, { change, retired, track });
       stepCleanup = games.dispose;

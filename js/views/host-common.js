@@ -1,5 +1,6 @@
 import { div, p } from '../core/dom.js';
 import { mountNotFound } from '../components/parts.js';
+import { partyHeader } from '../components/party-bar.js';
 import { loadSession } from '../data/session.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
@@ -30,4 +31,9 @@ export function mountHostScreen(root, id, build) {
     disposed = true;
     for (const fn of cleanups) fn();
   };
+}
+
+// The header of a host screen: back to the lobby, the party logo over the screen's title, party tools.
+export function hostHeader(session, title, ...actions) {
+  return partyHeader(session, { title, back: routes.party(session.id), actions });
 }

@@ -155,6 +155,19 @@ test('photobooth: collage grid cells for 1 to 4 photos stay inside and apart', (
   for (const box of plan.photos) eq(inside(box, plan.area), true);
 });
 
+test('photobooth: the party logo plate sits in the head, above the caption and the photos', () => {
+  for (const layout of [LAYOUTS.strip, LAYOUTS.collage]) {
+    const plan = keepsakeLayout(layout, 4);
+    const top = Math.min(...plan.photos.map((box) => box.y));
+    for (const box of [plan.logo, plan.logoSolo]) {
+      eq(box.x > 0 && box.x + box.w < plan.width && box.y > 0, true, layout);
+      eq(box.y + box.h < top, true, `${layout} above the photos`);
+    }
+    eq(plan.logo.y + plan.logo.h < plan.caption.y - plan.caption.size, true, `${layout} above the caption`);
+    eq(plan.logoSolo.h > plan.logo.h, true, `${layout} grows without a caption`);
+  }
+});
+
 test('photobooth: confetti is deterministic and on the canvas', () => {
   const bits = confettiBits(600, 1800, 50);
   eq(bits, confettiBits(600, 1800, 50));

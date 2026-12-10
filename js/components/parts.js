@@ -9,30 +9,72 @@ const METER_WARN = 0.6;
 
 const STR = {
   locked: 'locked',
+  nav: 'Navigation',
+  tools: 'Party tools',
   moreAbout: (topic) => `${strings.moreInfo}: ${topic}`,
 };
 
-// The bar always offers Home and My parties before the screen's own actions, except a link to the screen
+const SPARKLES = 3;
+
+// The bar always offers Home and My parties next to the back link, except a link to the screen
 // you are on or one the back link already covers.
-function navLinks(backHref) {
+function navLinks(backHref, compact) {
   const here = globalThis.location?.hash ?? '';
   const links = [];
+  if (backHref) links.push(iconLink(iconId.chevronLeft, strings.back, backHref));
   if (backHref !== routes.home) links.push(iconLink(iconId.house, strings.home, routes.home));
-  if (here !== routes.parties) links.push(iconLink(iconId.calendar, strings.myParties, routes.parties));
+  if (here !== routes.parties && !compact) links.push(iconLink(iconId.calendar, strings.myParties, routes.parties));
   return links;
 }
 
-export function screenHeader(title, backHref, ...actions) {
+function juicedTitle(title) {
+  const wrap = div('hdr-juice');
+  wrap.append(h1('hdr-title', title));
+  for (let i = 0; i < SPARKLES; i++) wrap.append(span({ class: 'hdr-sparkle', 'aria-hidden': 'true' }, '✦'));
+  return wrap;
+}
+
+// Two rows: a sticky toolbar (nav group on the left; the screen's actions and the party tools on the right)
+// and a title row under it that scrolls away. Options:
+//   title: the h1 text (and its accessible name); heading: a node shown as the h1 instead of the text (the party logo);
+//   logo: a node shown above the title; back: back link href; actions: neutral buttons; tools: party tool buttons;
+//   compact: one row, the title inside the toolbar (game screens).
+export function headerBar({ title, heading = null, logo = null, back = null, actions = [], tools = [], compact = false }) {
+  const wrap = div(classes('hdr-wrap', compact && 'compact'));
   const bar = header('hdr');
-  if (backHref) bar.append(iconLink(iconId.chevronLeft, strings.back, backHref));
-  bar.append(h1('hdr-title', title));
-  const tools = [...navLinks(backHref), ...actions];
-  if (tools.length) {
+  const nav = navLinks(back, compact);
+  if (nav.length) {
+    const group = div({ class: 'hdr-nav', role: 'group', 'aria-label': STR.nav });
+    group.append(...nav);
+    bar.append(group);
+  }
+  if (compact) bar.append(h1('hdr-title', title));
+  else bar.append(span('hdr-gap'));
+  if (actions.length) {
     const box = div('hdr-actions');
+    box.append(...actions);
+    bar.append(box);
+  }
+  if (tools.length) {
+    const box = div({ class: 'hdr-tools', role: 'group', 'aria-label': STR.tools });
     box.append(...tools);
     bar.append(box);
   }
-  return bar;
+  wrap.append(bar);
+  if (compact) return wrap;
+  const head = div('hdr-head');
+  if (logo) head.append(logo);
+  if (heading) {
+    const h = h1({ class: 'hdr-title hdr-logo-title', 'aria-label': title });
+    h.append(heading);
+    head.append(h);
+  } else head.append(juicedTitle(title));
+  wrap.append(head);
+  return wrap;
+}
+
+export function screenHeader(title, backHref, ...actions) {
+  return headerBar({ title, back: backHref, actions });
 }
 
 export function card({ title, sub = '', badge = '', glyph = '', locked = false, href = null, onClick = null }) {

@@ -1,6 +1,8 @@
 import { a, div, p } from '../core/dom.js';
-import { extractCode, openParty } from '../data/codec.js';
+import { showSplash } from '../components/splash.js';
+import { extractCode, inviteKey, openParty } from '../data/codec.js';
 import { putParty, setLastPartyId } from '../data/party-store.js';
+import { enterAsGuest, loadSession } from '../data/session.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
@@ -9,9 +11,15 @@ const STR = {
   damaged: 'This party code is damaged. Scan the QR code again.',
 };
 
+// A personal invite (#/p/<code>/<KEY>) enters the party as that guest straight away.
 export function mount(root, params) {
   let disposed = false;
   root.replaceChildren(div('status', STR.opening));
+
+  async function enterInvite(id, key) {
+    const session = await loadSession(id);
+    return session && (await enterAsGuest(session, key)) ? session : null;
+  }
 
   async function open() {
     try {
@@ -21,7 +29,11 @@ export function mount(root, params) {
       if (disposed) return;
       putParty(party.id, code, party.name, party.date);
       setLastPartyId(party.id);
+      const key = inviteKey(params.code);
+      const invited = key ? await enterInvite(party.id, key) : null;
+      if (disposed) return;
       location.replace(routes.party(party.id));
+      if (invited) showSplash(invited.party);
     } catch {
       if (disposed) return;
       const box = div('status');

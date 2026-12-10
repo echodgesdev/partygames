@@ -1,14 +1,14 @@
-import { meter, screenHeader } from '../components/parts.js';
+import { partyMessage } from '../components/invite-logic.js';
+import { meter } from '../components/parts.js';
+import { openPrintDialog, removePrintPack } from '../components/print-pack.js';
 import { qrSheet, qrVersion, usage } from '../components/qr.js';
-import { copyText, shareLink } from '../components/share.js';
-import { a, classes, div, labeledButton, p } from '../core/dom.js';
+import { copyText, shareText } from '../components/share.js';
+import { classes, div, labeledButton, p } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { partyUrl } from '../data/codec.js';
-import { routes } from '../routes.js';
 import { strings } from '../strings.js';
-import { mountHostScreen } from './host-common.js';
-import { openPrintDialog, removePrintPack } from './host-keys.js';
+import { hostHeader, mountHostScreen } from './host-common.js';
 
 const STR = {
   title: 'Party QR code',
@@ -20,7 +20,7 @@ const STR = {
   meterName: 'QR code space used',
   dense: 'This code is dense. Print it full-page and test a scan before the party.',
   tooBig: 'This party is too big for one QR code. Trim it in Edit party games (fewer or shorter games, photos or guests).',
-  menu: 'Back to host menu',
+  copied: 'Invite copied',
 };
 
 const DENSE_VERSION = 25;
@@ -47,11 +47,12 @@ export function mount(root, params) {
     printBtn.disabled = version == null;
     printBtn.addEventListener(evt.click, () => openPrintDialog(session));
     onCleanup(removePrintPack);
-    copyBtn.addEventListener(evt.click, () => copyText(url));
-    shareBtn.addEventListener(evt.click, () => shareLink(name, url));
+    const message = partyMessage(session.party, url);
+    copyBtn.addEventListener(evt.click, () => copyText(message, STR.copied));
+    shareBtn.addEventListener(evt.click, () => shareText(name, message, STR.copied));
     const actions = div('host-actions');
     actions.append(printBtn, copyBtn, shareBtn);
-    page.append(actions, a({ class: 'btn', href: routes.host(id) }, STR.menu));
-    return [screenHeader(STR.title, routes.host(id)), page];
+    page.append(actions);
+    return [hostHeader(session, STR.title), page];
   });
 }

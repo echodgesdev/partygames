@@ -1,5 +1,6 @@
 // WCAG contrast check for css/themes.css. Run: node dev/contrast.mjs
 import { readFileSync } from 'node:fs';
+import { THEME_COUNT } from '../js/data/theme.js';
 
 const CSS = new URL('../css/themes.css', import.meta.url);
 const TEXT = 4.5;
@@ -62,7 +63,7 @@ const fail = (id, text) => {
   console.log(`FAIL ${id}: ${text}`);
 };
 
-if (themes.length !== 12) fail('all', `expected 12 themes, found ${themes.length}`);
+if (themes.length !== THEME_COUNT) fail('all', `expected ${THEME_COUNT} themes, found ${themes.length}`);
 
 const rows = [];
 for (const { id, vars } of themes) {

@@ -7,6 +7,7 @@ test('route builders', () => {
   eq(routes.editParty, '#/edit');
   eq(routes.parties, '#/parties');
   eq(routes.importCode('AB-.:+$9'), '#/p/AB-.:+$9');
+  eq(routes.invite('AB9', 'MN4'), '#/p/AB9/MN4');
   eq(routes.party('a1b2c3'), '#/party/a1b2c3');
   eq(routes.game('a1b2c3', 'g1'), '#/party/a1b2c3/game/g1');
   eq(routes.host('a1b2c3'), '#/party/a1b2c3/host');
@@ -35,6 +36,7 @@ test('the import code is everything after #/p/, base-41 symbols included', () =>
   const code = '0Z9-A.B:C+D$E/F?G';
   eq(parseRoute(routes.importCode(code)), { view: views.import, params: { code } });
   eq(parseRoute('#/p/'), { view: null, params: {} });
+  eq(parseRoute(routes.invite('AB9', 'MN4')), { view: views.import, params: { code: 'AB9/MN4' } });
 });
 
 test('an empty hash is home', () => {

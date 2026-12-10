@@ -8,10 +8,12 @@
 // Payload: [check x2][flag 0 = raw UTF-8 JSON | 1 = deflate-raw of it][bytes], smaller wins.
 //   check = 16-bit FNV-1a of flag + bytes; a damaged code fails it.
 //   scramble = XOR with an xorshift32 stream seeded from the party id and salt.
-// JSON: [partyName, theme, hostPin, [game...], [guest...], date?]  (date 'YYYY-MM-DD', left off when empty)
+// JSON: [partyName, theme, hostPin, [game...], [guest...], date?, open?]
+//   date 'YYYY-MM-DD' or '' (left off when empty and the party is not open); open = 1 for an open party (left off otherwise)
 //   game  = [id, typeIndex, name, accessCode or 0, def]
 //   guest = [name, KEY] or [name, KEY, {gameId: secret}]
 // Text form: base41(container) + the version digit '2' as the last character.
+// A personal invite link adds '/KEY' after the code (#/p/<code>/<KEY>); extractCode ignores it, inviteKey reads it.
 import { routes } from '../routes.js';
 import { compress, decompress } from '../core/compress.js';
 import { toBase41, fromBase41, ALPHABET } from '../core/base41.js';
@@ -25,6 +27,8 @@ const HEADER = 1 + ID + SALT;
 const CHECK = 2;
 const FORMAT = 'deflate-raw';
 const IMPORT_MARK = routes.importCode('');
+const KEY_MARK = '/';
+const INVITE_KEY = /^[A-Z0-9]{3,6}$/;
 const CODE_CHARS = new Set(ALPHABET);
 
 const encoder = new TextEncoder();
@@ -46,12 +50,21 @@ export function newPartyId() {
   return [...bytes].map((n) => n.toString(16).padStart(2, '0')).join('');
 }
 
-export function partyUrl(code, base = `${globalThis.location?.origin ?? ''}${globalThis.location?.pathname ?? '/'}`) {
+function hereBase() {
+  return `${globalThis.location?.origin ?? ''}${globalThis.location?.pathname ?? '/'}`;
+}
+
+export function partyUrl(code, base = hereBase()) {
   return `${base}${routes.importCode(code)}`;
 }
 
-// Accepts a full URL or a bare code (any case, surrounding whitespace); returns the normalised code or null.
-export function extractCode(text) {
+// A guest's personal invite: opening it enters the party as that guest.
+export function inviteUrl(code, key, base = hereBase()) {
+  return `${base}${routes.invite(code, norm(key))}`;
+}
+
+// The text after '#/p/' (or the whole text), decoded and uppercased, split into [code, suffix]; null when undecodable.
+function splitLink(text) {
   let s = String(text ?? '').trim();
   const at = s.lastIndexOf(IMPORT_MARK);
   if (at >= 0) s = s.slice(at + IMPORT_MARK.length);
@@ -61,6 +74,23 @@ export function extractCode(text) {
     return null;
   }
   s = s.trim().toUpperCase();
+  const cut = s.indexOf(KEY_MARK);
+  return cut >= 0 ? [s.slice(0, cut), s.slice(cut + 1)] : [s, ''];
+}
+
+// The guest key from an invite link (#/p/<code>/<KEY>), or null.
+export function inviteKey(text) {
+  const parts = splitLink(text);
+  if (!parts || !extractCode(parts[0])) return null;
+  const key = parts[1].replace(/\/+$/, '');
+  return INVITE_KEY.test(key) ? key : null;
+}
+
+// Accepts a full URL or a bare code (any case, surrounding whitespace, an invite's /KEY suffix); returns the normalised code or null.
+export function extractCode(text) {
+  const parts = splitLink(text);
+  if (!parts) return null;
+  const s = parts[0];
   const body = s.length - 1;
   if (body < (HEADER / 2) * 3 || body % 3 === 1 || s[body] !== String(VERSION)) return null;
   for (const c of s) if (!CODE_CHARS.has(c)) return null;
@@ -157,7 +187,8 @@ export async function encodeParty(party, hostPin) {
       return g.secrets && Object.keys(g.secrets).length ? [...head, g.secrets] : head;
     }),
   ];
-  if (party.date) value.push(party.date);
+  if (party.date || party.open) value.push(party.date || '');
+  if (party.open) value.push(1);
   const head = new Uint8Array(HEADER);
   head[0] = VERSION;
   head.set(party.id.match(/../g).map((h) => parseInt(h, 16)), 1);
@@ -199,7 +230,7 @@ async function readCode(code) {
 // Same API as before the switch to one block: the async methods resolve null for a wrong key and never throw.
 export async function openParty(code) {
   const { id, value } = await readCode(code);
-  const [name, theme, pin, gameList, guestList, rawDate] = value;
+  const [name, theme, pin, gameList, guestList, rawDate, rawOpen] = value;
   const date = isPartyDate(rawDate) ? rawDate : '';
   const games = gameList.map(([gid, t, gname, lock, def]) => ({ id: gid, type: TYPES[t], name: gname, lock: lock || null, def: def ?? null }));
   const guests = guestList.map(([gname, key, secrets]) => ({ name: gname, key, secrets: secrets ?? {} }));
@@ -210,6 +241,7 @@ export async function openParty(code) {
     name,
     theme: Number.isInteger(theme) ? theme : 0,
     date,
+    ...(rawOpen === 1 ? { open: true } : {}),
     games: games.map((g) => (g.lock ? { ...g, lock: true, def: null } : clone(g))),
     guests: [],
   };

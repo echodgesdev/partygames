@@ -7,10 +7,16 @@ import {
   draftFromParty,
   firstInvalidStep,
   gameProblems,
+  joinNames,
+  makeGuestList,
+  makeOpen,
   measurableParty,
   moveGame,
   newDraft,
+  needsGuestList,
   nextGameId,
+  openSwitchLoss,
+  openSwitchMessage,
   randomCode,
   regenerateKey,
   removeGame,
@@ -182,4 +188,39 @@ test('wizard: a game with validateGuests flags guests whose secrets no longer fi
   eq(gameProblems(party, game), []);
   party.guests.push({ name: 'Dan', key: 'DDD', secrets: {} });
   eq(gameProblems(party, game).length > 0, true, 'a new guest with no recipient needs a redraw');
+});
+
+test('wizard: open party switching names what goes, removes it, and keeps open through save and revive', async () => {
+  const draft = sampleDraft();
+  draft.party.games.push({ id: '4', type: 'werewolf', name: 'Werewolf', lock: null, def: { k: 1 } });
+  draft.party.games[2].name = 'Secret Agent';
+  eq([needsGuestList('agent'), needsGuestList('santa'), needsGuestList('spy'), needsGuestList('werewolf'), needsGuestList('wordle')], [true, true, true, true, false]);
+  eq(joinNames(['A', 'B', 'C']), 'A, B and C');
+  const loss = openSwitchLoss(draft.party);
+  eq([loss.games.map((g) => g.id), loss.guests], [['3', '4'], 3]);
+  eq(openSwitchMessage(loss), 'Secret Agent and Werewolf need a guest list and will be removed. Your 3 guests will be removed too.');
+  eq(openSwitchMessage({ games: [], guests: 1 }), 'Your 1 guest will be removed.');
+  eq(openSwitchMessage({ games: [{ name: 'Santa', type: 'santa' }], guests: 0 }), 'Santa needs a guest list and will be removed.');
+  eq(openSwitchMessage({ games: [], guests: 0 }), '');
+
+  const retired = [];
+  makeOpen(draft.party, retired);
+  eq([draft.party.open, draft.party.guests, draft.party.games.map((g) => g.id), retired], [true, [], ['1', '2'], ['3', '4']]);
+  eq(validateStep(draft, 'guests'), []);
+  eq(firstInvalidStep(draft), null);
+
+  draft.party.games.push({ id: '5', type: 'santa', name: 'Santa', lock: null, def: {} });
+  eq(validateStep(draft, 'games').includes('Santa needs a guest list. Remove it or switch to Guest list.'), true, 'personal games are refused');
+  draft.party.games.pop();
+
+  draft.party.guests = [{ name: 'Stray', key: 'SSS', secrets: {} }];
+  const clean = cleanParty(draft.party);
+  eq([clean.open, clean.guests], [true, []], 'save drops the guest list');
+  const host = await (await openParty(await encodeParty(clean, draft.pin))).asHost(draft.pin);
+  eq(draftFromParty(host, draft.pin).party.open, true, 'edit keeps open');
+  eq(reviveDraft(JSON.parse(JSON.stringify(draft))).party.open, true, 'revive keeps open');
+
+  makeGuestList(draft.party);
+  eq('open' in draft.party, false);
+  eq('open' in cleanParty(draft.party), false);
 });

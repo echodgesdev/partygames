@@ -32,6 +32,7 @@ export const routes = Object.freeze({
   join: '#/join',
   parties: '#/parties',
   importCode: (code) => `${IMPORT_PREFIX}${code}`,
+  invite: (code, key) => `${IMPORT_PREFIX}${code}/${key}`,
   party: (id) => `#/party/${id}`,
   game: (id, gameId) => `#/party/${id}/game/${gameId}`,
   host: (id) => `#/party/${id}/host`,

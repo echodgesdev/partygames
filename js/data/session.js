@@ -1,5 +1,6 @@
 import { openParty } from './codec.js';
 import { applyTheme } from './theme.js';
+import { randomInt } from '../core/math.js';
 import {
   clearGuestKey,
   clearHostPin,
@@ -7,12 +8,14 @@ import {
   getGuestKey,
   getHostPin,
   getPartyCode,
+  getPlayerName,
   getProgress,
   getUnlocked,
   isPlusOne,
   setGuestKey,
   setHostPin,
   setLastPartyId,
+  setPlayerName,
   setPlusOne,
   setProgress,
   setUnlocked,
@@ -23,7 +26,28 @@ export const role = Object.freeze({ host: 'host', guest: 'guest', plus: 'plus' }
 // The guest a plus-one plays as: no key, no secrets.
 export const PLUS_ONE = Object.freeze({ name: 'Plus-one', key: '', secrets: Object.freeze({}) });
 
+// Guests of an open party get a per-phone key (a digit, then 3 letters or digits) so seeded games differ
+// between phones. Real guest keys are 3 characters, so the two never clash.
+const OPEN_FIRST = '23456789';
+const OPEN_REST = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const OPEN_KEY = /^[0-9][A-Z0-9]{3}$/;
+const OPEN_NAME = 'Guest';
+
 const cache = new Map();
+
+export function isOpenKey(key) {
+  return OPEN_KEY.test(String(key ?? ''));
+}
+
+function newOpenKey() {
+  let key = OPEN_FIRST[randomInt(OPEN_FIRST.length)];
+  for (let i = 0; i < 3; i++) key += OPEN_REST[randomInt(OPEN_REST.length)];
+  return key;
+}
+
+function openGuest(id, key) {
+  return { name: getPlayerName(id) || OPEN_NAME, key, secrets: {} };
+}
 
 function showTheme(session) {
   if (globalThis.document) applyTheme(session.party.theme);
@@ -65,6 +89,7 @@ async function restore(session) {
     clearHostPin(session.id);
   }
   const key = getGuestKey(session.id);
+  if (key && session.opened.party.open && isOpenKey(key)) return asGuestView(session, openGuest(session.id, key));
   if (key) {
     const guest = await session.opened.asGuest(key);
     if (guest) return asGuestView(session, guest);
@@ -124,7 +149,24 @@ export async function enterAsHost(session, pin) {
   return true;
 }
 
-// Forget who this phone is for the party. Unlocked codes and progress stay.
+// A guest of an open party: no key to type. name (optional) personalises greetings. false when the party is not open.
+export async function enterOpen(session, name = '') {
+  if (!session.opened.party.open) return false;
+  const stored = getGuestKey(session.id);
+  const key = isOpenKey(stored) ? stored : newOpenKey();
+  clearHostPin(session.id);
+  clearPlusOne(session.id);
+  setGuestKey(session.id, key);
+  setPlayerName(session.id, name);
+  await asGuestView(session, openGuest(session.id, key));
+  return true;
+}
+
+// The first name last typed for this open party on this phone ('' for none).
+export function savedName(session) {
+  return getPlayerName(session.id);
+}
+
 export function enterAsPlusOne(session) {
   clearGuestKey(session.id);
   clearHostPin(session.id);
@@ -132,6 +174,7 @@ export function enterAsPlusOne(session) {
   asPlusOneView(session);
 }
 
+// Forget who this phone is for the party. Unlocked codes and progress stay.
 export function leave(session) {
   clearGuestKey(session.id);
   clearHostPin(session.id);

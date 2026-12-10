@@ -18,6 +18,7 @@ import {
   isCode,
   isLocked,
   moveGame,
+  needsGuestList,
   nextGameId,
   randomCode,
   removeGame,
@@ -82,6 +83,7 @@ const STR = {
   discardTitle: 'Discard changes?',
   discardMessage: 'Your changes to this game will be lost.',
   discardGo: 'Discard',
+  needsList: 'Needs a guest list',
 };
 
 function clone(value) {
@@ -261,21 +263,29 @@ export function openGameForm({ draft, gameId = null, type = null, save, retired,
   };
 }
 
-export function openTypePicker(onPick) {
+// open: an open party, where games that need a guest list are greyed out and cannot be picked.
+export function openTypePicker(onPick, { open = false } = {}) {
   const list = div('stack tight wizard-types');
   const modal = openModal(STR.pickTitle, list);
   for (const category of CATEGORIES) {
     list.append(div('section-label wizard-type-group', `${category.icon} ${category.label}`));
     for (const mod of category.types.map(gameType)) {
-      list.append(card({
+      const off = open && needsGuestList(mod.type);
+      const node = card({
         glyph: mod.icon,
         title: mod.label,
-        sub: STR.describe[mod.type] ?? '',
+        sub: off ? STR.needsList : STR.describe[mod.type] ?? '',
         onClick: () => {
+          if (off) return;
           modal.close();
           onPick(mod.type);
         },
-      }));
+      });
+      if (off) {
+        node.disabled = true;
+        node.classList.add('wizard-type-off');
+      }
+      list.append(node);
     }
   }
   return modal;
@@ -312,7 +322,7 @@ export function gamesStep(draft, { change, retired, track }) {
   }
 
   const onAdd = () => {
-    const picker = openTypePicker((type) => openForm({ type }));
+    const picker = openTypePicker((type) => openForm({ type }), { open: Boolean(party.open) });
     track({ close: () => picker.open && picker.close() }, true);
   };
 

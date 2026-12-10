@@ -1,13 +1,15 @@
 import { test, eq } from './harness.js';
 import { encodeParty, newPartyId } from '../js/data/codec.js';
-import { getGuestKey, getHostPin, isPlusOne, putParty } from '../js/data/party-store.js';
+import { getGuestKey, getHostPin, getPlayerName, isPlusOne, putParty } from '../js/data/party-store.js';
 import { plusOnePlays } from '../js/games/index.js';
 import {
   dropSession,
   enterAsGuest,
   enterAsHost,
   enterAsPlusOne,
+  enterOpen,
   findGame,
+  isOpenKey,
   gameCtx,
   isPlayable,
   leave,
@@ -126,4 +128,43 @@ test('session: a plus-one plays only open, non-personal games and survives a rel
   leave(again);
   eq(isPlusOne(p.id), false);
   eq(again.role, null);
+});
+
+test('session: an open party guest gets a per-phone key, no secrets, and is restored', async () => {
+  const p = { ...party(), open: true, guests: [], games: party().games.filter((g) => g.type !== 'agent') };
+  putParty(p.id, await encodeParty(p, PIN), p.name);
+  const s = await loadSession(p.id);
+  eq(s.role, null);
+  eq(await enterOpen(s, ' Monica '), true);
+  eq(s.role, role.guest);
+  eq(s.guest.name, 'Monica');
+  eq(s.guest.secrets, {});
+  eq(isOpenKey(s.guest.key), true, `open key ${s.guest.key}`);
+  eq(getGuestKey(p.id), s.guest.key);
+  eq(getPlayerName(p.id), 'Monica');
+  eq(await unlock(s, 'b', 'qz1'), true, 'open guests unlock locked games');
+  const key = s.guest.key;
+
+  dropSession(p.id);
+  const again = await loadSession(p.id);
+  eq([again.role, again.guest.key, again.guest.name], [role.guest, key, 'Monica']);
+  eq(await enterOpen(again, ''), true);
+  eq([again.guest.key, again.guest.name], [key, 'Guest'], 'same key on this phone; no name falls back');
+});
+
+test('session: enterOpen refuses a guest-list party; an open key is dropped when the party gets a guest list', async () => {
+  const p = await stored();
+  const s = await loadSession(p.id);
+  eq(await enterOpen(s, 'Ann'), false);
+  eq(s.role, null);
+  eq(isOpenKey('AAA'), false);
+  eq(isOpenKey('2ABC'), true);
+
+  const open = { ...party(), id: newPartyId(), open: true, guests: [] };
+  putParty(open.id, await encodeParty(open, PIN), open.name);
+  await enterOpen(await loadSession(open.id));
+  putParty(open.id, await encodeParty({ ...open, open: false, guests: party().guests }, PIN), open.name);
+  const next = await loadSession(open.id);
+  eq(next.role, null);
+  eq(getGuestKey(open.id), null);
 });

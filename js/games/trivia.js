@@ -1,4 +1,4 @@
-import { button, classes, div, h2, iconButton, input, ol, li, p, plainButton, span, strong, textarea } from '../core/dom.js';
+import { button, classes, div, h2, iconButton, input, labeledButton, ol, li, p, plainButton, setPressed, span, strong, textarea } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
 import { evt } from '../core/events.js';
 import { countUp, wait } from '../core/feel.js';
@@ -11,7 +11,11 @@ import {
   MAX_CHOICES,
   MIN_CHOICES,
   STARTERS,
+  choiceLabel,
+  correctCount,
   currentIndex,
+  isCorrect,
+  showsAnswers,
   isFinished,
   maxScore,
   mergeStarters,
@@ -22,6 +26,14 @@ import {
 } from './trivia-logic.js';
 
 const STR = {
+  showAnswers: 'Show answers after each question',
+  next: 'Next question',
+  seeResults: 'See results',
+  rightAnswer: 'Right answer',
+  correctAnnounce: 'Correct!',
+  wrongAnnounce: (answer) => `Not quite. The answer was ${answer}.`,
+  statCorrect: 'Correct',
+  correctOf: (n, total) => `${n} of ${total}`,
   scoreLabel: (n) => `Score: ${n}`,
   progress: (n, total) => `Question ${n} of ${total}`,
   points: (n) => `${n} ${n === 1 ? 'point' : 'points'}`,
@@ -67,6 +79,12 @@ const TICK_EVERY = 3;
 const BEAT_MS = 900;
 const COUNT_MS = 600;
 const TROPHY = '🏆';
+const SPARKS = 6;
+const SPARK = '✦';
+
+function withOption(q, on) {
+  return on ? { q, r: 1 } : { q };
+}
 
 function blank() {
   return { q: [] };
@@ -101,7 +119,8 @@ function editor(def, onChange) {
     points,
   ]);
   const box = div('stack trivia-editor');
-  const emit = () => onChange({ q: questions.map(([t, c, k, pts]) => [t, [...c], k, pts]) });
+  let reveal = Boolean(def?.r);
+  const emit = () => onChange(withOption(questions.map(([t, c, k, pts]) => [t, [...c], k, pts]), reveal));
   const change = () => {
     emit();
     render();
@@ -196,7 +215,14 @@ function editor(def, onChange) {
       questions = mergeStarters(questions, STARTERS).items;
       change();
     });
-    box.replaceChildren(...questions.map(questionCard), add, starter);
+    const toggle = labeledButton(iconId.check, STR.showAnswers, 'trivia-reveal-toggle');
+    setPressed(toggle, reveal);
+    toggle.addEventListener(evt.click, () => {
+      reveal = !reveal;
+      setPressed(toggle, reveal);
+      emit();
+    });
+    box.replaceChildren(toggle, ...questions.map(questionCard), add, starter);
   }
 
   render();
@@ -208,6 +234,8 @@ function play(root, ctx) {
   const questions = Array.isArray(def?.q) ? def.q : [];
   let answers = validAnswers(def, ctx.state);
   let picked = null;
+  let review = null;
+  const reveal = showsAnswers(def);
   const life = new AbortController();
   const box = div('stack trivia-play');
   const live = div({ class: 'trivia-sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
@@ -254,11 +282,17 @@ function play(root, ctx) {
           glyph: TROPHY,
           title: STR.doneTitle,
           sub: STR.doneNote,
-          stats: [
-            { label: STR.statScore, value: points },
-            { label: STR.statAnswered, value: answers.length },
-            { label: STR.statPossible, value: total },
-          ],
+          stats: reveal
+            ? [
+                { label: STR.statScore, value: points },
+                { label: STR.statCorrect, value: correctCount(def, stateNow()), format: (n) => STR.correctOf(n, questions.length) },
+                { label: STR.statPossible, value: total },
+              ]
+            : [
+                { label: STR.statScore, value: points },
+                { label: STR.statAnswered, value: answers.length },
+                { label: STR.statPossible, value: total },
+              ],
           share: { title: STR.doneTitle, text: shareText(ctx.partyName, points, total) },
         }),
       );
@@ -275,37 +309,84 @@ function play(root, ctx) {
     });
   }
 
+  function sparkles() {
+    const burst = span({ class: 'trivia-burst', 'aria-hidden': 'true' });
+    for (let k = 0; k < SPARKS; k++) {
+      const angle = (k / SPARKS) * Math.PI * 2 + 0.4;
+      const spark = span('trivia-spark', SPARK);
+      spark.style.setProperty('--dx', `${Math.round(Math.cos(angle) * 46)}px`);
+      spark.style.setProperty('--dy', `${Math.round(Math.sin(angle) * 30)}px`);
+      burst.append(spark);
+    }
+    return burst;
+  }
+
+  function lockIn(choice) {
+    const i = answers.length;
+    const ok = isCorrect(def, i, choice);
+    const before = score(def, stateNow());
+    answers = [...answers, choice];
+    picked = null;
+    ctx.save(stateNow());
+    review = { i, choice, ok };
+    const pts = score(def, stateNow());
+    renderAll();
+    rollScore(before);
+    if (ok) {
+      feel('good');
+      announce(STR.correctAnnounce);
+    } else if (reveal) {
+      feel('bad');
+      announce(STR.wrongAnnounce(questions[i][1][questions[i][2]]));
+    } else {
+      feel('stamp');
+      announce(STR.lockedAnnounce(answers.length, questions.length, pts));
+    }
+    box.querySelector('.trivia-next')?.focus();
+  }
+
+  function advance() {
+    review = null;
+    const finished = isFinished(def, stateNow());
+    renderAll(finished, !finished);
+    if (finished) {
+      announce(STR.doneAnnounce(score(def, stateNow()), maxScore(def)));
+      box.querySelector('.trivia-done-title')?.focus();
+    } else {
+      box.querySelector('.trivia-question')?.focus();
+    }
+  }
+
+  function reviewStatus(ci) {
+    if (!review) return '';
+    if (ci === review.choice) return review.ok ? 'ok' : reveal ? 'bad' : 'picked';
+    if (reveal && !review.ok && ci === questions[review.i][2]) return 'reveal';
+    return '';
+  }
+
   function renderQuestion(slide) {
-    const i = currentIndex(def, stateNow());
+    const i = review ? review.i : currentIndex(def, stateNow());
     const [text, choices, , points] = questions[i];
     const lock = button(STR.lockIn, STR.lockTitle, 'primary trivia-lock');
     lock.disabled = picked === null;
     lock.addEventListener(evt.click, () => {
-      if (picked === null) return;
-      feel('stamp');
-      const before = score(def, stateNow());
-      answers = [...answers, picked];
-      picked = null;
-      ctx.save(stateNow());
-      const total = questions.length;
-      const pts = score(def, stateNow());
-      const finished = isFinished(def, stateNow());
-      renderAll(finished, !finished);
-      rollScore(before);
-      if (finished) {
-        announce(STR.doneAnnounce(pts, maxScore(def)));
-        box.querySelector('.trivia-done-title')?.focus();
-      } else {
-        announce(STR.lockedAnnounce(answers.length, total, pts));
-        box.querySelector('.trivia-question')?.focus();
-      }
+      if (picked !== null) lockIn(picked);
     });
     const list = div({ class: 'trivia-choices', role: 'group', 'aria-label': text });
     choices.forEach((choice, ci) => {
-      const tile = plainButton('', classes('trivia-choice', picked === ci && 'selected'));
-      tile.setAttribute('aria-pressed', String(picked === ci));
+      const status = reviewStatus(ci);
+      const chosen = review ? ci === review.choice : picked === ci;
+      const tile = plainButton('', classes('trivia-choice', chosen && 'selected', status && `trivia-${status}`));
       tile.append(span({ class: 'trivia-letter', 'aria-hidden': 'true' }, LETTERS[ci]), span('trivia-choice-text', choice));
-      tile.setAttribute('aria-label', `${LETTERS[ci]}: ${choice}`);
+      tile.setAttribute('aria-label', choiceLabel(LETTERS[ci], choice, status));
+      if (review) {
+        tile.disabled = true;
+        if (status === 'reveal') tile.append(span({ class: 'trivia-right', 'aria-hidden': 'true' }, STR.rightAnswer));
+        if (status === 'ok') tile.append(sparkles());
+        list.append(tile);
+        return;
+      }
+      tile.setAttribute('aria-pressed', String(picked === ci));
       tile.addEventListener(evt.click, () => {
         picked = ci;
         feel('tap');
@@ -323,12 +404,18 @@ function play(root, ctx) {
     const meta = div('trivia-meta');
     meta.append(span('trivia-progress', STR.progress(i + 1, questions.length)), span('badge', STR.points(points)));
     const question = div({ class: 'trivia-question', tabindex: '-1' }, text);
-    box.replaceChildren(scoreLine(), meta, question, list, lock);
+    let action = lock;
+    if (review) {
+      action = button(i + 1 >= questions.length ? STR.seeResults : STR.next, '', 'primary trivia-lock trivia-next');
+      action.addEventListener(evt.click, advance);
+    }
+    box.replaceChildren(scoreLine(), meta, question, list, action);
     if (slide) for (const node of [question, list]) node.classList.add('trivia-in');
   }
 
   function renderAll(beat = false, slide = false) {
     if (!questions.length) box.replaceChildren(p('muted', STR.empty));
+    else if (review) renderQuestion(false);
     else if (isFinished(def, stateNow())) renderDone(beat);
     else renderQuestion(slide);
   }

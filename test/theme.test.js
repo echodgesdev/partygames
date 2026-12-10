@@ -35,11 +35,15 @@ function withDocument(fn) {
   }
 }
 
-test('12 unique theme ids with names and bar colours', () => {
-  eq(THEME_COUNT, 12);
-  eq(THEMES.length, 12);
-  eq(new Set(THEMES.map((t) => t.id)).size, 12);
+test('13 unique theme ids with names and bar colours', () => {
+  eq(THEME_COUNT, 13);
+  eq(THEMES.length, 13);
+  eq(new Set(THEMES.map((t) => t.id)).size, 13);
   eq(THEMES.every((t) => t.name && /^#[0-9a-f]{6}$/i.test(t.bar)), true);
+});
+
+test('the order is permanent: wedding is index 12', () => {
+  eq(THEMES.map((t) => t.id), ['midnight', 'confetti', 'tiki', 'lodge', 'spooky', 'disco', 'garden', 'arcade', 'champagne', 'fiesta', 'ocean', 'candy', 'wedding']);
 });
 
 test('every theme id has a block in css/themes.css', async () => {
@@ -52,7 +56,7 @@ test('applyTheme falls back to 0 for a bad index', () => {
     applyTheme(3);
     eq(document.documentElement.dataset.theme, THEMES[3].id);
     if (bar() !== undefined) eq(bar(), THEMES[3].bar);
-    for (const bad of [-1, 12, 1.5, NaN, undefined, 'x']) {
+    for (const bad of [-1, 13, 1.5, NaN, undefined, 'x']) {
       applyTheme(bad);
       eq(document.documentElement.dataset.theme, THEMES[0].id);
     }

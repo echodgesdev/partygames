@@ -492,3 +492,44 @@
   font-size: 14px;
   font-weight: 600;
 }
+
+.wizard-mode .section-label {
+  margin: 4px 0 0;
+}
+
+.wizard-mode-toggle {
+  display: flex;
+  width: 100%;
+  background: var(--surface-2);
+}
+
+.wizard-mode-toggle .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.wizard-open-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+}
+
+.wizard-open-note > .fa {
+  margin-top: 3px;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.wizard-open-note p {
+  margin: 0;
+}
+
+.wizard-type-off {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -6,6 +6,7 @@ const KEY_PROGRESS = 'g.';
 const KEY_STAMPS = 's.';
 const KEY_LAST = 'last';
 const KEY_DRAFT = 'draft';
+const MAX_NAME = 30;
 
 function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -131,6 +132,17 @@ export function setPlusOne(id) {
 
 export function clearPlusOne(id) {
   updateAccess(id, { plus: undefined });
+}
+
+// The first name a guest of an open party typed on this phone (optional; personalises greetings).
+export function getPlayerName(id) {
+  const value = readAccess(id).name;
+  return typeof value === 'string' ? value : '';
+}
+
+export function setPlayerName(id, name) {
+  const text = String(name ?? '').trim().slice(0, MAX_NAME);
+  updateAccess(id, { name: text || undefined });
 }
 
 export function getHostPin(id) {

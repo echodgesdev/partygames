@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { daysToGo, greeting, isStamped, newStamps, passport, passportLabel, passportTitle } from '../js/components/passport-logic.js';
+import { daysToGo, greeting, isStamped, newStamps, passport, passportCount, passportLabel, percent } from '../js/components/passport-logic.js';
 
 const TODAY = '2026-12-09';
 
@@ -54,6 +54,16 @@ test('passport: counts and new stamps', () => {
   eq(passport([]), { total: 0, count: 0, complete: false, ids: [] });
   eq(newStamps(['a', 'c'], ['c', 'x']), ['a']);
   eq(newStamps(['a', 'c'], []), ['a', 'c']);
-  eq(passportTitle(4, 10), 'Party passport · 4 of 10');
-  eq(passportLabel(4, 10), 'Party passport: 4 of 10 games stamped');
+  eq(passportCount(4, 10), '4 of 10');
+  eq(passportLabel(3, 10), 'Party passport, 3 of 10 stamped');
+});
+
+test('passport: percent', () => {
+  eq(percent(0, 10), 0);
+  eq(percent(3, 10), 30);
+  eq(percent(1, 3), 33);
+  eq(percent(2, 3), 67);
+  eq(percent(10, 10), 100);
+  eq(percent(5, 0), 0);
+  eq(percent(12, 10), 100);
 });

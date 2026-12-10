@@ -19,6 +19,7 @@ export const JUICE = Object.freeze({
   fiesta: { motion: 'cannon', glyphs: [null, null, null, '🎉', '🌶️'], count: 48, size: [10, 24], duration: [1600, 2400] },
   ocean: { motion: 'rise', glyphs: ['🫧', '🫧', '🐠', '🐟'], count: 24, size: [18, 32], duration: [2200, 3200] },
   candy: { motion: 'fall', glyphs: ['🍬', '🍭', '🎄', null, null], count: 36, size: [12, 28], duration: [1700, 2600] },
+  wedding: { motion: 'sway', glyphs: ['🤍', '🌸', '🕊️', null, null], count: 26, size: [14, 26], duration: [3000, 4000] },
 });
 
 // Sound is off until the player turns it on (the speaker button on game screens). Stored per phone.

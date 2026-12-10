@@ -136,3 +136,10 @@
   80% { transform: translateX(2px); }
 }
 
+
+.guest-welcome .guest-name {
+  flex: none;
+  min-height: 52px;
+  font-size: 17px;
+  text-align: center;
+}

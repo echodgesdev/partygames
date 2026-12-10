@@ -1,0 +1,227 @@
+/* Party logo (party-logo.js) and the splash (splash.js). The per-theme design arrives as
+   --logo-* custom properties from the LOGOS table; colours are tokens only. */
+
+.party-logo {
+  --logo-base: 34px;
+  --logo-fs: min(var(--logo-base), calc(100cqi / var(--logo-ems, 8)));
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.party-logo[data-size="sm"] {
+  --logo-base: 22px;
+}
+
+.party-logo[data-size="lg"] {
+  --logo-base: 54px;
+}
+
+.party-logo-above,
+.party-logo-below,
+.party-logo-rule,
+.party-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--logo-fs);
+  line-height: 1;
+}
+
+.party-logo-above,
+.party-logo-below {
+  gap: 0.14em;
+}
+
+.party-logo-row {
+  position: relative;
+  gap: 0.2em;
+  max-width: 100%;
+}
+
+.party-logo-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0.04em 0.1em;
+  margin: -0.04em -0.1em;
+  background: var(--logo-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: var(--logo-stroke);
+  font-family: var(--logo-font);
+  font-weight: var(--logo-weight);
+  font-style: var(--logo-style);
+  letter-spacing: var(--logo-track);
+  line-height: var(--logo-lh);
+  text-transform: var(--logo-case);
+  overflow-wrap: anywhere;
+  filter: var(--logo-filter);
+}
+
+.party-logo-line {
+  display: block;
+}
+
+.party-logo-orn {
+  flex: none;
+  width: var(--orn);
+  height: var(--orn);
+  overflow: visible;
+}
+
+.party-logo-glyph {
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  font-size: var(--orn);
+  line-height: 1;
+}
+
+.party-logo-rule {
+  gap: 0.12em;
+}
+
+.party-logo-line-rule {
+  width: 1.4em;
+  height: max(1px, 0.025em);
+  border-radius: var(--r-pill);
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.party-logo-date {
+  margin-top: 2px;
+  color: var(--logo-tag-color);
+  font-family: var(--logo-tag-font);
+  font-size: 13px;
+  font-weight: var(--logo-tag-weight);
+  letter-spacing: var(--logo-tag-track);
+  text-transform: var(--logo-tag-case);
+}
+
+.party-logo[data-size="sm"] .party-logo-date {
+  font-size: 11px;
+}
+
+.party-logo[data-size="lg"] .party-logo-date {
+  font-size: 16px;
+}
+
+/* animate: a slow breathe, a light sweep across the name and twinkles, like the home title. */
+.party-logo[data-animate="true"] {
+  animation: logo-breathe 4s ease-in-out infinite alternate;
+}
+
+.party-logo[data-animate="true"] .party-logo-name {
+  background-image:
+    linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--nav-fg) 75%, transparent) 50%, transparent 62%),
+    var(--logo-fill);
+  background-size: 300% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: logo-shimmer 5s var(--ease) 1.2s infinite;
+}
+
+.party-logo-twinkle {
+  position: absolute;
+  color: var(--accent-2);
+  font-family: var(--font);
+  font-size: 0.3em;
+  line-height: 1;
+  pointer-events: none;
+  animation: logo-twinkle 2.4s ease-in-out infinite;
+}
+
+.party-logo-twinkle:nth-of-type(1) { top: -0.3em; left: 8%; }
+.party-logo-twinkle:nth-of-type(2) { top: -0.5em; right: 12%; color: var(--accent); font-size: 0.22em; animation-delay: 0.6s; }
+.party-logo-twinkle:nth-of-type(3) { bottom: -0.3em; right: 4%; font-size: 0.34em; animation-delay: 1.2s; }
+.party-logo-twinkle:nth-of-type(4) { bottom: -0.5em; left: 20%; color: var(--accent); font-size: 0.2em; animation-delay: 1.8s; }
+
+@keyframes logo-breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+@keyframes logo-shimmer {
+  0% { background-position: 150% 0, 0 0; }
+  35%,
+  100% { background-position: -50% 0, 0 0; }
+}
+
+@keyframes logo-twinkle {
+  0%,
+  100% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Hidden element drawPartyLogo reads a theme's tokens from. */
+.party-logo-probe {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Splash: full-screen party logo when someone gets in. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  border: 0;
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    radial-gradient(circle at 50% 110%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 60%),
+    var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  outline: none;
+}
+
+.splash-logo {
+  width: min(100%, 520px);
+  animation: splash-pop 0.7s var(--spring) both;
+}
+
+.splash-line {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--tracking);
+  animation: splash-rise 0.5s var(--ease) 0.35s both;
+}
+
+@keyframes splash-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splash-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The small logo on top of the lobby passport strip (passport.js). */
