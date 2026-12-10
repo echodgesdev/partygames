@@ -1,10 +1,11 @@
 // Wizard pieces: step indicator, edit warning, size meter, and the name, guests and finish steps.
-import { classes, cls, div, iconButton, li, p, plainButton, span, ul } from '../core/dom.js';
+import { a, classes, cls, div, iconButton, input, li, p, plainButton, span, ul } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { encodeParty, partyUrl } from '../data/codec.js';
 import { THEMES, applyTheme } from '../data/theme.js';
 import { GAME_TYPES } from '../games/index.js';
+import { routes } from '../routes.js';
 import { textField } from './controls.js';
 import { confirmDialog } from './modal.js';
 import { codeField, infoTip, meter, tipLabel } from './parts.js';
@@ -29,7 +30,9 @@ import {
 
 const STR = {
   steps: { name: 'Name', guests: 'Guests', games: 'Games', finish: 'Finish' },
-  stepTitle: (n, label) => `Step ${n}: ${label}`,
+  stepsLabel: 'Steps',
+  stepTitle: (n, total, label) => `Step ${n} of ${total}: ${label}`,
+  sizeName: 'QR code space used',
   editWarning: 'Changes make a new QR code. Every guest must scan again.',
   editWarningMore: 'Guests keep their keys, and their progress in games you did not change.',
   sizeCaption: (pct) => `${pct}% of the QR code used`,
@@ -38,6 +41,11 @@ const STR = {
   sizeTooBig: 'This party is too big for one QR code. What costs space: long missions, many or long trivia questions, long picture addresses, and long lists. Shorten or remove some, then try again.',
   partyName: 'Party name',
   partyNameHint: 'Keep it short: it is printed on the door sign.',
+  date: 'Date',
+  partyDate: 'Party date',
+  dateHint: 'Shows the party under Coming up until the day has passed.',
+  madeOne: 'Already made one?',
+  editParty: 'Edit a party',
   theme: 'Theme',
   themeHint: 'The whole app takes these colours for your guests.',
   guestName: 'Guest name',
@@ -49,12 +57,12 @@ const STR = {
   noGuests: 'No guests yet.',
   guestCount: (n) => `${n} guest${n === 1 ? '' : 's'}`,
   keyLabel: 'Key',
-  newKey: 'Make a new key',
+  newKey: (name) => `Make a new key for ${name}`,
   newKeyTitle: (name) => `New key for ${name}?`,
   newKeyMessage: (key) => `The old key ${key} stops working. Give the guest the new one.`,
   newKeyGo: 'Make new key',
   newKeyDone: (name, key) => `${name}'s new key is ${key}`,
-  removeGuest: 'Remove guest',
+  removeGuest: (name) => `Remove ${name}`,
   removeTitle: (name) => `Remove ${name}?`,
   removeMessage: 'Their key stops working and any secret missions written for them are deleted.',
   removeGo: 'Remove',
@@ -79,13 +87,12 @@ const PIN_PLACEHOLDER = 'XXXX';
 const needLabels = GAME_TYPES.filter((g) => NEEDS_GUESTS.includes(g.type)).map((g) => g.label).join(', ');
 
 export function stepIndicator(current, reachable, go) {
-  const list = div({ class: 'wizard-steps', role: 'list' });
+  const list = div({ class: 'wizard-steps', role: 'group', 'aria-label': STR.stepsLabel });
   STEPS.forEach((step, i) => {
     const label = STR.steps[step];
     const item = plainButton(span('wizard-step-no', String(i + 1)), classes('wizard-step', step === current && cls.active));
     item.append(span('wizard-step-label', label));
-    item.setAttribute('role', 'listitem');
-    item.setAttribute('aria-label', STR.stepTitle(i + 1, label));
+    item.setAttribute('aria-label', STR.stepTitle(i + 1, STEPS.length, label));
     if (step === current) item.setAttribute('aria-current', 'step');
     item.disabled = !reachable(step);
     item.addEventListener(evt.click, () => go(step));
@@ -94,7 +101,7 @@ export function stepIndicator(current, reachable, go) {
   return list;
 }
 
-// A label (with an optional ℹ️ tip) over a control, for full-width page fields (labeledField is sized for modal rows).
+// A label (with an optional info tip) over a control, for full-width page fields (labeledField is sized for modal rows).
 export function labeledField(text, control, tip = '') {
   const box = div('stack tight wizard-field');
   box.append(tip ? tipLabel(text, tip) : div('section-label', text), control);
@@ -108,7 +115,7 @@ export function editWarning() {
 }
 
 export function problemList(problems) {
-  const list = ul({ class: 'wizard-problems text-danger', 'aria-live': 'polite' });
+  const list = ul('wizard-problems text-danger');
   list.append(...problems.map((text) => li(null, text)));
   list.hidden = !problems.length;
   return list;
@@ -121,8 +128,8 @@ export async function measureDraft(draft) {
 }
 
 export function sizeMeter(getDraft) {
-  const bar = meter('');
-  const note = p('wizard-size-note');
+  const bar = meter('', STR.sizeName);
+  const note = p({ class: 'wizard-size-note', 'aria-live': 'polite' });
   const el = div('wizard-size stack tight');
   el.append(bar.el, note);
   let timer = 0;
@@ -135,7 +142,8 @@ export function sizeMeter(getDraft) {
     bar.set(f, STR.sizeCaption(Math.round(f * 100)));
     const tooBig = f > SIZE_MAX;
     if (tooBig) bar.el.classList.add(cls.over);
-    note.textContent = tooBig ? STR.sizeTooBig : f > SIZE_WARN ? STR.sizeDense : '';
+    const message = tooBig ? STR.sizeTooBig : f > SIZE_WARN ? STR.sizeDense : '';
+    if (note.textContent !== message) note.textContent = message;
     note.className = classes('wizard-size-note', tooBig ? 'text-danger' : 'text-warn');
     note.hidden = !note.textContent;
   }
@@ -181,8 +189,25 @@ export function nameStep(draft, change) {
     celebrate();
     change();
   });
+  const date = input({ class: 'field wizard-date', type: 'date', 'aria-label': STR.partyDate });
+  date.value = draft.party.date || '';
+  const onDate = () => {
+    if (draft.party.date === date.value) return;
+    draft.party.date = date.value;
+    change();
+  };
+  date.addEventListener(evt.input, onDate);
+  date.addEventListener(evt.change, onDate);
+  if (!draft.editing) {
+    const edit = a({ class: 'btn wizard-switch-link', href: routes.editParty });
+    edit.append(icon(iconId.penToSquare), STR.editParty);
+    const row = div('wizard-switch');
+    row.append(span('muted', STR.madeOne), edit);
+    box.append(row);
+  }
   box.append(
     labeledField(STR.partyName, name, STR.partyNameHint),
+    labeledField(STR.date, date, STR.dateHint),
     labeledField(STR.theme, picker, STR.themeHint),
   );
   return box;
@@ -255,9 +280,9 @@ export function guestsStep(draft, change) {
     const main = div('row-main');
     main.append(div('row-title', guest.name));
     const keyBadge = span({ class: 'badge wizard-key', title: STR.keyLabel, 'aria-label': `${STR.keyLabel} ${guest.key.split('').join(' ')}` }, guest.key);
-    const renew = iconButton(iconId.rotateLeft, STR.newKey);
+    const renew = iconButton(iconId.rotateLeft, STR.newKey(guest.name));
     renew.addEventListener(evt.click, () => regenerate(guest));
-    const del = iconButton(iconId.trashCan, STR.removeGuest);
+    const del = iconButton(iconId.trashCan, STR.removeGuest(guest.name));
     del.addEventListener(evt.click, () => remove(guest));
     row.append(main, keyBadge, renew, del);
     return row;

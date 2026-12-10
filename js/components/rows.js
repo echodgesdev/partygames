@@ -1,11 +1,23 @@
-import { details, div, span, summary, labeledButton, setPressed, setTitle } from '../core/dom.js';
+import { details, div, newId, span, summary, labeledButton, setPressed, setTitle } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { segToggle } from './controls.js';
 
+const NAMEABLE = 'input, select, textarea, [role]';
+
+// Names a lone control after its visible label when it has no name of its own.
+function labelControl(text, control) {
+  const id = newId('label');
+  const node = span({ class: 'modal-label', id }, text);
+  if (control?.matches?.(NAMEABLE) && !control.hasAttribute('aria-label') && !control.hasAttribute('aria-labelledby')) {
+    control.setAttribute('aria-labelledby', id);
+  }
+  return node;
+}
+
 export function modalRow(label, ...controls) {
   const row = div('modal-row');
-  if (label) row.append(span('modal-label', label));
+  if (label) row.append(controls.length === 1 ? labelControl(label, controls[0]) : span('modal-label', label));
   row.append(...controls);
   return row;
 }
@@ -16,7 +28,8 @@ function optionButton(o) {
   return b;
 }
 
-export function choiceToggle(options, value, save) {
+// `label` (optional) names the group for screen readers.
+export function choiceToggle(options, value, save, label = '') {
   const buttons = options.map((o) => [o.id, optionButton(o)]);
 
   function apply(id) {
@@ -26,21 +39,25 @@ export function choiceToggle(options, value, save) {
 
   for (const [id, b] of buttons) b.addEventListener(evt.click, () => apply(id));
   apply(value);
-  return segToggle(...buttons.map(([, b]) => b));
+  const toggle = segToggle(...buttons.map(([, b]) => b));
+  toggle.setAttribute('role', 'group');
+  if (label) toggle.setAttribute('aria-label', label);
+  return toggle;
 }
 
 export function choiceRow(label, options, value, save) {
-  return modalRow(label, choiceToggle(options, value, save));
+  return modalRow(label, choiceToggle(options, value, save, label));
 }
 
 export function labeledField(label, control) {
   const field = div('field-stack');
-  field.append(span('modal-label', label), control);
+  field.append(labelControl(label, control), control);
   return field;
 }
 
 export function chipsRow(label, items, shownIds, save) {
-  const chips = div('chips');
+  const chips = div({ class: 'chips', role: 'group' });
+  if (label) chips.setAttribute('aria-label', label);
   const shown = new Set(shownIds);
 
   for (const t of items) {

@@ -23,6 +23,7 @@ export function christmasParty() {
     id: CHRISTMAS_ID,
     name: 'Christmas Party',
     theme: 11,
+    date: '2026-12-19',
     games: [
       { id: 'wd', type: 'wordle', name: 'Holiday Wordle', lock: null, def: { w: ['SNOW', 'MERRY', 'TINSEL', 'JINGLE'] } },
       { id: 'xw', type: 'crossword', name: 'Holiday Crossword', lock: null, def: { w: [
@@ -64,7 +65,7 @@ export function christmasParty() {
 export async function seedChristmasParty(base) {
   const party = christmasParty();
   const code = await encodeParty(party, CHRISTMAS_PIN);
-  putParty(party.id, code, party.name);
+  putParty(party.id, code, party.name, party.date);
   setLastPartyId(party.id);
   return partyUrl(code, base);
 }

@@ -24,6 +24,9 @@ const STR = {
   reshuffleMessage: 'This makes a brand new order and clears who has gone.',
   next: 'Next',
   went: 'Went',
+  wentLive: (name, next) => (next ? `${name} has gone. Next up: ${next}` : `${name} has gone`),
+  undoneLive: (name) => `${name} has not gone`,
+  allWent: 'Everyone has gone',
 };
 
 const NEXT = 'next';
@@ -92,8 +95,15 @@ function playHost(root, ctx, people) {
   const box = div('elephant-box');
   const list = ol('elephant-items');
   const reshuffle = labeledButton(iconId.shuffle, STR.reshuffle);
+  const live = p({ class: 'elephant-sr', role: 'status', 'aria-live': 'polite' });
 
-  function render() {
+  function announce(person) {
+    const up = nextUp(state.o, state.d);
+    if (state.d.includes(person)) live.textContent = up === undefined || up === null || up < 0 ? `${STR.wentLive(people[person])}. ${STR.allWent}` : STR.wentLive(people[person], people[up]);
+    else live.textContent = STR.undoneLive(people[person]);
+  }
+
+  function render(focusPos = -1) {
     const up = nextUp(state.o, state.d);
     list.replaceChildren(...state.o.map((person, pos) => {
       const gone = state.d.includes(person);
@@ -102,16 +112,19 @@ function playHost(root, ctx, people) {
       row.append(span('elephant-name', people[person]), span('elephant-tag', tag));
       row.classList.toggle(cls.done, gone);
       row.classList.toggle(NEXT, person === up);
-      row.setAttribute('aria-pressed', String(gone));
+      row.setAttribute('role', 'checkbox');
+      row.setAttribute('aria-checked', String(gone));
       row.addEventListener(evt.click, () => {
         state = { o: state.o, d: toggleGone(state.d, person) };
         ctx.save(state);
-        render();
+        render(pos);
+        announce(person);
       });
       const item = li();
       item.append(row);
       return item;
     }));
+    if (focusPos >= 0) list.children[focusPos]?.firstChild.focus();
   }
 
   reshuffle.addEventListener(evt.click, async () => {
@@ -127,7 +140,7 @@ function playHost(root, ctx, people) {
     render();
   });
 
-  box.append(p('muted', STR.hostNote), list, reshuffle);
+  box.append(p('muted', STR.hostNote), list, reshuffle, live);
   root.replaceChildren(box);
   render();
 }

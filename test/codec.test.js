@@ -11,6 +11,7 @@ function party() {
     id: 'c0ffee',
     name: 'Zoë\'s party 🎉',
     theme: 7,
+    date: '',
     games: [
       { id: 'w1', type: 'wordle', name: 'Wörds 🔤', lock: null, def: { w: ['PARTY', 'CAKE'] } },
       { id: 't1', type: 'trivia', name: 'Quiz', lock: 'QZ9', def: { q: [['Qui a gagné? 🏆', ['Moi', 'Toi'], 1, 10]] } },
@@ -119,7 +120,7 @@ test('codec two encodes differ (new salt) and both open', async () => {
 });
 
 test('codec empty party', async () => {
-  const empty = { id: '000000', name: '', theme: 0, games: [], guests: [] };
+  const empty = { id: '000000', name: '', theme: 0, date: '', games: [], guests: [] };
   const opened = await openParty(await encodeParty(empty, '0000'));
   eq(opened.party, empty);
   eq(await opened.asHost('0000'), empty);
@@ -141,7 +142,7 @@ test('codec encode rejects invalid parties', async () => {
 });
 
 test('codec link holds no readable text (compressed or not)', async () => {
-  const tiny = { id: 'abcdef', name: 'Zebra Party', theme: 0, games: [], guests: [{ name: 'Quentin', key: 'QQQ', secrets: {} }] };
+  const tiny = { id: 'abcdef', name: 'Zebra Party', theme: 0, date: '', games: [], guests: [{ name: 'Quentin', key: 'QQQ', secrets: {} }] };
   for (const p of [tiny, party()]) {
     const bytes = fromBase41((await encodeParty(p, 'SECRET')).slice(0, -1));
     const text = String.fromCharCode(...bytes);
@@ -182,4 +183,19 @@ test('codec typical and small party sizes', async () => {
     eq(code.length < QR_LIMIT, true, `${label} fits`);
   }
   console.log(`codec sizes\n  ${sizes.join('\n  ')}`);
+});
+
+test('codec keeps the party date, and old codes open with none', async () => {
+  const dated = { ...party(), date: '2026-12-19' };
+  const opened = await openParty(await encodeParty(dated, PIN));
+  eq(opened.party.date, '2026-12-19', 'public view');
+  eq((await opened.asHost(PIN)).date, '2026-12-19', 'host view');
+  eq((await openParty(await encodeParty({ ...party(), date: '' }, PIN))).party.date, '', 'no date');
+  let threw = false;
+  try {
+    await encodeParty({ ...party(), date: '19/12/2026' }, PIN);
+  } catch {
+    threw = true;
+  }
+  eq(threw, true, 'bad date rejected');
 });

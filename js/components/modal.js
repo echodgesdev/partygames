@@ -15,7 +15,7 @@ export function openModal(title, ...rows) {
   const titleId = `modal-title-${++modalCount}`;
   const modal = dialog(title ? { class: 'modal', 'aria-labelledby': titleId } : 'modal');
   const head = div('modal-head');
-  const closeBtn = iconButton(iconId.xmark, 'Close', 'modal-close');
+  const closeBtn = iconButton(iconId.xmark, strings.close, 'modal-close');
   if (title) head.append(h2({ class: 'modal-title', id: titleId }, title));
   head.append(closeBtn);
 
@@ -34,6 +34,8 @@ export function openModal(title, ...rows) {
 
 function popoverAt(anchor, className, rows) {
   const popover = dialog(classes('popover', className));
+  const name = anchor.getAttribute('aria-label') || anchor.title;
+  if (name) popover.setAttribute('aria-label', name);
   popover.append(...rows);
   document.body.append(popover);
   const placing = new AbortController();

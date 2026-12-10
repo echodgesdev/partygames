@@ -118,3 +118,26 @@
   background: var(--surface);
   overflow-wrap: anywhere;
 }
+
+.charades-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.charades-starter {
+  align-self: flex-start;
+}
+
+.charades-play button:focus-visible,
+.charades-editor button:focus-visible,
+.charades-editor input:focus-visible,
+.charades-editor select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

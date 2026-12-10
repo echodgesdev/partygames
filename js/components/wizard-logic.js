@@ -3,6 +3,8 @@ import { randomInt } from '../core/math.js';
 import { THEME_COUNT } from '../data/theme.js';
 import { gameType } from '../games/index.js';
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
 const STR = {
   nameMissing: 'Give the party a name.',
   nameLong: (n) => `Keep the party name under ${n} characters: it is printed on the door sign.`,
@@ -85,6 +87,7 @@ export function reviveDraft(value) {
       id: party.id,
       name: typeof party.name === 'string' ? party.name : '',
       theme: Number.isInteger(party.theme) ? party.theme : 0,
+      date: DATE_RE.test(party.date ?? '') ? party.date : '',
       games: Array.isArray(party.games) ? party.games.filter((g) => g && typeof g.id === 'string') : [],
       guests: Array.isArray(party.guests)
         ? party.guests.filter((g) => g && typeof g.key === 'string').map((g) => ({ ...g, secrets: g.secrets ?? {} }))
@@ -293,6 +296,7 @@ export function cleanParty(party) {
     id: party.id,
     name: String(party.name ?? '').trim(),
     theme: party.theme,
+    date: DATE_RE.test(party.date ?? '') ? party.date : '',
     games: party.games.map((g) => ({
       id: g.id,
       type: g.type,

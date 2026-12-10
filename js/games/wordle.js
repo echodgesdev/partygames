@@ -4,8 +4,8 @@ import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import {
   MARK, MAX_GUESSES, MAX_LEN, MIN_LEN,
-  cleanWord, currentStatus, keyMarksFor, nextRound, normalizeState, scoreGuess, solvedCount, submitGuess,
-  summaryText, validateWords,
+  cleanWord, currentStatus, guessAnnouncement, keyMarksFor, nextRound, normalizeState, scoreGuess, solvedCount, submitGuess,
+  summaryText, tileLabel, validateWords,
 } from './wordle-logic.js';
 
 const STR = {
@@ -128,8 +128,10 @@ function editor(def, onChange) {
   return box;
 }
 
-function tile(letter, mark, extra) {
-  const node = div(classes('wordle-tile', mark && CLASS[mark], letter && 'wordle-filled', extra), letter);
+function tile(letter, mark, row, col) {
+  const node = div(classes('wordle-tile', mark && CLASS[mark], letter && 'wordle-filled'), letter);
+  node.setAttribute('role', 'img');
+  node.setAttribute('aria-label', tileLabel(row, col, letter, mark));
   return node;
 }
 
@@ -143,7 +145,10 @@ function play(root, ctx) {
   let disposed = false;
   const abort = new AbortController();
   const box = div('wordle');
-  root.replaceChildren(box);
+  const live = p('wordle-sr');
+  live.setAttribute('aria-live', 'polite');
+  live.setAttribute('role', 'status');
+  root.replaceChildren(box, live);
 
   if (!def.w.length) {
     box.append(p('muted wordle-msg', STR.noWords));
@@ -165,6 +170,13 @@ function play(root, ctx) {
     if (msg) msg.textContent = text;
   }
 
+  function announce(text) {
+    live.textContent = '';
+    setTimeout(() => {
+      if (!disposed) live.textContent = text;
+    }, 50);
+  }
+
   let msg = null;
   let gridEl = null;
   let keyEls = {};
@@ -180,16 +192,18 @@ function play(root, ctx) {
     const head = div('wordle-head');
     head.append(span('wordle-round', STR.round(state.r + 1, def.w.length)));
     msg = p('wordle-msg', message);
-    msg.setAttribute('aria-live', 'polite');
+    msg.setAttribute('aria-hidden', 'true');
 
     gridEl = div('wordle-grid');
+    gridEl.setAttribute('role', 'group');
+    gridEl.setAttribute('aria-label', STR.round(state.r + 1, def.w.length));
     gridEl.style.setProperty('--len', String(len));
     for (let r = 0; r < MAX_GUESSES; r++) {
       const row = div('wordle-row');
       if (r < guesses.length) {
         const marks = scoreGuess(guesses[r], answer());
         for (let c = 0; c < len; c++) {
-          const t = tile(guesses[r][c], marks[c]);
+          const t = tile(guesses[r][c], marks[c], r + 1, c + 1);
           if (r === flipRow) {
             t.classList.add(FLIP_CLASS);
             t.style.animationDelay = `${c * 90}ms`;
@@ -198,9 +212,9 @@ function play(root, ctx) {
         }
       } else if (r === guesses.length && st === 'playing') {
         row.dataset.current = '1';
-        for (let c = 0; c < len; c++) row.append(tile(cur[c] ?? '', null));
+        for (let c = 0; c < len; c++) row.append(tile(cur[c] ?? '', null, r + 1, c + 1));
       } else {
-        for (let c = 0; c < len; c++) row.append(tile('', null));
+        for (let c = 0; c < len; c++) row.append(tile('', null, r + 1, c + 1));
       }
       gridEl.append(row);
     }
@@ -286,8 +300,10 @@ function play(root, ctx) {
   function paintCurrent() {
     const row = currentRowEl();
     if (!row) return;
+    const rowNo = state.g[state.r].length + 1;
     [...row.children].forEach((t, c) => {
       t.textContent = cur[c] ?? '';
+      t.setAttribute('aria-label', tileLabel(rowNo, c + 1, cur[c] ?? '', null));
       t.classList.toggle('wordle-filled', Boolean(cur[c]));
     });
   }
@@ -315,6 +331,7 @@ function play(root, ctx) {
     const next = cur.length === answer().length ? submitGuess(def, state, cur) : null;
     if (!next) {
       say(STR.tooShort);
+      announce(STR.tooShort);
       const row = currentRowEl();
       if (row) {
         row.classList.remove(SHAKE_CLASS);
@@ -325,10 +342,16 @@ function play(root, ctx) {
     }
     state = next;
     cur = '';
-    flipRow = state.g[state.r].length - 1;
+    const rowNo = state.g[state.r].length;
+    flipRow = rowNo - 1;
     say('');
     ctx.save(state);
     render();
+    const guess = state.g[state.r][rowNo - 1];
+    let spoken = guessAnnouncement(rowNo, guess, scoreGuess(guess, answer()));
+    if (status() === 'won') spoken += `. ${STR.won[rowNo - 1] ?? STR.won[0]}`;
+    else if (status() === 'lost') spoken += `. ${STR.lost} ${answer()}`;
+    announce(spoken);
     if (status() === 'won') celebrate();
   }
 

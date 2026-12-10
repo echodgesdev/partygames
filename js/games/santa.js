@@ -152,6 +152,7 @@ function editor(def, onChange, ctx) {
       if (!a || !b) return;
       const problem = a === b ? STR.samePerson : (current.x ?? []).some(([m, n]) => (m === a && n === b) || (m === b && n === a)) ? STR.already : '';
       if (problem) {
+        msg.setAttribute('role', 'alert');
         msg.textContent = problem;
         msg.hidden = false;
         return;
@@ -179,6 +180,7 @@ function editor(def, onChange, ctx) {
       }
       for (const g of ctx.guests) ctx.setSecret(g.key, result[g.name]);
       renderDraw();
+      drawBox.querySelector('.santa-draw-btn')?.focus();
     };
     const drawBtn = labeledButton(iconId.dice, drawn ? STR.redraw : STR.draw, 'primary santa-draw-btn');
     drawBtn.title = STR.drawTitle;
@@ -205,6 +207,7 @@ function editor(def, onChange, ctx) {
     toggle.addEventListener(evt.click, () => {
       revealed = !revealed;
       renderDraw();
+      drawBox.querySelector('.santa-toggle')?.focus();
     });
     head.append(div('section-label', STR.list), toggle);
     const list = div('list santa-list');
@@ -223,9 +226,7 @@ function editor(def, onChange, ctx) {
         });
         row.append(pickRecipient);
       } else {
-        const blur = span('santa-blur', map[g.name]);
-        blur.setAttribute('aria-label', STR.hiddenName);
-        row.append(blur);
+        row.append(hiddenName(map[g.name]));
       }
       list.append(row);
     }
@@ -245,6 +246,15 @@ function infoBlock(def) {
   return block;
 }
 
+function badge() {
+  return span({ class: 'santa-badge', 'aria-hidden': 'true' }, '🎅');
+}
+
+function hiddenName(text) {
+  const node = span({ class: 'santa-blur', role: 'img', 'aria-label': STR.hiddenName }, text);
+  return node;
+}
+
 function playPerson(root, ctx, person) {
   let state = ctx.state ?? {};
   const abort = new AbortController();
@@ -253,6 +263,7 @@ function playPerson(root, ctx, person) {
 
   const name = p('santa-name');
   name.setAttribute('aria-live', 'polite');
+  name.setAttribute('role', 'status');
   const label = span('santa-pad-label', STR.hold);
   const pad = plainButton(label, 'santa-pad');
   pad.setAttribute('aria-label', STR.hold);
@@ -311,7 +322,7 @@ function playPerson(root, ctx, person) {
   card.append(pad, name);
   const box = div('stack center santa-screen');
   box.append(
-    span('santa-badge', '🎅'),
+    badge(),
     h3('santa-greeting', STR.greeting),
     card,
     peek,
@@ -335,7 +346,8 @@ function pairsList(ctx) {
       const row = div('row santa-row');
       const main = div('row-main');
       main.append(div('row-title', g.name), div('row-sub', STR.gives));
-      row.append(main, span(revealed ? 'santa-to' : 'santa-blur', g.secrets?.[ctx.gameId] || STR.noPairName));
+      const to = g.secrets?.[ctx.gameId] || STR.noPairName;
+      row.append(main, revealed ? span('santa-to', to) : hiddenName(to));
       list.append(row);
     }
     const head = div('santa-list-head');
@@ -345,6 +357,7 @@ function pairsList(ctx) {
     toggle.addEventListener(evt.click, () => {
       revealed = !revealed;
       render();
+      wrap.querySelector('.santa-toggle')?.focus();
     });
     head.append(div('section-label', STR.pairs), toggle);
     wrap.replaceChildren(head, list);
@@ -357,7 +370,7 @@ function pairsList(ctx) {
 function play(root, ctx) {
   if (ctx.isHost || !ctx.guest) {
     const box = div('stack center santa-screen');
-    box.append(span('santa-badge', '🎅'), h3('santa-greeting', STR.hostTitle), p('muted', STR.hostSub), infoBlock(ctx.def) ?? '');
+    box.append(badge(), h3('santa-greeting', STR.hostTitle), p('muted', STR.hostSub), infoBlock(ctx.def) ?? '');
     const pairs = pairsList(ctx);
     pairs.classList.add('santa-host-pairs');
     box.append(pairs);
@@ -367,7 +380,7 @@ function play(root, ctx) {
   const person = ctx.guest.secrets?.[ctx.gameId];
   if (!person) {
     const box = div('stack center santa-screen');
-    box.append(span('santa-badge', '🎅'), h3('santa-greeting', STR.noPerson), p('muted', STR.noPersonSub), infoBlock(ctx.def) ?? '');
+    box.append(badge(), h3('santa-greeting', STR.noPerson), p('muted', STR.noPersonSub), infoBlock(ctx.def) ?? '');
     root.replaceChildren(box);
     return () => {};
   }

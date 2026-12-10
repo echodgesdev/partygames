@@ -297,3 +297,10 @@ export function validateDef(def) {
   }
   return problems;
 }
+
+export function cellLabel(lay, cell, dir, letter) {
+  const entry = lay.entries[entryAt(lay, cell, dir)];
+  const state = letter ? letter : 'empty';
+  if (!entry) return `Square, ${state}`;
+  return `${entry.number} ${entry.dir}, letter ${entry.cells.indexOf(cell) + 1}, ${state}`;
+}

@@ -73,3 +73,23 @@ function unusedCountUsed(def, state) {
   const words = wordsOf(def);
   return usedFrom(state, words.length).filter((i) => words[i]).length;
 }
+
+export const STARTERS = [
+  'Titanic', 'Jaws', 'Frozen', 'The Lion King', 'Toy Story', 'Finding Nemo', 'Shrek', 'Jurassic Park',
+  'Star Wars', 'Harry Potter', 'Brushing your teeth', 'Riding a bike', 'Swimming', 'Playing the guitar',
+  'Baking a cake', 'Walking the dog', 'Skiing', 'Fishing', 'Painting a wall', 'Taking a selfie',
+  'Elephant', 'Penguin', 'Monkey', 'Kangaroo', 'Snake', 'Chicken', 'Giraffe', 'Octopus', 'Dolphin', 'Crab',
+  'Pirate', 'Superman', 'Santa Claus', 'Mermaid', 'Robot', 'Astronaut', 'Wizard', 'Dracula', 'Cowboy', 'Mr Bean',
+];
+
+export function mergeStarters(current, starters) {
+  const have = new Set(current.map((t) => String(t).trim().toLowerCase()));
+  const added = [];
+  for (const t of starters) {
+    const key = t.trim().toLowerCase();
+    if (have.has(key)) continue;
+    have.add(key);
+    added.push(t);
+  }
+  return { items: [...current, ...added], added: added.length };
+}

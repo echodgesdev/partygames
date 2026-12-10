@@ -7,7 +7,7 @@ import { clockTime } from '../core/time.js';
 import { choiceToggle } from '../components/rows.js';
 import { textField } from '../components/controls.js';
 import { confirmDialog } from '../components/modal.js';
-import { BUILT_INS, SIZES, builtIn, builtInRef, isPicture, isSolved, isValidBoard, move, pictureUrl, shuffleBoard, tileBackground } from './slider-logic.js';
+import { BUILT_INS, SIZES, builtIn, builtInRef, isPicture, isSolved, isValidBoard, move, pictureUrl, shuffleBoard, tileBackground, tileLabel } from './slider-logic.js';
 
 const STR = {
   puzzle: (n) => `Puzzle ${n}`,
@@ -30,7 +30,6 @@ const STR = {
   restartGo: 'Restart',
   loading: 'Loading picture...',
   loadFailed: "The picture couldn't load, so this puzzle uses numbered tiles. Check your connection.",
-  tile: (n) => `Tile ${n}`,
   done: (moves, ms) => `Solved in ${moves} ${moves === 1 ? 'move' : 'moves'}, ${clockTime(ms)}`,
   next: 'Next puzzle',
   again: 'Play again',
@@ -39,6 +38,7 @@ const STR = {
   addPicture: 'Add picture',
   urlPlaceholder: 'Picture web address (https://...)',
   pickLabel: 'Or pick a built-in picture',
+  pickedLabel: 'Picture web address',
   pick: (label) => `Use ${label}`,
   sizeTitle: 'Grid size',
   remove: 'Remove picture',
@@ -139,7 +139,8 @@ function play(root, ctx) {
   const lifetime = new AbortController();
   const pictures = new Map();
   const box = div('stack slider');
-  root.replaceChildren(box);
+  const live = p({ class: 'slider-sr', role: 'status', 'aria-live': 'polite' });
+  root.replaceChildren(box, live);
   let disposeBoard = () => {};
   let disposed = false;
 
@@ -261,6 +262,7 @@ function play(root, ctx) {
         node.style.setProperty('--x', String(i % size));
         node.style.setProperty('--y', String(Math.floor(i / size)));
         node.tabIndex = value === total - 1 ? -1 : 0;
+        if (value !== total - 1) node.setAttribute('aria-label', tileLabel(entry.tiles, size, value));
       });
     }
 
@@ -327,6 +329,7 @@ function play(root, ctx) {
 
     function reshuffle() {
       stopClock();
+      live.textContent = '';
       entry.tiles = shuffleBoard(size);
       entry.moves = 0;
       entry.ms = 0;
@@ -346,6 +349,7 @@ function play(root, ctx) {
       entry.bt = entry.bt ? Math.min(entry.bt, Math.round(entry.ms)) : Math.round(entry.ms);
       persist();
       board.classList.add('solved');
+      live.textContent = STR.done(entry.moves, entry.ms);
       celebrate();
       renderFoot();
       paintStats();
@@ -373,7 +377,7 @@ function play(root, ctx) {
       board.classList.toggle('show-nums', model.numbers && hasPicture);
       tiles = Array.from({ length: total }, (_, value) => {
         const node = plainButton('', 'slider-tile');
-        node.setAttribute('aria-label', STR.tile(value + 1));
+        if (value === total - 1) node.setAttribute('aria-hidden', 'true');
         node.classList.toggle('blank', value === total - 1);
         node.append(span({ class: 'slider-num', 'aria-hidden': 'true' }, String(value + 1)));
         if (picture) {
@@ -448,6 +452,7 @@ function play(root, ctx) {
 
   return () => {
     disposed = true;
+    live.remove();
     disposeBoard();
     lifetime.abort();
     box.replaceChildren();
@@ -498,7 +503,7 @@ function editor(def, onChange) {
   function row(entry, i) {
     const item = div('slider-edit-row');
     const preview = previewBox(entry[0]);
-    const url = textField(STR.urlPlaceholder, null, { type: 'url', inputmode: 'url', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false' });
+    const url = textField(STR.urlPlaceholder, null, { type: 'url', 'aria-label': STR.pickedLabel, inputmode: 'url', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false' });
     url.value = entry[0];
     const length = span('slider-chars muted', STR.chars(entry[0].length));
     const chosen = builtIn(entry[0]);

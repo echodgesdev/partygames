@@ -47,9 +47,15 @@ const STR = {
   unknown: '?',
   letterLabel: (l) => `Letter ${l}`,
   timeLeft: (s) => `${s} seconds left`,
+  oneMinute: '1 minute left',
+  tenSeconds: '10 seconds left',
+  timeUp: "Time's up",
+  roundStarted: (letter) => `Round started. Letter ${letter}`,
+  rolled: (letter) => `Letter ${letter}`,
   done: "I'm done",
   doneTitle: 'End the round early',
   countsTitle: (cat) => `Counts: ${cat}`,
+  countsLabel: (cat, answer) => `Counts: ${cat}, ${answer || 'no answer'}`,
   noAnswer: 'No answer',
   scoreLine: (n, total) => `${n} of ${total}`,
   save: 'Save round',
@@ -135,7 +141,8 @@ function play(root, ctx) {
   let tickTimer = 0;
   let disposed = false;
   const box = div('stack scatter');
-  root.replaceChildren(box);
+  const live = p({ class: 'scatter-sr', role: 'status', 'aria-live': 'polite' });
+  root.replaceChildren(box, live);
 
   function persist() {
     ctx.save(serialiseState(rounds, current));
@@ -203,6 +210,7 @@ function play(root, ctx) {
         rolling = false;
         pending = pickLetter(usedLetters(rounds), randomInt);
         render();
+        live.textContent = STR.rolled(pending);
       }, ROLL_MS);
     });
     entry.addEventListener(evt.input, () => {
@@ -227,6 +235,7 @@ function play(root, ctx) {
     endAt = Date.now() + seconds * SECOND_MS;
     persist();
     render();
+    live.textContent = STR.roundStarted(letter);
   }
 
   function finishRound() {
@@ -238,12 +247,23 @@ function play(root, ctx) {
 
   function renderRound() {
     const clock = div({ class: 'scatter-clock', role: 'timer' });
+    const said = new Set();
+    const warn = (key, text) => {
+      if (said.has(key)) return;
+      said.add(key);
+      live.textContent = text;
+    };
     const paint = () => {
       const left = Math.max(0, Math.ceil((endAt - Date.now()) / SECOND_MS));
       clock.textContent = clockTime(left * SECOND_MS);
       clock.classList.toggle('warn', left <= WARN_S);
       clock.setAttribute('aria-label', STR.timeLeft(left));
-      if (left <= 0) finishRound();
+      if (left === 60 && seconds > 60) warn(60, STR.oneMinute);
+      else if (left === WARN_S && seconds > WARN_S) warn(WARN_S, STR.tenSeconds);
+      if (left <= 0) {
+        live.textContent = STR.timeUp;
+        finishRound();
+      }
     };
     const head = div('scatter-head');
     head.append(bigLetter(current[0]), clock);
@@ -287,13 +307,14 @@ function play(root, ctx) {
       tick.append(icon(iconId.check));
       const toggle = plainButton(tick, classes('scatter-count', counts[i] && 'active'));
       toggle.setAttribute('aria-pressed', String(counts[i]));
-      toggle.setAttribute('aria-label', STR.countsTitle(cat));
+      toggle.setAttribute('aria-label', STR.countsLabel(cat, answer));
       toggle.title = STR.countsTitle(cat);
       toggle.addEventListener(evt.click, () => {
         counts[i] = !counts[i];
         toggle.classList.toggle('active', counts[i]);
         toggle.setAttribute('aria-pressed', String(counts[i]));
         paint();
+        live.textContent = line.textContent;
       });
       const text = div('scatter-answer');
       text.append(span('scatter-cat', cat), span(answer ? 'scatter-text' : 'scatter-text muted', answer || STR.noAnswer));
@@ -309,6 +330,7 @@ function play(root, ctx) {
       persist();
       phase = PHASE.saved;
       render();
+      live.textContent = STR.saved(lastScore, total);
       if (isGoodScore(lastScore, total)) celebrate();
     });
     paint();
@@ -341,6 +363,7 @@ function play(root, ctx) {
     disposed = true;
     stopTimers();
     box.replaceChildren();
+    live.remove();
   };
 }
 

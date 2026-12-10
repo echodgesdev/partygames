@@ -1,5 +1,5 @@
 import { icon, iconId } from '../core/icons.js';
-import { a, classes, cls, div, h1, header, iconLink, input, p, plainButton, span } from '../core/dom.js';
+import { a, classes, cls, div, h1, header, iconLink, input, newId, p, plainButton, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
@@ -7,20 +7,37 @@ import { openPopover } from './modal.js';
 
 const METER_WARN = 0.6;
 
+const STR = {
+  locked: 'locked',
+  moreAbout: (topic) => `${strings.moreInfo}: ${topic}`,
+};
+
+// The bar always offers Home and My parties before the screen's own actions, except a link to the screen
+// you are on or one the back link already covers.
+function navLinks(backHref) {
+  const here = globalThis.location?.hash ?? '';
+  const links = [];
+  if (backHref !== routes.home) links.push(iconLink(iconId.house, strings.home, routes.home));
+  if (here !== routes.parties) links.push(iconLink(iconId.calendar, strings.myParties, routes.parties));
+  return links;
+}
+
 export function screenHeader(title, backHref, ...actions) {
   const bar = header('hdr');
   if (backHref) bar.append(iconLink(iconId.chevronLeft, strings.back, backHref));
   bar.append(h1('hdr-title', title));
-  if (actions.length) {
-    const tools = div('hdr-actions');
-    tools.append(...actions);
-    bar.append(tools);
+  const tools = [...navLinks(backHref), ...actions];
+  if (tools.length) {
+    const box = div('hdr-actions');
+    box.append(...tools);
+    bar.append(box);
   }
   return bar;
 }
 
 export function card({ title, sub = '', badge = '', glyph = '', locked = false, href = null, onClick = null }) {
   const node = href ? a({ class: 'card', href }) : plainButton('', 'card');
+  node.setAttribute('aria-label', [title, sub, locked ? STR.locked : badge].filter(Boolean).join(', '));
   node.classList.toggle(cls.locked, locked);
   if (glyph) node.append(span({ class: 'card-icon', 'aria-hidden': 'true' }, glyph));
   const main = span('card-main');
@@ -36,24 +53,26 @@ export function card({ title, sub = '', badge = '', glyph = '', locked = false, 
   return node;
 }
 
-// A small ℹ️ button that shows `text` in a popover. Use it for hints instead of an always-visible line.
+// A small info button that shows `text` in a popover. Use it for hints instead of an always-visible line.
 export function infoTip(text, label = strings.moreInfo) {
-  const tip = plainButton(span({ 'aria-hidden': 'true' }, 'ℹ️'), 'info-tip');
+  const tip = plainButton(icon(iconId.circleInfo), 'info-tip');
   tip.setAttribute('aria-label', label);
+  tip.setAttribute('aria-haspopup', 'dialog');
   tip.title = label;
   tip.addEventListener(evt.click, (e) => {
     e.preventDefault();
     e.stopPropagation();
-    openPopover(tip, p('info-tip-text', text));
+    const id = newId('tip');
+    openPopover(tip, p({ class: 'info-tip-text', id }, text)).setAttribute('aria-describedby', id);
   });
   return tip;
 }
 
-// A .section-label with an ℹ️ tip right after the text.
+// A .section-label with an info tip right after the text.
 export function tipLabel(text, tip) {
   const box = div('section-label');
   const inner = span('tip-label');
-  inner.append(span(null, text), infoTip(tip));
+  inner.append(span(null, text), infoTip(tip, STR.moreAbout(text)));
   box.append(inner);
   return box;
 }
@@ -83,8 +102,27 @@ export function codeField(placeholder, maxLength = 6) {
   return field;
 }
 
-export function meter(label = '') {
+// An error line tied to a field: screen readers hear it (role="alert") and find it from the field (aria-describedby).
+// set(message) shows it and marks the field (.over + aria-invalid); set('') clears both.
+export function fieldError(field, className = 'text-danger') {
+  const id = newId('err');
+  const el = p({ class: className, id, role: 'alert' });
+  field.setAttribute('aria-describedby', classes(field.getAttribute('aria-describedby'), id));
+  return {
+    el,
+    set(message) {
+      el.textContent = message;
+      field.classList.toggle(cls.over, !!message);
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    },
+  };
+}
+
+// `name` is what screen readers call the bar (defaults to `label`); they also hear the caption.
+export function meter(label = '', name = label) {
   const el = div({ class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100 });
+  if (name) el.setAttribute('aria-label', name);
   const fill = div('meter-fill');
   const text = span('meter-text', label);
   el.append(fill, text);
@@ -93,7 +131,10 @@ export function meter(label = '') {
     set(fraction, caption = '') {
       const pct = Math.round(fraction * 100);
       fill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-      el.setAttribute('aria-valuenow', String(pct));
+      el.setAttribute('aria-valuemax', String(Math.max(100, pct)));
+      el.setAttribute('aria-valuenow', String(Math.max(0, pct)));
+      if (caption) el.setAttribute('aria-valuetext', caption);
+      else el.removeAttribute('aria-valuetext');
       el.classList.toggle(cls.over, fraction > 1);
       el.classList.toggle(cls.warn, fraction > METER_WARN && fraction <= 1);
       el.classList.toggle(cls.ok, fraction <= METER_WARN);

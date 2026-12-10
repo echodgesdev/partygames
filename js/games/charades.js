@@ -12,8 +12,10 @@ import {
   MIN_WORDS,
   RECENT_SCORES,
   SECONDS,
+  STARTERS,
   addScore,
   markUsed,
+  mergeStarters,
   normaliseState,
   pickWord,
   summaryText,
@@ -27,6 +29,7 @@ const STR = {
   hint: 'Words or phrases to act out. One per line, or paste a list. One phone is passed around: the person holding it acts out the word shown while everyone else guesses.',
   placeholder: 'Word or phrase',
   add: 'Add word',
+  starter: 'Add starter words',
   secondsLabel: 'Seconds per turn',
   seconds: (n) => `${n}s`,
   tooFew: `Add at least ${MIN_WORDS} words`,
@@ -47,10 +50,18 @@ const STR = {
   empty: 'This game has no words yet.',
   keyTitle: (n) => `${n} words`,
   timerLabel: 'Time left',
+  yourWord: (w) => `Your word: ${w}`,
+  nextWord: (w) => `Next word: ${w}`,
+  gotAnnounce: (n) => `Got it. ${n} correct.`,
+  skipAnnounce: 'Skipped.',
+  secondsLeft: (n) => `${n} seconds left`,
+  timeUpAnnounce: (n) => `Time's up. ${n} correct this turn.`,
+  allDoneAnnounce: (n) => `All words played. ${n} correct this turn.`,
 };
 
 const TICK_MS = 250;
 const MS = 1000;
+const WARN_SECONDS = 10;
 
 function blank() {
   return { w: [] };
@@ -74,16 +85,16 @@ function editor(def, onChange) {
     onChange(next);
   };
   const box = div('stack tight charades-editor');
+  const slot = div('charades-list');
   const options = SECONDS.map((n) => ({ id: n, label: STR.seconds(n) }));
   const toggle = choiceToggle(options, seconds, (n) => {
     if (n === seconds) return;
     seconds = n;
     emit();
   });
-  box.append(
-    span('section-label', STR.secondsLabel),
-    toggle,
-    listEditor({
+
+  function renderList() {
+    slot.replaceChildren(listEditor({
       items: words,
       placeholder: STR.placeholder,
       addLabel: STR.add,
@@ -93,8 +104,17 @@ function editor(def, onChange) {
         words = items;
         emit();
       },
-    }),
-  );
+    }));
+  }
+
+  const starter = button(STR.starter, STR.starter, 'charades-starter');
+  starter.addEventListener(evt.click, () => {
+    words = mergeStarters(words, STARTERS).items.slice(0, MAX_WORDS);
+    renderList();
+    emit();
+  });
+  renderList();
+  box.append(span('section-label', STR.secondsLabel), toggle, slot, starter);
   return box;
 }
 
@@ -112,9 +132,16 @@ function play(root, ctx) {
   let disposed = false;
   const box = div('stack center charades-play');
   const timerNode = div({ class: 'charades-timer', role: 'timer', 'aria-label': STR.timerLabel });
+  const live = div({ class: 'charades-sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+  let warned = false;
   const wordNode = strong('charades-word');
   const scoreNode = div('charades-score muted');
-  root.replaceChildren(box);
+  root.replaceChildren(box, live);
+
+  function announce(text) {
+    live.textContent = '';
+    live.textContent = text;
+  }
 
   function persist() {
     ctx.save({ u: saved.u, s: saved.s });
@@ -185,7 +212,12 @@ function play(root, ctx) {
   }
 
   function refreshTurn() {
-    timerNode.textContent = String(Math.max(0, Math.ceil((endAt - Date.now()) / MS)));
+    const secs = Math.max(0, Math.ceil((endAt - Date.now()) / MS));
+    timerNode.textContent = String(secs);
+    if (!warned && secs <= WARN_SECONDS && length > WARN_SECONDS) {
+      warned = true;
+      announce(STR.secondsLeft(WARN_SECONDS));
+    }
     wordNode.textContent = words[current];
     scoreNode.textContent = STR.score(got);
   }
@@ -205,11 +237,14 @@ function play(root, ctx) {
   function startTurn() {
     phase = 'turn';
     got = 0;
+    warned = false;
     last = null;
     current = pickWord(leftNow(), -1, randomInt);
     endAt = Date.now() + length * MS;
     buildTurn();
     refreshTurn();
+    announce(STR.yourWord(words[current]));
+    box.querySelector('.charades-got')?.focus();
     stopTimer();
     timer = setInterval(() => {
       if (Date.now() >= endAt) endTurn();
@@ -229,12 +264,14 @@ function play(root, ctx) {
     }
     current = pickWord(left, current, randomInt);
     refreshTurn();
+    announce(`${STR.gotAnnounce(got)} ${STR.nextWord(words[current])}`);
   }
 
   function onSkip() {
     if (phase !== 'turn') return;
     current = pickWord(leftNow(), current, randomInt);
     refreshTurn();
+    announce(`${STR.skipAnnounce} ${STR.nextWord(words[current])}`);
   }
 
   function endTurn() {
@@ -244,6 +281,8 @@ function play(root, ctx) {
     saved = { u: saved.u, s: addScore(saved.s, got) };
     persist();
     renderReady();
+    announce(leftNow().length ? STR.timeUpAnnounce(got) : STR.allDoneAnnounce(got));
+    box.querySelector('.charades-start')?.focus();
     if (got > 0) celebrate();
   }
 

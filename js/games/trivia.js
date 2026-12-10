@@ -8,9 +8,11 @@ import {
   DEFAULT_POINTS,
   MAX_CHOICES,
   MIN_CHOICES,
+  STARTERS,
   currentIndex,
   isFinished,
   maxScore,
+  mergeStarters,
   score,
   validAnswers,
   validatePoints,
@@ -30,13 +32,18 @@ const STR = {
   questionPlaceholder: 'Question',
   choicePlaceholder: (n) => `Choice ${n}`,
   correctTitle: 'Mark as the correct answer',
+  correctFor: (n) => `Choice ${n} is the correct answer`,
   addChoice: 'Add choice',
   removeChoice: 'Remove choice',
   addQuestion: 'Add question',
+  starter: 'Add starter questions',
   removeQuestion: 'Remove question',
   moveUp: 'Move question up',
   moveDown: 'Move question down',
   pointsLabel: 'Points',
+  lockedAnnounce: (n, total, pts) => `Answer locked in for question ${n} of ${total}. Score: ${pts}.`,
+  doneAnnounce: (pts, max) => `All done. ${pts} of ${max} points.`,
+  choiceCount: (n) => `${n} choices`,
   keyMax: (max) => `Maximum total: ${max} points`,
   keyCorrect: 'Correct answer',
   summaryPts: (n) => `${n} pts`,
@@ -91,13 +98,14 @@ function editor(def, onChange) {
 
   function choiceRow(item, qi, ci) {
     const row = div('trivia-ed-choice');
-    const radio = input({ type: 'radio', name: `trivia-correct-${qi}`, class: 'trivia-ed-radio', title: STR.correctTitle, 'aria-label': STR.correctTitle });
+    const radio = input({ type: 'radio', name: `trivia-correct-${qi}`, class: 'trivia-ed-radio', title: STR.correctTitle, 'aria-label': STR.correctFor(ci + 1) });
     radio.checked = item[2] === ci;
     radio.addEventListener(evt.change, () => {
       item[2] = ci;
       emit();
     });
     const field = textField(STR.choicePlaceholder(ci + 1), 'trivia-ed-input');
+    field.setAttribute('aria-label', STR.choicePlaceholder(ci + 1));
     field.value = item[1][ci];
     field.addEventListener(evt.input, () => {
       item[1][ci] = field.value;
@@ -144,7 +152,7 @@ function editor(def, onChange) {
       emit();
     });
 
-    const choices = div('trivia-ed-choices');
+    const choices = div({ class: 'trivia-ed-choices', role: 'group', 'aria-label': STR.questionNo(qi + 1) });
     choices.append(...item[1].map((_, ci) => choiceRow(item, qi, ci)));
 
     const foot = div('trivia-ed-foot');
@@ -172,7 +180,12 @@ function editor(def, onChange) {
       questions.push(newQuestion());
       change();
     });
-    box.replaceChildren(...questions.map(questionCard), add);
+    const starter = button(STR.starter, STR.starter, 'trivia-starter');
+    starter.addEventListener(evt.click, () => {
+      questions = mergeStarters(questions, STARTERS).items;
+      change();
+    });
+    box.replaceChildren(...questions.map(questionCard), add, starter);
   }
 
   render();
@@ -185,6 +198,12 @@ function play(root, ctx) {
   let answers = validAnswers(def, ctx.state);
   let picked = null;
   const box = div('stack trivia-play');
+  const live = div({ class: 'trivia-sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+
+  function announce(text) {
+    live.textContent = '';
+    live.textContent = text;
+  }
 
   function stateNow() {
     return { a: answers };
@@ -199,7 +218,7 @@ function play(root, ctx) {
     const done = div('trivia-done stack center');
     box.replaceChildren(scoreLine(), done);
     done.append(
-      h2('trivia-done-title', STR.doneTitle),
+      h2({ class: 'trivia-done-title', tabindex: '-1' }, STR.doneTitle),
       div('trivia-done-score', STR.doneScore(score(def, stateNow()), total)),
       p('muted', STR.doneNote),
     );
@@ -215,14 +234,24 @@ function play(root, ctx) {
       answers = [...answers, picked];
       picked = null;
       ctx.save(stateNow());
+      const total = questions.length;
+      const pts = score(def, stateNow());
       renderAll();
-      if (isFinished(def, stateNow())) celebrate();
+      if (isFinished(def, stateNow())) {
+        announce(STR.doneAnnounce(pts, maxScore(def)));
+        box.querySelector('.trivia-done-title')?.focus();
+        celebrate();
+      } else {
+        announce(STR.lockedAnnounce(answers.length, total, pts));
+        box.querySelector('.trivia-question')?.focus();
+      }
     });
     const list = div({ class: 'trivia-choices', role: 'group', 'aria-label': text });
     choices.forEach((choice, ci) => {
       const tile = plainButton('', classes('trivia-choice', picked === ci && 'selected'));
       tile.setAttribute('aria-pressed', String(picked === ci));
-      tile.append(span('trivia-letter', LETTERS[ci]), span('trivia-choice-text', choice));
+      tile.append(span({ class: 'trivia-letter', 'aria-hidden': 'true' }, LETTERS[ci]), span('trivia-choice-text', choice));
+      tile.setAttribute('aria-label', `${LETTERS[ci]}: ${choice}`);
       tile.addEventListener(evt.click, () => {
         picked = ci;
         for (const [k, node] of [...list.children].entries()) {
@@ -235,7 +264,7 @@ function play(root, ctx) {
     });
     const meta = div('trivia-meta');
     meta.append(span('trivia-progress', STR.progress(i + 1, questions.length)), span('badge', STR.points(points)));
-    box.replaceChildren(scoreLine(), meta, div('trivia-question', text), list, lock);
+    box.replaceChildren(scoreLine(), meta, div({ class: 'trivia-question', tabindex: '-1' }, text), list, lock);
   }
 
   function renderAll() {
@@ -245,7 +274,7 @@ function play(root, ctx) {
   }
 
   renderAll();
-  root.replaceChildren(box);
+  root.replaceChildren(box, live);
   return () => {};
 }
 

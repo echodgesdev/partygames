@@ -1,7 +1,7 @@
-import { a, classes, cls, div, h2, iconButton, labeledButton, p, plainButton } from '../core/dom.js';
+import { a, classes, div, h1, iconButton, labeledButton, p, plainButton } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { card, codeField, emptyState, infoTip, mountNotFound, screenHeader } from '../components/parts.js';
+import { card, codeField, emptyState, fieldError, infoTip, mountNotFound, screenHeader } from '../components/parts.js';
 import { renderQr } from '../components/qr.js';
 import { copyText, shareLink } from '../components/share.js';
 import { partyUrl } from '../data/codec.js';
@@ -67,11 +67,6 @@ export function mount(root, params) {
   let session = null;
   let step = 'choice';
 
-  function setError(field, message, out) {
-    field.classList.toggle(cls.over, !!message);
-    out.textContent = message;
-  }
-
   async function submitKey(field, out) {
     const value = field.value.trim();
     if (value.length < KEY_LENGTH) return;
@@ -84,7 +79,7 @@ export function mount(root, params) {
       return;
     }
     field.disabled = false;
-    setError(field, STR.keyWrong, out);
+    out.set(STR.keyWrong);
     field.value = '';
     field.focus();
   }
@@ -101,7 +96,7 @@ export function mount(root, params) {
       return;
     }
     field.disabled = false;
-    setError(field, STR.pinWrong, out);
+    out.set(STR.pinWrong);
     field.value = '';
     field.focus();
   }
@@ -120,7 +115,7 @@ export function mount(root, params) {
   function renderWelcome() {
     const box = div(classes('page', 'stack', 'center', 'guest-welcome'));
     const wrap = div('stack');
-    box.append(p('muted', STR.welcome), h2(null, session.party.name));
+    box.append(p('muted', STR.welcome), h1('guest-party-name', session.party.name));
     if (step === 'choice') {
       const guestBtn = labeledButton(iconId.users, STR.guest, 'primary');
       const hostBtn = labeledButton(iconId.key, STR.host);
@@ -139,33 +134,31 @@ export function mount(root, params) {
         celebrate();
       });
       const plusRow = div('tip-label guest-plus-row');
-      plusRow.append(plusBtn, infoTip(STR.plusOneTip));
+      plusRow.append(plusBtn, infoTip(STR.plusOneTip, `${strings.moreInfo}: ${STR.plusOne}`));
       const home = a({ class: 'guest-home', href: routes.home });
       home.append(icon(iconId.house), STR.goHome);
       wrap.append(guestBtn, hostBtn, plusRow, home);
     } else if (step === 'guest') {
       const field = codeField(STR.keyPlaceholder, KEY_LENGTH);
-      const out = p('guest-error text-danger');
-      out.setAttribute('role', 'alert');
+      const out = fieldError(field, 'guest-error text-danger');
       field.addEventListener(evt.input, () => {
-        setError(field, '', out);
+        out.set('');
         if (field.value.length >= KEY_LENGTH) submitKey(field, out);
       });
-      wrap.append(p('muted', STR.keyPrompt), field, out, backButton());
+      wrap.append(p('muted', STR.keyPrompt), field, out.el, backButton());
       queueMicrotask(() => field.focus());
     } else {
       const field = codeField(STR.pinPrompt, PIN_MAX);
-      const out = p('guest-error text-danger');
-      out.setAttribute('role', 'alert');
+      const out = fieldError(field, 'guest-error text-danger');
       const go = labeledButton(iconId.check, STR.enter, 'primary');
-      field.addEventListener(evt.input, () => setError(field, '', out));
+      field.addEventListener(evt.input, () => out.set(''));
       field.addEventListener(evt.keydown, (e) => {
         if (e.key !== keys.enter) return;
         e.preventDefault();
         submitPin(field, out);
       });
       go.addEventListener(evt.click, () => submitPin(field, out));
-      wrap.append(p('muted', STR.pinPrompt), field, out, go, backButton());
+      wrap.append(p('muted', STR.pinPrompt), field, out.el, go, backButton());
       queueMicrotask(() => field.focus());
     }
     box.append(wrap);
@@ -174,10 +167,9 @@ export function mount(root, params) {
 
   function openUnlock(game) {
     const field = codeField(STR.codePrompt, CODE_MAX);
-    const out = p('guest-error text-danger');
-    out.setAttribute('role', 'alert');
+    const out = fieldError(field, 'guest-error text-danger');
     const go = labeledButton(iconId.check, STR.unlock, 'primary');
-    const modal = openModal(STR.unlockTitle(game.name), modalRow(null, field), modalRow(null, out), modalRow(null, go));
+    const modal = openModal(STR.unlockTitle(game.name), modalRow(null, field), modalRow(null, out.el), modalRow(null, go));
 
     async function submit() {
       const value = field.value.trim();
@@ -192,12 +184,12 @@ export function mount(root, params) {
         return;
       }
       go.disabled = false;
-      setError(field, STR.codeWrong, out);
+      out.set(STR.codeWrong);
       field.value = '';
       field.focus();
     }
 
-    field.addEventListener(evt.input, () => setError(field, '', out));
+    field.addEventListener(evt.input, () => out.set(''));
     field.addEventListener(evt.keydown, (e) => {
       if (e.key !== keys.enter) return;
       e.preventDefault();

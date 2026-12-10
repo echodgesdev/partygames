@@ -3,6 +3,7 @@ import game from '../../js/games/wordsearch.js';
 import {
   addFound,
   buildGrid,
+  cellName,
   defFrom,
   foundFrom,
   gridSeed,
@@ -116,4 +117,9 @@ test('wordsearch: summary', () => {
   eq(summaryText(def, null), '');
   eq(summaryText(def, { f: [0, 1, 2] }), '3/8');
   eq(summaryText(def, { f: [0, 1, 2, 3, 4, 5, 6, 7] }), 'Done');
+});
+
+test('wordsearch: cell names are 1-based row and column', () => {
+  eq(cellName(10, 0, 'A'), 'Row 1, column 1, A');
+  eq(cellName(10, 23, 'K'), 'Row 3, column 4, K');
 });

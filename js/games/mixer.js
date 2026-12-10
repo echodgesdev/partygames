@@ -70,6 +70,7 @@ const STR = {
   listTitle: 'All questions',
   askedBy: (name) => `Asked: ${name}`,
   askedNoName: 'Asked',
+  announceAsked: (progress, next) => `Asked! ${progress}.${next ? ` Next: ${next}` : ''}`,
   rowLabel: (text, asked, name) => (asked ? `${text}, asked${name ? `: ${name}` : ''}. Tap to undo.` : `${text}. Tap to ask this one.`),
 };
 
@@ -141,6 +142,7 @@ function play(root, ctx) {
   const skipBtn = button(STR.skip, STR.skip, 'mixer-skip');
   const actions = div('mixer-actions');
   actions.append(askedBtn, skipBtn);
+  const live = div({ class: 'mixer-sr', role: 'status', 'aria-live': 'polite' });
   const card = div('mixer-card');
   card.append(lead, text, who, actions);
   const cheer = p('mixer-cheer', STR.allDone);
@@ -173,6 +175,8 @@ function play(root, ctx) {
       const name = nameOf(index);
       row.classList.toggle(cls.done, on);
       row.classList.toggle('mixer-current', index === current);
+      if (index === current) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
       row.setAttribute('aria-pressed', String(on));
       row.setAttribute('aria-label', STR.rowLabel(questions[index], on, name));
       body.replaceChildren(questions[index]);
@@ -186,6 +190,7 @@ function play(root, ctx) {
     current = nextCurrent;
     ctx.save(stateFor(asked, current));
     render();
+    if (asked.length > before) live.textContent = STR.announceAsked(STR.progress(asked.length, questions.length), current === null ? '' : questions[current]);
     if (asked.length > before && asked.length === questions.length) celebrate();
   }
 
@@ -215,7 +220,7 @@ function play(root, ctx) {
     if (e.key === keys.enter) onAsked();
   });
 
-  box.append(bar.el, card, cheer, div('section-label', STR.listTitle), list);
+  box.append(live, bar.el, card, cheer, div('section-label', STR.listTitle), list);
   root.replaceChildren(box);
   render();
   return () => {};

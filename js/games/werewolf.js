@@ -13,7 +13,7 @@ import {
 } from './werewolf-logic.js';
 
 const STR = {
-  help: 'Werewolf is a talking game for 5 or more guests, with you as the narrator. Pick how many games to play tonight, how many werewolves, and any extra roles (Seer, Doctor, Hunter, Mayor; the ℹ️ next to Extra roles explains each). Then press Deal roles: every guest gets a secret role for each game on their own phone. Add every guest first. If you add or remove a guest later, press Deal roles again. At the party, say which game you are playing and use the narrator script on your phone.',
+  help: 'Werewolf is a talking game for 5 or more guests, with you as the narrator. Pick how many games to play tonight, how many werewolves, and any extra roles (Seer, Doctor, Hunter, Mayor; the info button next to Extra roles explains each). Then press Deal roles: every guest gets a secret role for each game on their own phone. Add every guest first. If you add or remove a guest later, press Deal roles again. At the party, say which game you are playing and use the narrator script on your phone.',
   games: 'Games to deal',
   fewerGames: 'Fewer games',
   moreGames: 'More games',
@@ -50,6 +50,9 @@ const STR = {
   gameN: (n) => `Game ${n}`,
   pickGame: 'Which game? The narrator will tell you.',
   hold: 'Hold to see your role',
+  holdLabel: 'Hold to reveal your role',
+  yourRole: (name, team, power) => `Your role: ${name}. ${team}. ${power}`,
+  stepSay: (phase, line) => `${phase}. ${line}`,
   holding: 'Release to hide',
   showFive: 'Show for 5 seconds',
   secret: 'Keep it secret! Nobody else should see this screen.',
@@ -308,7 +311,7 @@ function roleCard(letter) {
   const night = span('werewolf-role-night');
   night.append(span('werewolf-role-night-label', `${STR.atNight}: `), role.night);
   card.append(
-    span('werewolf-role-emoji', role.emoji),
+    span({ class: 'werewolf-role-emoji', 'aria-hidden': 'true' }, role.emoji),
     span('werewolf-role-name', role.name),
     span('badge werewolf-team', STR.team(role.team)),
     span('werewolf-role-power', role.power),
@@ -317,9 +320,17 @@ function roleCard(letter) {
   return card;
 }
 
+function badge() {
+  return span({ class: 'werewolf-badge', 'aria-hidden': 'true' }, '🐺');
+}
+
+function srRegion() {
+  return div({ class: 'werewolf-sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+}
+
 function playNote(root, title, sub) {
   const box = div('stack center werewolf-screen');
-  box.append(span('werewolf-badge', '🐺'), h3('werewolf-title', title), p('muted', sub));
+  box.append(badge(), h3('werewolf-title', title), p('muted', sub));
   root.replaceChildren(box);
   return () => {};
 }
@@ -337,12 +348,12 @@ function playGuest(root, ctx) {
 
   const padLabel = span('werewolf-pad-label', STR.hold);
   const cover = span('werewolf-pad-cover');
-  cover.append(span('werewolf-pad-moon', '🌙'), padLabel);
-  const reveal = span('werewolf-reveal');
-  reveal.setAttribute('aria-live', 'polite');
+  cover.append(span({ class: 'werewolf-pad-moon', 'aria-hidden': 'true' }, '🌙'), padLabel);
+  const reveal = span({ class: 'werewolf-reveal', 'aria-hidden': 'true' });
+  const announcer = srRegion();
   const pad = plainButton(cover, 'werewolf-pad');
   pad.append(reveal);
-  pad.setAttribute('aria-label', STR.hold);
+  pad.setAttribute('aria-label', STR.holdLabel);
   const peek = button(STR.showFive, STR.showFive, 'werewolf-peek');
 
   const keep = (o) => {
@@ -351,7 +362,9 @@ function playGuest(root, ctx) {
     ctx.save(state);
   };
   const show = () => {
+    const role = ROLES[roles[open]];
     reveal.replaceChildren(roleCard(roles[open]), span('werewolf-pad-release', STR.holding));
+    announcer.textContent = STR.yourRole(role.name, STR.team(role.team), role.power);
     pad.classList.add(cls.revealed);
     keep(open);
   };
@@ -359,6 +372,7 @@ function playGuest(root, ctx) {
     clearTimeout(peekTimer);
     peekTimer = 0;
     reveal.replaceChildren();
+    announcer.textContent = '';
     pad.classList.remove(cls.revealed);
     peek.disabled = false;
   };
@@ -380,7 +394,15 @@ function playGuest(root, ctx) {
       if (!e.repeat) show();
     }
   });
-  pad.addEventListener(evt.keyup, hide);
+  pad.addEventListener(evt.keyup, (e) => {
+    if (e.key === keys.space || e.key === keys.enter) e.preventDefault();
+    hide();
+  });
+  pad.addEventListener(evt.click, (e) => {
+    if (e.detail) return;
+    show();
+    peekTimer = setTimeout(hide, PEEK_MS);
+  });
   pad.addEventListener(evt.blur, hide);
   peek.addEventListener(evt.click, () => {
     show();
@@ -394,7 +416,7 @@ function playGuest(root, ctx) {
   window.addEventListener(evt.pagehide, hide, { signal });
 
   const box = div('stack center werewolf-screen');
-  box.append(span('werewolf-badge', '🐺'));
+  box.append(badge());
   if (k > 1) {
     box.append(gamePicker(k, open, (o) => {
       hide();
@@ -402,7 +424,7 @@ function playGuest(root, ctx) {
       keep(o);
     }), p('muted werewolf-pick-hint', STR.pickGame));
   }
-  box.append(pad, peek, p('muted werewolf-secret', STR.secret), howToPlay());
+  box.append(pad, announcer, peek, p('muted werewolf-secret', STR.secret), howToPlay());
   root.replaceChildren(box);
   return () => {
     clearTimeout(peekTimer);
@@ -438,13 +460,14 @@ function playHost(root, ctx) {
     return checkWin(gameRoles(secrets, open), guests.map((g, i) => (out.has(g.key) ? i : -1)).filter((i) => i >= 0));
   };
 
+  const announcer = srRegion();
   const script = div('werewolf-script');
   const winBox = div('werewolf-win');
   const list = div('list werewolf-players');
   const eye = labeledButton(iconId.eye, STR.showRoles, 'werewolf-eye');
   const restart = labeledButton(iconId.rotateLeft, STR.restart, 'werewolf-restart');
 
-  function renderScript() {
+  function renderScript(say = false) {
     const id = steps[step];
     const [emoji, line, tip] = STR.steps[id];
     const night = isNight(id);
@@ -459,19 +482,22 @@ function playHost(root, ctx) {
     back.addEventListener(evt.click, () => {
       step = Math.max(0, step - 1);
       persist({ s: step });
-      renderScript();
+      renderScript(true);
+      (script.querySelector('.werewolf-back:not(:disabled)') ?? script.querySelector('.werewolf-next')).focus();
     });
     next.addEventListener(evt.click, () => {
       step = last ? 0 : step + 1;
       persist({ s: step });
-      renderScript();
+      renderScript(true);
+      script.querySelector('.werewolf-next').focus();
     });
     const nav = div('werewolf-script-nav');
     nav.append(back, next);
     const body = div('werewolf-line-box');
-    body.append(span('werewolf-line-emoji', emoji), p('werewolf-line', line));
+    body.append(span({ class: 'werewolf-line-emoji', 'aria-hidden': 'true' }, emoji), p('werewolf-line', line));
     if (tip) body.append(p('muted werewolf-tip', tip));
     script.replaceChildren(head, body, nav);
+    if (say) announcer.textContent = STR.stepSay(night ? STR.night : STR.day, line);
   }
 
   function renderPlayers() {
@@ -493,8 +519,10 @@ function playHost(root, ctx) {
         const keysOut = outKeys();
         setOut(isOut ? keysOut.filter((x) => x !== g.key) : [...keysOut, g.key]);
         renderPlayers();
+        list.children[i]?.focus();
         const after = winner();
         if (after && after !== before) {
+          announcer.textContent = (after === WOLF ? `${STR.winWolves} ${STR.winWolvesSub}` : `${STR.winVillage} ${STR.winVillageSub}`).replace(/^S+s/u, '');
           celebrate();
           winBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -550,7 +578,7 @@ function playHost(root, ctx) {
   }
   const playersHead = div('werewolf-players-head');
   playersHead.append(div('section-label', STR.players), eye);
-  box.append(winBox, script, playersHead, p('muted werewolf-tap-hint', STR.tapHint), list, restart);
+  box.append(announcer, winBox, script, playersHead, p('muted werewolf-tap-hint', STR.tapHint), list, restart);
   renderScript();
   renderPlayers();
   root.replaceChildren(box);

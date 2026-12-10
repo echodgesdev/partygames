@@ -1,8 +1,11 @@
 import { test, eq } from '../harness.js';
 import game from '../../js/games/charades.js';
 import {
+  STARTERS,
   addScore,
   markUsed,
+  mergeStarters,
+  MAX_WORD,
   normaliseState,
   pickWord,
   summaryText,
@@ -57,4 +60,15 @@ test('charades: pickWord uses the injected random and avoids the current word', 
 test('charades: summaryText', () => {
   eq(summaryText({ w: ['a', 'b', 'c'] }, null), '');
   eq(summaryText({ w: ['a', 'b', 'c'] }, { u: [0, 2] }), '2/3');
+});
+
+test('charades: starter words merge without duplicates', () => {
+  eq(STARTERS.length >= 40, true);
+  eq(new Set(STARTERS.map((w) => w.toLowerCase())).size, STARTERS.length);
+  eq(STARTERS.every((w) => w.length <= MAX_WORD), true);
+  const first = mergeStarters(['titanic', 'My own'], STARTERS);
+  eq(first.items.slice(0, 2), ['titanic', 'My own']);
+  eq(first.added, STARTERS.length - 1);
+  eq(mergeStarters(first.items, STARTERS).added, 0);
+  eq(mergeStarters([], ['A', 'a']).items, ['A']);
 });

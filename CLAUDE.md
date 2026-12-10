@@ -55,6 +55,7 @@ party = {
   id,        // 6 lowercase hex chars (3 random bytes), from newPartyId(); stable across edits
   name,      // party name
   theme,     // 0-11, index into THEMES
+  date,      // 'YYYY-MM-DD' (the party's day, local calendar) or '' for none; isPartyDate(text) in codec.js checks it
   games: [{
     id,      // short [a-z0-9] string unique within the party, stable across edits (progress is keyed by it)
     type,    // game module type, e.g. 'wordle'
@@ -107,7 +108,7 @@ export default {
 ```
 
 - `icon` is an emoji string. `requiresLock: true` means the wizard forces an access code (trivia).
-- `help` (optional string): the editor's hint. The wizard shows it behind an ℹ️ next to "Game setup"; editors do not print hint lines themselves.
+- `help` (optional string): the editor's hint. The wizard shows it behind an info button next to "Game setup"; editors do not print hint lines themselves.
 - `getSecret`/`setSecret` read and write `guest.secrets[gameId]` for the game being edited (secret agent missions, Secret Santa names, dealt roles). Secrets are short strings.
 - `validateGuests(def, guests)` (optional): `guests = [{ name, key, secret }]` (secret = that guest's `secrets[gameId]` or `''`) → problems. The wizard adds them to the game's problems, so a game whose per-guest secrets no longer match the guest list (a guest added later) shows "Needs work".
 - `dev/samples.js` `SECRETS[type]` gives the harness and screen tests one secret per sample guest for such games.
@@ -147,7 +148,7 @@ Def and saved-state shapes (samples in `dev/samples.js`):
 All storage goes through `prefs.js` (keys `party.*`). Sync API:
 
 ```js
-putParty(id, code, name), getPartyCode(id) -> code|null, listParties() -> [{id, name, savedAt}], removeParty(id)
+putParty(id, code, name, date?), getPartyCode(id) -> code|null, listParties() -> [{id, name, date, savedAt}], removeParty(id)
 getLastPartyId(), setLastPartyId(id)
 getGuestKey(id), setGuestKey(id, key), clearGuestKey(id)
 getHostPin(id), setHostPin(id, pin), clearHostPin(id)
@@ -171,6 +172,7 @@ getDraft(), setDraft(draft), clearDraft()    // wizard draft
 | `js/components/add-game.js` | `gamesStep(draft, { change, retired, track })`, `openGameForm({...})`, `openTypePicker(onPick)` |
 | `js/components/wizard-logic.js` | DOM-free wizard rules (keys, codes, guests, game ids, step validation, `cleanParty`), tested in `test/wizard-logic.test.js` |
 | `js/components/share.js` | `shareLink(title, url)`, `copyText(text, done?)` (when the clipboard is refused it shows the text selected in a dialog) |
+| `js/components/parties-logic.js` | DOM-free parties-list rules: `todayKey(now)` (local `'YYYY-MM-DD'`), `splitParties(list, today)` → `{ upcoming, past }` (upcoming soonest first, then undated; past most recent first), `formatPartyDate(date)` (`'Sat 19 Dec 2026'` or `''`); tested in `test/parties-logic.test.js` |
 
 ### Session: `js/data/session.js`
 
@@ -209,6 +211,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `routes.newParty` | `#/new` | `views/wizard.js` | `{ mode: 'new' }` |
 | `routes.editParty` | `#/edit` | `views/wizard.js` | `{ mode: 'edit' }` |
 | `routes.join` | `#/join` | `views/join.js` | `{}` |
+| `routes.parties` | `#/parties` | `views/parties.js` | `{}` |
 | `routes.importCode(code)` | `#/p/<code>` | `views/import.js` | `{ code }` (everything after `#/p/`, unparsed) |
 | `routes.party(id)` | `#/party/<id>` | `views/party.js` | `{ id }` |
 | `routes.game(id, gameId)` | `#/party/<id>/game/<gid>` | `views/game.js` | `{ id, gameId }` |
@@ -252,7 +255,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/app.js` | Router |
 | `js/routes.js` | Route builders and parser |
 | `js/strings.js` | Shared chrome strings |
-| `js/core/dom.js` | Tag builders, buttons, `cls`, `classes`, `setPressed`, `setTitle` |
+| `js/core/dom.js` | Tag builders, buttons, `cls`, `classes`, `setPressed`, `setTitle`, `newId(prefix)` (unique ids for aria links) |
 | `js/core/svg.js` | `svg(tag, attrs, text)`, `polar`, `annularSector` |
 | `js/core/icons.js` | `iconId`, `icon(name)` |
 | `js/core/events.js` | `evt`, `keys` |
@@ -276,20 +279,22 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/components/toast.js` | `toast(text, action?)` |
 | `js/components/controls.js` | `segToggle`, `stepper`, `textField`, `selectPill` |
 | `js/components/rows.js` | `modalRow`, `choiceToggle`, `choiceRow`, `chipsRow`, `labeledField`, `accordionRow` |
-| `js/components/parts.js` | `screenHeader`, `card`, `emptyState`, `codeField`, `meter`, `mountNotFound`, `mountStub` |
+| `js/components/parts.js` | `screenHeader` (adds Home and My parties links before the screen's actions, minus a link to the current screen or one the back link covers), `card`, `emptyState`, `codeField`, `meter(label, name)`, `fieldError(field)` (an error line linked to the field and announced), `mountNotFound`, `mountStub` |
 | `js/components/share.js` | `shareLink`, `shareText`, `copyText` |
 | `js/components/qr.js` | QR rendering and size (API above) |
 | `js/vendor/qrcode.js` | Vendored QR generator (MIT, Kazuhiko Arase) |
 | `js/vendor/jsQR.js`, `jsQR.LICENSE.txt` | Vendored QR reader (Apache-2.0, Cosmo Wolfe); loaded by `join.js` only when `BarcodeDetector` is missing |
 | `js/components/theme-picker.js` | `themePicker` |
 | `js/components/list-editor.js` | `listEditor` |
-| `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps, games step + game form, wizard rules |
+| `js/components/wizard.js`, `add-game.js`, `wizard-logic.js` | Wizard steps (name step: party name, date, theme), games step + game form, wizard rules |
+| `js/components/parties-logic.js` | Upcoming/past split and date label for home and My parties |
 | `js/games/index.js` | `GAME_TYPES`, `gameType(type)`, `CATEGORIES` (host-only wizard grouping: Pastimes, Party games, Icebreakers, Extras; every type in exactly one), `categoryOf(type)`, `plusOnePlays(game)` |
 | `js/games/<type>.js` (+ `<type>-logic.js`) | One module per game: wordle, crossword, wordsearch, slider, trivia, charades, headbands, scatter, hunt, mixer, bingo, agent, photobooth, elephant, draw, checklist. The codec's `TYPES` table is append-only. |
-| `js/views/home.js`, `wizard.js` | Home (no header bar: centred title, Start / Join / Edit); wizard for `#/new` and `#/edit` |
+| `js/views/home.js`, `wizard.js` | Home (no header bar: My parties link top right, sparkly title, Start / Join, unfinished draft, up to 3 Coming up parties); wizard for `#/new` (name step links to Edit a party) and `#/edit` |
+| `js/views/parties.js` | My parties: every party on this phone, Upcoming and Past, remove, Back up my parties |
 | `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, else jsQR) or paste the link |
 | `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome (guest / host / plus-one), key/PIN and lobby (header button shares the party QR and link); game screen |
-| `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host menu and screens |
+| `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host menu and screens. `host-keys.js` also exports `openPrintDialog` / `removePrintPack`: the printable host pack (QR poster, guest key slips, guest list, answer keys), used by the QR and Answer keys screens |
 | `dev/serve.mjs` | Static dev server |
 | `dev/game.html`, `dev/game.js`, `dev/samples.js` | Game harness + sample defs |
 | `dev/contrast.mjs` | Theme contrast check |
@@ -335,7 +340,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `codeField(placeholder, maxLength)` → `.code-input` | Big centred monospace input for 3-6 character keys/PINs/codes (uppercases as you type); add `cls.over` for an error border |
 | `meter(label)` → `.meter` `{ el, set(fraction, caption) }` | Progress bar; `set` applies `.ok` (≤60%), `.warn` (>60%), `.over` (>100%) |
 | `emptyState(text, ...actions)` → `.empty` | Empty-state message box |
-| `infoTip(text)` → `.info-tip`, `tipLabel(label, text)` → `.section-label` | ℹ️ button that shows a hint in a popover. **Hints go behind an ℹ️, never as an always-visible muted line.** Warnings, errors and empty states stay visible. |
+| `infoTip(text)` → `.info-tip`, `tipLabel(label, text)` → `.section-label` | Info button (`iconId.circleInfo`) that shows a hint in a popover. **Hints go behind an info button, never as an always-visible muted line.** Warnings, errors and empty states stay visible. |
 | `.list` / `.row` / `.row-main` / `.row-title` / `.row-sub` | Vertical list of rows |
 | `.section-label` | Small uppercase section heading |
 | `.modal-*`, `.popover` | Dialog parts (built by `modal.js`) |
@@ -359,7 +364,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 
 ## Icons
 
-- Font Awesome Free 6.7.2 solid paths in `js/core/icons.js` as `[iconId.name]: [viewBox, path, fillRule?]`, plus a few hand-drawn 24×24 ones (`chevronUp`, `dice`, `copy`, `eye`, `eyeSlash`, `gear`, `house`, `image`, `key`, `print`, `qrcode`, `rotateLeft`, `shuffle`, `users`).
+- Font Awesome Free 6.7.2 solid paths in `js/core/icons.js` as `[iconId.name]: [viewBox, path, fillRule?]`, plus a few hand-drawn 24×24 ones (`calendar`, `chevronUp`, `circleInfo`, `dice`, `copy`, `eye`, `eyeSlash`, `gear`, `house`, `image`, `key`, `print`, `qrcode`, `rotateLeft`, `shuffle`, `users`).
 - Use only through `iconId`. Need another icon? Hand-draw a simple 24×24 path; never download one.
 
 ## Service worker
@@ -373,6 +378,14 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 - Node finds new test files automatically; the browser runner needs them in `test/run.js` (`test/runner.test.js` checks).
 - Tests run in both runners: never import `node:` modules at the top of a test file; import them inside a test behind `if (!globalThis.document)`.
 - `test/screens.test.js` (browser only; skipped under Node) drives the real app in a hidden iframe: home, join, guest and host flows, every game opened as guest and host, the wizard, every add-game form, and backup restore. Any uncaught error in the frame fails the test. When you change a button label or screen flow, run http://localhost:8123/test/ and update it. It takes about 10 s in a visible tab (longer in a background tab).
+
+## Accessibility
+
+- Icon-only buttons get an `aria-label` that names the item ("Remove Ann"); decorative emoji are `aria-hidden`.
+- Results (guesses, scores, timers, reveals) go to a polite live region in the game; timers announce milestones only, never every tick.
+- Each game has a visually hidden `.<type>-sr` class for screen-reader-only text, and a `:focus-visible` outline on its controls.
+- Pure label builders (e.g. `tileLabel` in `wordle-logic.js`) live in the logic file and are tested.
+- Never change visible button text just for accessibility: the screen tests click by it.
 
 ## Code style
 

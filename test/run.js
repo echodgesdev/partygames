@@ -40,6 +40,7 @@ const files = [
   './compress.test.js',
   './games.test.js',
   './juice.test.js',
+  './parties-logic.test.js',
   './qr.test.js',
   './routes.test.js',
   './runner.test.js',

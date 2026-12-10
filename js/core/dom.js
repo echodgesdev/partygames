@@ -71,6 +71,14 @@ export const tr = builder('tr');
 export const ul = builder('ul');
 export const video = builder('video');
 
+let idCount = 0;
+
+// A page-unique id, for aria-labelledby / aria-describedby links.
+export function newId(prefix = 'id') {
+  idCount += 1;
+  return `${prefix}-${idCount}`;
+}
+
 export function classes(...names) {
   return names.filter(Boolean).join(' ');
 }
@@ -92,7 +100,9 @@ export function plainButton(content, className) {
 }
 
 export function button(text, title, extra) {
-  return create('button', { class: classes('btn', extra), type: 'button', title, 'aria-label': title }, text);
+  const attrs = { class: classes('btn', extra), type: 'button' };
+  if (title) Object.assign(attrs, { title, 'aria-label': title });
+  return create('button', attrs, text);
 }
 
 export function iconButton(name, title, extra) {

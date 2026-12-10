@@ -1,6 +1,6 @@
 import { test, eq } from '../harness.js';
 import slider from '../../js/games/slider.js';
-import { BUILT_INS, SIZES, isPicture, pictureUrl, canMove, isPermutation, isSolvable, isSolved, isValidBoard, move, tileBackground, shuffleBoard, solvedBoard, blankIndex } from '../../js/games/slider-logic.js';
+import { BUILT_INS, SIZES, isPicture, pictureUrl, canMove, isPermutation, isSolvable, isSolved, isValidBoard, move, tileBackground, shuffleBoard, solvedBoard, blankIndex, tileLabel } from '../../js/games/slider-logic.js';
 
 const RUNS = 200;
 
@@ -118,4 +118,10 @@ test('slider: validate accepts built-ins and links, rejects unknown @names', () 
   eq(slider.validate({ p: [['@wave', 4]] }), []);
   eq(slider.validate({ p: [['@wave', 6]] }), []);
   eq(slider.validate({ p: [['@wave', 8]] }).length, 1);
+});
+
+test('slider: tile labels give place and whether it can move', () => {
+  const board = [0, 1, 2, 3, 4, 5, 6, 8, 7];
+  eq(tileLabel(board, 3, 7), 'Tile 8, row 3, column 3, can move');
+  eq(tileLabel(board, 3, 0), 'Tile 1, row 1, column 1');
 });

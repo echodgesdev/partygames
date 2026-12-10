@@ -1,7 +1,7 @@
 import { test, eq } from '../harness.js';
 import {
   scoreGuess, mergeKeys, isValidGuess, roundStatus, freshState, normalizeState, submitGuess, nextRound,
-  currentStatus, summaryText, validateWords, cleanWord, solvedCount, isFinished,
+  currentStatus, summaryText, validateWords, cleanWord, solvedCount, isFinished, tileLabel, guessAnnouncement,
 } from '../../js/games/wordle-logic.js';
 
 const str = (guess, answer) => scoreGuess(guess, answer).join('');
@@ -95,4 +95,13 @@ test('wordle: word cleaning and validation', () => {
   eq(validateWords(['CAT']).length, 1);
   eq(validateWords(['ABCDEFGH']).length, 1);
   eq(validateWords(['CR4NE']).length, 1);
+});
+
+test('wordle: tile and guess labels', () => {
+  eq(tileLabel(2, 3, 'A', 'c'), 'Row 2, letter 3, A, correct spot');
+  eq(tileLabel(1, 1, 'B', 'p'), 'Row 1, letter 1, B, present');
+  eq(tileLabel(1, 2, 'C', 'a'), 'Row 1, letter 2, C, not in word');
+  eq(tileLabel(3, 1, 'D', null), 'Row 3, letter 1, D');
+  eq(tileLabel(3, 1, '', null), 'Row 3, letter 1, empty');
+  eq(guessAnnouncement(1, 'AB', ['c', 'a']), 'Guess 1: A correct spot, B not in word');
 });

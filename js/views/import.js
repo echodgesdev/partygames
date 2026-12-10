@@ -19,7 +19,7 @@ export function mount(root, params) {
       if (!code) throw new Error('bad code');
       const { party } = await openParty(code);
       if (disposed) return;
-      putParty(party.id, code, party.name);
+      putParty(party.id, code, party.name, party.date);
       setLastPartyId(party.id);
       location.replace(routes.party(party.id));
     } catch {

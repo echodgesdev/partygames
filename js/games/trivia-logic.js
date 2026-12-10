@@ -35,3 +35,38 @@ export function maxScore(def) {
 export function validatePoints(points) {
   return Number.isInteger(points) && points > 0;
 }
+
+export const STARTERS = [
+  ['How many days are in a leap year?', ['364', '365', '366', '367'], 2, 10],
+  ['Which planet is closest to the Sun?', ['Venus', 'Mercury', 'Mars', 'Earth'], 1, 10],
+  ['What is the capital of France?', ['Paris', 'Lyon', 'Nice', 'Rome'], 0, 10],
+  ['How many sides does a hexagon have?', ['5', '6', '7', '8'], 1, 10],
+  ['Which animal is the largest on Earth?', ['Elephant', 'Giraffe', 'Blue whale', 'Shark'], 2, 10],
+  ['What colour do you get mixing blue and yellow?', ['Green', 'Purple', 'Orange', 'Brown'], 0, 10],
+  ['How many continents are there?', ['5', '6', '7', '8'], 2, 10],
+  ['What gas do plants take in from the air?', ['Oxygen', 'Nitrogen', 'Helium', 'Carbon dioxide'], 3, 15],
+  ['Which is the longest river in Africa?', ['Nile', 'Congo', 'Niger', 'Thames'], 0, 15],
+  ['Who painted the Mona Lisa?', ['Van Gogh', 'Picasso', 'Da Vinci', 'Monet'], 2, 15],
+  ['What is the chemical symbol for gold?', ['Go', 'Au', 'Gd', 'Ag'], 1, 15],
+  ['How many strings does a standard guitar have?', ['4', '5', '6', '8'], 2, 15],
+  ['Which ocean is the largest?', ['Atlantic', 'Indian', 'Arctic', 'Pacific'], 3, 15],
+  ['In which country are the pyramids of Giza?', ['Egypt', 'Mexico', 'Peru', 'India'], 0, 15],
+  ['Who wrote Romeo and Juliet?', ['Dickens', 'Shakespeare', 'Austen', 'Tolkien'], 1, 15],
+  ['What is the hardest natural substance?', ['Gold', 'Iron', 'Diamond', 'Quartz'], 2, 20],
+  ['How many bones are in an adult human body?', ['106', '206', '306', '406'], 1, 20],
+  ['Which planet has the most famous rings?', ['Jupiter', 'Mars', 'Saturn', 'Neptune'], 2, 20],
+  ['What is the smallest prime number?', ['0', '1', '2', '3'], 2, 20],
+  ['What is the capital of Australia?', ['Sydney', 'Canberra', 'Melbourne', 'Perth'], 1, 20],
+];
+
+export function mergeStarters(current, starters) {
+  const norm = (q) => String(q?.[0] ?? '').trim().toLowerCase();
+  const have = new Set(current.map(norm));
+  const added = [];
+  for (const q of starters) {
+    if (have.has(norm(q))) continue;
+    have.add(norm(q));
+    added.push([q[0], [...q[1]], q[2], q[3]]);
+  }
+  return { items: [...current, ...added], added: added.length };
+}

@@ -5,7 +5,7 @@ import { iconId } from '../core/icons.js';
 import { toast } from '../components/toast.js';
 import {
   DIRS, EMPTY, MAX_CLUE, MAX_LEN, MAX_WORDS, MIN_LEN, MIN_WORDS,
-  cleanAnswer, entriesAt, entryAt, entryFilled, filledCount, isSolved, layout, layoutFor, letterTotal,
+  cellLabel, cleanAnswer, entriesAt, entryAt, entryFilled, filledCount, isSolved, layout, layoutFor, letterTotal,
   normalizeState, setLetter, summaryText, validateDef, wrongCells,
 } from './crossword-logic.js';
 
@@ -23,6 +23,7 @@ const STR = {
   needMore: (n) => `Add at least ${n} words`,
   noCross: (list) => `Does not cross: ${list.join(', ')}`,
   previewLabel: 'Grid preview',
+  gridLabel: 'Crossword grid',
   across: 'Across',
   down: 'Down',
   check: 'Check',
@@ -37,7 +38,7 @@ const STR = {
   next: 'Next clue',
   backspace: 'Backspace',
   clueName: (n, dir) => `${n} ${dir === 'across' ? 'Across' : 'Down'}`,
-  cellLabel: (n, letter) => (letter ? `Square ${n}, ${letter}` : `Square ${n}, empty`),
+  solvedLive: 'Puzzle solved. Every word is right.',
   unplaced: (list) => `Not in the grid (no crossing): ${list.join(', ')}`,
 };
 
@@ -67,6 +68,7 @@ function rawWords(def) {
 // The grid as static squares (no buttons): used by the editor preview and the answer key.
 function staticGrid(lay, extra) {
   const grid = div(classes('crossword-grid', extra));
+  grid.setAttribute('aria-hidden', 'true');
   grid.style.setProperty('--cw-cols', String(lay.cols));
   grid.style.setProperty('--cw-rows', String(lay.rows));
   const numbers = numberMap(lay);
@@ -200,7 +202,10 @@ function editor(def, onChange) {
 function play(root, ctx) {
   const lay = layoutFor(ctx.def);
   const box = div('crossword');
-  root.replaceChildren(box);
+  const live = p('crossword-sr');
+  live.setAttribute('aria-live', 'polite');
+  live.setAttribute('role', 'status');
+  root.replaceChildren(box, live);
   if (!lay.entries.length) {
     box.append(p('muted', STR.empty));
     return () => {};
@@ -221,7 +226,7 @@ function play(root, ctx) {
   const head = div('crossword-head');
   head.append(progress, check);
 
-  const grid = div('crossword-grid');
+  const grid = div({ class: 'crossword-grid', role: 'group', 'aria-label': STR.gridLabel });
   grid.style.setProperty('--cw-cols', String(lay.cols));
   grid.style.setProperty('--cw-rows', String(lay.rows));
   const cellEls = lay.cells.map((letter, i) => {
@@ -231,7 +236,6 @@ function play(root, ctx) {
       return null;
     }
     const cell = plainButton('', 'crossword-cell');
-    cell.tabIndex = -1;
     const num = numbers.has(i) ? span('crossword-num', String(numbers.get(i))) : null;
     const text = span('crossword-letter');
     cell.replaceChildren(...[num, text].filter(Boolean));
@@ -314,12 +318,14 @@ function play(root, ctx) {
       cell.lastChild.textContent = letter;
       cell.classList.toggle('crossword-word', word.has(i));
       cell.classList.toggle(cls.active, !done && i === cur);
-      cell.setAttribute('aria-label', STR.cellLabel(numbers.get(i) ?? '', letter));
+      cell.setAttribute('aria-label', cellLabel(lay, i, dir, letter));
+      cell.tabIndex = i === cur && !done ? 0 : -1;
     });
     clueEls.forEach((btn, i) => {
       btn.classList.toggle(cls.active, !done && i === idx);
       btn.classList.toggle(cls.done, entryFilled(lay.entries[i], guess));
     });
+    if (grid.contains(document.activeElement) && cellEls[cur] && document.activeElement !== cellEls[cur]) cellEls[cur].focus({ preventScroll: true });
     clueName.textContent = STR.clueName(entry.number, entry.dir);
     clueText.textContent = entry.clue;
     progress.textContent = STR.progress(filledCount(lay, guess), total);
@@ -377,6 +383,7 @@ function play(root, ctx) {
       done = true;
       save();
       paint();
+      live.textContent = STR.solvedLive;
       celebrate();
       return;
     }

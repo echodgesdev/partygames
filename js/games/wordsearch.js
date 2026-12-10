@@ -1,6 +1,6 @@
 import { classes, cls, div, li, p, span, ul } from '../core/dom.js';
 import { celebrate } from '../data/juice.js';
-import { evt } from '../core/events.js';
+import { evt, keys } from '../core/events.js';
 import { listEditor } from '../components/list-editor.js';
 import { choiceToggle, labeledField } from '../components/rows.js';
 import {
@@ -8,6 +8,7 @@ import {
   SIZES,
   addFound,
   buildGrid,
+  cellName,
   defFrom,
   foundFrom,
   gridSeed,
@@ -27,7 +28,7 @@ const NO_CELL = -1;
 const STR = {
   placeholder: 'A word to hide',
   add: 'Add word',
-  hint: 'Words are hidden in a letter grid. Easy hides them left to right and top to bottom. Hard also hides them diagonally and backwards. Letters A to Z only, 3 or more letters. Everyone sees the same grid. Guests drag across a word, or tap its first and last letter.',
+  hint: 'Words are hidden in a letter grid. Easy hides them left to right and top to bottom. Hard also hides them diagonally and backwards. Letters A to Z only, 3 or more letters. Everyone sees the same grid. Guests drag across a word, or tap its first and last letter. With a keyboard, use the arrow keys and press Enter on the first and last letter.',
   sizeLabel: 'Grid size',
   size: (n) => `${n}×${n}`,
   sizeTitle: (n) => `${n} by ${n} grid`,
@@ -42,6 +43,12 @@ const STR = {
   empty: 'This word search has no words yet.',
   gridLabel: 'Word search grid',
   keyList: 'Words',
+  boardHelp: 'Word search grid. Use the arrow keys to move, Enter to mark the first and last letter of a word, Escape to clear.',
+  wordFound: (word) => `Word found: ${word}`,
+  startSet: (name) => `Start: ${name}`,
+  noWord: 'No word there',
+  foundSuffix: ', found',
+  allFound: 'You found every word!',
 };
 
 function blank() {
@@ -114,7 +121,7 @@ function colorOf(index) {
 function buildCells(grid, n) {
   const board = div({ class: 'wordsearch-grid', style: `--wordsearch-n: ${n}`, role: 'img', 'aria-label': STR.gridLabel });
   const cells = grid.cells.map((letter) => {
-    const cell = span('wordsearch-cell', letter);
+    const cell = span({ class: 'wordsearch-cell', 'aria-hidden': 'true' }, letter);
     board.append(cell);
     return cell;
   });
@@ -136,6 +143,7 @@ function wordList(grid, words) {
   const items = new Map();
   for (const entry of grid.placed) {
     const item = li(classes('wordsearch-word', colorOf(entry.index)), words[entry.index]);
+    item.append(span('wordsearch-sr'));
     list.append(item);
     items.set(entry.index, item);
   }
@@ -165,8 +173,11 @@ function play(root, ctx) {
   let tapStart = NO_CELL;
   let down = NO_CELL;
   let moved = false;
+  let cursor = 0;
 
   const status = div({ class: 'wordsearch-status', role: 'status' });
+  const live = p('wordsearch-sr');
+  live.setAttribute('aria-live', 'polite');
   const cheer = p('wordsearch-cheer', STR.cheer);
   const { board, cells } = buildCells(grid, n);
   const { list, items } = wordList(grid, words);
@@ -174,8 +185,13 @@ function play(root, ctx) {
   function render() {
     paintFound(cells, grid, found);
     for (const c of selection) cells[c].classList.add('wordsearch-sel');
-    for (const [index, item] of items) item.classList.toggle(cls.done, found.includes(index));
-    status.textContent = STR.found(found.length, total);
+    cells[cursor].classList.add('wordsearch-cursor');
+    for (const [index, item] of items) {
+      item.classList.toggle(cls.done, found.includes(index));
+      item.lastChild.textContent = found.includes(index) ? STR.foundSuffix : '';
+    }
+    const count = STR.found(found.length, total);
+    if (status.textContent !== count) status.textContent = count;
     cheer.hidden = found.length < total;
   }
 
@@ -192,11 +208,20 @@ function play(root, ctx) {
     render();
   }
 
+  function announce(text) {
+    live.textContent = text;
+  }
+
+  function nameOf(cell) {
+    return cellName(n, cell, grid.cells[cell]);
+  }
+
   function attempt(a, b) {
     const index = matchSelection(grid.placed, a, b);
     if (index < 0 || found.includes(index)) return false;
     found = addFound(found, index);
     ctx.save({ f: found });
+    announce(found.length >= total ? `${STR.wordFound(words[index])}. ${STR.allFound}` : STR.wordFound(words[index]));
     if (found.length >= total) celebrate();
     return true;
   }
@@ -204,6 +229,7 @@ function play(root, ctx) {
   const onDown = (e) => {
     down = cellAt(e);
     if (down === NO_CELL) return;
+    cursor = down;
     moved = false;
     try { board.setPointerCapture(e.pointerId); } catch { /* best effort */ }
     show(tapStart === NO_CELL ? down : tapStart, down);
@@ -240,12 +266,45 @@ function play(root, ctx) {
     show(NO_CELL, NO_CELL);
   };
 
+  const onKey = (e) => {
+    const move = { [keys.arrowLeft]: [0, -1], [keys.arrowRight]: [0, 1], [keys.arrowUp]: [-1, 0], [keys.arrowDown]: [1, 0] }[e.key];
+    if (move) {
+      e.preventDefault();
+      const row = Math.floor(cursor / n) + move[0];
+      const col = (cursor % n) + move[1];
+      if (row < 0 || row >= n || col < 0 || col >= n) return;
+      cursor = row * n + col;
+      show(tapStart, tapStart === NO_CELL ? NO_CELL : cursor);
+      announce(nameOf(cursor));
+    } else if (e.key === keys.enter || e.key === keys.space) {
+      e.preventDefault();
+      if (tapStart === NO_CELL || tapStart === cursor) {
+        tapStart = tapStart === cursor ? NO_CELL : cursor;
+        show(tapStart, tapStart);
+        if (tapStart !== NO_CELL) announce(STR.startSet(nameOf(cursor)));
+      } else {
+        const ok = attempt(tapStart, cursor);
+        tapStart = ok ? NO_CELL : cursor;
+        if (!ok) announce(`${STR.noWord}. ${STR.startSet(nameOf(cursor))}`);
+        show(tapStart, tapStart);
+      }
+    } else if (e.key === keys.escape && tapStart !== NO_CELL) {
+      e.preventDefault();
+      tapStart = NO_CELL;
+      show(NO_CELL, NO_CELL);
+    }
+  };
+
+  board.setAttribute('role', 'application');
+  board.setAttribute('aria-label', STR.boardHelp);
+  board.tabIndex = 0;
+  board.addEventListener(evt.keydown, onKey);
   board.addEventListener(evt.pointerdown, onDown);
   board.addEventListener(evt.pointermove, onMove);
   board.addEventListener(evt.pointerup, onUp);
   board.addEventListener(evt.pointercancel, onCancel);
 
-  box.append(status, board, cheer, list);
+  box.append(status, live, board, cheer, list);
   root.replaceChildren(box);
   render();
   return () => {};

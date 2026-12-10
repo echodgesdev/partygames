@@ -79,3 +79,8 @@
 .spy-stepper-value { min-width: 96px; text-align: center; font-weight: 600; }
 .spy-status { margin: 0; }
 .spy-builtin[hidden] { display: none; }
+.spy-pad:focus-visible,
+.spy-round:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

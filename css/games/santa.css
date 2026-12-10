@@ -70,3 +70,14 @@
 .santa-pair-text { font-weight: 600; overflow-wrap: anywhere; }
 .santa-draw-btn { min-height: 56px; font-size: 18px; width: 100%; }
 .santa-msg[hidden] { display: none; }
+
+.santa-pad:focus-visible,
+.santa-peek:focus-visible,
+.santa-toggle:focus-visible,
+.santa-pair-del:focus-visible,
+.santa-add:focus-visible,
+.santa-draw-btn:focus-visible,
+.santa-select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

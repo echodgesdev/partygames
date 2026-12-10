@@ -46,6 +46,9 @@ const STR = {
   startTitle: 'Start over?',
   startMessage: 'This clears every winner and lets you draw again.',
   allDone: 'All prizes drawn!',
+  drawing: 'Drawing',
+  undone: 'Last draw undone',
+  cleared: 'All winners cleared',
   guestNote: 'The host draws the winners.',
 };
 
@@ -143,7 +146,8 @@ function playHost(root, ctx, prizes, people) {
   let shown = null;
 
   const box = div('draw-box');
-  const stage = div({ class: 'draw-stage', 'aria-live': 'polite' });
+  const stage = div('draw-stage');
+  const live = p({ class: 'draw-sr', role: 'status', 'aria-live': 'polite' });
   const stageName = div('draw-stage-name');
   const stageSub = div('draw-stage-sub');
   stage.append(stageName, stageSub);
@@ -168,6 +172,7 @@ function playHost(root, ctx, prizes, people) {
     start.disabled = rolling || !winners.length;
     stage.hidden = !shown;
     stage.classList.toggle('rolling', rolling);
+    stage.setAttribute('aria-hidden', String(rolling));
     stageName.textContent = shown?.name ?? '';
     stageSub.textContent = shown?.sub ?? '';
   }
@@ -177,7 +182,10 @@ function playHost(root, ctx, prizes, people) {
     winners = [...winners, index];
     ctx.save({ w: winners });
     shown = { name: people[index], sub: STR.wins(people[index], prizes[winners.length - 1]) };
+    const hadFocus = document.activeElement === document.body;
     render();
+    live.textContent = winners.length >= prizes.length ? `${shown.sub}. ${STR.allDone}` : shown.sub;
+    if (hadFocus && !drawBtn.hidden) drawBtn.focus();
     celebrate();
   }
 
@@ -188,6 +196,7 @@ function playHost(root, ctx, prizes, people) {
     const pool = eligible(people.length, winners);
     const flick = () => ({ name: people[pool[randomInt(pool.length)]], sub: TROPHY });
     rolling = true;
+    live.textContent = STR.drawing;
     let elapsed = 0;
     let delay = FIRST_DELAY;
     shown = flick();
@@ -213,6 +222,7 @@ function playHost(root, ctx, prizes, people) {
     shown = null;
     ctx.save({ w: winners });
     render();
+    live.textContent = STR.undone;
   });
   start.addEventListener(evt.click, async () => {
     if (rolling || !winners.length) return;
@@ -227,9 +237,10 @@ function playHost(root, ctx, prizes, people) {
     shown = null;
     ctx.save({ w: winners });
     render();
+    live.textContent = STR.cleared;
   });
 
-  box.append(stage, drawBtn, done, list, actions);
+  box.append(stage, live, drawBtn, done, list, actions);
   root.replaceChildren(box);
   render();
   return () => clearTimeout(timer);

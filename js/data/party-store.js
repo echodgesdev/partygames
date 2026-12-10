@@ -64,8 +64,9 @@ function writeText(id, field, value) {
   updateAccess(id, { [field]: text || undefined });
 }
 
-export function putParty(id, code, name) {
-  writePref(partyKey(id), { code: normalize(code), name: String(name ?? ''), savedAt: Date.now() });
+// date: the party's 'YYYY-MM-DD' or '' (kept here so lists can sort and split without opening every code).
+export function putParty(id, code, name, date = '') {
+  writePref(partyKey(id), { code: normalize(code), name: String(name ?? ''), date: String(date ?? ''), savedAt: Date.now() });
 }
 
 export function getPartyCode(id) {
@@ -81,6 +82,7 @@ export function listParties() {
     parties.push({
       id: name.slice(KEY_PARTY.length),
       name: typeof record.name === 'string' ? record.name : '',
+      date: typeof record.date === 'string' ? record.date : '',
       savedAt: Number.isFinite(record.savedAt) ? record.savedAt : 0,
     });
   }

@@ -55,6 +55,10 @@ const STR = {
   nextPlayer: 'Next player',
   noWords: 'This game has no words yet.',
   keyTitle: (n) => `${n} words`,
+  goSay: 'Go',
+  announceCorrect: (n) => `Correct. ${n}`,
+  announcePass: 'Pass',
+  announceEnd: (n) => `Time's up. You got ${n} correct.`,
 };
 
 const STARTERS = [
@@ -146,7 +150,12 @@ function play(root, ctx) {
   let detector = newDetector();
   let disposed = false;
   const box = div('stack center headbands-play');
-  root.replaceChildren(box);
+  const announcer = div({ class: 'headbands-sr', role: 'status', 'aria-live': 'polite' });
+  root.replaceChildren(box, announcer);
+
+  function say(text) {
+    announcer.textContent = text;
+  }
 
   function persist() {
     ctx.save({ u: saved.u, s: saved.s });
@@ -207,7 +216,9 @@ function play(root, ctx) {
 
   function countdown(n) {
     const num = div({ class: 'headbands-count', role: 'timer' }, String(n));
+    num.setAttribute('aria-hidden', 'true');
     box.replaceChildren(p('headbands-how', STR.getReady), num);
+    if (n === COUNTDOWN_FROM) say(STR.getReady);
     countTimer = setTimeout(() => {
       if (n > 1) countdown(n - 1);
       else startTurn();
@@ -229,7 +240,7 @@ function play(root, ctx) {
 
   const wordNode = strong('headbands-word');
   const timerNode = div({ class: 'headbands-timer', role: 'timer', 'aria-label': STR.timerLabel });
-  const scoreNode = div('headbands-live');
+  const scoreNode = div({ class: 'headbands-live', 'aria-hidden': 'true' });
   const stage = div('headbands-stage');
 
   function refresh() {
@@ -261,6 +272,7 @@ function play(root, ctx) {
     current = first.index;
     saved = { u: first.used, s: saved.s };
     endAt = Date.now() + length * MS;
+    say(STR.goSay);
     buildStage();
     refresh();
     timer = setInterval(() => {
@@ -281,6 +293,7 @@ function play(root, ctx) {
     results.push({ w: words[current], ok });
     flash(ok);
     buzz();
+    say(ok ? STR.announceCorrect(turnScore(results)) : STR.announcePass);
     const next = drawWord(words, saved.u, current, randomInt);
     current = next.index;
     saved = { u: next.used, s: saved.s };
@@ -295,6 +308,7 @@ function play(root, ctx) {
     saved = recordTurn(saved, results);
     persist();
     renderEnd();
+    say(STR.announceEnd(turnScore(results)));
     if (turnScore(results) > 0) celebrate();
   }
 
@@ -304,6 +318,7 @@ function play(root, ctx) {
     results.forEach((r) => {
       const mark = span(classes('headbands-mark', r.ok ? 'ok' : 'miss'), '');
       mark.append(icon(r.ok ? iconId.check : iconId.xmark));
+      mark.setAttribute('role', 'img');
       mark.setAttribute('aria-label', r.ok ? STR.yes : STR.no);
       const row = li('headbands-result-row');
       row.append(mark, span('headbands-result-word', r.w));

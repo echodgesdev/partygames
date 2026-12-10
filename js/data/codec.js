@@ -8,7 +8,7 @@
 // Payload: [check x2][flag 0 = raw UTF-8 JSON | 1 = deflate-raw of it][bytes], smaller wins.
 //   check = 16-bit FNV-1a of flag + bytes; a damaged code fails it.
 //   scramble = XOR with an xorshift32 stream seeded from the party id and salt.
-// JSON: [partyName, theme, hostPin, [game...], [guest...]]
+// JSON: [partyName, theme, hostPin, [game...], [guest...], date?]  (date 'YYYY-MM-DD', left off when empty)
 //   game  = [id, typeIndex, name, accessCode or 0, def]
 //   guest = [name, KEY] or [name, KEY, {gameId: secret}]
 // Text form: base41(container) + the version digit '2' as the last character.
@@ -33,6 +33,11 @@ const decoder = new TextDecoder('utf-8', { fatal: true });
 // Keys, PINs and access codes: trimmed and uppercased.
 function norm(text) {
   return String(text ?? '').trim().toUpperCase();
+}
+
+// A party date is 'YYYY-MM-DD' (local calendar day) or '' for none.
+export function isPartyDate(text) {
+  return typeof text === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(text);
 }
 
 export function newPartyId() {
@@ -123,6 +128,7 @@ function corrupt(why) {
 function checkParty(party, hostPin) {
   if (!norm(hostPin)) fail('missing host PIN');
   if (!/^[0-9a-f]{6}$/.test(String(party.id))) fail(`party id must be 6 hex characters, got "${party.id}"`);
+  if (party.date && !isPartyDate(party.date)) fail(`party date must be YYYY-MM-DD, got "${party.date}"`);
   const gameIds = new Set();
   for (const g of party.games ?? []) {
     if (gameIds.has(g.id)) fail(`duplicate game id "${g.id}"`);
@@ -151,6 +157,7 @@ export async function encodeParty(party, hostPin) {
       return g.secrets && Object.keys(g.secrets).length ? [...head, g.secrets] : head;
     }),
   ];
+  if (party.date) value.push(party.date);
   const head = new Uint8Array(HEADER);
   head[0] = VERSION;
   head.set(party.id.match(/../g).map((h) => parseInt(h, 16)), 1);
@@ -192,7 +199,8 @@ async function readCode(code) {
 // Same API as before the switch to one block: the async methods resolve null for a wrong key and never throw.
 export async function openParty(code) {
   const { id, value } = await readCode(code);
-  const [name, theme, pin, gameList, guestList] = value;
+  const [name, theme, pin, gameList, guestList, rawDate] = value;
+  const date = isPartyDate(rawDate) ? rawDate : '';
   const games = gameList.map(([gid, t, gname, lock, def]) => ({ id: gid, type: TYPES[t], name: gname, lock: lock || null, def: def ?? null }));
   const guests = guestList.map(([gname, key, secrets]) => ({ name: gname, key, secrets: secrets ?? {} }));
   const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -201,6 +209,7 @@ export async function openParty(code) {
     id,
     name,
     theme: Number.isInteger(theme) ? theme : 0,
+    date,
     games: games.map((g) => (g.lock ? { ...g, lock: true, def: null } : clone(g))),
     guests: [],
   };

@@ -1,5 +1,5 @@
 import { test, eq } from '../harness.js';
-import { currentIndex, isFinished, maxScore, score, validAnswers } from '../../js/games/trivia-logic.js';
+import { STARTERS, currentIndex, isFinished, maxScore, mergeStarters, score, validAnswers } from '../../js/games/trivia-logic.js';
 import trivia from '../../js/games/trivia.js';
 
 const DEF = { q: [['A?', ['a', 'b', 'c'], 1, 10], ['B?', ['a', 'b'], 0, 20], ['C?', ['a', 'b', 'c', 'd'], 3, 5]] };
@@ -40,4 +40,17 @@ test('trivia validate', () => {
   eq(trivia.validate({ q: [['Q', ['a', 'b'], 2, 10]] }).length, 1);
   eq(trivia.validate({ q: [['Q', ['a', 'b'], 0, 0]] }).length, 1);
   eq(trivia.validate({ q: [['Q', ['a', 'b'], 0, 2.5]] }).length, 1);
+});
+
+test('trivia: starter questions are valid and merge without duplicates', () => {
+  eq(STARTERS.length >= 20, true);
+  eq(trivia.validate({ q: STARTERS }), []);
+  eq(new Set(STARTERS.map((q) => q[0].toLowerCase())).size, STARTERS.length);
+  eq(STARTERS.every((q) => q[1].length === 4 && q[1][q[2]]), true);
+  eq(new Set(STARTERS.map((q) => q[2])).size, 4);
+  const mine = ['  what is the capital of france?', ['x', 'y'], 1, 5];
+  const first = mergeStarters([mine], STARTERS);
+  eq(first.items[0], mine);
+  eq(first.added, STARTERS.length - 1);
+  eq(mergeStarters(first.items, STARTERS).added, 0);
 });

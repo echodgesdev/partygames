@@ -1,16 +1,23 @@
-import { div, plainButton } from '../core/dom.js';
+import { div, plainButton, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 
 const SHOW_MS = 4000;
+const ANNOUNCE_MS = 100; // screen readers skip a live region that arrives already filled, so the spoken copy lands a moment later
 let current = null;
 
 export function toast(text, action) {
   current?.();
-  const node = div({ class: 'toast', role: 'status' }, text);
+  const node = div({ class: 'toast', role: 'status', 'aria-live': 'polite' });
+  const spoken = span('sr-only');
+  node.append(span({ 'aria-hidden': 'true' }, text), spoken);
   const timer = setTimeout(dismiss, SHOW_MS);
+  const announce = setTimeout(() => {
+    spoken.textContent = text;
+  }, ANNOUNCE_MS);
 
   function dismiss() {
     clearTimeout(timer);
+    clearTimeout(announce);
     node.remove();
     if (current === dismiss) current = null;
   }
@@ -24,7 +31,9 @@ export function toast(text, action) {
     node.append(b);
   }
 
-  document.body.append(node);
+  // An open modal dialog hides and silences the rest of the page, so the toast goes inside the top one.
+  const dialogs = document.querySelectorAll('dialog[open]');
+  (dialogs[dialogs.length - 1] ?? document.body).append(node);
   current = dismiss;
   return dismiss;
 }

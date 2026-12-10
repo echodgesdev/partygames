@@ -45,7 +45,13 @@ const STR = {
   noCamera: 'No camera was found on this device.',
   busy: 'The camera is busy in another app. Close it and try again.',
   retry: 'Try again',
-  shutter: 'Take a photo',
+  shutter: 'Take photo',
+  countAnnounce: 'Taking photo in 3 seconds',
+  taken: (n) => `Photo ${n} of ${MAX_PHOTOS} taken`,
+  reelFull: 'Reel full. Photos are ready to save.',
+  photoOpen: (n) => `Photo ${n} of ${MAX_PHOTOS}, open`,
+  shareTo: (app) => `Share to ${app}`,
+  cameraReady: 'Camera ready',
   flip: 'Switch camera',
   count: (n) => `${n}/${MAX_PHOTOS}`,
   full: 'Taking another replaces the oldest',
@@ -359,10 +365,11 @@ function play(root, ctx) {
   const view = video({ class: 'photobooth-video', playsinline: '', muted: '', autoplay: '', 'aria-label': STR.preview });
   view.muted = true;
   view.playsInline = true;
-  const panel = div('photobooth-panel');
-  const countNode = div({ class: 'photobooth-count', 'aria-live': 'assertive' });
+  const panel = div({ class: 'photobooth-panel', role: 'status' });
+  const countNode = div({ class: 'photobooth-count', 'aria-hidden': 'true' });
+  const live = div({ class: 'photobooth-sr', role: 'status', 'aria-live': 'polite' });
   const flash = div('photobooth-flash');
-  stage.append(view, panel, countNode, flash);
+  stage.append(view, panel, countNode, flash, live);
 
   const badge = span('badge photobooth-badge');
   const shutter = plainButton(span('photobooth-shutter-dot'), 'photobooth-shutter');
@@ -475,6 +482,7 @@ function play(root, ctx) {
     stage.classList.add(cls.active);
     renderPanel(null);
     updateControls();
+    live.textContent = STR.cameraReady;
     countCameras();
   }
 
@@ -497,8 +505,8 @@ function play(root, ctx) {
 
   function thumbNode(url, i) {
     const b = plainButton(img({ src: url, alt: '' }), 'photobooth-thumb');
-    b.setAttribute('aria-label', STR.photo(i + 1));
-    b.title = STR.photo(i + 1);
+    b.setAttribute('aria-label', STR.photoOpen(i + 1));
+    b.title = STR.photoOpen(i + 1);
     b.addEventListener(evt.click, () => openPhoto(i));
     return b;
   }
@@ -506,7 +514,7 @@ function play(root, ctx) {
   function renderThumbs(motion = null, gone = null) {
     const nodes = Array.from({ length: MAX_PHOTOS }, (_, i) => (photos[i]
       ? thumbNode(photos[i], i)
-      : div({ class: 'photobooth-thumb photobooth-slot', 'aria-label': STR.empty(i + 1) }, String(i + 1))));
+      : div({ class: 'photobooth-thumb photobooth-slot', role: 'img', 'aria-label': STR.empty(i + 1) }, String(i + 1))));
     thumbs.replaceChildren(...nodes);
     updateControls();
     if (!motion) return;
@@ -543,6 +551,7 @@ function play(root, ctx) {
     if (busy || !stream) return;
     busy = true;
     updateControls();
+    live.textContent = STR.countAnnounce;
     for (const n of COUNTDOWN) {
       countNode.replaceChildren(span('photobooth-count-num', String(n)));
       await sleep(TICK_MS, hold);
@@ -564,6 +573,7 @@ function play(root, ctx) {
     renderThumbs(result.dropped ? 'shift' : 'add', gone);
     if (completesReel(before, photos.length)) celebrate();
     if (result.dropped) note.textContent = STR.replaced;
+    live.textContent = completesReel(before, photos.length) ? `${STR.taken(photos.length)}. ${STR.reelFull}` : result.dropped ? `${STR.taken(photos.length)}. ${STR.replaced}` : STR.taken(photos.length);
     await sleep(FLASH_MS, hold);
     if (!disposed) flash.classList.remove(cls.active);
   };
@@ -622,6 +632,7 @@ function play(root, ctx) {
     const coarse = globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
     const appButtons = appsFor(coarse).map((id) => {
       const b = labeledButton(iconId.arrowUpFromBracket, STR.apps[id], 'photobooth-app');
+      b.setAttribute('aria-label', STR.shareTo(STR.apps[id]));
       b.addEventListener(evt.click, () => onApp(id));
       return b;
     });

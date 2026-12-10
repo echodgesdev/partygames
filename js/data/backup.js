@@ -59,7 +59,7 @@ export async function restoreBackup(text) {
   for (const { code, pin } of readBackup(text)) {
     try {
       const opened = await openParty(code);
-      putParty(opened.party.id, code, opened.party.name);
+      putParty(opened.party.id, code, opened.party.name, opened.party.date);
       if (pin && await opened.asHost(pin)) setHostPin(opened.party.id, pin);
       names.push(opened.party.name);
     } catch {

@@ -199,3 +199,7 @@ export function summaryText(def, state) {
   if (!found) return '';
   return found >= total ? 'Done' : `${found}/${total}`;
 }
+
+export function cellName(n, cell, letter) {
+  return `Row ${Math.floor(cell / n) + 1}, column ${(cell % n) + 1}, ${letter}`;
+}

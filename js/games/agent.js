@@ -111,6 +111,10 @@ function briefingBlock(def) {
   return note;
 }
 
+function badge() {
+  return span({ class: 'agent-badge', 'aria-hidden': 'true' }, '🕵️');
+}
+
 function playMission(root, ctx, mission) {
   let state = ctx.state ?? {};
   const abort = new AbortController();
@@ -119,6 +123,7 @@ function playMission(root, ctx, mission) {
 
   const text = p('agent-mission-text');
   text.setAttribute('aria-live', 'polite');
+  text.setAttribute('role', 'status');
   const pad = plainButton(span('agent-pad-label', STR.hold), 'agent-pad');
   pad.setAttribute('aria-label', STR.hold);
   const peek = button(STR.showFive, STR.showFive, 'agent-peek');
@@ -179,7 +184,7 @@ function playMission(root, ctx, mission) {
   card.append(pad, text);
   const box = div('stack center agent-screen');
   box.append(
-    span('agent-badge', '🕵️'),
+    badge(),
     h3('agent-greeting', `${STR.greeting} ${ctx.guest.name}`),
     briefingBlock(ctx.def) ?? '',
     card,
@@ -195,7 +200,7 @@ function playMission(root, ctx, mission) {
 
 function playNote(root, ctx, title, sub) {
   const box = div('stack center agent-screen');
-  box.append(span('agent-badge', '🕵️'), h3('agent-greeting', title), briefingBlock(ctx.def) ?? '', p('muted', sub));
+  box.append(badge(), h3('agent-greeting', title), briefingBlock(ctx.def) ?? '', p('muted', sub));
   root.replaceChildren(box);
   return () => {};
 }

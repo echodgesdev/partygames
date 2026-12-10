@@ -2,6 +2,7 @@ import { mount as mountHome } from './views/home.js';
 import { mount as mountWizard } from './views/wizard.js';
 import { mount as mountImport } from './views/import.js';
 import { mount as mountJoin } from './views/join.js';
+import { mount as mountParties } from './views/parties.js';
 import { mount as mountParty } from './views/party.js';
 import { mount as mountGame } from './views/game.js';
 import { mount as mountHost } from './views/host.js';
@@ -20,6 +21,7 @@ const MOUNTS = {
   [views.wizard]: mountWizard,
   [views.import]: mountImport,
   [views.join]: mountJoin,
+  [views.parties]: mountParties,
   [views.party]: mountParty,
   [views.game]: mountGame,
   [views.host]: mountHost,

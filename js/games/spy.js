@@ -39,6 +39,7 @@ const STR = {
   roundN: (n) => `Round ${n}`,
   pickRound: 'Pick the round the host calls out',
   hold: 'Hold to reveal',
+  holdLabel: 'Hold to reveal your role',
   holding: 'Release to hide',
   place: 'Place',
   findSpy: 'Find the spy!',
@@ -64,6 +65,7 @@ const STR = {
 const TIMER_MS = 8 * 60 * 1000;
 const TICK_MS = 250;
 const MAX_PLACE_LEN = 30;
+const PEEK_MS = 5000;
 
 function blank() {
   return { r: [] };
@@ -224,6 +226,14 @@ function roundPicker(count, onPick) {
   };
 }
 
+function badge() {
+  return span({ class: 'spy-badge', 'aria-hidden': 'true' }, '🕵️');
+}
+
+function emoji(glyph) {
+  return span({ 'aria-hidden': 'true' }, glyph);
+}
+
 function openIndex(ctx, count) {
   const o = ctx.state?.o;
   return Number.isInteger(o) && o >= 0 && o < count ? o : 0;
@@ -236,12 +246,13 @@ function playGuest(root, ctx) {
   const places = placesOf(def);
   if (!rounds.length || secret.length !== rounds.length) {
     const box = div('stack center spy-screen');
-    box.append(span('spy-badge', '🕵️'), h3('spy-title', STR.needDeal), p('muted', STR.needDealSub));
+    box.append(badge(), h3('spy-title', STR.needDeal), p('muted', STR.needDealSub));
     root.replaceChildren(box);
     return () => {};
   }
 
   let open = openIndex(ctx, rounds.length);
+  let peekTimer = 0;
   const abort = new AbortController();
   const { signal } = abort;
 
@@ -253,7 +264,7 @@ function playGuest(root, ctx) {
     fill();
   });
   const pad = plainButton(span('spy-pad-label', STR.hold), 'spy-pad');
-  pad.setAttribute('aria-label', STR.hold);
+  pad.setAttribute('aria-label', STR.holdLabel);
   const reveal = div('spy-reveal');
   reveal.setAttribute('aria-live', 'polite');
 
@@ -262,8 +273,10 @@ function playGuest(root, ctx) {
   }
   function show() {
     const spy = isSpy(secret, open);
+    const main = span('spy-reveal-main');
+    main.append(emoji(spy ? '🕵️ ' : '📍 '), spy ? STR.spy : places[rounds[open]]);
     reveal.replaceChildren(
-      span('spy-reveal-main', spy ? `🕵️ ${STR.spy}` : `📍 ${places[rounds[open]]}`),
+      main,
       span('spy-reveal-sub', spy ? STR.spySub : STR.findSpy),
     );
     reveal.classList.toggle('spy-is-spy', spy);
@@ -271,6 +284,8 @@ function playGuest(root, ctx) {
     pad.querySelector('.spy-pad-label').textContent = STR.holding;
   }
   function hide() {
+    clearTimeout(peekTimer);
+    peekTimer = 0;
     reveal.replaceChildren();
     reveal.classList.remove('spy-is-spy');
     pad.classList.remove(cls.revealed);
@@ -294,7 +309,15 @@ function playGuest(root, ctx) {
       if (!e.repeat) show();
     }
   });
-  pad.addEventListener(evt.keyup, hide);
+  pad.addEventListener(evt.keyup, (e) => {
+    if (e.key === keys.space || e.key === keys.enter) e.preventDefault();
+    hide();
+  });
+  pad.addEventListener(evt.click, (e) => {
+    if (e.detail) return;
+    show();
+    peekTimer = setTimeout(hide, PEEK_MS);
+  });
   pad.addEventListener(evt.blur, hide);
   window.addEventListener(evt.scroll, hide, { signal, capture: true, passive: true });
   document.addEventListener(evt.visibilitychange, () => {
@@ -304,7 +327,7 @@ function playGuest(root, ctx) {
 
   const box = div('stack center spy-screen');
   box.append(
-    span('spy-badge', '🕵️'),
+    badge(),
     div('section-label', STR.round),
     picker.el,
     div('spy-card', ''),
@@ -315,7 +338,10 @@ function playGuest(root, ctx) {
   box.querySelector('.spy-card').append(pad, reveal);
   root.replaceChildren(box);
   picker.set(open);
-  return () => abort.abort();
+  return () => {
+    clearTimeout(peekTimer);
+    abort.abort();
+  };
 }
 
 function playHost(root, ctx) {
@@ -325,7 +351,7 @@ function playHost(root, ctx) {
   const guests = ctx.guests ?? [];
   if (!rounds.length) {
     const box = div('stack center spy-screen');
-    box.append(span('spy-badge', '🕵️'), h3('spy-title', STR.needDeal), p('muted', STR.needDealSub));
+    box.append(badge(), h3('spy-title', STR.needDeal), p('muted', STR.needDealSub));
     root.replaceChildren(box);
     return () => {};
   }
@@ -351,6 +377,7 @@ function playHost(root, ctx) {
   const reset = iconButton(iconId.rotateLeft, STR.reset);
   const done = p('text-warn spy-timeup', STR.timeUp);
   done.hidden = true;
+  done.setAttribute('role', 'alert');
 
   function stopTimer() {
     clearInterval(timer);
@@ -393,6 +420,7 @@ function playHost(root, ctx) {
     toggleSpies.addEventListener(evt.click, () => {
       shown = !shown;
       render();
+      info.querySelector('button')?.focus();
     });
     const spyRow = div('spy-host-row');
     spyRow.append(
@@ -401,7 +429,9 @@ function playHost(root, ctx) {
       toggleSpies,
     );
     const placeRow = div('spy-host-row');
-    placeRow.append(div('spy-host-label', STR.place), div('spy-host-value', `📍 ${places[rounds[open]]}`));
+    const placeValue = div('spy-host-value');
+    placeValue.append(emoji('📍 '), places[rounds[open]]);
+    placeRow.append(div('spy-host-label', STR.place), placeValue);
     info.replaceChildren(placeRow, spyRow);
     paintTimer();
   }

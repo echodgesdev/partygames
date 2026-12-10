@@ -1,4 +1,4 @@
-import { cls, div, li, plainButton, span, ul } from '../core/dom.js';
+import { cls, div, li, p, plainButton, span, ul } from '../core/dom.js';
 import { celebrate } from '../data/juice.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
@@ -14,6 +14,7 @@ const STR = {
   none: 'Add at least one line',
   noText: (n) => `Line ${n} has a time but no text`,
   done: (n, total) => `${n} of ${total} done`,
+  progressLabel: 'Lines done',
 };
 
 const TIME_MAX = 8;
@@ -57,6 +58,8 @@ function play(root, ctx) {
   const box = div('checklist-box');
   const bar = meter();
   const list = ul('checklist-items');
+  const live = p({ class: 'checklist-sr', role: 'status', 'aria-live': 'polite' });
+  bar.el.setAttribute('aria-label', STR.progressLabel);
   const rows = all.map(([time, text], index) => {
     const line = div('checklist-line');
     const check = icon(iconId.check);
@@ -64,10 +67,13 @@ function play(root, ctx) {
     line.append(span('checklist-dot'), span('checklist-text', text), check);
     const row = plainButton(span('checklist-time', time), 'checklist-item');
     row.append(line);
+    row.setAttribute('role', 'checkbox');
+    row.setAttribute('aria-label', `${time} ${text}`.trim());
     row.addEventListener(evt.click, () => {
       checked = toggleChecked(checked, index);
       ctx.save({ c: checked });
       refresh();
+      live.textContent = STR.done(checked.length, all.length);
       if (all.length && checked.length === all.length) celebrate();
     });
     const item = li();
@@ -80,12 +86,13 @@ function play(root, ctx) {
     rows.forEach((row, i) => {
       const on = checked.includes(i);
       row.classList.toggle(cls.done, on);
-      row.setAttribute('aria-pressed', String(on));
+      row.setAttribute('aria-checked', String(on));
     });
     bar.set(all.length ? checked.length / all.length : 0, STR.done(checked.length, all.length));
+    bar.el.setAttribute('aria-valuetext', STR.done(checked.length, all.length));
   }
 
-  box.append(bar.el, list);
+  box.append(bar.el, list, live);
   root.replaceChildren(box);
   refresh();
   return () => {};

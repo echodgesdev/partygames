@@ -8,13 +8,163 @@ body:has(.qr-sheet) {
   color: #000 !important;
 }
 
-body:has(.qr-sheet) *:not(:has(.qr-sheet)):not(.qr-sheet):not(.qr-sheet *) {
+body:has(.qr-sheet):not(:has(.print-pack)) *:not(:has(.qr-sheet)):not(.qr-sheet):not(.qr-sheet *) {
   display: none !important;
 }
 
-body:has(.qr-sheet) #app {
+body:has(.qr-sheet):not(:has(.print-pack)) #app {
   padding: 0 !important;
   min-height: 0 !important;
+}
+
+html:has(.print-pack),
+body:has(.print-pack) {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+body:has(.print-pack) > :not(.print-pack) {
+  display: none !important;
+}
+
+.print-pack {
+  display: block !important;
+  font-size: 11.5pt;
+  line-height: 1.4;
+}
+
+.print-pack,
+.print-pack * {
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-color: #555 !important;
+  color: #000 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.print-section {
+  break-before: page;
+  page-break-before: always;
+}
+
+.print-section:first-child {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+.print-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2cm;
+  margin: 0 0 0.4cm;
+  padding-bottom: 0.15cm;
+  border-bottom: 1px solid #000;
+  font-size: 10pt;
+}
+
+.print-title {
+  margin: 0;
+  font-size: 14pt;
+}
+
+.print-pack .qr-sheet {
+  min-height: 21cm;
+}
+
+.print-slips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3cm;
+}
+
+.print-slip {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1cm;
+  height: 4.2cm;
+  padding: 0.2cm 0.3cm;
+  border: 1px dashed #000;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  overflow: hidden;
+}
+
+.print-slip-party {
+  font-size: 9pt;
+}
+
+.print-slip-name {
+  font-size: 14pt;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.print-slip-key {
+  font: 700 28pt / 1 var(--mono, monospace);
+  letter-spacing: 0.15em;
+  text-indent: 0.15em;
+}
+
+.print-slip-help {
+  font-size: 8.5pt;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.print-table th,
+.print-table td {
+  padding: 0.15cm 0.2cm;
+  border: 1px solid #000;
+  text-align: left;
+  vertical-align: top;
+}
+
+.print-table thead {
+  display: table-header-group;
+}
+
+.print-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-key-cell {
+  font-family: var(--mono, monospace);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.print-answer {
+  margin: 0 0 0.6cm;
+}
+
+.print-answer-name {
+  margin: 0;
+  font-size: 13pt;
+  break-after: avoid;
+}
+
+.print-answer-meta {
+  margin: 0 0 0.2cm;
+  font-size: 10pt;
+  break-after: avoid;
+}
+
+.qr-sheet,
+.qr-sheet-title,
+.qr-sheet-note {
+  color: #000 !important;
 }
 
 .qr-sheet {
@@ -29,7 +179,6 @@ body:has(.qr-sheet) #app {
   padding: 0 !important;
   margin: 0 !important;
   background: #fff !important;
-  color: #000 !important;
   text-align: center;
   break-inside: avoid;
   page-break-inside: avoid;
@@ -39,7 +188,6 @@ body:has(.qr-sheet) #app {
   margin: 0;
   font-size: 32pt;
   line-height: 1.15;
-  color: #000 !important;
   overflow-wrap: anywhere;
 }
 
@@ -59,5 +207,4 @@ body:has(.qr-sheet) #app {
 .qr-sheet-note {
   margin: 0;
   font-size: 16pt;
-  color: #000 !important;
 }

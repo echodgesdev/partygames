@@ -25,7 +25,7 @@ import {
   validateStep,
 } from '../components/wizard-logic.js';
 import { createAutosave } from '../core/autosave.js';
-import { classes, cls, div, footer, iconButton, labeledButton, p, textarea } from '../core/dom.js';
+import { classes, cls, div, footer, iconButton, labeledButton, newId, p, textarea } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { encodeParty, extractCode, newPartyId, openParty, partyUrl } from '../data/codec.js';
@@ -204,7 +204,7 @@ export function mount(root, params) {
         restore();
         return;
       }
-      putParty(party.id, code, party.name);
+      putParty(party.id, code, party.name, party.date);
       setHostPin(party.id, pin);
       setLastPartyId(party.id);
       finished = true;
@@ -261,7 +261,7 @@ export function mount(root, params) {
       page.append(size.el);
       focus = fin.focus;
     }
-    problemsBox = div('wizard-problem-box');
+    problemsBox = div({ class: 'wizard-problem-box', 'aria-live': 'polite' });
     page.append(problemsBox);
     refreshProblems();
 
@@ -284,15 +284,21 @@ export function mount(root, params) {
     const page = div(classes('page', 'stack', 'wizard'));
     const text = textarea({ class: 'field wizard-paste', rows: 4, placeholder: STR.pastePlaceholder, 'aria-label': STR.pasteLabel, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
     const pin = codeField(STR.pinPlaceholder, 6);
-    const error = p({ class: 'text-danger', 'aria-live': 'polite' });
+    const errorId = newId('err');
+    const error = p({ class: 'text-danger', id: errorId, role: 'alert' });
     error.hidden = true;
+    text.setAttribute('aria-describedby', errorId);
+    pin.setAttribute('aria-describedby', errorId);
     const openBtn = labeledButton(iconId.fileImport, STR.open, 'primary');
 
     function fail(message, field) {
       error.textContent = message;
       error.hidden = false;
-      text.classList.toggle(cls.over, field === text);
-      pin.classList.toggle(cls.over, field === pin);
+      for (const node of [text, pin]) {
+        node.classList.toggle(cls.over, field === node);
+        if (field === node) node.setAttribute('aria-invalid', 'true');
+        else node.removeAttribute('aria-invalid');
+      }
       openBtn.disabled = false;
       openBtn.lastChild.textContent = STR.open;
     }

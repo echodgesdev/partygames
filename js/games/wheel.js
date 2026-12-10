@@ -161,7 +161,7 @@ function play(root, ctx) {
   const stage = div('wheel-stage');
   stage.append(disc, div({ class: 'wheel-pointer', 'aria-hidden': 'true' }));
 
-  const resultBox = div({ class: 'wheel-result', 'aria-live': 'polite' });
+  const resultBox = div({ class: 'wheel-result', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
   const resultNum = span('wheel-result-num');
   const resultText = div('wheel-result-text');
   resultBox.append(resultNum, resultText);
@@ -169,7 +169,7 @@ function play(root, ctx) {
   const spinBtn = labeledButton(iconId.play, spinLabel, 'primary wheel-go');
   const done = p('wheel-done', STR.allPicked);
   const resetBtn = labeledButton(iconId.rotateLeft, STR.reset);
-  const chips = div({ class: 'wheel-chips', 'aria-label': STR.recent });
+  const chips = div({ class: 'wheel-chips', role: 'list', 'aria-label': STR.recent });
   const legend = ol('wheel-legend');
   const rows = options.map((text, i) => {
     const row = li('wheel-row');
@@ -209,7 +209,11 @@ function play(root, ctx) {
     resultBox.classList.toggle('wheel-empty', current < 0);
     resultNum.textContent = current < 0 ? '' : String(current + 1);
     resultText.textContent = current < 0 ? STR.ready : options[current];
-    chips.replaceChildren(...history.map((n) => span('wheel-chip', STR.chip(n + 1, options[n]))));
+    chips.replaceChildren(...history.map((n) => {
+      const chip = span('wheel-chip', STR.chip(n + 1, options[n]));
+      chip.setAttribute('role', 'listitem');
+      return chip;
+    }));
     chips.hidden = !history.length;
   }
 

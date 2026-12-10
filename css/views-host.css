@@ -78,3 +78,7 @@
   letter-spacing: 0.15em;
   text-indent: 0.15em;
 }
+
+.print-pack {
+  display: none;
+}

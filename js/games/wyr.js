@@ -70,6 +70,7 @@ const STR = {
   or: 'or',
   optionLabel: (letter, text) => `Option ${letter}: ${text}`,
   picked: (text) => `You picked: ${text}`,
+  cleared: 'Pick cleared',
   next: 'Next',
   skip: 'Skip',
   back: 'Back',
@@ -168,6 +169,7 @@ function play(root, ctx) {
   const nextBtn = labeledButton(null, STR.skip, 'wyr-next');
   const actions = div('wyr-actions');
   actions.append(backBtn, nextBtn);
+  const live = div({ class: 'wyr-sr', role: 'status', 'aria-live': 'polite' });
   const card = div('wyr-card');
   card.append(lead, sides[0].node, or, sides[1].node, result, actions);
 
@@ -229,12 +231,15 @@ function play(root, ctx) {
     pos = nextPos;
     ctx.save(stateFor(picks, pos));
     render(moved);
+    if (moved) live.textContent = pos >= count ? STR.allDone : STR.progress(pos + 1, count);
     if (moved && pos >= count) celebrate();
   }
 
   function onPick(s) {
     if (pos >= count) return;
-    commit(togglePick(picks, order[pos], s), pos);
+    const next = togglePick(picks, order[pos], s);
+    commit(next, pos);
+    live.textContent = pickOf(next, order[pos]) === null ? STR.cleared : STR.picked(pairs[order[pos]][s]);
   }
 
   const onNext = () => {
@@ -250,7 +255,7 @@ function play(root, ctx) {
   backBtn.addEventListener(evt.click, onBack);
   again.addEventListener(evt.click, onAgain);
 
-  box.append(bar.el, card, finish);
+  box.append(live, bar.el, card, finish);
   root.replaceChildren(box);
   render(true);
   return () => {};

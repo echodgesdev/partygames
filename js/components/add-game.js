@@ -7,6 +7,7 @@ import { textField } from './controls.js';
 import { confirmDialog, openModal } from './modal.js';
 import { card, codeField, emptyState, infoTip, tipLabel } from './parts.js';
 import { labeledField, problemList, sizeMeter } from './wizard.js';
+import { strings } from '../strings.js';
 import {
   KEY_LENGTH,
   LOCK_MAX,
@@ -58,9 +59,10 @@ const STR = {
   count: (n) => `${n} game${n === 1 ? '' : 's'}`,
   needsWork: 'Needs work',
   edit: (name) => `Edit ${name}`,
-  up: 'Move up',
-  down: 'Move down',
-  remove: 'Remove game',
+  up: (name) => `Move ${name} up`,
+  down: (name) => `Move ${name} down`,
+  remove: (name) => `Remove ${name}`,
+  lockedCode: (code) => `locked, key ${code}`,
   removeTitle: (name) => `Remove ${name}?`,
   removeMessage: 'The game and everything written for it are deleted, including any secret missions.',
   removeGo: 'Remove',
@@ -131,7 +133,7 @@ export function openGameForm({ draft, gameId = null, type = null, save, retired,
   const codeRow = div('wizard-lock-code');
   codeRow.append(code, reroll);
   const lockRow = div('tip-label wizard-lock-row');
-  lockRow.append(lockLabel, infoTip(mod.requiresLock ? STR.lockForced(mod.label) : STR.lockHint));
+  lockRow.append(lockLabel, infoTip(mod.requiresLock ? STR.lockForced(mod.label) : STR.lockHint, `${strings.moreInfo}: ${STR.lock}`));
 
   function syncLock() {
     game.lock = lockBox.checked ? lockCode : null;
@@ -288,14 +290,21 @@ export function gamesStep(draft, { change, retired, track }) {
   const meterBox = sizeMeter(() => draft);
   const addBtn = labeledButton(iconId.plus, STR.addGame, 'primary wizard-add-game');
 
+  // The form's opener is re-rendered while it is open, so focus goes back to the game's new card (or Add a game).
+  function refocus(gameId) {
+    const at = party.games.findIndex((g) => g.id === gameId);
+    (list.children[at]?.querySelector('.card') ?? addBtn).focus();
+  }
+
   function openForm(options) {
     const handle = openGameForm({
       draft,
       retired,
       save: change,
-      onDone: () => {
+      onDone: (saved) => {
         track(handle, false);
         render();
+        refocus(options.gameId ?? (saved ? party.games[party.games.length - 1]?.id : null));
       },
       ...options,
     });
@@ -327,31 +336,46 @@ export function gamesStep(draft, { change, retired, track }) {
       badge: problems.length ? `⚠ ${STR.needsWork}` : '',
       onClick: () => openForm({ gameId: game.id }),
     });
-    node.setAttribute('aria-label', STR.edit(game.name));
-    if (isLocked(game)) {
-      const lock = span('wizard-game-lock');
-      lock.append(icon(iconId.lock), span('wizard-game-code', String(game.lock).toUpperCase()));
+    const code = isLocked(game) ? String(game.lock).toUpperCase() : '';
+    node.setAttribute('aria-label', [
+      STR.edit(game.name),
+      mod?.label ?? game.type,
+      problems.length && STR.needsWork,
+      code && STR.lockedCode(code.split('').join(' ')),
+    ].filter(Boolean).join(', '));
+    if (code) {
+      const lock = span({ class: 'wizard-game-lock', 'aria-hidden': 'true' });
+      lock.append(icon(iconId.lock), span('wizard-game-code', code));
       node.append(lock);
     }
-    const up = iconButton(iconId.chevronUp, STR.up);
+    const up = iconButton(iconId.chevronUp, STR.up(game.name));
     up.disabled = index === 0;
     up.addEventListener(evt.click, () => {
       if (moveGame(party, game.id, -1)) change();
       render();
+      keepFocus(game.id, 0);
     });
-    const down = iconButton(iconId.chevronDown, STR.down);
+    const down = iconButton(iconId.chevronDown, STR.down(game.name));
     down.disabled = index === party.games.length - 1;
     down.addEventListener(evt.click, () => {
       if (moveGame(party, game.id, 1)) change();
       render();
+      keepFocus(game.id, 1);
     });
-    const del = iconButton(iconId.trashCan, STR.remove);
+    const del = iconButton(iconId.trashCan, STR.remove(game.name));
     del.addEventListener(evt.click, () => remove(game));
     const tools = div('wizard-game-tools');
     tools.append(up, down, del);
-    const item = div(classes('wizard-game', problems.length && 'warn'));
+    const item = div({ class: classes('wizard-game', problems.length && 'warn'), role: 'listitem' });
     item.append(node, tools);
     return item;
+  }
+
+  // After a move re-renders the list, put focus back on the same arrow (or the other one at an end).
+  function keepFocus(gameId, which) {
+    const at = party.games.findIndex((g) => g.id === gameId);
+    const arrows = [...(list.children[at]?.querySelectorAll('.wizard-game-tools .btn') ?? [])].slice(0, 2);
+    (arrows[which]?.disabled ? arrows[1 - which] : arrows[which])?.focus();
   }
 
   function renderBreakdown() {
@@ -373,7 +397,11 @@ export function gamesStep(draft, { change, retired, track }) {
     count.textContent = STR.count(party.games.length);
     renderBreakdown();
     list.replaceChildren(...party.games.map(gameItem));
-    if (!party.games.length) list.append(emptyState(STR.noGames));
+    if (party.games.length) list.setAttribute('role', 'list');
+    else {
+      list.removeAttribute('role');
+      list.append(emptyState(STR.noGames));
+    }
     meterBox.update();
   }
 

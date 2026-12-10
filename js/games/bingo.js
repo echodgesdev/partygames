@@ -46,7 +46,11 @@ const STR = {
   bingo: 'BINGO!',
   lines: (n) => `${n} ${n === 1 ? 'line' : 'lines'}`,
   empty: 'This bingo has no prompts yet.',
-  cellLabel: (text, name) => (name ? `${text}, found: ${name}` : text),
+  cellLabel: (text, name, on) => (name ? `${text}, found: ${name}` : on ? `${text}, found` : `${text}, not found yet`),
+  freeLabel: 'Free square, found',
+  markedLive: (text, name) => (name ? `Marked: ${text}, found: ${name}` : `Marked: ${text}`),
+  unmarkedLive: (text) => `Unmarked: ${text}`,
+  bingoLive: (n) => `BINGO! ${n} ${n === 1 ? 'line' : 'lines'}`,
 };
 
 function blank() {
@@ -116,8 +120,9 @@ function play(root, ctx) {
   let marks = markedFrom(ctx.state, n);
   let lineCount = completedLines(n, marks).length;
 
-  const banner = div({ class: 'bingo-banner', role: 'status' }, STR.bingo);
+  const banner = div({ class: 'bingo-banner', 'aria-hidden': 'true' }, STR.bingo);
   const count = span('bingo-lines');
+  const live = p({ class: 'bingo-sr', role: 'status', 'aria-live': 'polite' });
   const head = div('bingo-head');
   head.append(banner, count);
   const grid = div({ class: 'bingo-grid', style: `--bingo-n: ${n}` });
@@ -141,15 +146,15 @@ function play(root, ctx) {
       tick.append(icon(iconId.check));
       cell.replaceChildren();
       cell.classList.toggle(cls.done, on);
-      cell.setAttribute('aria-pressed', String(on));
+      if (text !== null) cell.setAttribute('aria-haspopup', 'dialog');
       if (text === null) {
         cell.classList.add('bingo-free');
-        cell.setAttribute('aria-label', STR.freeTitle);
+        cell.setAttribute('aria-label', STR.freeLabel);
         cell.append(tick, span('bingo-text', STR.free));
         return;
       }
       const name = nameOf(index);
-      cell.setAttribute('aria-label', STR.cellLabel(text, name));
+      cell.setAttribute('aria-label', STR.cellLabel(text, name, on));
       if (on) cell.append(tick, span('bingo-text', text), ...(name ? [span('bingo-name', name)] : []));
       else cell.append(span('bingo-text', text));
     });
@@ -158,11 +163,12 @@ function play(root, ctx) {
     banner.hidden = lines === 0;
   }
 
-  function commit(next) {
+  function commit(next, spoken) {
     marks = next;
     ctx.save({ m: marks });
     render();
     const lines = completedLines(n, marks).length;
+    live.textContent = lines > lineCount ? `${spoken}. ${STR.bingoLive(lines)}` : spoken;
     if (lines > lineCount) celebrate();
     lineCount = lines;
   }
@@ -176,7 +182,7 @@ function play(root, ctx) {
       const modal = openModal(STR.markTitle, p('bingo-prompt', text), modalRow(null, who), modalRow(null, mark));
       const submit = () => {
         modal.close();
-        commit(markCell(marks, index, who.value));
+        commit(markCell(marks, index, who.value), STR.markedLive(text, who.value.trim()));
       };
       mark.addEventListener(evt.click, submit);
       who.addEventListener(evt.keydown, (e) => {
@@ -188,12 +194,12 @@ function play(root, ctx) {
       const modal = openModal(STR.foundTitle, p('bingo-prompt', text), p('bingo-who', name ? STR.foundBy(name) : STR.foundNoName), modalRow(null, undo));
       undo.addEventListener(evt.click, () => {
         modal.close();
-        commit(unmarkCell(marks, index));
+        commit(unmarkCell(marks, index), STR.unmarkedLive(text));
       });
     }
   }
 
-  box.append(head, grid);
+  box.append(head, live, grid);
   root.replaceChildren(box);
   render();
   return () => {};

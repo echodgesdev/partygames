@@ -329,3 +329,24 @@
   0% { opacity: 0.95; }
   100% { opacity: 0; }
 }
+
+.photobooth-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.photobooth-shutter:focus-visible,
+.photobooth-flip:focus-visible,
+.photobooth-thumb:focus-visible,
+.photobooth-start:focus-visible,
+.photobooth-save:focus-visible,
+.photobooth-app:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

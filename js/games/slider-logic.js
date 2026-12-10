@@ -124,3 +124,9 @@ export function pictureUrl(picture) {
 export function builtInRef(name) {
   return BUILT_IN_PREFIX + name;
 }
+
+export function tileLabel(board, size, value) {
+  const index = board.indexOf(value);
+  const place = `row ${Math.floor(index / size) + 1}, column ${(index % size) + 1}`;
+  return `Tile ${value + 1}, ${place}${canMove(board, size, index) ? ', can move' : ''}`;
+}

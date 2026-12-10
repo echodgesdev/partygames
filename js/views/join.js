@@ -1,4 +1,4 @@
-import { screenHeader } from '../components/parts.js';
+import { fieldError, screenHeader } from '../components/parts.js';
 import { canvas, classes, div, labeledButton, p, textarea, video } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
@@ -88,11 +88,11 @@ export function mount(root) {
   const frame = div('join-frame');
   frame.append(view);
   frame.hidden = true;
-  const scanStatus = p('join-status muted');
+  const scanStatus = p({ class: 'join-status muted', role: 'status' });
   const scanBtn = labeledButton(iconId.qrcode, STR.scan, 'primary join-scan');
 
   const text = textarea({ class: 'field join-paste', rows: 3, placeholder: STR.pastePlaceholder, 'aria-label': STR.pasteLabel, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
-  const pasteError = p('join-status text-danger');
+  const pasteError = fieldError(text, 'join-status text-danger');
   const joinBtn = labeledButton(iconId.chevronRight, STR.join);
 
   function say(message, danger = false) {
@@ -172,14 +172,14 @@ export function mount(root) {
 
   async function restore() {
     joinBtn.disabled = true;
-    pasteError.textContent = '';
+    pasteError.set('');
     say(STR.restoring);
     const names = await restoreBackup(text.value);
     if (disposed) return;
     joinBtn.disabled = false;
     say('');
     if (!names.length) {
-      pasteError.textContent = STR.restoreNone;
+      pasteError.set(STR.restoreNone);
       return;
     }
     toast(STR.restored(names.length));
@@ -193,7 +193,7 @@ export function mount(root) {
     }
     const code = extractCode(text.value);
     if (!code) {
-      pasteError.textContent = STR.notLink;
+      pasteError.set(STR.notLink);
       return;
     }
     go(code);
@@ -208,7 +208,7 @@ export function mount(root) {
   scanBtn.addEventListener(evt.click, onScan);
   joinBtn.addEventListener(evt.click, submit);
   text.addEventListener(evt.keydown, onKey);
-  text.addEventListener(evt.input, () => { pasteError.textContent = ''; });
+  text.addEventListener(evt.input, () => pasteError.set(''));
 
   page.append(
     scanBtn,
@@ -216,7 +216,7 @@ export function mount(root) {
     scanStatus,
     div('section-label', STR.pasteLabel),
     text,
-    pasteError,
+    pasteError.el,
     joinBtn,
   );
   root.replaceChildren(screenHeader(STR.title, routes.home), page);

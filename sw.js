@@ -1,4 +1,4 @@
-const CACHE = 'party-v15';
+const CACHE = 'party-v17';
 
 const ASSETS = [
   './',
@@ -48,6 +48,7 @@ const ASSETS = [
   './js/components/controls.js',
   './js/components/list-editor.js',
   './js/components/modal.js',
+  './js/components/parties-logic.js',
   './js/components/parts.js',
   './js/components/qr.js',
   './js/components/rows.js',
@@ -131,6 +132,7 @@ const ASSETS = [
   './js/views/host.js',
   './js/views/import.js',
   './js/views/join.js',
+  './js/views/parties.js',
   './js/views/party.js',
   './js/views/wizard.js',
 ];

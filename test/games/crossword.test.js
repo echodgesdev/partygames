@@ -3,6 +3,7 @@ import game from '../../js/games/crossword.js';
 import {
   EMPTY,
   MAX_SIZE,
+  cellLabel,
   cleanAnswer,
   entriesAt,
   entryAt,
@@ -170,4 +171,12 @@ test('crossword: validate', () => {
   eq(validateDef({ w: [['CAT', 'c'], ['TOP', 't'], ['CAT', 'again']] }), ['CAT is in the list twice.']);
   eq(validateDef({ w: [['CAT', 'c'], ['TOP', 't'], ['PAT', 'x'.repeat(81)]] }), ['The clue for PAT is too long (max 80).']);
   eq(validateDef({ w: [['ice cream', 'Cold treat'], ['CONE', 'Holds it'], ['MINT', 'A flavour']] }), []);
+});
+
+test('crossword: cell labels name the clue and position', () => {
+  const lay = layout(SAMPLE);
+  const e = lay.entries[0];
+  const [first, second] = e.cells;
+  eq(cellLabel(lay, first, e.dir, ''), `${e.number} ${e.dir}, letter 1, empty`);
+  eq(cellLabel(lay, second, e.dir, 'A'), `${e.number} ${e.dir}, letter 2, A`);
 });

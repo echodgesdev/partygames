@@ -112,3 +112,16 @@ export function validateWords(words) {
   });
   return problems;
 }
+
+const MARK_LABEL = { [MARK.correct]: 'correct spot', [MARK.present]: 'present', [MARK.absent]: 'not in word' };
+
+export function tileLabel(row, col, letter, mark) {
+  const head = `Row ${row}, letter ${col}`;
+  if (!letter) return `${head}, empty`;
+  return mark ? `${head}, ${letter}, ${MARK_LABEL[mark]}` : `${head}, ${letter}`;
+}
+
+export function guessAnnouncement(row, guess, marks) {
+  const parts = [...guess].map((letter, i) => `${letter} ${MARK_LABEL[marks[i]]}`);
+  return `Guess ${row}: ${parts.join(', ')}`;
+}

@@ -227,3 +227,8 @@
 .wheel-row.done .wheel-row-text {
   text-decoration: line-through;
 }
+
+.wheel-disc:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}

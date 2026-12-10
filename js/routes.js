@@ -3,6 +3,7 @@ export const views = Object.freeze({
   wizard: 'wizard',
   import: 'import',
   join: 'join',
+  parties: 'parties',
   party: 'party',
   game: 'game',
   host: 'host',
@@ -29,6 +30,7 @@ export const routes = Object.freeze({
   newParty: '#/new',
   editParty: '#/edit',
   join: '#/join',
+  parties: '#/parties',
   importCode: (code) => `${IMPORT_PREFIX}${code}`,
   party: (id) => `#/party/${id}`,
   game: (id, gameId) => `#/party/${id}/game/${gameId}`,
@@ -51,6 +53,7 @@ export function parseRoute(hash) {
   const [first = '', id = '', section = '', sub = '', ...rest] = parts;
   if (!first) return parts.length === 1 ? HOME : NOT_FOUND;
   if (first === views.join) return id ? NOT_FOUND : { view: views.join, params: {} };
+  if (first === views.parties) return id ? NOT_FOUND : { view: views.parties, params: {} };
   if (first === wizardMode.new || first === wizardMode.edit) {
     return id ? NOT_FOUND : { view: views.wizard, params: { mode: first } };
   }

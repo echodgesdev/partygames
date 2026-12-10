@@ -2,6 +2,7 @@
 // Browser only (open /test/). Each test loads its own frame; any uncaught error in the frame fails the test.
 import { eq, skipped, test } from './harness.js';
 import { backupText } from '../js/data/backup.js';
+import { todayKey } from '../js/components/parties-logic.js';
 import { encodeParty, newPartyId, partyUrl } from '../js/data/codec.js';
 import { getPartyCode, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setUnlocked, setDraft } from '../js/data/party-store.js';
 import { THEMES } from '../js/data/theme.js';
@@ -151,7 +152,7 @@ function screenTest(name, fn) {
 
 async function save(party, pin = PIN) {
   const code = await encodeParty(party, pin);
-  putParty(party.id, code, party.name);
+  putParty(party.id, code, party.name, party.date);
   return code;
 }
 
@@ -201,10 +202,38 @@ function register() {
   screenTest('home: title, buttons and the storage tip', async (app) => {
     await app.open('#/');
     await app.waitText('Party Games');
-    for (const wanted of ['Start a party', 'Join a party', 'Edit a party']) await app.seeButton(wanted);
-    await app.waitText('Saved in this browser');
+    for (const wanted of ['Start a party', 'Join a party', 'My parties']) await app.seeButton(wanted);
+    eq(app.find('Edit a party'), null, 'Edit a party lives in the wizard now');
+    await app.waitText('Games for your party, on every phone.');
     await app.click('More info');
     await app.waitFor(() => app.query('dialog.popover[open]')?.textContent.includes('this phone only'), 'the storage popover');
+  });
+
+  screenTest('home: coming up shows at most 3 upcoming parties, then More parties', async (app) => {
+    const today = todayKey();
+    const year = Number(today.slice(0, 4));
+    const dated = [['Past One', `${year - 1}-01-02`], ['Soon', today], ['Later', `${year + 1}-03-04`], ['Much Later', `${year + 2}-05-06`], ['Undated', '']];
+    for (const [name, date] of dated) await save({ ...smallParty(name), date });
+    await app.open('#/');
+    await app.waitText('Coming up');
+    await app.waitFor(() => app.all('.home-coming .card').length === 3, 'three party cards');
+    eq(app.all('.home-coming .card-title').map((el) => el.textContent), ['Soon', 'Later', 'Much Later']);
+    await app.click('More parties');
+    await app.waitText('Upcoming');
+    await app.waitText('Past');
+    eq(app.all('.parties-row .card-title').map((el) => el.textContent), ['Soon', 'Later', 'Much Later', 'Undated', 'Past One']);
+    eq(app.find('My parties'), null, 'no My parties link on My parties');
+    await app.click('Remove Undated from this phone');
+    await app.click('Remove');
+    await app.waitFor(() => app.all('.parties-row').length === 4, 'the party to go');
+    eq(listParties().some((x) => x.name === 'Undated'), false);
+  });
+
+  screenTest('my parties: empty state starts a party', async (app) => {
+    await app.open(routes.parties);
+    await app.waitText('No parties on this phone yet.');
+    await app.click('Start a party');
+    await app.waitText('Party name');
   });
 
   screenTest('join: junk shows an error, a real link opens the party', async (app) => {
@@ -329,6 +358,7 @@ function register() {
     await app.open('#/');
     await app.click('Start a party');
     await app.type('Party name', 'Wizard Party');
+    await app.type('Party date', '2030-05-04');
     await app.click(THEMES[2].name);
     await app.click('Next');
 
@@ -352,7 +382,14 @@ function register() {
     await app.waitText('Party saved');
     await app.waitFor(() => /\d+% full/.test(app.query('.meter')?.textContent ?? ''), 'the "% full" meter');
     await app.waitFor(() => app.query('.qr-sheet svg'), 'the QR code picture');
-    eq(listParties().map((p) => p.name), ['Wizard Party']);
+    eq(listParties().map((p) => ({ name: p.name, date: p.date })), [{ name: 'Wizard Party', date: '2030-05-04' }]);
+  });
+
+  screenTest('wizard: the name step links to Edit a party', async (app) => {
+    await app.open(routes.newParty);
+    await app.waitText('Already made one?');
+    await app.click('Edit a party');
+    await app.seeButton('Open party');
   });
 
   screenTest('wizard: the add-game form opens for every game type', async (app) => {
@@ -381,7 +418,7 @@ function register() {
       const code = await save(party);
       entries.push({ name: party.name, url: partyUrl(code, BASE), pin });
     }
-    await app.open('#/');
+    await app.open(routes.parties);
     await app.seeButton('Back up my parties');
     await app.waitText('Party One');
     await app.waitText('Party Two');
@@ -393,7 +430,7 @@ function register() {
     await app.waitText('Join a party');
     await app.type('https://.../#/p/...', backupText(entries, '1 Jan 2030'));
     await app.click('Join');
-    await app.waitFor(() => app.all('.home-party').length === 2, 'both parties on the home screen');
+    await app.waitFor(() => app.all('.home-coming .card').length === 2, 'both parties on the home screen');
     eq(listParties().map((p) => p.name).sort(), ['Party One', 'Party Two']);
   });
 }

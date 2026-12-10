@@ -1,6 +1,6 @@
 import { emptyState, infoTip, screenHeader } from '../components/parts.js';
 import { openModal } from '../components/modal.js';
-import { classes, div, labeledButton, plainButton, setPressed, span } from '../core/dom.js';
+import { classes, div, labeledButton, newId, plainButton, setPressed, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { routes } from '../routes.js';
@@ -13,13 +13,16 @@ const STR = {
   empty: 'No guests yet. Add guests in Edit party.',
   tapHint: 'Tap a guest to show only their key.',
   showKey: (name) => `Show key for ${name}`,
+  keyOf: (name, key) => `${name}, key ${key.split('').join(' ')}`,
 };
 
 function showGuest(guest) {
+  const nameId = newId('guest');
   const body = div('host-guest-big');
-  body.append(div('host-guest-name', guest.name), div('host-guest-key', guest.key));
+  body.append(div({ class: 'host-guest-name', id: nameId }, guest.name), div('host-guest-key', guest.key));
   const modal = openModal(null, body);
   modal.classList.add('host-guest-modal');
+  modal.setAttribute('aria-labelledby', nameId);
   return modal;
 }
 
@@ -41,7 +44,7 @@ export function mount(root, params) {
         ...guests.map((guest, i) => {
           const masked = hidden && !revealed.has(i);
           const row = plainButton('', 'row');
-          row.setAttribute('aria-label', STR.showKey(guest.name));
+          row.setAttribute('aria-label', masked ? STR.showKey(guest.name) : STR.keyOf(guest.name, guest.key));
           const main = span('row-main');
           main.append(span('row-title', guest.name));
           row.append(main, span(classes('host-key', masked && 'masked'), masked ? STR.masked : guest.key));
