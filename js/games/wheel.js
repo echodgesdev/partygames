@@ -1,9 +1,10 @@
 import { cls, div, labeledButton, li, ol, p, setPressed, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
+import { reducedMotion, wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { annularSector, polar, svg } from '../core/svg.js';
-import { celebrate } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { listEditor } from '../components/list-editor.js';
 import { confirmDialog } from '../components/modal.js';
 import {
@@ -16,18 +17,21 @@ import {
   pushHistory,
   remaining,
   segmentAngle,
+  segmentAt,
   segmentCenter,
   stateFrom,
   summaryText,
 } from './wheel-logic.js';
 
-const SPIN_MS = 4000;
+const SPIN_MS = 3500;
 const SPIN_MS_REDUCED = 900;
+const LAND_PAUSE_MS = 350;
+const TICK_GAP_MS = 70;
 const RADIUS = 100;
 const HUB = 14;
 const LABEL_R = 66;
 const COLOURS = 5;
-const TICKS = 22;
+const FLICK = [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-18deg)', offset: 0.3 }, { transform: 'rotate(0deg)' }];
 
 const STR = {
   hint: 'Add 2 to 24 short options: names, dares or prizes. Everyone spins the same wheel on their own phone. Turn on removal to take each result off the wheel until it is reset.',
@@ -149,17 +153,18 @@ function play(root, ctx) {
   let gone = saved.gone;
   let rotation = 0;
   let spinning = false;
-  let timer = 0;
-  let tickTimer = 0;
+  let frameId = 0;
+  let disposed = false;
+  const abort = new AbortController();
   let current = history[history.length - 1] ?? -1;
 
   const wheel = buildWheel(count);
-  const reduced = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 
   const disc = div({ class: 'wheel-disc', role: 'button', tabindex: '0', 'aria-label': STR.wheelLabel });
   disc.append(wheel.root);
   const stage = div('wheel-stage');
-  stage.append(disc, div({ class: 'wheel-pointer', 'aria-hidden': 'true' }));
+  const pointer = div({ class: 'wheel-pointer', 'aria-hidden': 'true' });
+  stage.append(disc, pointer);
 
   const resultBox = div({ class: 'wheel-result', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
   const resultNum = span('wheel-result-num');
@@ -182,16 +187,11 @@ function play(root, ctx) {
     return row;
   });
 
-  function setRotation(deg, animate) {
-    const ms = animate ? (reduced() ? SPIN_MS_REDUCED : SPIN_MS) : 0;
-    const t = `transform ${ms}ms cubic-bezier(0.12, 0.6, 0.1, 1)`;
-    wheel.root.style.transition = t;
+  function setRotation(deg) {
     wheel.root.style.transform = `rotate(${deg}deg)`;
     wheel.labels.forEach((label) => {
-      label.style.transition = t;
       label.style.transform = `rotate(${-deg}deg)`;
     });
-    return ms;
   }
 
   function render() {
@@ -217,20 +217,12 @@ function play(root, ctx) {
     chips.hidden = !history.length;
   }
 
-  function vibrateTicks(ms) {
-    let i = 0;
-    const next = () => {
-      if (i >= TICKS) return;
-      try {
-        navigator.vibrate?.(8);
-      } catch {
-        return;
-      }
-      i += 1;
-      const gap = (ms / TICKS) * (0.4 + (i / TICKS) * 1.8);
-      tickTimer = setTimeout(next, gap);
-    };
-    next();
+  function flick() {
+    try {
+      pointer.animate(FLICK, { duration: 110, easing: 'ease-out' });
+    } catch {
+      // Web Animations are best effort.
+    }
   }
 
   function land(index) {
@@ -243,20 +235,49 @@ function play(root, ctx) {
     resultBox.classList.remove('wheel-pop');
     void resultBox.offsetWidth;
     resultBox.classList.add('wheel-pop');
-    celebrate();
+    feel('good');
   }
 
-  function spin() {
+  function animate(from, to, ms, quiet) {
+    return new Promise((resolve) => {
+      const start = performance.now();
+      let lastSeg = segmentAt(from, count);
+      let lastTick = 0;
+      const frame = (now) => {
+        if (disposed) return resolve();
+        const t = Math.min(1, (now - start) / ms);
+        const angle = from + (to - from) * (1 - (1 - t) ** 3);
+        setRotation(angle);
+        const seg = segmentAt(angle, count);
+        if (seg !== lastSeg) {
+          lastSeg = seg;
+          if (!quiet && now - lastTick >= TICK_GAP_MS) {
+            lastTick = now;
+            feel('tick');
+            flick();
+          }
+        }
+        if (t < 1) frameId = requestAnimationFrame(frame);
+        else resolve();
+      };
+      frameId = requestAnimationFrame(frame);
+    });
+  }
+
+  async function spin() {
     if (spinning) return;
     const pick = pickResult(count, gone, randomInt);
     if (pick < 0) return;
     spinning = true;
+    feel('tap');
     render();
     const turns = 4 + randomInt(3);
+    const from = rotation;
     rotation = finalRotation(rotation, count, pick, turns, randomInt(1000) / 1000);
-    const ms = setRotation(rotation, true);
-    vibrateTicks(ms);
-    timer = setTimeout(() => land(pick), ms + 60);
+    const quiet = reducedMotion();
+    await animate(from, rotation, quiet ? SPIN_MS_REDUCED : SPIN_MS, quiet);
+    await wait(LAND_PAUSE_MS, abort.signal);
+    if (!disposed) land(pick);
   }
 
   spinBtn.addEventListener(evt.click, spin);
@@ -277,11 +298,12 @@ function play(root, ctx) {
   const box = div('wheel-box');
   box.append(stage, resultBox, spinBtn, done, resetBtn, chips, div('section-label', STR.legend), legend);
   root.replaceChildren(box);
-  setRotation(0, false);
+  setRotation(0);
   render();
   return () => {
-    clearTimeout(timer);
-    clearTimeout(tickTimer);
+    disposed = true;
+    abort.abort();
+    cancelAnimationFrame(frameId);
   };
 }
 

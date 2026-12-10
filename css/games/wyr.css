@@ -77,8 +77,13 @@
   animation: wyr-press 0.4s var(--spring);
 }
 
+.wyr-side.wyr-chosen {
+  transform: scale(1.03);
+}
+
 .wyr-side.wyr-other {
   opacity: 0.55;
+  transform: scale(0.96);
 }
 
 .wyr-letter {
@@ -193,7 +198,7 @@
     transform: scale(0.94);
   }
   100% {
-    transform: scale(1);
+    transform: scale(1.03);
   }
 }
 
@@ -214,4 +219,32 @@
 .wyr-again:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+.wyr-card-slot:empty {
+  display: none;
+}
+
+.wyr-split {
+  display: flex;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+}
+
+.wyr-split-a,
+.wyr-split-b {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.7s var(--spring);
+}
+
+.wyr-split-a {
+  background: var(--accent);
+}
+
+.wyr-split-b {
+  background: var(--accent-2);
 }

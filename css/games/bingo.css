@@ -69,6 +69,56 @@
   transform: scale(0.96);
 }
 
+.bingo-stamp {
+  animation: bingo-stamp 0.34s var(--spring);
+}
+
+.bingo-stamp .bingo-tick {
+  animation: bingo-ink 0.4s var(--spring) 0.05s backwards;
+}
+
+.bingo-stamp::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 2px solid var(--ok);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: bingo-ring 0.55s var(--ease) both;
+}
+
+.bingo-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ok);
+  opacity: 0;
+  pointer-events: none;
+  animation: bingo-glow 0.8s var(--ease) var(--glow-delay, 0ms) both;
+}
+
+@keyframes bingo-stamp {
+  0% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bingo-ink {
+  from { transform: scale(2.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bingo-ring {
+  0% { transform: scale(1.4); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes bingo-glow {
+  0%, 100% { opacity: 0; }
+  40% { opacity: 0.45; }
+}
+
 .bingo-n3 {
   font-size: 15px;
   padding: 6px;

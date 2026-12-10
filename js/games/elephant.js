@@ -1,11 +1,15 @@
 import { cls, div, labeledButton, li, ol, p, plainButton, span, ul } from '../core/dom.js';
 import { evt } from '../core/events.js';
+import { wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
 import { confirmDialog } from '../components/modal.js';
+import { feel } from '../data/juice.js';
 import { listEditor } from '../components/list-editor.js';
 import { isValidOrder, newOrder, nextUp, orderFrom, toggleGone } from './elephant-logic.js';
 
 const GIFT = '🎁';
+const REVEAL_STEP_MS = 350;
+const SHUFFLE_MS = 450;
 
 const STR = {
   placeholder: 'Name',
@@ -20,6 +24,7 @@ const STR = {
   hostNote: 'Read the order out loud. Tap a name when they have had their turn.',
   guestNote: 'The host will call out the order.',
   reshuffle: 'Reshuffle',
+  reveal: 'Reveal order',
   reshuffleTitle: 'Reshuffle the order?',
   reshuffleMessage: 'This makes a brand new order and clears who has gone.',
   next: 'Next',
@@ -95,6 +100,12 @@ function playHost(root, ctx, people) {
   const box = div('elephant-box');
   const list = ol('elephant-items');
   const reshuffle = labeledButton(iconId.shuffle, STR.reshuffle);
+  const reveal = labeledButton(iconId.play, STR.reveal);
+  const buttons = div('elephant-actions');
+  buttons.append(reveal, reshuffle);
+  let busy = false;
+  let disposed = false;
+  const abort = new AbortController();
   const live = p({ class: 'elephant-sr', role: 'status', 'aria-live': 'polite' });
 
   function announce(person) {
@@ -115,6 +126,8 @@ function playHost(root, ctx, people) {
       row.setAttribute('role', 'checkbox');
       row.setAttribute('aria-checked', String(gone));
       row.addEventListener(evt.click, () => {
+        if (busy) return;
+        feel('tap');
         state = { o: state.o, d: toggleGone(state.d, person) };
         ctx.save(state);
         render(pos);
@@ -127,6 +140,28 @@ function playHost(root, ctx, people) {
     if (focusPos >= 0) list.children[focusPos]?.firstChild.focus();
   }
 
+  async function revealRows() {
+    busy = true;
+    reveal.disabled = true;
+    reshuffle.disabled = true;
+    const items = [...list.children];
+    items.forEach((item) => item.classList.add('elephant-wait'));
+    for (const item of items) {
+      await wait(REVEAL_STEP_MS, abort.signal);
+      if (disposed) return;
+      item.classList.remove('elephant-wait');
+      item.classList.add('elephant-in');
+      feel('tick');
+    }
+    busy = false;
+    reveal.disabled = false;
+    reshuffle.disabled = false;
+  }
+
+  reveal.addEventListener(evt.click, () => {
+    if (!busy) revealRows();
+  });
+
   reshuffle.addEventListener(evt.click, async () => {
     const ok = await confirmDialog({
       title: STR.reshuffleTitle,
@@ -134,15 +169,25 @@ function playHost(root, ctx, people) {
       confirmLabel: STR.reshuffle,
       danger: true,
     });
-    if (!ok) return;
+    if (!ok || busy) return;
     state = { o: newOrder(people.length), d: [] };
     ctx.save(state);
     render();
+    feel('tap');
+    list.classList.add('elephant-shuffle');
+    busy = true;
+    await wait(SHUFFLE_MS, abort.signal);
+    list.classList.remove('elephant-shuffle');
+    if (!disposed) revealRows();
   });
 
-  box.append(p('muted', STR.hostNote), list, reshuffle, live);
+  box.append(p('muted', STR.hostNote), list, buttons, live);
   root.replaceChildren(box);
   render();
+  return () => {
+    disposed = true;
+    abort.abort();
+  };
 }
 
 function play(root, ctx) {
@@ -152,7 +197,7 @@ function play(root, ctx) {
     box.append(p('muted', STR.empty));
     root.replaceChildren(box);
   } else if (ctx.isHost) {
-    playHost(root, ctx, people);
+    return playHost(root, ctx, people);
   } else {
     playGuest(root, people);
   }

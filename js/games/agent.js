@@ -1,6 +1,9 @@
 import { button, cls, div, h3, p, plainButton, span, textarea } from '../core/dom.js';
 import { tipLabel } from '../components/parts.js';
 import { evt, keys } from '../core/events.js';
+import { reducedMotion } from '../core/feel.js';
+import { svg } from '../core/svg.js';
+import { feel } from '../data/juice.js';
 
 const STR = {
   greeting: 'Agent',
@@ -31,6 +34,8 @@ const STR = {
 const SOFT_LIMIT = 60;
 const MAX_BRIEFING = 200;
 const PEEK_MS = 5000;
+const CHARGE_MS = 350;
+const FADE_MS = 220;
 
 function blank() {
   return {};
@@ -120,11 +125,18 @@ function playMission(root, ctx, mission) {
   const abort = new AbortController();
   const { signal } = abort;
   let peekTimer = 0;
+  let chargeTimer = 0;
+  let fadeTimer = 0;
+  let shown = false;
 
   const text = p('agent-mission-text');
   text.setAttribute('aria-live', 'polite');
   text.setAttribute('role', 'status');
-  const pad = plainButton(span('agent-pad-label', STR.hold), 'agent-pad');
+  const ring = svg('svg', { viewBox: '0 0 44 44', class: 'agent-ring', 'aria-hidden': 'true' });
+  ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'agent-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'agent-ring-fg' }));
+  ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
+  const pad = plainButton(ring, 'agent-pad');
+  pad.append(span('agent-pad-label', STR.hold));
   pad.setAttribute('aria-label', STR.hold);
   const peek = button(STR.showFive, STR.showFive, 'agent-peek');
 
@@ -134,18 +146,43 @@ function playMission(root, ctx, mission) {
     ctx.save(state);
   };
   const show = () => {
+    if (shown) return;
+    shown = true;
+    clearTimeout(chargeTimer);
+    clearTimeout(fadeTimer);
+    pad.classList.remove('charging');
     text.textContent = mission;
+    void text.offsetWidth;
+    text.classList.add('agent-in');
     pad.classList.add(cls.revealed);
     pad.querySelector('.agent-pad-label').textContent = STR.holding;
+    feel('reveal');
     markSeen();
+  };
+  const charge = () => {
+    if (shown || chargeTimer) return;
+    pad.classList.add('charging');
+    chargeTimer = setTimeout(() => {
+      chargeTimer = 0;
+      show();
+    }, reducedMotion() ? 0 : CHARGE_MS);
   };
   const hide = () => {
     clearTimeout(peekTimer);
+    clearTimeout(chargeTimer);
     peekTimer = 0;
-    text.textContent = '';
+    chargeTimer = 0;
+    pad.classList.remove('charging');
     pad.classList.remove(cls.revealed);
     pad.querySelector('.agent-pad-label').textContent = STR.hold;
     peek.disabled = false;
+    if (!shown) return;
+    shown = false;
+    text.classList.remove('agent-in');
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => {
+      text.textContent = '';
+    }, reducedMotion() ? 0 : FADE_MS);
   };
 
   pad.addEventListener(evt.pointerdown, (e) => {
@@ -155,14 +192,14 @@ function playMission(root, ctx, mission) {
     } catch {
       // capture is best effort
     }
-    show();
+    charge();
   });
   for (const name of [evt.pointerup, evt.pointercancel, evt.lostpointercapture, evt.pointerleave]) pad.addEventListener(name, hide);
   pad.addEventListener(evt.contextmenu, (e) => e.preventDefault());
   pad.addEventListener(evt.keydown, (e) => {
     if (e.key === keys.space || e.key === keys.enter) {
       e.preventDefault();
-      if (!e.repeat) show();
+      if (!e.repeat) charge();
     }
   });
   pad.addEventListener(evt.keyup, hide);
@@ -194,6 +231,8 @@ function playMission(root, ctx, mission) {
   root.replaceChildren(box);
   return () => {
     clearTimeout(peekTimer);
+    clearTimeout(chargeTimer);
+    clearTimeout(fadeTimer);
     abort.abort();
   };
 }
@@ -225,8 +264,13 @@ function answerKey(def, ctx) {
   return box;
 }
 
+export function done(def, state) {
+  return Boolean(state?.s);
+}
+
 export default {
   type: 'agent',
+  done,
   personal: true,
   label: 'Secret Agent',
   icon: '🕵️',

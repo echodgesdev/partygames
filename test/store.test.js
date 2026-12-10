@@ -117,6 +117,7 @@ test('store: removeParty clears one party only', () => {
     store.setUnlocked(id, 'g1', 'x');
     store.setProgress(id, 'g1', DEF, { n: 1 });
     store.setProgress(id, 'g2', DEF, { n: 2 });
+    store.setStamps(id, ['g1']);
   }
   store.setLastPartyId('aaaaaa');
   store.setDraft({ name: 'Draft' });
@@ -126,10 +127,25 @@ test('store: removeParty clears one party only', () => {
   eq(store.getPartyCode('bbbbbb'), 'CODE');
   eq(store.getGuestKey('bbbbbb'), 'ABC');
   eq(store.getProgress('bbbbbb', 'g2', DEF), { n: 2 });
+  eq(store.getStamps('bbbbbb'), ['g1']);
   eq(store.getDraft(), { name: 'Draft' });
   store.setLastPartyId('bbbbbb');
   store.removeParty('aaaaaa');
   eq(store.getLastPartyId(), 'bbbbbb');
+});
+
+test('store: passport stamps per party', () => {
+  reset();
+  eq(store.getStamps('aaaaaa'), []);
+  eq(store.hasStamps('aaaaaa'), false);
+  store.setStamps('aaaaaa', []);
+  eq(store.hasStamps('aaaaaa'), true);
+  store.setStamps('aaaaaa', ['g1', 'g2', 'g1', '', 3]);
+  eq(store.getStamps('aaaaaa'), ['g1', 'g2']);
+  eq(store.getStamps('bbbbbb'), []);
+  localStorage.setItem('party.s.bbbbbb', '{"x":1}');
+  eq(store.getStamps('bbbbbb'), []);
+  eq(store.hasStamps('bbbbbb'), false);
 });
 
 test('store: draft set, get, clear', () => {

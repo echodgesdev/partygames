@@ -1,6 +1,6 @@
 import { test, eq } from '../harness.js';
 import slider from '../../js/games/slider.js';
-import { BUILT_INS, SIZES, isPicture, pictureUrl, canMove, isPermutation, isSolvable, isSolved, isValidBoard, move, tileBackground, shuffleBoard, solvedBoard, blankIndex, tileLabel } from '../../js/games/slider-logic.js';
+import { BUILT_INS, SIZES, isPicture, pictureUrl, canMove, isPermutation, isSolvable, isSolved, isValidBoard, move, tileBackground, shuffleBoard, solvedBoard, blankIndex, tileLabel, done, shareText } from '../../js/games/slider-logic.js';
 
 const RUNS = 200;
 
@@ -124,4 +124,16 @@ test('slider: tile labels give place and whether it can move', () => {
   const board = [0, 1, 2, 3, 4, 5, 6, 8, 7];
   eq(tileLabel(board, 3, 7), 'Tile 8, row 3, column 3, can move');
   eq(tileLabel(board, 3, 0), 'Tile 1, row 1, column 1');
+});
+
+test('slider: done and shareText', () => {
+  const def = { p: [['@wave', 3], ['@snow', 3]] };
+  const row = (d) => [0, 5, 1000, d, 5, 1000];
+  eq(done(def, null), false);
+  eq(done(def, { s: [row(1), row(0)] }), false);
+  eq(done(def, { s: [row(1), row(1)] }), true);
+  eq(done(def, { s: [row(1)] }), false);
+  eq(done({ p: [] }, { s: [] }), false);
+  eq(shareText('Ann', 1, 24, 83000), 'Ann Puzzle Slider: solved in 24 moves, 1:23');
+  eq(shareText('', 3, 1, 5000), 'Puzzle Slider: 3 puzzles solved in 1 move, 0:05');
 });

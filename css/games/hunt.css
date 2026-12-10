@@ -118,24 +118,44 @@
   opacity: 1;
 }
 
+.hunt-draw .hunt-tick .fa {
+  animation: hunt-draw 0.35s var(--ease) both;
+}
+
+.hunt-draw .hunt-tick {
+  animation: hunt-ring 0.35s var(--spring);
+}
+
+.hunt-strike {
+  background: linear-gradient(var(--muted), var(--muted)) no-repeat 0 55% / 0 2px;
+  transition: background-size 0.35s var(--ease);
+}
+
 .hunt-item.done .hunt-text {
   color: var(--muted);
-  text-decoration: line-through;
+  transition: color 0.2s;
+}
+
+.hunt-item.done .hunt-strike {
+  background-size: 100% 2px;
+}
+
+@keyframes hunt-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes hunt-ring {
+  50% { transform: scale(1.15); }
+}
+
+.hunt-box .meter-fill {
+  transition: width 0.5s var(--ease), background-color 0.25s;
 }
 
 .hunt-text {
   flex: 1;
   min-width: 0;
-}
-
-.hunt-cheer {
-  margin: 0;
-  padding: 14px;
-  border-radius: var(--r-md);
-  background: var(--ok);
-  color: var(--on-status);
-  font-weight: 700;
-  text-align: center;
 }
 
 .hunt-sr {

@@ -2,7 +2,10 @@ import { button, cls, details, div, h3, iconButton, li, p, plainButton, setPress
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { clamp } from '../core/math.js';
+import { reducedMotion } from '../core/feel.js';
+import { svg } from '../core/svg.js';
 import { clockTime } from '../core/time.js';
+import { feel } from '../data/juice.js';
 import { infoTip, tipLabel } from '../components/parts.js';
 import { listEditor } from '../components/list-editor.js';
 import { segToggle, stepper } from '../components/controls.js';
@@ -66,6 +69,8 @@ const TIMER_MS = 8 * 60 * 1000;
 const TICK_MS = 250;
 const MAX_PLACE_LEN = 30;
 const PEEK_MS = 5000;
+const CHARGE_MS = 350;
+const FADE_MS = 220;
 
 function blank() {
   return { r: [] };
@@ -253,17 +258,25 @@ function playGuest(root, ctx) {
 
   let open = openIndex(ctx, rounds.length);
   let peekTimer = 0;
+  let chargeTimer = 0;
+  let fadeTimer = 0;
+  let shown = false;
+  let seen = Boolean(ctx.state?.s);
   const abort = new AbortController();
   const { signal } = abort;
 
   const picker = roundPicker(rounds.length, (i) => {
     open = i;
-    ctx.save({ o: open });
+    ctx.save(seen ? { o: open, s: 1 } : { o: open });
     hide();
     picker.set(open);
     fill();
   });
-  const pad = plainButton(span('spy-pad-label', STR.hold), 'spy-pad');
+  const ring = svg('svg', { viewBox: '0 0 44 44', class: 'spy-ring', 'aria-hidden': 'true' });
+  ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'spy-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'spy-ring-fg' }));
+  ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
+  const pad = plainButton(ring, 'spy-pad');
+  pad.append(span('spy-pad-label', STR.hold));
   pad.setAttribute('aria-label', STR.holdLabel);
   const reveal = div('spy-reveal');
   reveal.setAttribute('aria-live', 'polite');
@@ -272,6 +285,11 @@ function playGuest(root, ctx) {
     pad.querySelector('.spy-pad-label').textContent = STR.hold;
   }
   function show() {
+    if (shown) return;
+    shown = true;
+    clearTimeout(chargeTimer);
+    clearTimeout(fadeTimer);
+    pad.classList.remove('charging');
     const spy = isSpy(secret, open);
     const main = span('spy-reveal-main');
     main.append(emoji(spy ? '🕵️ ' : '📍 '), spy ? STR.spy : places[rounds[open]]);
@@ -280,16 +298,40 @@ function playGuest(root, ctx) {
       span('spy-reveal-sub', spy ? STR.spySub : STR.findSpy),
     );
     reveal.classList.toggle('spy-is-spy', spy);
+    void reveal.offsetWidth;
+    reveal.classList.add('spy-in');
     pad.classList.add(cls.revealed);
     pad.querySelector('.spy-pad-label').textContent = STR.holding;
+    feel('reveal');
+    if (!seen) {
+      seen = true;
+      ctx.save({ o: open, s: 1 });
+    }
+  }
+  function charge() {
+    if (shown || chargeTimer) return;
+    pad.classList.add('charging');
+    chargeTimer = setTimeout(() => {
+      chargeTimer = 0;
+      show();
+    }, reducedMotion() ? 0 : CHARGE_MS);
   }
   function hide() {
     clearTimeout(peekTimer);
+    clearTimeout(chargeTimer);
     peekTimer = 0;
-    reveal.replaceChildren();
-    reveal.classList.remove('spy-is-spy');
+    chargeTimer = 0;
+    pad.classList.remove('charging');
     pad.classList.remove(cls.revealed);
     fill();
+    if (!shown) return;
+    shown = false;
+    reveal.classList.remove('spy-in');
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => {
+      reveal.replaceChildren();
+      reveal.classList.remove('spy-is-spy');
+    }, reducedMotion() ? 0 : FADE_MS);
   }
 
   pad.addEventListener(evt.pointerdown, (e) => {
@@ -299,14 +341,14 @@ function playGuest(root, ctx) {
     } catch {
       // capture is best effort
     }
-    show();
+    charge();
   });
   for (const name of [evt.pointerup, evt.pointercancel, evt.lostpointercapture, evt.pointerleave]) pad.addEventListener(name, hide);
   pad.addEventListener(evt.contextmenu, (e) => e.preventDefault());
   pad.addEventListener(evt.keydown, (e) => {
     if (e.key === keys.space || e.key === keys.enter) {
       e.preventDefault();
-      if (!e.repeat) show();
+      if (!e.repeat) charge();
     }
   });
   pad.addEventListener(evt.keyup, (e) => {
@@ -340,6 +382,8 @@ function playGuest(root, ctx) {
   picker.set(open);
   return () => {
     clearTimeout(peekTimer);
+    clearTimeout(chargeTimer);
+    clearTimeout(fadeTimer);
     abort.abort();
   };
 }
@@ -394,7 +438,10 @@ function playHost(root, ctx) {
   }
   function tick() {
     left = Math.max(0, endAt - Date.now());
-    if (left <= 0) stopTimer();
+    if (left <= 0) {
+      stopTimer();
+      feel('warn');
+    }
     paintTimer();
   }
   toggle.addEventListener(evt.click, () => {
@@ -472,8 +519,13 @@ function answerKey(def, ctx) {
   return box;
 }
 
+export function done(def, state) {
+  return Boolean(state?.s);
+}
+
 export default {
   type: 'spy',
+  done,
   label: 'Spy Among Us',
   icon: '🕵️',
   personal: true,

@@ -189,3 +189,29 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+.mixer-card.mixer-out {
+  animation: mixer-away 0.22s var(--ease) forwards;
+}
+.mixer-card.mixer-in {
+  animation: mixer-arrive 0.3s var(--spring);
+}
+.mixer-card-slot:empty {
+  display: none;
+}
+.mixer-asked,
+.mixer-skip {
+  transition: transform 0.2s var(--spring);
+}
+.mixer-asked:active,
+.mixer-skip:active {
+  transform: scale(0.96);
+}
+
+@keyframes mixer-away {
+  to { opacity: 0; transform: translateX(-32px); }
+}
+@keyframes mixer-arrive {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: none; }
+}

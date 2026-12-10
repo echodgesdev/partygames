@@ -1,5 +1,7 @@
 import { button, classes, div, input, li, ol, p, plainButton, span, strong } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { countUp, wait } from '../core/feel.js';
+import { resultCard } from '../components/result-card.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
@@ -14,6 +16,7 @@ import {
   MAX_CATEGORIES,
   MAX_CATEGORY_LENGTH,
   TIMES,
+  bestRound,
   cleanCategories,
   defaultCounts,
   isGoodScore,
@@ -21,12 +24,15 @@ import {
   parseLetter,
   pickLetter,
   problems,
+  done as roundsDone,
   roundTime,
   scoreOf,
   serialiseState,
+  shareText,
   totalScore,
   usedLetters,
 } from './scatter-logic.js';
+import { tensionOf, tensionTick } from './charades-logic.js';
 
 const STR = {
   help: 'One player rolls the letter and reads it out, so everyone uses the same one (or types it in below). Everyone writes one answer per category that starts with it, then you compare out loud.',
@@ -70,6 +76,10 @@ const STR = {
   clearMessage: 'Your round history and total are removed.',
   clearGo: 'Clear',
   empty: 'This game has no categories yet.',
+  statRounds: 'Rounds',
+  statBest: 'Best round',
+  statTotal: 'Total',
+  resultsTitle: 'Your rounds',
 };
 
 const FLICK_MS = 70;
@@ -77,6 +87,10 @@ const ROLL_MS = 600;
 const TICK_MS = 250;
 const SECOND_MS = 1000;
 const WARN_S = 10;
+const TICK_EVERY = 3;
+const SHAKE_MS = 500;
+const COUNT_MS = 700;
+const RESULT_GLYPH = '🗂️';
 const PHASE = Object.freeze({ start: 'start', round: 'round', score: 'score', saved: 'saved' });
 
 function blank() {
@@ -140,6 +154,7 @@ function play(root, ctx) {
   let landTimer = 0;
   let tickTimer = 0;
   let disposed = false;
+  const life = new AbortController();
   const box = div('stack scatter');
   const live = p({ class: 'scatter-sr', role: 'status', 'aria-live': 'polite' });
   root.replaceChildren(box, live);
@@ -199,6 +214,7 @@ function play(root, ctx) {
 
     rollBtn.addEventListener(evt.click, () => {
       if (rolling) return;
+      feel('tap');
       rolling = true;
       rollBtn.disabled = true;
       entry.disabled = true;
@@ -209,6 +225,7 @@ function play(root, ctx) {
         clearInterval(flickTimer);
         rolling = false;
         pending = pickLetter(usedLetters(rounds), randomInt);
+        feel('reveal');
         render();
         live.textContent = STR.rolled(pending);
       }, ROLL_MS);
@@ -253,17 +270,36 @@ function play(root, ctx) {
       said.add(key);
       live.textContent = text;
     };
+    let lastLeft = Infinity;
+    let ending = false;
+    const timeUp = async () => {
+      ending = true;
+      clearInterval(tickTimer);
+      tickTimer = 0;
+      clock.classList.remove('warn');
+      clock.classList.add('danger', 'shake');
+      live.textContent = STR.timeUp;
+      feel('bad');
+      await wait(SHAKE_MS, life.signal);
+      if (!disposed) finishRound();
+    };
     const paint = () => {
+      if (ending) return;
       const left = Math.max(0, Math.ceil((endAt - Date.now()) / SECOND_MS));
       clock.textContent = clockTime(left * SECOND_MS);
-      clock.classList.toggle('warn', left <= WARN_S);
       clock.setAttribute('aria-label', STR.timeLeft(left));
+      if (left !== lastLeft) {
+        lastLeft = left;
+        const tension = tensionOf(left);
+        clock.classList.toggle('warn', tension === 'warn');
+        clock.classList.toggle('danger', tension === 'danger');
+        clock.classList.toggle('tense', tension !== '');
+        const kind = tensionTick(left);
+        if (kind && seconds > WARN_S) feel(kind);
+      }
       if (left === 60 && seconds > 60) warn(60, STR.oneMinute);
       else if (left === WARN_S && seconds > WARN_S) warn(WARN_S, STR.tenSeconds);
-      if (left <= 0) {
-        live.textContent = STR.timeUp;
-        finishRound();
-      }
+      if (left <= 0) timeUp();
     };
     const head = div('scatter-head');
     head.append(bigLetter(current[0]), clock);
@@ -310,6 +346,7 @@ function play(root, ctx) {
       toggle.setAttribute('aria-label', STR.countsLabel(cat, answer));
       toggle.title = STR.countsTitle(cat);
       toggle.addEventListener(evt.click, () => {
+        feel('tap');
         counts[i] = !counts[i];
         toggle.classList.toggle('active', counts[i]);
         toggle.setAttribute('aria-pressed', String(counts[i]));
@@ -331,7 +368,7 @@ function play(root, ctx) {
       phase = PHASE.saved;
       render();
       live.textContent = STR.saved(lastScore, total);
-      if (isGoodScore(lastScore, total)) celebrate();
+      feel('stamp');
     });
     paint();
     box.replaceChildren(head, list, save);
@@ -345,7 +382,33 @@ function play(root, ctx) {
       phase = PHASE.start;
       render();
     });
-    box.replaceChildren(result, next, historyBlock());
+    const slot = div('scatter-card-slot');
+    box.replaceChildren(result, slot, next, historyBlock());
+    rollSaved(result, slot);
+  }
+
+  async function rollSaved(result, slot) {
+    const to = lastScore;
+    let steps = 0;
+    await countUp(result, to, {
+      ms: COUNT_MS,
+      format: (n) => STR.saved(n, total),
+      onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
+      signal: life.signal,
+    });
+    if (disposed || !result.isConnected) return;
+    result.textContent = STR.saved(to, total);
+    slot.replaceChildren(resultCard({
+      glyph: RESULT_GLYPH,
+      title: STR.resultsTitle,
+      stats: [
+        { label: STR.statRounds, value: rounds.length },
+        { label: STR.statBest, value: bestRound(rounds) },
+        { label: STR.statTotal, value: totalScore(rounds) },
+      ],
+      share: { title: STR.resultsTitle, text: shareText(ctx.partyName, rounds.length, totalScore(rounds)) },
+    }));
+    if (isGoodScore(to, total)) celebrate();
   }
 
   function render() {
@@ -361,6 +424,7 @@ function play(root, ctx) {
 
   return () => {
     disposed = true;
+    life.abort();
     stopTimers();
     box.replaceChildren();
     live.remove();
@@ -369,6 +433,10 @@ function play(root, ctx) {
 
 function answerKey() {
   return null;
+}
+
+function done(def, state) {
+  return roundsDone(def, state ?? null) === true;
 }
 
 function summary(def, state) {
@@ -387,4 +455,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

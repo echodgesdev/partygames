@@ -27,6 +27,10 @@ test('blank defs are JSON-safe and validate returns a list of strings', () => {
     const problems = g.validate(def);
     eq(Array.isArray(problems) && problems.every((t) => typeof t === 'string'), true, `${g.type} validate`);
     eq(typeof g.summary(def, null), 'string', `${g.type} summary with no state`);
+    if (g.done !== undefined) {
+      eq(typeof g.done, 'function', `${g.type}.done is a function`);
+      eq(typeof g.done(def, null), 'boolean', `${g.type}.done returns a boolean with no state`);
+    }
   }
 });
 

@@ -160,3 +160,13 @@ test('photobooth: confetti is deterministic and on the canvas', () => {
   eq(bits, confettiBits(600, 1800, 50));
   eq(bits.every(([x, y, s, c, k]) => x >= 0 && x <= 600 && y >= 0 && y <= 1800 && s >= 4 && c >= 0 && c < 3 && (k === 0 || k === 1)), true);
 });
+
+import { done as boothDone } from '../../js/games/photobooth.js';
+
+test('photobooth: done when the reel is full or saved', () => {
+  const url = 'data:image/jpeg;base64,AAAA';
+  eq(boothDone({}, null), false);
+  eq(boothDone({}, { p: [url] }), false);
+  eq(boothDone({}, { p: [url], d: 1 }), true);
+  eq(boothDone({}, { p: Array(MAX_PHOTOS).fill(url) }), true);
+});

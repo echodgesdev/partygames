@@ -69,3 +69,12 @@ test('santa: module contract', () => {
   eq(santa.summary({}, null), '');
   eq(typeof santa.validateGuests, 'function');
 });
+
+import { done as santaDone } from '../../js/games/santa.js';
+
+test('santa: done once the name was revealed', () => {
+  eq(santaDone({}, null), false);
+  eq(santaDone({}, {}), false);
+  eq(santaDone({}, { s: 1 }), true);
+  eq(santa.done({}, { s: 1 }), true);
+});

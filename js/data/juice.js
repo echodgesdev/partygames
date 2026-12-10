@@ -1,4 +1,9 @@
 import { confetti } from '../core/confetti.js';
+import { haptic } from '../core/feel.js';
+import { playSound } from '../core/sound.js';
+import { readPref, writePref } from './prefs.js';
+
+const SOUND_PREF = 'sound';
 
 // The win celebration for each theme, keyed by THEMES id. null in glyphs = a paper confetti shape in theme colours.
 export const JUICE = Object.freeze({
@@ -16,17 +21,26 @@ export const JUICE = Object.freeze({
   candy: { motion: 'fall', glyphs: ['🍬', '🍭', '🎄', null, null], count: 36, size: [12, 28], duration: [1700, 2600] },
 });
 
-const BUZZ = [18, 40, 28]; // ms on, off, on: a short happy double tap
+// Sound is off until the player turns it on (the speaker button on game screens). Stored per phone.
+export function soundOn() {
+  return readPref(SOUND_PREF, false) === true;
+}
+
+export function setSoundOn(on) {
+  writePref(SOUND_PREF, on === true);
+}
+
+// One game-feel moment: a haptic pattern plus, when sound is on, the matching sound.
+// kinds: tap, tick, good, bad, win, warn, stamp, reveal (see HAPTICS in core/feel.js and core/sound.js).
+export function feel(kind) {
+  haptic(kind);
+  if (soundOn()) playSound(kind);
+}
 
 // Plays the celebration for the theme now on screen (data-theme on <html>, set by applyTheme),
-// with a short buzz on phones that support vibration (Android; iPhones ignore it).
+// with the win haptic and sound.
 export function celebrate() {
   const id = globalThis.document?.documentElement.dataset.theme;
   confetti(JUICE[id] ?? JUICE.confetti);
-  try {
-    const nav = globalThis.navigator;
-    if (nav?.userActivation?.hasBeenActive !== false) nav?.vibrate?.(BUZZ); // browsers refuse (and log) before the first tap
-  } catch {
-    // Vibration is best effort.
-  }
+  feel('win');
 }

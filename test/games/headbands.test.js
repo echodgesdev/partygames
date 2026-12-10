@@ -104,3 +104,13 @@ test('headbands: scoring, trimming and summary', () => {
   eq(summaryText(null), '');
   eq(game.summary({ w: [] }, { u: [], s: [4] }), 'Best 4');
 });
+
+import { done as turnsDone, shareText as headbandsShare, tensionOf as tension } from '../../js/games/headbands-logic.js';
+
+test('headbands done, tension and share text', () => {
+  eq(game.done({ w: ['a', 'b', 'c'] }, null), false);
+  eq(game.done({ w: ['a', 'b', 'c'] }, { s: [2] }), true);
+  eq(turnsDone({ s: [] }), false);
+  eq(tension(2), 'danger');
+  eq(headbandsShare('', 4), 'My best turn in Headbands was 4 🤔');
+});

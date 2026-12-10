@@ -70,3 +70,8 @@ export function mergeStarters(current, starters) {
   }
   return { items: [...current, ...added], added: added.length };
 }
+
+export function shareText(partyName, points, max) {
+  const where = String(partyName ?? '').trim();
+  return `I scored ${points} out of ${max} in trivia${where ? ` at ${where}` : ''} 🎉`;
+}

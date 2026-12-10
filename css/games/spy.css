@@ -48,6 +48,8 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
+.spy-reveal { opacity: 0; filter: blur(6px); transition: opacity 0.22s var(--ease), filter 0.22s var(--ease); }
+.spy-reveal.spy-in { opacity: 1; filter: none; }
 .spy-reveal:empty { visibility: hidden; }
 .spy-reveal.spy-is-spy { border-left-color: var(--danger); }
 .spy-reveal-main { font-family: var(--display); font-size: 24px; letter-spacing: var(--tracking); }
@@ -84,3 +86,12 @@
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+.spy-pad { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.spy-ring { width: 40px; height: 40px; transform: rotate(-90deg); }
+.spy-ring circle { fill: none; stroke-width: 4; }
+.spy-ring-bg { stroke: var(--line); }
+.spy-ring-fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; }
+.spy-pad.charging .spy-ring-fg { stroke-dashoffset: 0; transition: stroke-dashoffset var(--charge, 350ms) linear; }
+.spy-pad.revealed .spy-ring-fg { stroke: var(--on-accent); stroke-dashoffset: 0; }
+.spy-pad.revealed .spy-ring-bg { stroke: var(--on-accent); opacity: 0.3; }

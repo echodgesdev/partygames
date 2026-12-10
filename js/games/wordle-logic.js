@@ -125,3 +125,32 @@ export function guessAnnouncement(row, guess, marks) {
   const parts = [...guess].map((letter, i) => `${letter} ${MARK_LABEL[marks[i]]}`);
   return `Guess ${row}: ${parts.join(', ')}`;
 }
+
+export function done(def, state) {
+  const words = def?.w ?? [];
+  if (!words.length || !state) return false;
+  return isFinished(def, normalizeState(def, state));
+}
+
+export function guessesUsed(def, state) {
+  return (state?.g ?? []).reduce((sum, list) => sum + list.length, 0);
+}
+
+// The solved word reached in the fewest guesses (first one on a tie), or null.
+export function bestWord(def, state) {
+  let best = null;
+  def.w.forEach((word, i) => {
+    const list = state.g[i] ?? [];
+    if (list.includes(word) && (!best || list.length < best.guesses)) best = { word, guesses: list.length };
+  });
+  return best;
+}
+
+const EMOJI = { [MARK.correct]: '🟩', [MARK.present]: '🟨', [MARK.absent]: '⬛' };
+
+// "<party> Wordle 3/4" then one block of emoji rows per word (a blank line between words).
+export function shareText(def, state, partyName = '') {
+  const head = `${partyName ? `${partyName} ` : ''}Wordle ${solvedCount(def, state)}/${def.w.length}`;
+  const blocks = def.w.map((word, i) => (state.g[i] ?? []).map((g) => scoreGuess(g, word).map((m) => EMOJI[m]).join('')).join('\n'));
+  return [head, ...blocks.filter(Boolean)].join('\n\n');
+}

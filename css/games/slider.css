@@ -55,8 +55,19 @@
   cursor: pointer;
   touch-action: manipulation;
   transform: translate(calc(var(--x, 0) * 100%), calc(var(--y, 0) * 100%));
-  transition: transform 140ms var(--ease), border-radius 200ms var(--ease), box-shadow 200ms var(--ease);
+  transition: transform 260ms var(--spring), border-radius 200ms var(--ease), box-shadow 200ms var(--ease);
   -webkit-tap-highlight-color: transparent;
+}
+
+.slider-nudge {
+  animation: slider-nudge 0.3s var(--ease);
+}
+
+@keyframes slider-nudge {
+  0%, 100% { translate: 0 0; }
+  25% { translate: 5px 0; }
+  55% { translate: -4px 0; }
+  80% { translate: 2px 0; }
 }
 
 .slider-tile:focus-visible {
@@ -68,7 +79,7 @@
 .slider-tile.blank {
   opacity: 0;
   pointer-events: none;
-  transition: transform 140ms var(--ease), opacity 300ms var(--ease);
+  transition: transform 260ms var(--spring), opacity 300ms var(--ease);
 }
 
 .slider-board.solved .slider-tile {
@@ -193,13 +204,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.slider-done {
-  margin: 0;
-  color: var(--ok);
-  font-weight: 700;
-  text-align: center;
 }
 
 .slider-actions {

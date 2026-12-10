@@ -1,5 +1,6 @@
 import { button, cls, div, labeledButton, li, p, plainButton, span, ul } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { resultCard } from '../components/result-card.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { confirmDialog } from '../components/modal.js';
@@ -10,6 +11,8 @@ import {
   MAX_QUESTIONS,
   MAX_SIDE,
   cleanPairs,
+  isDone,
+  leaning,
   mergeStarters,
   nextPosition,
   orderFor,
@@ -17,6 +20,8 @@ import {
   picksFrom,
   positionFrom,
   prevPosition,
+  shareText,
+  sideCounts,
   stateFor,
   summaryText,
   togglePick,
@@ -66,6 +71,14 @@ const STR = {
   startersNone: 'Starter questions are already in the list',
   hint: 'Each row is a "would you rather" with two options, A and B. Add at least 3. Each guest sees them in their own order. Tap "Add starter questions" for a family-friendly set.',
   empty: 'This game has no questions yet.',
+  resultsTitle: 'Your answers',
+  statAnswered: 'Answered',
+  statSideA: 'Went with A',
+  statSideB: 'Went with B',
+  leanA: "You're mostly an A-side person",
+  leanB: "You're mostly a B-side person",
+  leanNone: "You're split down the middle",
+  splitLabel: (a, b) => `A ${a}, B ${b}`,
   lead: 'Would you rather…',
   or: 'or',
   optionLabel: (letter, text) => `Option ${letter}: ${text}`,
@@ -86,6 +99,7 @@ const STR = {
 };
 
 const LETTERS = ['A', 'B'];
+const SPLIT_DELAY_MS = 120;
 
 function blank() {
   return { q: [] };
@@ -178,7 +192,39 @@ function play(root, ctx) {
   const list = ul('wyr-list');
   const again = button(STR.again, STR.again, 'wyr-again');
   const finish = div('wyr-finish');
-  finish.append(cheer, summaryHead, list, again);
+  const cardSlot = div('wyr-card-slot');
+  const splitA = span('wyr-split-a');
+  const splitB = span('wyr-split-b');
+  const split = div({ class: 'wyr-split', role: 'img' });
+  split.append(splitA, splitB);
+  finish.append(cheer, cardSlot, summaryHead, list, again);
+  const LEAN = { a: STR.leanA, b: STR.leanB, '': STR.leanNone };
+
+  function renderCard() {
+    const [a, b] = sideCounts(picks);
+    const sum = a + b;
+    split.setAttribute('aria-label', STR.splitLabel(a, b));
+    splitA.style.flexGrow = '1';
+    splitB.style.flexGrow = '1';
+    cardSlot.replaceChildren(
+      resultCard({
+        glyph: '🤷',
+        title: STR.resultsTitle,
+        sub: LEAN[leaning(picks)],
+        stats: [
+          { label: STR.statAnswered, value: sum },
+          { label: STR.statSideA, value: a },
+          { label: STR.statSideB, value: b },
+        ],
+        share: { title: STR.resultsTitle, text: shareText(ctx.partyName, sum) },
+        actions: [split],
+      }),
+    );
+    setTimeout(() => {
+      splitA.style.flexGrow = String(sum ? a : 1);
+      splitB.style.flexGrow = String(sum ? b : 1);
+    }, SPLIT_DELAY_MS);
+  }
 
   function renderSummary() {
     list.replaceChildren();
@@ -202,6 +248,7 @@ function play(root, ctx) {
     bar.set(Math.min(pos + 1, count) / count, finished ? STR.progress(count, count) : STR.progress(pos + 1, count));
     if (finished) {
       renderSummary();
+      if (fresh) renderCard();
       return;
     }
     const q = order[pos];
@@ -237,12 +284,14 @@ function play(root, ctx) {
 
   function onPick(s) {
     if (pos >= count) return;
+    feel('tap');
     const next = togglePick(picks, order[pos], s);
     commit(next, pos);
     live.textContent = pickOf(next, order[pos]) === null ? STR.cleared : STR.picked(pairs[order[pos]][s]);
   }
 
   const onNext = () => {
+    feel('tap');
     if (pos < count) commit(picks, nextPosition(pos, count));
   };
   const onBack = () => commit(picks, prevPosition(pos));
@@ -269,6 +318,10 @@ function summary(def, state) {
   return summaryText(def, state);
 }
 
+function done(def, state) {
+  return isDone(def, state ?? null) === true;
+}
+
 export default {
   type: 'wyr',
   label: 'Would You Rather',
@@ -280,4 +333,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

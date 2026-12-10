@@ -1,3 +1,5 @@
+import { clockTime } from '../core/time.js';
+
 export const SIZES = [8, 10, 12, 15];
 export const DEFAULT_SIZE = 10;
 export const MIN_WORDS = 3;
@@ -198,6 +200,22 @@ export function summaryText(def, state) {
   const found = foundFrom(state, total).length;
   if (!found) return '';
   return found >= total ? 'Done' : `${found}/${total}`;
+}
+
+export function timeFrom(state) {
+  const t = state?.t;
+  return Number.isFinite(t) && t > 0 ? Math.round(t) : 0;
+}
+
+export function done(def, state) {
+  if (!state) return false;
+  const total = wordsOf(def).length;
+  return total > 0 && foundFrom(state, total).length >= total;
+}
+
+export function shareText(partyName, count, ms) {
+  const head = `${partyName ? `${partyName} ` : ''}Word Search`;
+  return `${head}: found ${count} ${count === 1 ? 'word' : 'words'}${ms > 0 ? ` in ${clockTime(ms)}` : ''}`;
 }
 
 export function cellName(n, cell, letter) {

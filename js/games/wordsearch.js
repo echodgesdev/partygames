@@ -1,5 +1,7 @@
 import { classes, cls, div, li, p, span, ul } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { resultCard } from '../components/result-card.js';
+import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { listEditor } from '../components/list-editor.js';
 import { choiceToggle, labeledField } from '../components/rows.js';
@@ -10,20 +12,26 @@ import {
   buildGrid,
   cellName,
   defFrom,
+  done as isDone,
   foundFrom,
   gridSeed,
   isHard,
   lineCells,
   matchSelection,
   normWord,
+  shareText,
   sizeOf,
   summaryText,
+  timeFrom,
   validateDef,
   wordsOf,
 } from './wordsearch-logic.js';
 
 const COLORS = 5;
 const NO_CELL = -1;
+const DRAW_CLASS = 'wordsearch-draw';
+const DRAW_STEP_MS = 55;
+const DRAW_GRACE_MS = 80;
 
 const STR = {
   placeholder: 'A word to hide',
@@ -39,7 +47,9 @@ const STR = {
   hardTitle: 'Diagonals and backwards too',
   count: (n) => `${n} ${n === 1 ? 'word' : 'words'}`,
   found: (n, total) => `${n} of ${total} found`,
-  cheer: 'You found every word! 🎉',
+  cheer: 'You found every word!',
+  statWords: 'Words found',
+  statTime: 'Time',
   empty: 'This word search has no words yet.',
   gridLabel: 'Word search grid',
   keyList: 'Words',
@@ -174,16 +184,21 @@ function play(root, ctx) {
   let down = NO_CELL;
   let moved = false;
   let cursor = 0;
+  let spent = timeFrom(ctx.state);
+  let since = 0;
+  let resultEl = null;
+  let drawIndex = -1;
+  let drawUntil = 0;
 
   const status = div({ class: 'wordsearch-status', role: 'status' });
   const live = p('wordsearch-sr');
   live.setAttribute('aria-live', 'polite');
-  const cheer = p('wordsearch-cheer', STR.cheer);
   const { board, cells } = buildCells(grid, n);
   const { list, items } = wordList(grid, words);
 
   function render() {
     paintFound(cells, grid, found);
+    draw();
     for (const c of selection) cells[c].classList.add('wordsearch-sel');
     cells[cursor].classList.add('wordsearch-cursor');
     for (const [index, item] of items) {
@@ -192,7 +207,35 @@ function play(root, ctx) {
     }
     const count = STR.found(found.length, total);
     if (status.textContent !== count) status.textContent = count;
-    cheer.hidden = found.length < total;
+    if (found.length >= total && !resultEl) {
+      resultEl = resultsPanel();
+      board.after(resultEl);
+    }
+  }
+
+  function elapsed() {
+    return spent + (since ? Date.now() - since : 0);
+  }
+
+  function resultsPanel() {
+    const stats = [{ label: STR.statWords, value: total }];
+    if (spent > 0) stats.push({ label: STR.statTime, value: clockTime(spent) });
+    return resultCard({
+      glyph: '🔍',
+      title: STR.cheer,
+      sub: ctx.partyName ?? '',
+      stats,
+      share: { title: `${ctx.partyName ? `${ctx.partyName} ` : ''}Word Search`, text: shareText(ctx.partyName ?? '', total, spent) },
+    });
+  }
+
+  function draw() {
+    if (Date.now() > drawUntil) return;
+    const entry = grid.placed.find((x) => x.index === drawIndex);
+    entry.cells.forEach((c, at) => {
+      cells[c].style.setProperty('--draw-delay', `${at * DRAW_STEP_MS}ms`);
+      cells[c].classList.add(DRAW_CLASS);
+    });
   }
 
   function cellAt(e) {
@@ -220,8 +263,18 @@ function play(root, ctx) {
     const index = matchSelection(grid.placed, a, b);
     if (index < 0 || found.includes(index)) return false;
     found = addFound(found, index);
-    ctx.save({ f: found });
+    if (found.length >= total) {
+      spent = Math.round(elapsed());
+      since = 0;
+    }
+    const ms = Math.round(elapsed());
+    ctx.save(ms ? { f: found, t: ms } : { f: found });
+    feel('good');
     announce(found.length >= total ? `${STR.wordFound(words[index])}. ${STR.allFound}` : STR.wordFound(words[index]));
+    selection = [];
+    drawIndex = index;
+    drawUntil = Date.now() + DRAW_GRACE_MS;
+    render();
     if (found.length >= total) celebrate();
     return true;
   }
@@ -229,6 +282,8 @@ function play(root, ctx) {
   const onDown = (e) => {
     down = cellAt(e);
     if (down === NO_CELL) return;
+    if (!since && found.length < total) since = Date.now();
+    feel('tap');
     cursor = down;
     moved = false;
     try { board.setPointerCapture(e.pointerId); } catch { /* best effort */ }
@@ -304,7 +359,7 @@ function play(root, ctx) {
   board.addEventListener(evt.pointerup, onUp);
   board.addEventListener(evt.pointercancel, onCancel);
 
-  box.append(status, live, board, cheer, list);
+  box.append(status, live, board, list);
   root.replaceChildren(box);
   render();
   return () => {};
@@ -335,4 +390,5 @@ export default {
   play,
   answerKey,
   summary,
+  done: isDone,
 };

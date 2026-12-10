@@ -4,6 +4,9 @@ import {
   EMPTY,
   MAX_SIZE,
   cellLabel,
+  done,
+  entryCorrect,
+  shareText,
   cleanAnswer,
   entriesAt,
   entryAt,
@@ -179,4 +182,26 @@ test('crossword: cell labels name the clue and position', () => {
   const [first, second] = e.cells;
   eq(cellLabel(lay, first, e.dir, ''), `${e.number} ${e.dir}, letter 1, empty`);
   eq(cellLabel(lay, second, e.dir, 'A'), `${e.number} ${e.dir}, letter 2, A`);
+});
+
+test('crossword: done, entryCorrect, time and checks stay optional', () => {
+  const def = { w: SAMPLE };
+  const lay = layout(SAMPLE);
+  const solved = lay.cells.map((c) => c || EMPTY).join('');
+  eq(done(def, null), false);
+  eq(done(def, { g: solved }), true);
+  eq(done(def, { g: EMPTY.repeat(solved.length) }), false);
+  eq(done({ w: [] }, { d: 1 }), false);
+  const s = normalizeState(lay, { g: solved, t: 61000.4, k: 2 });
+  eq([s.t, s.k], [61000, 2]);
+  eq([normalizeState(lay, { g: solved }).t, normalizeState(lay, { g: solved, t: -5, k: 'x' }).k], [0, 0]);
+  const first = lay.entries[0];
+  eq(entryCorrect(lay, first, solved), true);
+  eq(entryCorrect(lay, first, EMPTY.repeat(solved.length)), false);
+});
+
+test('crossword: shareText', () => {
+  eq(shareText('Ann', 125000, 0), 'Ann Crossword solved in 2:05');
+  eq(shareText('', 0, 1), 'Crossword solved (1 check)');
+  eq(shareText('Ann', 61000, 3), 'Ann Crossword solved in 1:01 (3 checks)');
 });

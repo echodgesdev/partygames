@@ -145,3 +145,16 @@
   white-space: nowrap;
   border: 0;
 }
+
+.draw-done-slot[hidden] {
+  display: none;
+}
+
+.draw-in {
+  animation: draw-in 0.45s var(--spring);
+}
+
+@keyframes draw-in {
+  0% { transform: scale(0.8); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}

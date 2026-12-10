@@ -1,14 +1,16 @@
-import { a, classes, div, h1, iconButton, labeledButton, p, plainButton } from '../core/dom.js';
+import { a, classes, cls, div, h1, iconButton, labeledButton, p, plainButton, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { card, codeField, emptyState, fieldError, infoTip, mountNotFound, screenHeader } from '../components/parts.js';
+import { lobbyTop } from '../components/passport.js';
+import { isStamped } from '../components/passport-logic.js';
 import { renderQr } from '../components/qr.js';
 import { copyText, shareLink } from '../components/share.js';
 import { partyUrl } from '../data/codec.js';
 import { confirmDialog, openModal } from '../components/modal.js';
 import { modalRow } from '../components/rows.js';
 import { enterAsGuest, enterAsHost, enterAsPlusOne, gameState, isPlayable, leave, loadSession, role, unlock } from '../data/session.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
 import { gameType, plusOnePlays } from '../games/index.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
@@ -25,7 +27,6 @@ const STR = {
   host: "I'm the host",
   plusOne: "I'm a plus-one",
   plusOneTip: 'No key from the host? Join as a plus-one to play the open games. Locked games and personal ones (like secret missions) need a key.',
-  hiPlusOne: 'Hi, plus-one! 👋',
   plusOneNote: 'Some games need a key from the host.',
   haveKey: 'Got a key? Enter it',
   switchKeyTitle: 'Enter a key?',
@@ -43,8 +44,6 @@ const STR = {
   pinWrong: 'That PIN is not right.',
   enter: 'Enter',
   back: 'Back',
-  hiGuest: (name) => `Hi ${name}`,
-  hiHost: "You're the host",
   hostTools: 'Host tools',
   notYou: 'Not you? Switch',
   leaveHost: 'Leave host mode',
@@ -59,6 +58,7 @@ const STR = {
   codePrompt: 'Access code',
   codeWrong: 'That code is not right.',
   unlock: 'Unlock',
+  stamped: 'stamped',
 };
 
 export function mount(root, params) {
@@ -66,6 +66,7 @@ export function mount(root, params) {
   let disposed = false;
   let session = null;
   let step = 'choice';
+  let top = null;
 
   async function submitKey(field, out) {
     const value = field.value.trim();
@@ -74,10 +75,11 @@ export function mount(root, params) {
     const ok = await enterAsGuest(session, value);
     if (disposed) return;
     if (ok) {
-      renderLobby();
       celebrate();
+      renderLobby();
       return;
     }
+    feel('bad');
     field.disabled = false;
     out.set(STR.keyWrong);
     field.value = '';
@@ -91,10 +93,11 @@ export function mount(root, params) {
     const ok = await enterAsHost(session, value);
     if (disposed) return;
     if (ok) {
-      renderLobby();
       celebrate();
+      renderLobby();
       return;
     }
+    feel('bad');
     field.disabled = false;
     out.set(STR.pinWrong);
     field.value = '';
@@ -113,6 +116,7 @@ export function mount(root, params) {
   }
 
   function renderWelcome() {
+    top?.stop();
     const box = div(classes('page', 'stack', 'center', 'guest-welcome'));
     const wrap = div('stack');
     box.append(p('muted', STR.welcome), h1('guest-party-name', session.party.name));
@@ -130,8 +134,8 @@ export function mount(root, params) {
       const plusBtn = labeledButton(iconId.plus, STR.plusOne, 'guest-plus');
       plusBtn.addEventListener(evt.click, () => {
         enterAsPlusOne(session);
-        renderLobby();
         celebrate();
+        renderLobby();
       });
       const plusRow = div('tip-label guest-plus-row');
       plusRow.append(plusBtn, infoTip(STR.plusOneTip, `${strings.moreInfo}: ${STR.plusOne}`));
@@ -140,6 +144,7 @@ export function mount(root, params) {
       wrap.append(guestBtn, hostBtn, plusRow, home);
     } else if (step === 'guest') {
       const field = codeField(STR.keyPlaceholder, KEY_LENGTH);
+      field.classList.add('guest-code');
       const out = fieldError(field, 'guest-error text-danger');
       field.addEventListener(evt.input, () => {
         out.set('');
@@ -149,6 +154,7 @@ export function mount(root, params) {
       queueMicrotask(() => field.focus());
     } else {
       const field = codeField(STR.pinPrompt, PIN_MAX);
+      field.classList.add('guest-code');
       const out = fieldError(field, 'guest-error text-danger');
       const go = labeledButton(iconId.check, STR.enter, 'primary');
       field.addEventListener(evt.input, () => out.set(''));
@@ -167,6 +173,7 @@ export function mount(root, params) {
 
   function openUnlock(game) {
     const field = codeField(STR.codePrompt, CODE_MAX);
+    field.classList.add('guest-code');
     const out = fieldError(field, 'guest-error text-danger');
     const go = labeledButton(iconId.check, STR.unlock, 'primary');
     const modal = openModal(STR.unlockTitle(game.name), modalRow(null, field), modalRow(null, out.el), modalRow(null, go));
@@ -178,11 +185,12 @@ export function mount(root, params) {
       const ok = await unlock(session, game.id, value);
       if (disposed) return;
       if (ok) {
-        modal.close();
         celebrate();
+        modal.close();
         location.hash = routes.game(id, game.id);
         return;
       }
+      feel('bad');
       go.disabled = false;
       out.set(STR.codeWrong);
       field.value = '';
@@ -199,6 +207,10 @@ export function mount(root, params) {
     field.focus();
   }
 
+  function stampedGame(game) {
+    return isStamped(gameType(game.type), game.def, gameState(session, game));
+  }
+
   function gameCard(game) {
     const type = gameType(game.type);
     const playable = isPlayable(game);
@@ -206,7 +218,13 @@ export function mount(root, params) {
     if (!playable) return card({ ...base, locked: true, onClick: () => openUnlock(game) });
     const state = gameState(session, game);
     const badge = type.summary(game.def, state);
-    return card({ ...base, badge, href: routes.game(id, game.id) });
+    const node = card({ ...base, badge, href: routes.game(id, game.id) });
+    if (stampedGame(game)) {
+      node.classList.add(cls.done);
+      node.querySelector('.card-icon')?.append(span({ class: 'guest-card-stamp', 'aria-hidden': 'true' }, '✓'));
+      node.setAttribute('aria-label', `${node.getAttribute('aria-label')}, ${STR.stamped}`);
+    }
+    return node;
   }
 
   function openShare() {
@@ -225,10 +243,17 @@ export function mount(root, params) {
   function renderLobby() {
     const plus = session.role === role.plus;
     const body = div(classes('page', 'stack'));
-    const hello = session.isHost ? STR.hiHost : plus ? STR.hiPlusOne : STR.hiGuest(session.guest.name);
-    body.append(p('muted', hello));
-    if (session.isHost) body.append(hostTools());
     const games = plus ? session.party.games.filter(plusOnePlays) : session.party.games;
+    top?.stop();
+    top = lobbyTop({
+      partyId: id,
+      who: session.role,
+      name: session.guest?.name ?? '',
+      date: session.party.date,
+      games: games.map((game) => ({ id: game.id, name: game.name, glyph: gameType(game.type).icon, stamped: stampedGame(game) })),
+    });
+    body.append(top.el);
+    if (session.isHost) body.append(hostTools());
     if (games.length) body.append(...games.map(gameCard));
     else body.append(emptyState(STR.noGames));
     if (plus && games.length < session.party.games.length) body.append(p('muted guest-plus-note', STR.plusOneNote));
@@ -279,5 +304,6 @@ export function mount(root, params) {
   open();
   return () => {
     disposed = true;
+    top?.stop();
   };
 }

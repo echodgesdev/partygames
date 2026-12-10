@@ -59,3 +59,11 @@ test('spy: spyNames lists the spies of a round', () => {
   eq(spyNames(guests, 'g1', 0), ['A']);
   eq(spyNames(guests, 'g1', 1), ['B']);
 });
+
+import { done as spyDone } from '../../js/games/spy.js';
+
+test('spy: done once a secret was revealed', () => {
+  eq(spyDone({}, null), false);
+  eq(spyDone({}, { o: 1 }), false);
+  eq(spyDone({}, { o: 0, s: 1 }), true);
+});

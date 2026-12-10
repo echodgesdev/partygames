@@ -11,10 +11,15 @@ import { mount as mountHostKeys } from './views/host-keys.js';
 import { mount as mountHostQr } from './views/host-qr.js';
 import { mountNotFound } from './components/parts.js';
 import { evt } from './core/events.js';
+import { reducedMotion } from './core/feel.js';
 import { views, parseRoute } from './routes.js';
 
 const DEV_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 const TRANSITION_WAIT_MS = 250;
+const NAV = Object.freeze({ forward: 'forward', back: 'back' });
+const MORPH = Object.freeze({ open: 'open', close: 'close' });
+// Lobby card parts that morph into the game header (the header side is named in app.css under data-morph).
+const MORPH_NAMES = Object.freeze([['.card-icon', 'game-icon'], ['.card-title', 'game-title']]);
 
 const MOUNTS = {
   [views.home]: mountHome,
@@ -34,6 +39,7 @@ const app = document.getElementById('app');
 let cleanup = null;
 let renders = 0;
 let swapped = 0;
+let shownHash = location.hash;
 
 function swap() {
   cleanup?.();
@@ -45,21 +51,85 @@ function swap() {
   cleanup = mount ? mount(app, params) : mountNotFound(app);
 }
 
+function depth(hash) {
+  return (hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean).length;
+}
+
+// open: lobby -> one of its games; close: that game -> its lobby; else null.
+function morphKind(from, to) {
+  const a = parseRoute(from);
+  const b = parseRoute(to);
+  if (a.params.id !== b.params.id) return null;
+  if (a.view === views.party && b.view === views.game) return MORPH.open;
+  if (a.view === views.game && b.view === views.party) return MORPH.close;
+  return null;
+}
+
+// The lobby card that opens the game at gameHash, if it is on screen.
+function cardFor(gameHash) {
+  return [...app.querySelectorAll('a.card')].find((el) => el.getAttribute('href') === gameHash) ?? null;
+}
+
+function nameCard(card, on) {
+  if (!card) return;
+  for (const [selector, name] of MORPH_NAMES) {
+    const part = card.querySelector(selector);
+    if (part) part.style.viewTransitionName = on ? name : '';
+  }
+  if (on) card.style.animation = 'none'; // no pop-in for the morph target (never restored: that would replay it)
+}
+
 function render() {
   const turn = ++renders;
+  const from = shownHash;
+  const to = location.hash;
+  shownHash = to;
   const once = () => {
     if (turn !== renders || swapped === turn) return;
     swapped = turn;
     swap();
   };
-  if (!document.startViewTransition || document.visibilityState !== 'visible') {
+  if (!document.startViewTransition || document.visibilityState !== 'visible' || reducedMotion()) {
+    once();
+    return;
+  }
+  const root = document.documentElement;
+  const morph = morphKind(from, to);
+  const gameHash = morph === MORPH.open ? to : from;
+  let card = null;
+  const tidy = () => {
+    nameCard(card, false);
+    if (turn !== renders) return;
+    delete root.dataset.nav;
+    delete root.dataset.morph;
+  };
+  try {
+    root.dataset.nav = depth(to) < depth(from) ? NAV.back : NAV.forward;
+    if (morph) root.dataset.morph = morph;
+    else delete root.dataset.morph;
+    if (morph === MORPH.open) {
+      card = cardFor(gameHash);
+      nameCard(card, true);
+    }
+    // Views mount after a cached session load (microtasks): let them finish before the new state is captured.
+    const update = () => {
+      once();
+      return new Promise((resolve) => setTimeout(resolve, 0)).then(() => {
+        if (morph !== MORPH.close || turn !== renders) return;
+        card = cardFor(gameHash);
+        nameCard(card, true);
+      });
+    };
+    const transition = document.startViewTransition(update);
+    transition.ready.catch(() => {});
+    transition.updateCallbackDone.catch(() => {});
+    transition.finished.catch(() => {}).finally(tidy);
+  } catch {
+    tidy();
     once();
     return;
   }
   // A page that is not painting may never run the transition callback: the content must not wait for it.
-  const transition = document.startViewTransition(once);
-  transition.ready.catch(() => {});
-  transition.updateCallbackDone.catch(() => {});
   setTimeout(once, TRANSITION_WAIT_MS);
 }
 

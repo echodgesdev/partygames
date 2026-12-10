@@ -1,17 +1,23 @@
 import { cls, div, li, p, plainButton, span, ul } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { resultCard } from '../components/result-card.js';
+import { countUp } from '../core/feel.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../components/list-editor.js';
 import { meter } from '../components/parts.js';
-import { checkedFrom, progressText, toggleChecked } from './hunt-logic.js';
+import { allChecked, checkedFrom, progressText, toggleChecked } from './hunt-logic.js';
+
+const DRAW_CLASS = 'hunt-draw';
+const COUNT_MS = 350;
 
 const STR = {
   placeholder: 'Something to find',
   add: 'Add item',
   hint: 'Things to find at the party. One per line, or paste a list.',
   none: 'Add at least one item',
-  cheer: 'You found everything! 🎉',
+  cheer: 'You found everything!',
+  statFound: 'Items found',
   found: (n, total) => `${n} of ${total} found`,
   progressLabel: 'Items found',
 };
@@ -43,8 +49,9 @@ function play(root, ctx) {
   let checked = checkedFrom(ctx.state, items.length);
   const box = div('hunt-box');
   const bar = meter();
-  const cheer = p('hunt-cheer', STR.cheer);
-  cheer.setAttribute('aria-hidden', 'true');
+  const meterText = bar.el.querySelector('.meter-text');
+  let shown = checked.length;
+  let card = null;
   const list = ul('hunt-items');
   const live = p({ class: 'hunt-sr', role: 'status', 'aria-live': 'polite' });
   bar.el.setAttribute('aria-label', STR.progressLabel);
@@ -52,14 +59,24 @@ function play(root, ctx) {
     const tick = span('hunt-tick');
     tick.append(icon(iconId.check));
     const row = plainButton(tick, 'hunt-item');
-    row.append(span('hunt-text', text));
+    const label = span('hunt-text');
+    label.append(span('hunt-strike', text));
+    row.append(label);
     row.setAttribute('role', 'checkbox');
     row.addEventListener(evt.click, () => {
       checked = toggleChecked(checked, index);
       ctx.save({ c: checked });
       refresh();
-      live.textContent = checked.length === items.length ? `${STR.found(checked.length, items.length)}. ${STR.cheer}` : STR.found(checked.length, items.length);
-      if (items.length && checked.length === items.length) celebrate();
+      const on = checked.includes(index);
+      row.classList.remove(DRAW_CLASS);
+      if (on) {
+        void row.offsetWidth;
+        row.classList.add(DRAW_CLASS);
+      }
+      const finished = allChecked({ c: checked }, items.length);
+      live.textContent = finished ? `${STR.found(checked.length, items.length)}. ${STR.cheer}` : STR.found(checked.length, items.length);
+      if (finished) celebrate();
+      else feel(on ? 'good' : 'tap');
     });
     const item = li();
     item.append(row);
@@ -75,10 +92,21 @@ function play(root, ctx) {
     });
     bar.set(items.length ? checked.length / items.length : 0, STR.found(checked.length, items.length));
     bar.el.setAttribute('aria-valuetext', STR.found(checked.length, items.length));
-    cheer.hidden = !(items.length && checked.length === items.length);
+    if (shown !== checked.length) {
+      countUp(meterText, checked.length, { from: shown, ms: COUNT_MS, format: (n) => STR.found(n, items.length) });
+      shown = checked.length;
+    }
+    const finished = allChecked({ c: checked }, items.length);
+    if (finished && !card) {
+      card = resultCard({ glyph: '🔍', title: STR.cheer, sub: ctx.partyName ?? '', stats: [{ label: STR.statFound, value: checked.length }] });
+      list.after(card);
+    } else if (!finished && card) {
+      card.remove();
+      card = null;
+    }
   }
 
-  box.append(bar.el, cheer, list, live);
+  box.append(bar.el, list, live);
   root.replaceChildren(box);
   refresh();
   return () => {};
@@ -92,6 +120,10 @@ function summary(def, state) {
   return progressText(state, def?.i?.length ?? 0);
 }
 
+function done(def, state) {
+  return allChecked(state, def?.i?.length ?? 0);
+}
+
 export default {
   type: 'hunt',
   label: 'Scavenger Hunt',
@@ -103,4 +135,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

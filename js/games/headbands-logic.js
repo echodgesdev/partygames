@@ -1,17 +1,22 @@
-import { addScore, markUsed, pickWord, unusedIndices } from './charades-logic.js';
+import { addScore, markUsed, pickWord, scoresFrom, unusedIndices } from './charades-logic.js';
 
 export {
+  DANGER_SECONDS,
   DEFAULT_SECONDS,
   KEEP_SCORES,
   MAX_WORD,
   MAX_WORDS,
   MIN_WORDS,
   SECONDS,
+  WARN_SECONDS,
   addScore,
+  bestTurn,
   filledCount,
   markUsed,
   normaliseState,
   scoresFrom,
+  tensionOf,
+  tensionTick,
   turnSeconds,
   unusedIndices,
   usedFrom,
@@ -87,4 +92,13 @@ export function recordTurn(state, results) {
 export function summaryText(state) {
   const best = bestScore(Array.isArray(state?.s) ? state.s.filter((n) => Number.isInteger(n)) : []);
   return best > 0 ? `Best ${best}` : '';
+}
+
+export function done(state) {
+  return scoresFrom(state).length > 0;
+}
+
+export function shareText(partyName, best) {
+  const where = String(partyName ?? '').trim();
+  return `My best turn in Headbands was ${best}${where ? ` at ${where}` : ''} 🤔`;
 }

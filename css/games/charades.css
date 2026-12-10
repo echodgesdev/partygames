@@ -141,3 +141,42 @@
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+.charades-timer {
+  transition: color 0.3s var(--ease);
+}
+.charades-timer.tense {
+  animation: charades-pulse 1s var(--ease) infinite;
+}
+.charades-timer.warn { color: var(--warn); }
+.charades-timer.danger { color: var(--danger); }
+.charades-timer.shake {
+  animation: charades-shake 0.45s var(--ease);
+}
+.charades-score {
+  font-variant-numeric: tabular-nums;
+}
+.charades-got,
+.charades-skip {
+  transition: transform 0.2s var(--spring);
+}
+.charades-got:active,
+.charades-skip:active { transform: scale(0.95); }
+.charades-word.charades-swap { animation: charades-swap 0.25s var(--ease); }
+
+@keyframes charades-pulse {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes charades-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+@keyframes charades-swap {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

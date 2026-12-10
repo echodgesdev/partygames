@@ -1,13 +1,14 @@
 import { button, classes, cls, div, iconButton, img, p, plainButton, setPressed, span, strong } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { resultCard } from '../components/result-card.js';
 import { clamp } from '../core/math.js';
 import { clockTime } from '../core/time.js';
 import { choiceToggle } from '../components/rows.js';
 import { textField } from '../components/controls.js';
 import { confirmDialog } from '../components/modal.js';
-import { BUILT_INS, SIZES, builtIn, builtInRef, isPicture, isSolved, isValidBoard, move, pictureUrl, shuffleBoard, tileBackground, tileLabel } from './slider-logic.js';
+import { BUILT_INS, SIZES, builtIn, builtInRef, done, isPicture, isSolved, isValidBoard, move, pictureUrl, shareText, shuffleBoard, tileBackground, tileLabel } from './slider-logic.js';
 
 const STR = {
   puzzle: (n) => `Puzzle ${n}`,
@@ -34,6 +35,10 @@ const STR = {
   next: 'Next puzzle',
   again: 'Play again',
   allDone: 'All puzzles solved',
+  solvedTitle: 'Solved!',
+  statMoves: 'Moves',
+  statTime: 'Time',
+  statBest: 'Best moves',
   list: 'Puzzles',
   addPicture: 'Add picture',
   urlPlaceholder: 'Picture web address (https://...)',
@@ -62,6 +67,7 @@ const PREVIEW_DELAY_MS = 450;
 const DEFAULT_SIZE = SIZES[0];
 const NO_VIEW = -1;
 const DONE = 3;
+const NUDGE_CLASS = 'slider-nudge';
 
 function blank() {
   return { p: [] };
@@ -280,21 +286,30 @@ function play(root, ctx) {
 
     function renderFoot() {
       if (isSolved(entry.tiles)) {
-        const result = div('slider-result');
-        result.append(p('slider-done', STR.done(entry.moves, entry.ms)));
-        const actions = div('slider-actions');
+        const actions = [];
         const next = nextUnsolved(index);
         if (next !== NO_VIEW) {
           const nextBtn = button(STR.next, STR.next, 'primary');
           nextBtn.addEventListener(evt.click, () => showBoard(next));
-          actions.append(nextBtn);
-        } else if (rows.length > 1) {
-          result.firstChild.textContent += `. ${STR.allDone}`;
+          actions.push(nextBtn);
         }
         const again = button(STR.again, STR.again);
         again.addEventListener(evt.click, () => reshuffle());
-        actions.append(again);
-        result.append(actions);
+        actions.push(again);
+        const sub = next === NO_VIEW && rows.length > 1 ? STR.allDone : ctx.partyName ?? '';
+        const result = div('slider-result');
+        result.append(resultCard({
+          glyph: '🧩',
+          title: STR.solvedTitle,
+          sub,
+          stats: [
+            { label: STR.statMoves, value: entry.moves },
+            { label: STR.statTime, value: clockTime(entry.ms) },
+            { label: STR.statBest, value: entry.bm },
+          ],
+          share: { title: `${ctx.partyName ? `${ctx.partyName} ` : ''}Puzzle Slider`, text: shareText(ctx.partyName ?? '', 1, entry.moves, entry.ms) },
+          actions,
+        }));
         foot.replaceChildren(result);
         return;
       }
@@ -355,10 +370,21 @@ function play(root, ctx) {
       paintStats();
     }
 
+    function nudge(node) {
+      node.classList.remove(NUDGE_CLASS);
+      void node.offsetWidth;
+      node.classList.add(NUDGE_CLASS);
+    }
+
     function onTile(value) {
       if (!ready || isSolved(entry.tiles)) return;
       const next = move(entry.tiles, size, entry.tiles.indexOf(value));
-      if (!next) return;
+      if (!next) {
+        nudge(tiles[value]);
+        feel('bad');
+        return;
+      }
+      feel('tap');
       setPeek(false);
       entry.tiles = next;
       entry.moves += 1;
@@ -607,4 +633,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

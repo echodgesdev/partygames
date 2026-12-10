@@ -3,6 +3,7 @@ import { readPref, writePref, removePref, listPrefs } from './prefs.js';
 const KEY_PARTY = 'p.';
 const KEY_ACCESS = 'a.';
 const KEY_PROGRESS = 'g.';
+const KEY_STAMPS = 's.';
 const KEY_LAST = 'last';
 const KEY_DRAFT = 'draft';
 
@@ -93,6 +94,7 @@ export function removeParty(id) {
   removePref(partyKey(id));
   removePref(accessKey(id));
   for (const name of listPrefs(`${KEY_PROGRESS}${id}.`)) removePref(name);
+  removePref(KEY_STAMPS + id);
   if (getLastPartyId() === id) removePref(KEY_LAST);
 }
 
@@ -174,6 +176,20 @@ export function setProgress(id, gameId, def, state) {
 
 export function clearProgress(id, gameId) {
   removePref(progressKey(id, gameId));
+}
+
+// Passport stamps already shown (animated) in the lobby, as game ids. hasStamps: setStamps was ever called (the lobby was seen).
+export function getStamps(id) {
+  const list = readPref(KEY_STAMPS + id, null);
+  return Array.isArray(list) ? list.filter((gameId) => typeof gameId === 'string' && gameId) : [];
+}
+
+export function hasStamps(id) {
+  return Array.isArray(readPref(KEY_STAMPS + id, null));
+}
+
+export function setStamps(id, list) {
+  writePref(KEY_STAMPS + id, [...new Set((Array.isArray(list) ? list : []).filter((gameId) => typeof gameId === 'string' && gameId))]);
 }
 
 export function getDraft() {

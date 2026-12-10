@@ -110,3 +110,11 @@ test('werewolf: module validate, validateGuests and summary', () => {
   eq(typeof werewolf.help, 'string');
   eq(werewolf.personal, true);
 });
+
+import { done as wolfDone } from '../../js/games/werewolf.js';
+
+test('werewolf: done once a role was revealed', () => {
+  eq(wolfDone({}, null), false);
+  eq(wolfDone({}, { o: 1 }), false);
+  eq(wolfDone({}, { o: 0, r: 1 }), true);
+});

@@ -76,12 +76,39 @@
   color: var(--muted);
 }
 
-.checklist-item.done .checklist-text {
-  text-decoration: line-through;
+.checklist-strike {
+  background: linear-gradient(var(--muted), var(--muted)) no-repeat 0 55% / 0 2px;
+  transition: background-size 0.35s var(--ease);
+}
+
+.checklist-item.done .checklist-strike {
+  background-size: 100% 2px;
+}
+
+.checklist-draw .checklist-check {
+  animation: checklist-draw 0.35s var(--ease) both;
+}
+
+.checklist-draw .checklist-dot {
+  animation: checklist-ring 0.35s var(--spring);
+}
+
+@keyframes checklist-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes checklist-ring {
+  50% { transform: scale(1.3); }
+}
+
+.checklist-box .meter-fill {
+  transition: width 0.5s var(--ease), background-color 0.25s;
 }
 
 .checklist-check {
   flex: none;
+  transition: opacity 0.2s;
   width: 18px;
   height: 18px;
   fill: var(--ok);

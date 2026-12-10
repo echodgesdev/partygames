@@ -1,4 +1,5 @@
 import { randomInt } from '../core/math.js';
+import { clockTime } from '../core/time.js';
 
 export const SIZES = Object.freeze([3, 4, 5, 6, 7]);
 const SHUFFLE_FACTOR = 8;
@@ -129,4 +130,18 @@ export function tileLabel(board, size, value) {
   const index = board.indexOf(value);
   const place = `row ${Math.floor(index / size) + 1}, column ${(index % size) + 1}`;
   return `Tile ${value + 1}, ${place}${canMove(board, size, index) ? ', can move' : ''}`;
+}
+
+const DONE_AT = 3;
+
+export function done(def, state) {
+  const count = def?.p?.length ?? 0;
+  if (!count || !Array.isArray(state?.s) || state.s.length !== count) return false;
+  return state.s.every((e) => Array.isArray(e) && e[DONE_AT] === 1);
+}
+
+export function shareText(partyName, puzzles, moves, ms) {
+  const head = `${partyName ? `${partyName} ` : ''}Puzzle Slider`;
+  const what = puzzles === 1 ? 'solved' : `${puzzles} puzzles solved`;
+  return `${head}: ${what} in ${moves} ${moves === 1 ? 'move' : 'moves'}, ${clockTime(ms)}`;
 }

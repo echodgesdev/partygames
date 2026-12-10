@@ -84,3 +84,16 @@ export function normaliseState(state, def) {
 export function serialiseState(rounds, current) {
   return current ? { r: rounds, a: current } : { r: rounds };
 }
+
+export function bestRound(rounds) {
+  return rounds.reduce((best, [, score]) => Math.max(best, score), 0);
+}
+
+export function done(def, state) {
+  return normaliseState(state, def).r.length > 0;
+}
+
+export function shareText(partyName, rounds, total) {
+  const where = String(partyName ?? '').trim();
+  return `I scored ${total} over ${rounds} ${rounds === 1 ? 'round' : 'rounds'} of Letter Categories${where ? ` at ${where}` : ''} 🗂️`;
+}

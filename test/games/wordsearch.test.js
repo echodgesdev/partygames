@@ -4,6 +4,9 @@ import {
   addFound,
   buildGrid,
   cellName,
+  done,
+  shareText,
+  timeFrom,
   defFrom,
   foundFrom,
   gridSeed,
@@ -122,4 +125,15 @@ test('wordsearch: summary', () => {
 test('wordsearch: cell names are 1-based row and column', () => {
   eq(cellName(10, 0, 'A'), 'Row 1, column 1, A');
   eq(cellName(10, 23, 'K'), 'Row 3, column 4, K');
+});
+
+test('wordsearch: done, timeFrom, shareText', () => {
+  const def = { w: ['CAT', 'DOG', 'BIRD'] };
+  eq(done(def, null), false);
+  eq(done(def, { f: [0, 1] }), false);
+  eq(done(def, { f: [0, 1, 2] }), true);
+  eq(done({ w: [] }, { f: [] }), false);
+  eq([timeFrom(null), timeFrom({ t: 4200.6 }), timeFrom({ t: -1 })], [0, 4201, 0]);
+  eq(shareText('Ann', 8, 192000), 'Ann Word Search: found 8 words in 3:12');
+  eq(shareText('', 1, 0), 'Word Search: found 1 word');
 });

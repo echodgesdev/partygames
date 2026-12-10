@@ -90,3 +90,47 @@ button.elephant-item {
   white-space: nowrap;
   border: 0;
 }
+
+.elephant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.elephant-actions .btn {
+  flex: 1;
+  min-height: 44px;
+}
+
+.elephant-wait {
+  visibility: hidden;
+}
+
+.elephant-in {
+  animation: elephant-in 0.35s var(--spring);
+}
+
+.elephant-shuffle > li:nth-child(odd) {
+  animation: elephant-shuffle-a 0.45s var(--ease);
+}
+
+.elephant-shuffle > li:nth-child(even) {
+  animation: elephant-shuffle-b 0.45s var(--ease);
+}
+
+@keyframes elephant-in {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes elephant-shuffle-a {
+  0%, 100% { transform: none; }
+  35% { transform: translateX(14px); }
+  70% { transform: translateX(-6px); }
+}
+
+@keyframes elephant-shuffle-b {
+  0%, 100% { transform: none; }
+  35% { transform: translateX(-14px); }
+  70% { transform: translateX(6px); }
+}

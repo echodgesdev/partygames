@@ -93,3 +93,31 @@ export function mergeStarters(current, starters) {
   }
   return { items: [...current, ...added], added: added.length };
 }
+
+export const WARN_SECONDS = 10;
+export const DANGER_SECONDS = 3;
+
+// '' (calm), 'warn' (last 10 s) or 'danger' (last 3 s) for the seconds left on a turn clock.
+export function tensionOf(secs) {
+  if (secs > WARN_SECONDS || secs < 0) return '';
+  return secs <= DANGER_SECONDS ? 'danger' : 'warn';
+}
+
+// The sound to play when the clock reaches `secs` left: 'warn' at 10 and 3, a soft 'tick' in between, null otherwise.
+export function tensionTick(secs) {
+  if (secs <= 0 || secs > WARN_SECONDS) return null;
+  return secs === WARN_SECONDS || secs === DANGER_SECONDS ? 'warn' : 'tick';
+}
+
+export function bestTurn(scores) {
+  return scores.length ? Math.max(...scores) : 0;
+}
+
+export function done(state) {
+  return scoresFrom(state).length > 0;
+}
+
+export function shareText(partyName, best) {
+  const where = String(partyName ?? '').trim();
+  return `My best turn in Charades was ${best}${where ? ` at ${where}` : ''} 🎭`;
+}

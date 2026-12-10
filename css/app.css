@@ -868,10 +868,57 @@ button.row:active {
   color: var(--on-accent);
 }
 
+/* Screen changes (app.js): a short cross-fade with a 12px slide (data-nav), and on lobby <-> game the
+   tapped card's icon and title morph into the game header (data-morph; app.js names the card side). */
+::view-transition-group(*) {
+  animation-duration: 0.26s;
+  animation-timing-function: var(--ease);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.22s;
-  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-duration: 0.24s;
+  animation-timing-function: var(--ease);
+}
+
+:root[data-nav='forward']::view-transition-old(root) {
+  animation-name: nav-out-left;
+}
+
+:root[data-nav='forward']::view-transition-new(root) {
+  animation-name: nav-in-left;
+}
+
+:root[data-nav='back']::view-transition-old(root) {
+  animation-name: nav-out-right;
+}
+
+:root[data-nav='back']::view-transition-new(root) {
+  animation-name: nav-in-right;
+}
+
+:root[data-morph] .game-hdr .game-hdr-icon {
+  view-transition-name: game-icon;
+}
+
+:root[data-morph] .game-hdr .hdr-title {
+  view-transition-name: game-title;
+}
+
+@keyframes nav-out-left {
+  to { opacity: 0; transform: translateX(-12px); }
+}
+
+@keyframes nav-in-left {
+  from { opacity: 0; transform: translateX(12px); }
+}
+
+@keyframes nav-out-right {
+  to { opacity: 0; transform: translateX(12px); }
+}
+
+@keyframes nav-in-right {
+  from { opacity: 0; transform: translateX(-12px); }
 }
 
 /* Party Games additions */
@@ -1215,7 +1262,9 @@ h3 {
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.94);
+  transform: scale(0.97);
+  box-shadow: none;
+  transition-duration: 0.08s;
 }
 
 .card {
@@ -1229,7 +1278,9 @@ h3 {
 .card:nth-child(n + 6) { animation-delay: 200ms; }
 
 .card:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
+  box-shadow: none;
+  transition-duration: 0.08s;
 }
 
 .card-icon {
@@ -1346,4 +1397,190 @@ select,
 textarea {
   font-family: inherit;
   letter-spacing: inherit;
+}
+
+/* Game feel: the hidden iOS switch that gives a haptic tick (core/feel.js) */
+.feel-ios-switch {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* End-of-game results card (components/result-card.js) */
+.result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: result-in 0.5s var(--spring) both;
+}
+
+.result-glyph {
+  font-size: 2.6rem;
+  line-height: 1;
+  animation: result-glyph 0.7s var(--spring) 0.15s both;
+}
+
+.result-title {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+
+.result-sub {
+  color: var(--muted);
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.result-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.result-value {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.result-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.result-actions .btn {
+  min-height: 44px;
+}
+
+@keyframes result-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes result-glyph {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Lobby top (passport.js): greeting and the party passport, one stamp slot per game. */
+.passport-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.passport-hello {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: var(--tracking);
+}
+
+.passport {
+  padding: 10px 12px 12px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.passport-title {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.passport-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.passport-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-pill);
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.passport-slot.done {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  opacity: 1;
+  filter: none;
+}
+
+.passport-slot.entering {
+  animation: stamp-in 0.3s var(--ease) var(--stamp-delay, 0ms) both;
+}
+
+.passport-slot.entering::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 3px solid var(--accent);
+  border-radius: var(--r-pill);
+  opacity: 0;
+  pointer-events: none;
+  animation: stamp-ink 0.45s var(--ease) var(--stamp-delay, 0ms) both;
+}
+
+.passport-complete {
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.6); }
+  50% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes stamp-ink {
+  0% { opacity: 0; transform: scale(0.8); }
+  35% { opacity: 0.5; }
+  100% { opacity: 0; transform: scale(1.45); }
 }

@@ -54,3 +54,13 @@ test('trivia: starter questions are valid and merge without duplicates', () => {
   eq(first.added, STARTERS.length - 1);
   eq(mergeStarters(first.items, STARTERS).added, 0);
 });
+
+import { shareText as triviaShare } from '../../js/games/trivia-logic.js';
+
+test('trivia share text and done contract', () => {
+  eq(triviaShare('Christmas Party', 85, 100), 'I scored 85 out of 100 in trivia at Christmas Party 🎉');
+  eq(triviaShare('', 5, 10), 'I scored 5 out of 10 in trivia 🎉');
+  eq(trivia.done(DEF, null), false);
+  eq(trivia.done(DEF, { a: [1, 0] }), false);
+  eq(trivia.done(DEF, { a: [1, 0, 3] }), true);
+});

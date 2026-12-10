@@ -72,3 +72,21 @@ test('charades: starter words merge without duplicates', () => {
   eq(mergeStarters(first.items, STARTERS).added, 0);
   eq(mergeStarters([], ['A', 'a']).items, ['A']);
 });
+
+import { bestTurn, done as turnsDone, shareText as charadesShare, tensionOf, tensionTick } from '../../js/games/charades-logic.js';
+
+test('charades timer tension and sounds', () => {
+  eq([60, 11, 10, 4, 3, 1, 0].map(tensionOf), ['', '', 'warn', 'warn', 'danger', 'danger', 'danger']);
+  eq([30, 11, 10, 9, 4, 3, 2, 1, 0].map(tensionTick), [null, null, 'warn', 'tick', 'tick', 'warn', 'tick', 'tick', null]);
+});
+
+test('charades best turn, done and share text', () => {
+  eq(bestTurn([]), 0);
+  eq(bestTurn([2, 7, 4]), 7);
+  eq(turnsDone(null), false);
+  eq(turnsDone({ s: [] }), false);
+  eq(turnsDone({ s: [0] }), true);
+  eq(game.done({ w: ['a', 'b', 'c'] }, null), false);
+  eq(game.done({ w: ['a', 'b', 'c'] }, { s: [3] }), true);
+  eq(charadesShare('Quiz Night', 6), 'My best turn in Charades was 6 at Quiz Night 🎭');
+});

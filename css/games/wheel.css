@@ -81,6 +81,7 @@
   border-right: 14px solid transparent;
   border-top: 28px solid var(--danger);
   filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--fg) 40%, transparent));
+  transform-origin: 50% 0;
   pointer-events: none;
 }
 

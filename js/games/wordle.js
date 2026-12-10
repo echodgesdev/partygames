@@ -1,10 +1,12 @@
 import { button, classes, div, iconButton, input, ol, li, p, span, strong } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { resultCard } from '../components/result-card.js';
+import { wait } from '../core/feel.js';
+import { celebrate, feel } from '../data/juice.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import {
   MARK, MAX_GUESSES, MAX_LEN, MIN_LEN,
-  cleanWord, currentStatus, guessAnnouncement, keyMarksFor, nextRound, normalizeState, scoreGuess, solvedCount, submitGuess,
+  bestWord, cleanWord, currentStatus, done, guessesUsed, shareText, guessAnnouncement, keyMarksFor, nextRound, normalizeState, scoreGuess, solvedCount, submitGuess,
   summaryText, tileLabel, validateWords,
 } from './wordle-logic.js';
 
@@ -16,6 +18,10 @@ const STR = {
   next: 'Next round',
   seeResults: 'See results',
   solvedOf: (n, total) => `You solved ${n} of ${total}`,
+  statSolved: 'Words solved',
+  statGuesses: 'Guesses used',
+  statBest: 'Best word',
+  best: (word, n) => `${word} in ${n}`,
   missed: 'Missed',
   guessesUsed: (n) => (n === 1 ? '1 guess' : `${n} guesses`),
   enter: 'Enter',
@@ -39,7 +45,11 @@ const CLASS = { [MARK.correct]: 'wordle-c', [MARK.present]: 'wordle-p', [MARK.ab
 const SHAKE_CLASS = 'wordle-shake';
 const FLIP_CLASS = 'wordle-flip';
 const POP_CLASS = 'wordle-pop';
+const WAVE_CLASS = 'wordle-wave';
 const MESSAGE_MS = 1600;
+const FLIP_STEP_MS = 250;
+const FLIP_HALF_MS = 250;
+const WAVE_STEP_MS = 70;
 
 function blank() {
   return { w: [] };
@@ -205,8 +215,9 @@ function play(root, ctx) {
         for (let c = 0; c < len; c++) {
           const t = tile(guesses[r][c], marks[c], r + 1, c + 1);
           if (r === flipRow) {
-            t.classList.add(FLIP_CLASS);
-            t.style.animationDelay = `${c * 90}ms`;
+            const wave = st === 'won' && r === guesses.length - 1;
+            t.classList.add(wave ? WAVE_CLASS : FLIP_CLASS);
+            t.style.animationDelay = wave ? `${c * FLIP_STEP_MS}ms, ${len * FLIP_STEP_MS + c * WAVE_STEP_MS}ms` : `${c * FLIP_STEP_MS}ms`;
           }
           row.append(t);
         }
@@ -280,7 +291,17 @@ function play(root, ctx) {
   function renderResults() {
     const total = def.w.length;
     const wrap = div('wordle-results');
-    wrap.append(p('wordle-end-line', STR.solvedOf(solvedCount(def, state), total)));
+    const solved = solvedCount(def, state);
+    const best = bestWord(def, state);
+    const stats = [{ label: STR.statSolved, value: solved }, { label: STR.statGuesses, value: guessesUsed(def, state) }];
+    if (best) stats.push({ label: STR.statBest, value: STR.best(best.word, best.guesses) });
+    wrap.append(resultCard({
+      glyph: solved === total ? '🏆' : '🔤',
+      title: STR.solvedOf(solved, total),
+      sub: ctx.partyName ?? '',
+      stats,
+      share: { title: `${ctx.partyName ? `${ctx.partyName} ` : ''}Wordle`, text: shareText(def, state, ctx.partyName ?? '') },
+    }));
     const list = ol('wordle-result-list');
     def.w.forEach((word, i) => {
       const used = state.g[i].length;
@@ -311,6 +332,7 @@ function play(root, ctx) {
   function onLetter(letter) {
     if (status() !== 'playing' || cur.length >= answer().length) return;
     cur += letter;
+    feel('tap');
     paintCurrent();
     const t = currentRowEl()?.children[cur.length - 1];
     if (t) {
@@ -323,6 +345,7 @@ function play(root, ctx) {
   function onBack() {
     if (status() !== 'playing') return;
     cur = cur.slice(0, -1);
+    feel('tap');
     paintCurrent();
   }
 
@@ -332,6 +355,7 @@ function play(root, ctx) {
     if (!next) {
       say(STR.tooShort);
       announce(STR.tooShort);
+      feel('bad');
       const row = currentRowEl();
       if (row) {
         row.classList.remove(SHAKE_CLASS);
@@ -352,7 +376,19 @@ function play(root, ctx) {
     if (status() === 'won') spoken += `. ${STR.won[rowNo - 1] ?? STR.won[0]}`;
     else if (status() === 'lost') spoken += `. ${STR.lost} ${answer()}`;
     announce(spoken);
-    if (status() === 'won') celebrate();
+    reveal(def.w[state.r].length, status());
+  }
+
+  async function reveal(len, st) {
+    for (let c = 0; c < len; c++) {
+      await wait(c ? FLIP_STEP_MS : FLIP_HALF_MS, abort.signal);
+      if (disposed) return;
+      feel('tick');
+    }
+    await wait(FLIP_HALF_MS, abort.signal);
+    if (disposed) return;
+    if (st === 'won') celebrate();
+    else if (st === 'lost') feel('warn');
   }
 
   const onKey = (e) => {
@@ -414,4 +450,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

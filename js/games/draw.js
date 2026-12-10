@@ -1,8 +1,10 @@
 import { cls, div, labeledButton, li, ol, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
+import { wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
-import { celebrate } from '../data/juice.js';
+import { feel } from '../data/juice.js';
+import { resultCard } from '../components/result-card.js';
 import { confirmDialog } from '../components/modal.js';
 import { listEditor } from '../components/list-editor.js';
 import {
@@ -20,6 +22,7 @@ import {
 const ROLL_MS = 1500;
 const FIRST_DELAY = 60;
 const SLOW_FACTOR = 1.1;
+const SILENCE_MS = 400;
 const TROPHY = '🏆';
 
 const STR = {
@@ -142,7 +145,8 @@ function playGuest(root, prizes) {
 function playHost(root, ctx, prizes, people) {
   let winners = winnersFrom(ctx.state, people.length, prizes.length);
   let rolling = false;
-  let timer = 0;
+  let disposed = false;
+  const abort = new AbortController();
   let shown = null;
 
   const box = div('draw-box');
@@ -153,7 +157,7 @@ function playHost(root, ctx, prizes, people) {
   stage.append(stageName, stageSub);
   const drawLabel = span();
   const drawBtn = labeledButton(iconId.dice, drawLabel, 'primary draw-go');
-  const done = p('draw-done', STR.allDone);
+  const done = div('draw-done-slot');
   const list = ol('draw-items');
   const undo = labeledButton(iconId.rotateLeft, STR.undo);
   const start = labeledButton(iconId.trashCan, STR.start, 'danger');
@@ -167,6 +171,11 @@ function playHost(root, ctx, prizes, people) {
     drawLabel.textContent = STR.draw(prizes[next] ?? '');
     drawBtn.hidden = finished;
     done.hidden = !finished;
+    done.replaceChildren(...(finished ? [resultCard({
+      glyph: TROPHY,
+      title: STR.allDone,
+      stats: prizes.map((prize, i) => ({ label: prize, value: people[winners[i]] ?? '' })),
+    })] : []));
     drawBtn.disabled = rolling || finished;
     undo.disabled = rolling || !winners.length;
     start.disabled = rolling || !winners.length;
@@ -186,33 +195,35 @@ function playHost(root, ctx, prizes, people) {
     render();
     live.textContent = winners.length >= prizes.length ? `${shown.sub}. ${STR.allDone}` : shown.sub;
     if (hadFocus && !drawBtn.hidden) drawBtn.focus();
-    celebrate();
+    stageName.classList.remove('draw-in');
+    void stageName.offsetWidth;
+    stageName.classList.add('draw-in');
+    feel('good');
   }
 
-  function startRoll() {
+  async function startRoll() {
     if (rolling || winners.length >= prizes.length) return;
     const pick = drawWinner(people.length, winners, randomInt);
     if (pick < 0) return;
     const pool = eligible(people.length, winners);
     const flick = () => ({ name: people[pool[randomInt(pool.length)]], sub: TROPHY });
     rolling = true;
+    feel('tap');
     live.textContent = STR.drawing;
     let elapsed = 0;
     let delay = FIRST_DELAY;
     shown = flick();
     render();
-    const tick = () => {
+    while (elapsed < ROLL_MS && !disposed) {
+      feel('tick');
+      await wait(delay, abort.signal);
       elapsed += delay;
-      if (elapsed >= ROLL_MS) {
-        land(pick);
-        return;
-      }
+      delay *= SLOW_FACTOR;
       shown = flick();
       stageName.textContent = shown.name;
-      delay *= SLOW_FACTOR;
-      timer = setTimeout(tick, delay);
-    };
-    timer = setTimeout(tick, delay);
+    }
+    await wait(SILENCE_MS, abort.signal);
+    if (!disposed) land(pick);
   }
 
   drawBtn.addEventListener(evt.click, startRoll);
@@ -243,7 +254,10 @@ function playHost(root, ctx, prizes, people) {
   box.append(stage, live, drawBtn, done, list, actions);
   root.replaceChildren(box);
   render();
-  return () => clearTimeout(timer);
+  return () => {
+    disposed = true;
+    abort.abort();
+  };
 }
 
 function play(root, ctx) {

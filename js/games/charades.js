@@ -1,6 +1,8 @@
 import { button, div, h2, li, p, span, strong, ul } from '../core/dom.js';
 import { evt } from '../core/events.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { countUp, wait } from '../core/feel.js';
+import { resultCard } from '../components/result-card.js';
 import { randomInt } from '../core/math.js';
 import { choiceToggle } from '../components/rows.js';
 import { listEditor } from '../components/list-editor.js';
@@ -14,11 +16,16 @@ import {
   SECONDS,
   STARTERS,
   addScore,
+  bestTurn,
+  done as turnsDone,
   markUsed,
   mergeStarters,
   normaliseState,
   pickWord,
+  shareText,
   summaryText,
+  tensionOf,
+  tensionTick,
   turnSeconds,
   unusedIndices,
   validateDef,
@@ -45,6 +52,11 @@ const STR = {
   recent: 'Recent turns',
   allPlayed: 'All words played',
   again: 'Shuffle and start again',
+  timesUpShort: "Time's up",
+  allTitle: 'All words played',
+  statBest: 'Best turn',
+  statLast: 'Last turn',
+  statTurns: 'Turns played',
   againTitle: 'Shuffle and start again?',
   againMessage: 'Every word goes back in the pile and played words are forgotten.',
   empty: 'This game has no words yet.',
@@ -62,6 +74,12 @@ const STR = {
 const TICK_MS = 250;
 const MS = 1000;
 const WARN_SECONDS = 10;
+const TICK_EVERY = 3;
+const BEAT_MS = 600;
+const SHAKE_MS = 500;
+const COUNT_MS = 700;
+const SCORE_MS = 300;
+const FINISH_GLYPH = '🎭';
 
 function blank() {
   return { w: [] };
@@ -130,6 +148,8 @@ function play(root, ctx) {
   let timer = 0;
   let last = null;
   let disposed = false;
+  let lastSecs = Infinity;
+  const life = new AbortController();
   const box = div('stack center charades-play');
   const timerNode = div({ class: 'charades-timer', role: 'timer', 'aria-label': STR.timerLabel });
   const live = div({ class: 'charades-sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
@@ -180,11 +200,50 @@ function play(root, ctx) {
     const start = button(STR.start, STR.start, 'primary charades-start');
     start.addEventListener(evt.click, startTurn);
     const parts = [];
-    if (last !== null) parts.push(h2('charades-result', STR.timesUp(last)));
+    let result = null;
+    if (last !== null) {
+      result = h2('charades-result', STR.timesUp(last));
+      parts.push(result);
+    }
     parts.push(p('charades-pass', STR.passPhone), div('charades-left', STR.wordsLeft(left.length)), start);
     const recent = recentNode();
     if (recent) parts.push(recent);
     box.replaceChildren(...parts);
+    if (result) rollResult(result);
+  }
+
+  async function rollResult(node) {
+    const to = last;
+    node.textContent = STR.timesUpShort;
+    await wait(BEAT_MS, life.signal);
+    if (disposed) return;
+    let steps = 0;
+    await countUp(node, to, {
+      ms: COUNT_MS,
+      format: STR.timesUp,
+      onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
+      signal: life.signal,
+    });
+    if (disposed) return;
+    node.textContent = STR.timesUp(to);
+    if (to > 0) {
+      feel('good');
+      celebrate();
+    }
+  }
+
+  function finishCard() {
+    const turns = saved.s.length;
+    return resultCard({
+      glyph: FINISH_GLYPH,
+      title: STR.allTitle,
+      stats: [
+        { label: STR.statBest, value: bestTurn(saved.s) },
+        { label: STR.statLast, value: saved.s.at(-1) ?? 0 },
+        { label: STR.statTurns, value: turns },
+      ],
+      share: { title: STR.allTitle, text: shareText(ctx.partyName, bestTurn(saved.s)) },
+    });
   }
 
   function renderAllDone() {
@@ -205,7 +264,7 @@ function play(root, ctx) {
     });
     const parts = [];
     if (last !== null) parts.push(h2('charades-result', STR.timesUp(last)));
-    parts.push(h2('charades-result', STR.allPlayed), again);
+    parts.push(saved.s.length ? finishCard() : h2('charades-result', STR.allPlayed), again);
     const recent = recentNode();
     if (recent) parts.push(recent);
     box.replaceChildren(...parts);
@@ -214,6 +273,15 @@ function play(root, ctx) {
   function refreshTurn() {
     const secs = Math.max(0, Math.ceil((endAt - Date.now()) / MS));
     timerNode.textContent = String(secs);
+    if (secs !== lastSecs) {
+      lastSecs = secs;
+      const tension = tensionOf(secs);
+      timerNode.classList.toggle('warn', tension === 'warn');
+      timerNode.classList.toggle('danger', tension === 'danger');
+      timerNode.classList.toggle('tense', tension !== '');
+      const kind = tensionTick(secs);
+      if (kind && length > WARN_SECONDS) feel(kind);
+    }
     if (!warned && secs <= WARN_SECONDS && length > WARN_SECONDS) {
       warned = true;
       announce(STR.secondsLeft(WARN_SECONDS));
@@ -238,6 +306,8 @@ function play(root, ctx) {
     phase = 'turn';
     got = 0;
     warned = false;
+    lastSecs = Infinity;
+    timerNode.className = 'charades-timer';
     last = null;
     current = pickWord(leftNow(), -1, randomInt);
     endAt = Date.now() + length * MS;
@@ -247,13 +317,20 @@ function play(root, ctx) {
     box.querySelector('.charades-got')?.focus();
     stopTimer();
     timer = setInterval(() => {
-      if (Date.now() >= endAt) endTurn();
+      if (Date.now() >= endAt) timeUp();
       else refreshTurn();
     }, TICK_MS);
   }
 
+  function swapWord() {
+    wordNode.classList.remove('charades-swap');
+    void wordNode.offsetWidth;
+    wordNode.classList.add('charades-swap');
+  }
+
   function onGot() {
     if (phase !== 'turn') return;
+    feel('good');
     got += 1;
     saved = { u: markUsed(saved.u, current), s: saved.s };
     persist();
@@ -264,14 +341,32 @@ function play(root, ctx) {
     }
     current = pickWord(left, current, randomInt);
     refreshTurn();
+    swapWord();
+    countUp(scoreNode, got, { from: got - 1, ms: SCORE_MS, format: STR.score, signal: life.signal });
     announce(`${STR.gotAnnounce(got)} ${STR.nextWord(words[current])}`);
   }
 
   function onSkip() {
     if (phase !== 'turn') return;
+    feel('bad');
     current = pickWord(leftNow(), current, randomInt);
     refreshTurn();
+    swapWord();
     announce(`${STR.skipAnnounce} ${STR.nextWord(words[current])}`);
+  }
+
+  async function timeUp() {
+    if (phase !== 'turn') return;
+    phase = 'timesup';
+    stopTimer();
+    timerNode.textContent = '0';
+    timerNode.classList.remove('warn');
+    timerNode.classList.add('danger', 'shake');
+    feel('bad');
+    await wait(SHAKE_MS, life.signal);
+    if (disposed) return;
+    phase = 'turn';
+    endTurn();
   }
 
   function endTurn() {
@@ -283,12 +378,12 @@ function play(root, ctx) {
     renderReady();
     announce(leftNow().length ? STR.timeUpAnnounce(got) : STR.allDoneAnnounce(got));
     box.querySelector('.charades-start')?.focus();
-    if (got > 0) celebrate();
   }
 
   renderReady();
   return () => {
     disposed = true;
+    life.abort();
     stopTimer();
   };
 }
@@ -306,6 +401,10 @@ function summary(def, state) {
   return summaryText(def, state);
 }
 
+function done(def, state) {
+  return turnsDone(state ?? null) === true;
+}
+
 export default {
   type: 'charades',
   label: 'Charades',
@@ -317,4 +416,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

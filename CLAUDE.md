@@ -33,7 +33,7 @@ Folders are layers, top to bottom. A module imports only from its own layer or b
 
 | Layer | Path | Job |
 |---|---|---|
-| Shell | `js/app.js` | Entry point and router. Maps each view name from `parseRoute` to that view's `mount`. Unknown routes get `mountNotFound`. |
+| Shell | `js/app.js` | Entry point and router. Maps each view name from `parseRoute` to that view's `mount`. Unknown routes get `mountNotFound`. Wraps route changes in `document.startViewTransition` (see CSS). |
 | | `js/routes.js` | `views`, `wizardMode`, `routes.*` builders and `parseRoute`. Nothing else builds or parses `#/...` strings. |
 | | `js/strings.js` | `strings`: shared chrome text only (back, cancel, link copied...). |
 | Views | `js/views/` | Routed screens. Each exports `mount(root, params)` and returns a cleanup function. |
@@ -104,6 +104,8 @@ export default {
                                    //    A plus-one (no key) gets guest = { name: 'Plus-one', key: '', secrets: {} }: never rely on key being non-empty.
   answerKey(def, ctx),             // -> HTMLElement or null. Host-only view of answers. Same ctx as play.
   summary(def, state),             // -> short badge text for the lobby card ('' if nothing), e.g. '3/5', '40 pts', 'Done'
+  done(def, state),                // optional -> boolean: true = this guest finished the game (stamps the party passport).
+                                   //    Must accept state null. Without done, any saved state counts as stamped.
 };
 ```
 
@@ -113,7 +115,8 @@ export default {
 - `validateGuests(def, guests)` (optional): `guests = [{ name, key, secret }]` (secret = that guest's `secrets[gameId]` or `''`) → problems. The wizard adds them to the game's problems, so a game whose per-guest secrets no longer match the guest list (a guest added later) shows "Needs work".
 - `dev/samples.js` `SECRETS[type]` gives the harness and screen tests one secret per sample guest for such games.
 - `play` gets `guest: null` when the host plays. `state` is whatever the game last passed to `save`; keep it JSON-safe and small. The store drops it when the def changed (`getProgress` returns null).
-- `play` renders inside the game view's own header and padding (`.guest-game`); do not render a `.hdr` or a `.page`.
+- `play` renders inside the game view's own header and padding (`.guest-game`); do not render a `.hdr` or a `.page`. The game header (`.hdr.game-hdr`) shows the type's emoji and a sound toggle.
+- When a game ends, show `resultCard(...)` and use `feel(kind)` for haptics and sounds (see Game feel).
 - `GAME_TYPES` in `js/games/index.js` is display order only. Never store an index into it; the codec maps `type` strings with its own fixed table.
 - Pure logic (scoring, shuffles, solvability) goes in `js/games/<type>-logic.js`, tested in `test/games/<type>.test.js`.
 
@@ -132,14 +135,14 @@ Def and saved-state shapes (samples in `dev/samples.js`):
 | scatter (Letter Categories) | `{ c: [category], t?: 60|90|180 }` (omitted = 120) | `{ r: [[letter, score]], a?: [letter, [answers]] }` (`a` only mid-round) |
 | bingo | `{ i: [prompt], n?: 3|4 }` (card size; omitted = 5; odd sizes have a FREE centre) | `{ m: [[cell index, name or '']] }`; each card is seeded from `gameId:KEY` (host `gameId:HOST`) |
 | draw (Prize Draw) | `{ p: [prize], n: [name] }` | host only: `{ w: [name index per drawn prize] }` |
-| crossword | `{ w: [[ANSWER, clue]] }` (A-Z, 2-15 letters; the grid is laid out from the words, the same on every phone) | `{ g: letters per cell, d?: 1 }` |
-| wordsearch | `{ w: [WORD], n?: 8|12|15, d?: 1 }` (grid size, omitted = 10; `d` = hard: diagonals and backwards); grid seeded from `gameId` | `{ f: [found word index] }` |
+| crossword | `{ w: [[ANSWER, clue]] }` (A-Z, 2-15 letters; the grid is laid out from the words, the same on every phone) | `{ g: letters per cell, d?: 1, t?: ms played, k?: checks used }` |
+| wordsearch | `{ w: [WORD], n?: 8|12|15, d?: 1 }` (grid size, omitted = 10; `d` = hard: diagonals and backwards); grid seeded from `gameId` | `{ f: [found word index], t?: ms played }` |
 | headbands | `{ w: [word], t?: 30|45|90|120 }` (omitted = 60) | `{ u: [used word index], s: [last 20 turn scores] }` |
 | mixer (Mixer Questions) | `{ q: [question] }`; order seeded per guest like bingo | `{ a: [[question index, name or '']], c?: current }` |
-| photobooth (Photo Booth) | `{ c?: caption }` | `{ p: [jpeg data URL] }` (at most 4, ≤600 px; the one game with big state) |
+| photobooth (Photo Booth) | `{ c?: caption }` | `{ p: [jpeg data URL], d?: 1 }` (at most 4, ≤600 px; the one game with big state; `d` = saved or shared) |
 | santa (Secret Santa, `personal`) | `{ b?: budget, d?: notes, x?: [[nameA, nameB]] }` (`x` = pairs who never draw each other); `secrets[gameId]` = recipient's name | `{ s: 1 }` once revealed |
-| spy (Spy Among Us, `personal`) | `{ p?: [place], r: [place index per round], s?: 2 }` (`p` omitted = built-in places; `s` spies, omitted = 1); `secrets[gameId]` = `'0'`/`'1'` per round (1 = spy) | `{ o: open round }` |
-| werewolf (`personal`) | `{ k: games dealt, n?: wolves, x?: extra role letters }` (W wolf, V villager, S seer, D doctor, H hunter, M mayor); `secrets[gameId]` = one role letter per game | guest `{ o }`; host also eliminated players |
+| spy (Spy Among Us, `personal`) | `{ p?: [place], r: [place index per round], s?: 2 }` (`p` omitted = built-in places; `s` spies, omitted = 1); `secrets[gameId]` = `'0'`/`'1'` per round (1 = spy) | `{ o: open round, s?: 1 }` (`s` once a role was revealed) |
+| werewolf (`personal`) | `{ k: games dealt, n?: wolves, x?: extra role letters }` (W wolf, V villager, S seer, D doctor, H hunter, M mayor); `secrets[gameId]` = one role letter per game | guest `{ o, r?: 1 }` (`r` once a role was revealed); host also eliminated players and `n` rounds |
 | wheel (Spin the Wheel) | `{ o: [option], r?: 1 }` (`r` = remove each result) | `{ h: [last results], g?: [removed] }` |
 | wyr (Would You Rather) | `{ q: [[a, b]] }`; order seeded per guest | `{ c: [[question index, 0 or 1]], i?: position }` |
 
@@ -156,6 +159,8 @@ isPlusOne(id), setPlusOne(id), clearPlusOne(id)    // joined as a plus-one
 getUnlocked(id) -> {[gameId]: code}, setUnlocked(id, gameId, code)
 getProgress(id, gameId, def) -> state|null   // null when the def changed since the state was saved
 setProgress(id, gameId, def, state), clearProgress(id, gameId)
+getStamps(id) -> [gameId], setStamps(id, list) // passport stamps the lobby has already shown (animated) on this phone
+hasStamps(id) -> boolean                     // setStamps was ever called: the lobby was seen before (greeting says "Welcome back")
 getDraft(), setDraft(draft), clearDraft()    // wizard draft
 ```
 
@@ -172,6 +177,9 @@ getDraft(), setDraft(draft), clearDraft()    // wizard draft
 | `js/components/add-game.js` | `gamesStep(draft, { change, retired, track })`, `openGameForm({...})`, `openTypePicker(onPick)` |
 | `js/components/wizard-logic.js` | DOM-free wizard rules (keys, codes, guests, game ids, step validation, `cleanParty`), tested in `test/wizard-logic.test.js` |
 | `js/components/share.js` | `shareLink(title, url)`, `copyText(text, done?)` (when the clipboard is refused it shows the text selected in a dialog) |
+| `js/components/result-card.js` | `resultCard({ glyph, title, sub, stats: [{ label, value, format?, countUp? }], share: { title, text }?, actions: [node] })`: the end-of-game card; number stats count up with soft ticks, then `feel('good')`. CSS at the end of `app.css` |
+| `js/components/passport.js` | `lobbyTop({ partyId, who, name, date, games: [{ id, name, glyph, stamped }] }) -> { el, stop }`: the lobby's greeting line and party passport strip; plays the stamp animation (`feel('stamp')`, staggered) for stamps not yet shown, saves them with `setStamps`, and `celebrate()`s once when the passport is first completed |
+| `js/components/passport-logic.js` | DOM-free: `greeting({ who, name, date, today, firstVisit })`, `daysToGo(date, today)`, `isStamped(module, def, state)`, `passport(entries) -> { total, count, complete, ids }`, `newStamps(ids, seen)`, `passportTitle`, `passportLabel`; tested in `test/passport.test.js` |
 | `js/components/parties-logic.js` | DOM-free parties-list rules: `todayKey(now)` (local `'YYYY-MM-DD'`), `splitParties(list, today)` → `{ upcoming, past }` (upcoming soonest first, then undated; past most recent first), `formatPartyDate(date)` (`'Sat 19 Dec 2026'` or `''`); tested in `test/parties-logic.test.js` |
 
 ### Session: `js/data/session.js`
@@ -261,6 +269,8 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/core/events.js` | `evt`, `keys` |
 | `js/core/math.js` | `clamp`, `mod`, `randomInt` (crypto), `shuffle` (returns a new array) |
 | `js/core/compress.js` | `compress`, `decompress`, `toBase64Url`, `fromBase64Url` |
+| `js/core/feel.js` | `haptic(kind)` (vibration pattern from `HAPTICS`; a light tick on iOS), `HAPTICS`, `countUp(el, to, { from, ms, format, onStep, signal }) -> Promise`, `wait(ms, signal)`, `reducedMotion()` |
+| `js/core/sound.js` | `playSound(kind)`, `SOUND_KINDS`: tiny synthesised sounds (Web Audio, no files); only after a user tap |
 | `js/core/confetti.js` | `confetti(options)`: a short full-screen celebration (motions fall, sway, rise, burst, pop, cannon; glyphs or paper shapes); skipped for reduced motion |
 | `js/core/files.js` | `saveFile`, `safeFileName` |
 | `js/core/autosave.js` | `createAutosave` |
@@ -274,7 +284,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/data/party-store.js` | Parties, keys, PINs, unlocks, progress and the draft on this phone |
 | `js/data/session.js` | Who this phone is for a party (API above) |
 | `js/data/theme.js` | `THEMES`, `applyTheme` |
-| `js/data/juice.js` | `JUICE` (one celebration per theme id; `test/juice.test.js` checks all 12) and `celebrate()` (plus a short vibration where supported), called on wins, party entry, theme picks, unlocks and finishing a party |
+| `js/data/juice.js` | `JUICE` (one celebration per theme id; `test/juice.test.js` checks all 12), `celebrate()` (confetti + `feel('win')`; real wins only), `feel(kind)` (haptic + sound when on), `soundOn()`, `setSoundOn(on)` (pref `sound`, default off; the speaker button on game screens) |
 | `js/components/modal.js` | `openModal`, `confirmDialog`, `promptNumber`, `attachDialog`, `openPopover`, `attachPopover` |
 | `js/components/toast.js` | `toast(text, action?)` |
 | `js/components/controls.js` | `segToggle`, `stepper`, `textField`, `selectPill` |
@@ -293,7 +303,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/views/home.js`, `wizard.js` | Home (no header bar: My parties link top right, sparkly title, Start / Join, unfinished draft, up to 3 Coming up parties); wizard for `#/new` (name step links to Edit a party) and `#/edit` |
 | `js/views/parties.js` | My parties: every party on this phone, Upcoming and Past, remove, Back up my parties |
 | `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, else jsQR) or paste the link |
-| `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome (guest / host / plus-one), key/PIN and lobby (header button shares the party QR and link); game screen |
+| `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code; welcome (guest / host / plus-one), key/PIN and lobby (greeting + party passport on top, stamped cards get `cls.done`; header button shares the party QR and link); game screen (header: game emoji, sound toggle) |
 | `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host menu and screens. `host-keys.js` also exports `openPrintDialog` / `removePrintPack`: the printable host pack (QR poster, guest key slips, guest list, answer keys), used by the QR and Answer keys screens |
 | `dev/serve.mjs` | Static dev server |
 | `dev/game.html`, `dev/game.js`, `dev/samples.js` | Game harness + sample defs |
@@ -354,8 +364,21 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 - Colours, radii, shadows and easing are tokens. Use tokens only, never raw colours, so all 12 themes work. Themes override tokens in `css/themes.css` with `:root[data-theme="<id>"]`; the dark set on `:root` is the fallback.
 - Type: `--font` and `--display` use Fredoka, bundled in `css/fonts/` (variable, weights 300-700, so never ask for more than 700). The app should feel like a party (bouncy taps, cards that pop in, and a win celebration that matches the theme: `celebrate()` from `js/data/juice.js`), but text always sits straight: never rotate text.
 - Tokens: `--display`, `--tracking` (letter spacing for Fredoka; use it instead of negative letter-spacing), `--bg`, `--surface`, `--surface-2`, `--fg`, `--muted`, `--line`, `--accent`, `--accent-2`, `--accent-grad`, `--on-accent`, `--ok`, `--warn`, `--danger`, `--on-status` (text on ok/warn/danger fills), `--badge-bg`, `--badge-fg`, `--badge-line`, `--hover`, `--nav-bg`, `--nav-fg`, `--nav-muted`, `--nav-line`, `--nav-danger`, `--glass-nav`, `--glass-bg`, `--glass-surface`, `--glass-edge`, `--elev-1`, `--shadow`, `--shadow-lg`, `--r-sm`, `--r-md`, `--r-lg`, `--r-pill`, `--ease`, `--spring`, `--blur`, `--font`, `--serif`, `--mono`, `--content-w`, `--bar-h`, `--dock-gap`. Wordle-style colours: correct `--ok`, present `--warn`, absent `--surface-2`/`--muted`.
-- A global `prefers-reduced-motion` rule already shortens animations; don't add per-component overrides. Safe areas (`env(safe-area-inset-*)`) are handled by `#app`, `.hdr`, `.bar`, `.toast` and the bottom sheet.
+- A global `prefers-reduced-motion` rule already shortens animations; don't add per-component overrides.
+- Screen transitions: `app.js` sets `data-nav="forward|back"` on `<html>` (deeper route = forward, slide left) and, for lobby ↔ game, `data-morph="open|close"`: the lobby card's `.card-icon` / `.card-title` get `view-transition-name` `game-icon` / `game-title` inline, and `app.css` names `.game-hdr .game-hdr-icon` / `.hdr-title` the same while `data-morph` is set. Names must be unique at any moment: never set these names anywhere else. Skipped for reduced motion or when the API is missing.
+- Presses: `.btn` and `.card` scale to 0.97 and drop their shadow on `:active` (fast press, springy release); cards pop in staggered. Safe areas (`env(safe-area-inset-*)`) are handled by `#app`, `.hdr`, `.bar`, `.toast` and the bottom sheet.
 - Mobile first: design at 375×812; 44px minimum touch targets.
+
+## Game feel
+
+Quiet, tactile, well timed; not more confetti.
+
+- `feel(kind)` from `js/data/juice.js` for every feedback moment: kinds `tap`, `tick`, `good`, `bad`, `win`, `warn`, `stamp`, `reveal` (haptic always where supported, sound only when the player turned it on). Never call `haptic`/`playSound` directly from games.
+- `countUp(el, to, ...)` for scores; `resultCard(...)` for end screens.
+- Timers tense up in the last 10 s (`warn` ticks, a visual pulse); reveals get a short anticipation beat (`wait(...)` then `feel('reveal')`).
+- Correct key/PIN/code: `feel('good')`; wrong: `feel('bad')` and a short shake (`.guest-code.over`).
+- Confetti (`celebrate()`) for real wins (solving, winning, completing the passport) and for getting in: entering a party as guest, host or plus-one, and unlocking a game. Not for everyday taps.
+- Finished games stamp the party passport through `done(def, state)` (game contract).
 
 ## Preferences and storage
 

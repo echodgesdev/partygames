@@ -1,0 +1,59 @@
+import { test, eq } from './harness.js';
+import { daysToGo, greeting, isStamped, newStamps, passport, passportLabel, passportTitle } from '../js/components/passport-logic.js';
+
+const TODAY = '2026-12-09';
+
+test('passport: daysToGo counts calendar days', () => {
+  eq(daysToGo('2026-12-09', TODAY), 0);
+  eq(daysToGo('2026-12-10', TODAY), 1);
+  eq(daysToGo('2027-01-01', TODAY), 23);
+  eq(daysToGo('2026-12-01', TODAY), -8);
+  eq(daysToGo('2026-03-29', '2026-03-28'), 1, 'across a clock change');
+  eq(daysToGo('', TODAY), null);
+  eq(daysToGo('soon', TODAY), null);
+});
+
+test('passport: guest greeting by party date', () => {
+  const hi = (date, extra = {}) => greeting({ who: 'guest', name: 'Monica', date, today: TODAY, ...extra });
+  eq(hi('2026-12-09'), "It's party day, Monica!");
+  eq(hi('2026-12-10'), "Party's tomorrow, Monica!");
+  eq(hi('2026-12-12'), '3 days to go, Monica');
+  eq(hi('2026-11-30'), 'Thanks for coming, Monica');
+  eq(hi(''), 'Welcome back, Monica');
+  eq(hi('', { firstVisit: true }), 'Welcome, Monica!');
+  eq(greeting({ who: 'guest', name: '  ', date: '', today: TODAY }), 'Welcome back, friend');
+});
+
+test('passport: host and plus-one greetings', () => {
+  eq(greeting({ who: 'host', name: 'ignored', date: TODAY, today: TODAY }), "It's party day, host!");
+  eq(greeting({ who: 'host', date: '2026-12-19', today: TODAY }), '10 days to go, host');
+  eq(greeting({ who: 'host', date: '2026-01-01', today: TODAY }), 'Thanks for hosting!');
+  eq(greeting({ who: 'host', date: '', today: TODAY }), 'Welcome back, host');
+  eq(greeting({ who: 'plus', name: 'Plus-one', date: '', today: TODAY, firstVisit: true }), 'Welcome, plus-one!');
+  eq(greeting({ who: 'plus', date: TODAY, today: TODAY }), "It's party day, plus-one!");
+});
+
+test('passport: isStamped uses done(), else any saved state', () => {
+  const plain = {};
+  const withDone = { done: (def, state) => Boolean(state?.f) };
+  const broken = { done: () => { throw new Error('boom'); } };
+  eq(isStamped(plain, { w: [] }, null), false);
+  eq(isStamped(plain, { w: [] }, { c: [] }), true);
+  eq(isStamped(withDone, { w: [] }, { c: [] }), false);
+  eq(isStamped(withDone, { w: [] }, { f: 1 }), true);
+  eq(isStamped(withDone, null, { f: 1 }), false, 'locked games never stamp');
+  eq(isStamped(plain, null, { c: [] }), false);
+  eq(isStamped(broken, {}, {}), false);
+  eq(isStamped(null, {}, {}), true);
+});
+
+test('passport: counts and new stamps', () => {
+  const book = passport([{ id: 'a', stamped: true }, { id: 'b', stamped: false }, { id: 'c', stamped: true }]);
+  eq(book, { total: 3, count: 2, complete: false, ids: ['a', 'c'] });
+  eq(passport([{ id: 'a', stamped: true }]).complete, true);
+  eq(passport([]), { total: 0, count: 0, complete: false, ids: [] });
+  eq(newStamps(['a', 'c'], ['c', 'x']), ['a']);
+  eq(newStamps(['a', 'c'], []), ['a', 'c']);
+  eq(passportTitle(4, 10), 'Party passport · 4 of 10');
+  eq(passportLabel(4, 10), 'Party passport: 4 of 10 games stamped');
+});

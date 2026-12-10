@@ -4,7 +4,7 @@ import { eq, skipped, test } from './harness.js';
 import { backupText } from '../js/data/backup.js';
 import { todayKey } from '../js/components/parties-logic.js';
 import { encodeParty, newPartyId, partyUrl } from '../js/data/codec.js';
-import { getPartyCode, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setUnlocked, setDraft } from '../js/data/party-store.js';
+import { getPartyCode, getStamps, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setProgress, setUnlocked, setDraft } from '../js/data/party-store.js';
 import { THEMES } from '../js/data/theme.js';
 import { GAME_TYPES, gameType } from '../js/games/index.js';
 import { routes } from '../js/routes.js';
@@ -267,7 +267,9 @@ function register() {
     await app.type('Your key', 'zzz');
     await app.waitText('That key is not right');
     await app.type('Your key', 'aaa');
-    await app.waitText('Hi Ann');
+    await app.waitText('Welcome, Ann!');
+    await app.waitText('Party passport · 0 of 3');
+    eq(app.all('.passport-slot').length, party.games.length, 'one passport slot per game');
     eq(app.all('.card').length, party.games.length, 'one card per game');
     for (const game of party.games) await app.seeButton(game.name);
 
@@ -279,6 +281,28 @@ function register() {
     await app.type('Access code', 'qz1');
     await app.click('Unlock');
     await app.waitFor(() => app.query('.guest-game > *'), 'the Quiz screen');
+  });
+
+  screenTest('lobby: passport stamps played games; game screen sound toggle', async (app) => {
+    const party = { ...smallParty(), date: todayKey() };
+    await save(party);
+    setGuestKey(party.id, 'AAA');
+    setProgress(party.id, 'a', party.games[0].def, { c: [0, 1] }); // every item found: stamped with or without hunt.done
+    await app.open(routes.party(party.id));
+    await app.waitText("It's party day, Ann!");
+    await app.waitText('Party passport · 1 of 3');
+    eq(app.all('.passport-slot.done').length, 1, 'one stamped slot');
+    eq(app.all('.card.done').length, 1, 'one stamped card');
+    eq(getStamps(party.id), ['a'], 'the stamp is remembered');
+
+    await app.click('Hunt');
+    await app.waitFor(() => app.query('.guest-game > *'), 'the Hunt screen');
+    await app.click('Sound off');
+    await app.waitFor(() => app.find('Sound on')?.getAttribute('aria-pressed') === 'true', 'sound to turn on');
+    await app.click('Sound on');
+    await app.waitFor(() => app.find('Sound off')?.getAttribute('aria-pressed') === 'false', 'sound to turn off');
+    await app.back();
+    await app.waitFor(() => !app.query('.guest-game') && app.query('.card'), 'the lobby again');
   });
 
   screenTest('every game opens, as a guest and as the host', async (app) => {
@@ -300,12 +324,12 @@ function register() {
 
     setGuestKey(party.id, party.guests[0].key);
     if (trivia) setUnlocked(party.id, trivia.id, 'TRV');
-    await openEach(`Hi ${party.guests[0].name}`);
+    await openEach(`Welcome, ${party.guests[0].name}!`);
 
     clearGuestKey(party.id);
     setHostPin(party.id, PIN);
     app.close();
-    await openEach("You're the host");
+    await openEach('Welcome back, host');
   });
 
   screenTest('host: PIN, guest list, answer keys and QR code', async (app) => {
@@ -318,7 +342,7 @@ function register() {
     await app.waitText('That PIN is not right');
     await app.type('Host PIN', 'host1');
     await app.click('Enter');
-    await app.waitText("You're the host");
+    await app.waitText('Welcome, host!');
 
     await app.click('Host tools');
     await app.click('Guest list');

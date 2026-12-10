@@ -1,5 +1,7 @@
 import { button, cls, div, input, li, p, plainButton, span, ul } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { wait } from '../core/feel.js';
+import { resultCard } from '../components/result-card.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../components/list-editor.js';
@@ -13,16 +15,21 @@ import {
   cleanQuestions,
   currentFrom,
   isAsked,
+  isDone,
   markAsked,
   mergeStarters,
   mixerSeed,
   nextQuestion,
   orderFor,
+  peopleMet,
+  shareText,
   stateFor,
   summaryText,
   unmarkAsked,
   validateDef,
 } from './mixer-logic.js';
+
+const SLIDE_MS = 220;
 
 const STARTERS = [
   'What is the best thing that happened to you this week?',
@@ -67,6 +74,9 @@ const STR = {
   whoPlaceholder: 'Who did you ask? (optional)',
   progress: (n, total) => `${n} of ${total} asked`,
   allDone: 'You have asked everyone a question! 🎉',
+  resultsTitle: 'Mixer done',
+  statAsked: 'Questions asked',
+  statMet: 'People met',
   listTitle: 'All questions',
   askedBy: (name) => `Asked: ${name}`,
   askedNoName: 'Asked',
@@ -133,6 +143,8 @@ function play(root, ctx) {
   const order = orderFor(questions.length, mixerSeed(ctx.gameId, ctx.guest));
   let asked = askedFrom(ctx.state, questions.length);
   let current = currentFrom(ctx.state, order, asked);
+  let busy = false;
+  const life = new AbortController();
 
   const bar = meter();
   const lead = span('mixer-lead', STR.lead);
@@ -146,6 +158,7 @@ function play(root, ctx) {
   const card = div('mixer-card');
   card.append(lead, text, who, actions);
   const cheer = p('mixer-cheer', STR.allDone);
+  const cardSlot = div('mixer-card-slot');
   const list = ul('mixer-list');
   const rows = questions.map((q, index) => {
     const tick = span('mixer-tick');
@@ -168,6 +181,7 @@ function play(root, ctx) {
     const finished = current === null;
     card.hidden = finished;
     cheer.hidden = !finished;
+    if (!finished) cardSlot.replaceChildren();
     if (!finished) text.textContent = questions[current];
     bar.set(asked.length / questions.length, STR.progress(asked.length, questions.length));
     rows.forEach(({ row, body }, index) => {
@@ -191,20 +205,60 @@ function play(root, ctx) {
     ctx.save(stateFor(asked, current));
     render();
     if (asked.length > before) live.textContent = STR.announceAsked(STR.progress(asked.length, questions.length), current === null ? '' : questions[current]);
-    if (asked.length > before && asked.length === questions.length) celebrate();
+    if (asked.length > before && asked.length === questions.length) {
+      showResults();
+      celebrate();
+    }
+  }
+
+  function showResults() {
+    const met = peopleMet(asked);
+    cardSlot.replaceChildren(
+      resultCard({
+        glyph: '💬',
+        title: STR.resultsTitle,
+        stats: [
+          { label: STR.statAsked, value: asked.length },
+          { label: STR.statMet, value: met },
+        ],
+        share: { title: STR.resultsTitle, text: shareText(ctx.partyName, asked.length, met) },
+      }),
+    );
+  }
+
+  function slideIn() {
+    card.classList.remove('mixer-out', 'mixer-in');
+    void card.offsetWidth;
+    card.classList.add('mixer-in');
+  }
+
+  async function advance(nextAsked, nextCurrent) {
+    if (busy) return;
+    busy = true;
+    card.classList.add('mixer-out');
+    await wait(SLIDE_MS, life.signal);
+    busy = false;
+    if (life.signal.aborted) return;
+    commit(nextAsked, nextCurrent);
+    if (nextCurrent !== null) slideIn();
+    else card.classList.remove('mixer-out');
   }
 
   const onAsked = () => {
-    if (current === null) return;
+    if (current === null || busy) return;
+    feel('good');
     const next = markAsked(asked, current, who.value);
     who.value = '';
-    commit(next, nextQuestion(order, next, current));
+    advance(next, nextQuestion(order, next, current));
   };
   const onSkip = () => {
-    if (current === null) return;
-    commit(asked, nextQuestion(order, asked, current) ?? current);
+    if (current === null || busy) return;
+    feel('tap');
+    advance(asked, nextQuestion(order, asked, current) ?? current);
   };
   function onRow(index) {
+    if (busy) return;
+    feel('tap');
     if (isAsked(asked, index)) {
       const next = unmarkAsked(asked, index);
       commit(next, index);
@@ -220,10 +274,11 @@ function play(root, ctx) {
     if (e.key === keys.enter) onAsked();
   });
 
-  box.append(live, bar.el, card, cheer, div('section-label', STR.listTitle), list);
+  box.append(live, bar.el, card, cheer, cardSlot, div('section-label', STR.listTitle), list);
   root.replaceChildren(box);
   render();
-  return () => {};
+  if (current === null) showResults();
+  return () => life.abort();
 }
 
 function answerKey() {
@@ -232,6 +287,10 @@ function answerKey() {
 
 function summary(def, state) {
   return summaryText(def, state);
+}
+
+function done(def, state) {
+  return isDone(def, state ?? null) === true;
 }
 
 export default {
@@ -245,4 +304,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

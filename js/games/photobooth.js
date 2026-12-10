@@ -3,7 +3,7 @@ import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { saveFile, safeFileName } from '../core/files.js';
 import { dateStamp } from '../core/time.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
 import { openModal } from '../components/modal.js';
 import { textField } from '../components/controls.js';
 import { choiceToggle, modalRow } from '../components/rows.js';
@@ -89,6 +89,7 @@ const COUNTDOWN = [3, 2, 1];
 const TICK_MS = 900;
 const FLASH_MS = 450;
 const SLIDE_MS = 420;
+const DROP_EASING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
 const OUTPUT_QUALITY = 0.92;
 const FONT_SPEC = '700 48px Fredoka';
 const EVENT_AFTERPRINT = 'afterprint';
@@ -130,9 +131,9 @@ function reducedMotion() {
   return globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 }
 
-function animate(node, frames, ms) {
+function animate(node, frames, ms, easing = 'cubic-bezier(0.2, 0.8, 0.2, 1)') {
   if (reducedMotion() || !node.animate) return null;
-  return node.animate(frames, { duration: ms, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+  return node.animate(frames, { duration: ms, easing });
 }
 
 // --- Keepsake drawing ---------------------------------------------------------
@@ -348,6 +349,7 @@ function play(root, ctx) {
   let resume = false;
   let busy = false;
   let warned = false;
+  let saved = Boolean(ctx.state?.d);
   let disposed = false;
   let timer = 0;
   let layout = LAYOUTS.strip;
@@ -392,7 +394,7 @@ function play(root, ctx) {
   function persist() {
     let ok = true;
     try {
-      ok = ctx.save({ p: photos }) !== false;
+      ok = ctx.save(saved ? { p: photos, d: 1 } : { p: photos }) !== false;
     } catch {
       ok = false;
     }
@@ -400,6 +402,12 @@ function play(root, ctx) {
       warned = true;
       toast(STR.storageFull);
     }
+  }
+
+  function markSaved() {
+    if (saved) return;
+    saved = true;
+    persist();
   }
 
   function updateControls() {
@@ -522,7 +530,7 @@ function play(root, ctx) {
     animate(last, [
       { transform: 'translateY(-120%) scale(0.4)', opacity: 0 },
       { transform: 'none', opacity: 1 },
-    ], SLIDE_MS);
+    ], SLIDE_MS, DROP_EASING);
     if (motion !== 'shift') return;
     const step = nodes[1].offsetLeft - nodes[0].offsetLeft;
     nodes.slice(0, -1).forEach((node) => animate(node, [
@@ -550,10 +558,12 @@ function play(root, ctx) {
   const onShutter = async () => {
     if (busy || !stream) return;
     busy = true;
+    feel('tap');
     updateControls();
     live.textContent = STR.countAnnounce;
     for (const n of COUNTDOWN) {
       countNode.replaceChildren(span('photobooth-count-num', String(n)));
+      feel('tick');
       await sleep(TICK_MS, hold);
       if (disposed) return;
     }
@@ -565,6 +575,7 @@ function play(root, ctx) {
       return;
     }
     flashNow();
+    feel('stamp');
     const gone = photos.length >= MAX_PHOTOS ? photos[0] : null;
     const before = photos.length;
     const result = addPhoto(photos, url);
@@ -694,6 +705,7 @@ function play(root, ctx) {
         if (hint) toast(hint);
         try {
           await navigator.share({ files: [file], title });
+          markSaved();
           celebrate();
           return;
         } catch (err) {
@@ -701,6 +713,7 @@ function play(root, ctx) {
         }
       }
       await saveFile(file, title);
+      markSaved();
       celebrate();
       toast(STR.saved);
     }
@@ -838,8 +851,13 @@ function play(root, ctx) {
   };
 }
 
+export function done(def, state) {
+  return Boolean(state?.d) || photosOf(state).length >= MAX_PHOTOS;
+}
+
 export default {
   type: 'photobooth',
+  done,
   label: 'Photo Booth',
   icon: '📸',
   help: STR.help,

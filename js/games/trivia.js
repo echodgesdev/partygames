@@ -1,6 +1,8 @@
 import { button, classes, div, h2, iconButton, input, ol, li, p, plainButton, span, strong, textarea } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
 import { evt } from '../core/events.js';
+import { countUp, wait } from '../core/feel.js';
+import { resultCard } from '../components/result-card.js';
 import { iconId } from '../core/icons.js';
 import { clamp } from '../core/math.js';
 import { textField } from '../components/controls.js';
@@ -14,6 +16,7 @@ import {
   maxScore,
   mergeStarters,
   score,
+  shareText,
   validAnswers,
   validatePoints,
 } from './trivia-logic.js';
@@ -27,6 +30,10 @@ const STR = {
   doneTitle: 'All done',
   doneScore: (n, max) => `${n} of ${max} points`,
   doneNote: 'The host will reveal the answers.',
+  adding: 'Adding up your score',
+  statScore: 'Score',
+  statAnswered: 'Answered',
+  statPossible: 'Points possible',
   empty: 'This trivia has no questions yet.',
   questionNo: (n) => `Question ${n}`,
   questionPlaceholder: 'Question',
@@ -56,6 +63,10 @@ const STR = {
 };
 
 const LETTERS = 'ABCDEF';
+const TICK_EVERY = 3;
+const BEAT_MS = 900;
+const COUNT_MS = 600;
+const TROPHY = '🏆';
 
 function blank() {
   return { q: [] };
@@ -197,6 +208,7 @@ function play(root, ctx) {
   const questions = Array.isArray(def?.q) ? def.q : [];
   let answers = validAnswers(def, ctx.state);
   let picked = null;
+  const life = new AbortController();
   const box = div('stack trivia-play');
   const live = div({ class: 'trivia-sr', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
 
@@ -213,34 +225,76 @@ function play(root, ctx) {
     return div('trivia-score', STR.scoreLabel(score(def, stateNow())));
   }
 
-  function renderDone() {
-    const total = maxScore(def);
-    const done = div('trivia-done stack center');
-    box.replaceChildren(scoreLine(), done);
-    done.append(
-      h2({ class: 'trivia-done-title', tabindex: '-1' }, STR.doneTitle),
-      div('trivia-done-score', STR.doneScore(score(def, stateNow()), total)),
-      p('muted', STR.doneNote),
-    );
+  function rollScore(from) {
+    const el = box.querySelector('.trivia-score');
+    const to = score(def, stateNow());
+    if (!el || from === to) return;
+    let steps = 0;
+    countUp(el, to, {
+      from,
+      ms: COUNT_MS,
+      format: STR.scoreLabel,
+      onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
+      signal: life.signal,
+    });
   }
 
-  function renderQuestion() {
+  function renderDone(beat) {
+    const total = maxScore(def);
+    const points = score(def, stateNow());
+    const done = div('trivia-done stack center');
+    box.replaceChildren(scoreLine(), done);
+    const title = h2({ class: 'trivia-done-title', tabindex: '-1' }, STR.doneTitle);
+    const showCard = () => {
+      if (life.signal.aborted) return;
+      title.classList.add('trivia-sr');
+      done.replaceChildren(
+        title,
+        resultCard({
+          glyph: TROPHY,
+          title: STR.doneTitle,
+          sub: STR.doneNote,
+          stats: [
+            { label: STR.statScore, value: points },
+            { label: STR.statAnswered, value: answers.length },
+            { label: STR.statPossible, value: total },
+          ],
+          share: { title: STR.doneTitle, text: shareText(ctx.partyName, points, total) },
+        }),
+      );
+    };
+    if (!beat) {
+      showCard();
+      return;
+    }
+    done.append(title, div({ class: 'trivia-adding', 'aria-hidden': 'true' }, STR.adding, span('trivia-dots', '')));
+    wait(BEAT_MS, life.signal).then(() => {
+      showCard();
+      feel('reveal');
+      celebrate();
+    });
+  }
+
+  function renderQuestion(slide) {
     const i = currentIndex(def, stateNow());
     const [text, choices, , points] = questions[i];
     const lock = button(STR.lockIn, STR.lockTitle, 'primary trivia-lock');
     lock.disabled = picked === null;
     lock.addEventListener(evt.click, () => {
       if (picked === null) return;
+      feel('stamp');
+      const before = score(def, stateNow());
       answers = [...answers, picked];
       picked = null;
       ctx.save(stateNow());
       const total = questions.length;
       const pts = score(def, stateNow());
-      renderAll();
-      if (isFinished(def, stateNow())) {
+      const finished = isFinished(def, stateNow());
+      renderAll(finished, !finished);
+      rollScore(before);
+      if (finished) {
         announce(STR.doneAnnounce(pts, maxScore(def)));
         box.querySelector('.trivia-done-title')?.focus();
-        celebrate();
       } else {
         announce(STR.lockedAnnounce(answers.length, total, pts));
         box.querySelector('.trivia-question')?.focus();
@@ -254,6 +308,10 @@ function play(root, ctx) {
       tile.setAttribute('aria-label', `${LETTERS[ci]}: ${choice}`);
       tile.addEventListener(evt.click, () => {
         picked = ci;
+        feel('tap');
+        tile.classList.remove('pressed');
+        void tile.offsetWidth;
+        tile.classList.add('pressed');
         for (const [k, node] of [...list.children].entries()) {
           node.classList.toggle('selected', k === ci);
           node.setAttribute('aria-pressed', String(k === ci));
@@ -264,18 +322,20 @@ function play(root, ctx) {
     });
     const meta = div('trivia-meta');
     meta.append(span('trivia-progress', STR.progress(i + 1, questions.length)), span('badge', STR.points(points)));
-    box.replaceChildren(scoreLine(), meta, div({ class: 'trivia-question', tabindex: '-1' }, text), list, lock);
+    const question = div({ class: 'trivia-question', tabindex: '-1' }, text);
+    box.replaceChildren(scoreLine(), meta, question, list, lock);
+    if (slide) for (const node of [question, list]) node.classList.add('trivia-in');
   }
 
-  function renderAll() {
+  function renderAll(beat = false, slide = false) {
     if (!questions.length) box.replaceChildren(p('muted', STR.empty));
-    else if (isFinished(def, stateNow())) renderDone();
-    else renderQuestion();
+    else if (isFinished(def, stateNow())) renderDone(beat);
+    else renderQuestion(slide);
   }
 
   renderAll();
   root.replaceChildren(box, live);
-  return () => {};
+  return () => life.abort();
 }
 
 function answerKey(def) {
@@ -308,6 +368,10 @@ function summary(def, state) {
   return isFinished(def, state) ? STR.summaryDone(points, maxScore(def)) : STR.summaryPts(points);
 }
 
+function done(def, state) {
+  return isFinished(def, state ?? null) === true;
+}
+
 export default {
   type: 'trivia',
   label: 'Trivia',
@@ -319,4 +383,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

@@ -43,7 +43,21 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
+.agent-mission-text {
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 0.22s var(--ease), filter 0.22s var(--ease);
+}
+.agent-mission-text.agent-in { opacity: 1; filter: none; }
 .agent-mission-text:empty { visibility: hidden; }
+.agent-pad { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.agent-ring { width: 40px; height: 40px; transform: rotate(-90deg); }
+.agent-ring circle { fill: none; stroke-width: 4; }
+.agent-ring-bg { stroke: var(--line); }
+.agent-ring-fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; }
+.agent-pad.charging .agent-ring-fg { stroke-dashoffset: 0; transition: stroke-dashoffset var(--charge, 350ms) linear; }
+.agent-pad.revealed .agent-ring-fg { stroke: var(--on-accent); stroke-dashoffset: 0; }
+.agent-pad.revealed .agent-ring-bg { stroke: var(--on-accent); opacity: 0.3; }
 .agent-peek:disabled { opacity: 0.6; }
 .agent-secret { margin: 0; font-size: 13px; }
 

@@ -1,10 +1,12 @@
 import { cls, div, li, p, plainButton, span, ul } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { resultCard } from '../components/result-card.js';
+import { countUp } from '../core/feel.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../components/list-editor.js';
 import { meter } from '../components/parts.js';
-import { checkedFrom, progressText, toggleChecked } from './hunt-logic.js';
+import { allChecked, checkedFrom, progressText, toggleChecked } from './hunt-logic.js';
 
 const STR = {
   placeholder: 'What happens',
@@ -15,9 +17,13 @@ const STR = {
   noText: (n) => `Line ${n} has a time but no text`,
   done: (n, total) => `${n} of ${total} done`,
   progressLabel: 'Lines done',
+  allDone: 'Everything is done!',
+  statDone: 'Lines done',
 };
 
 const TIME_MAX = 8;
+const DRAW_CLASS = 'checklist-draw';
+const COUNT_MS = 350;
 
 function blank() {
   return { i: [] };
@@ -60,11 +66,16 @@ function play(root, ctx) {
   const list = ul('checklist-items');
   const live = p({ class: 'checklist-sr', role: 'status', 'aria-live': 'polite' });
   bar.el.setAttribute('aria-label', STR.progressLabel);
+  const meterText = bar.el.querySelector('.meter-text');
+  let shown = checked.length;
+  let card = null;
   const rows = all.map(([time, text], index) => {
     const line = div('checklist-line');
     const check = icon(iconId.check);
     check.classList.add('checklist-check');
-    line.append(span('checklist-dot'), span('checklist-text', text), check);
+    const label = span('checklist-text');
+    label.append(span('checklist-strike', text));
+    line.append(span('checklist-dot'), label, check);
     const row = plainButton(span('checklist-time', time), 'checklist-item');
     row.append(line);
     row.setAttribute('role', 'checkbox');
@@ -73,8 +84,15 @@ function play(root, ctx) {
       checked = toggleChecked(checked, index);
       ctx.save({ c: checked });
       refresh();
+      const on = checked.includes(index);
+      row.classList.remove(DRAW_CLASS);
+      if (on) {
+        void row.offsetWidth;
+        row.classList.add(DRAW_CLASS);
+      }
       live.textContent = STR.done(checked.length, all.length);
-      if (all.length && checked.length === all.length) celebrate();
+      if (allChecked({ c: checked }, all.length)) celebrate();
+      else feel(on ? 'good' : 'tap');
     });
     const item = li();
     item.append(row);
@@ -90,6 +108,18 @@ function play(root, ctx) {
     });
     bar.set(all.length ? checked.length / all.length : 0, STR.done(checked.length, all.length));
     bar.el.setAttribute('aria-valuetext', STR.done(checked.length, all.length));
+    if (shown !== checked.length) {
+      countUp(meterText, checked.length, { from: shown, ms: COUNT_MS, format: (n) => STR.done(n, all.length) });
+      shown = checked.length;
+    }
+    const finished = allChecked({ c: checked }, all.length);
+    if (finished && !card) {
+      card = resultCard({ glyph: '📋', title: STR.allDone, sub: ctx.partyName ?? '', stats: [{ label: STR.statDone, value: checked.length }] });
+      list.after(card);
+    } else if (!finished && card) {
+      card.remove();
+      card = null;
+    }
   }
 
   box.append(bar.el, list, live);
@@ -106,6 +136,10 @@ function summary(def, state) {
   return progressText(state, def?.i?.length ?? 0);
 }
 
+function done(def, state) {
+  return allChecked(state, def?.i?.length ?? 0);
+}
+
 export default {
   type: 'checklist',
   label: 'Party Checklist',
@@ -117,4 +151,5 @@ export default {
   play,
   answerKey,
   summary,
+  done,
 };

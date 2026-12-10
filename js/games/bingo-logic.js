@@ -140,3 +140,20 @@ export function summaryText(def, state) {
   if (completedLines(n, marks).length) return 'Bingo!';
   return `${markedSet(marks, n).size}/${cellCount(n)}`;
 }
+
+// Different people named on the marked squares (case-insensitive).
+export function peopleMet(marks) {
+  return new Set(marks.map(([, name]) => name.trim().toLowerCase()).filter(Boolean)).size;
+}
+
+export function done(def, state) {
+  const n = sizeOf(def);
+  return completedLines(n, markedFrom(state, n)).length > 0;
+}
+
+export function shareText(partyName, lines, squares, people) {
+  const head = `${partyName ? `${partyName} ` : ''}People Bingo`;
+  const parts = [`${lines} ${lines === 1 ? 'line' : 'lines'}`, `${squares} ${squares === 1 ? 'square' : 'squares'}`];
+  if (people) parts.push(`${people} ${people === 1 ? 'person' : 'people'} met`);
+  return `${head}: ${parts.join(', ')}`;
+}

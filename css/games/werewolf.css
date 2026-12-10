@@ -59,6 +59,13 @@
 .werewolf-pad.revealed:has(.werewolf-is-wolf) { border-color: var(--danger); }
 .werewolf-pad.revealed .werewolf-pad-cover { display: none; }
 .werewolf-reveal:empty { display: none; }
+.werewolf-reveal { opacity: 0; filter: blur(6px); transition: opacity 0.22s var(--ease), filter 0.22s var(--ease); }
+.werewolf-reveal.werewolf-in { opacity: 1; filter: none; }
+.werewolf-ring { width: 36px; height: 36px; transform: rotate(-90deg); }
+.werewolf-ring circle { fill: none; stroke-width: 4; }
+.werewolf-ring-bg { stroke: var(--line); }
+.werewolf-ring-fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; }
+.werewolf-pad.charging .werewolf-ring-fg { stroke-dashoffset: 0; transition: stroke-dashoffset var(--charge, 350ms) linear; }
 .werewolf-role { animation: werewolf-pop 0.25s var(--spring); }
 .werewolf-role-emoji { font-size: 56px; line-height: 1; }
 .werewolf-role-name { font-family: var(--display); font-size: 30px; letter-spacing: var(--tracking); }
@@ -100,15 +107,7 @@
 .werewolf-script-nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
 .werewolf-script-nav .btn { min-height: 52px; justify-content: center; }
 
-.werewolf-win {
-  padding: 16px;
-  border-radius: var(--r-lg);
-  background: var(--accent-grad);
-  color: var(--on-accent);
-  text-align: center;
-  box-shadow: var(--shadow-lg);
-  animation: werewolf-pop 0.3s var(--spring);
-}
+.werewolf-win { animation: werewolf-pop 0.3s var(--spring); }
 .werewolf-win[hidden] { display: none; }
 .werewolf-win-title { margin: 0; font-family: var(--display); font-size: 26px; letter-spacing: var(--tracking); }
 .werewolf-win-sub { margin: 4px 0 0; }
@@ -156,4 +155,11 @@
 .werewolf-next:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+
+.werewolf-line-box.werewolf-in { animation: werewolf-fade 0.3s var(--ease); }
+
+@keyframes werewolf-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }

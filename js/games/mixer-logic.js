@@ -78,3 +78,18 @@ export function summaryText(def, state) {
   if (!done) return '';
   return done >= count ? 'Done' : `${done}/${count}`;
 }
+
+export function isDone(def, state) {
+  const count = cleanQuestions(def).length;
+  return count > 0 && askedFrom(state, count).length >= count;
+}
+
+export function peopleMet(asked) {
+  return new Set(asked.map(([, name]) => name.trim().toLowerCase()).filter(Boolean)).size;
+}
+
+export function shareText(partyName, asked, met) {
+  const where = String(partyName ?? '').trim();
+  const people = met ? ` and met ${met} ${met === 1 ? 'person' : 'people'}` : '';
+  return `I asked ${asked} mixer ${asked === 1 ? 'question' : 'questions'}${people}${where ? ` at ${where}` : ''} 💬`;
+}

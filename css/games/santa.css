@@ -35,6 +35,8 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
+.santa-name { opacity: 0; filter: blur(6px); transition: opacity 0.22s var(--ease), filter 0.22s var(--ease); }
+.santa-name.santa-in { opacity: 1; filter: none; }
 .santa-name:empty { visibility: hidden; }
 .santa-peek:disabled { opacity: 0.6; }
 .santa-secret { margin: 0; font-size: 13px; }
@@ -81,3 +83,12 @@
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+.santa-pad { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.santa-ring { width: 40px; height: 40px; transform: rotate(-90deg); }
+.santa-ring circle { fill: none; stroke-width: 4; }
+.santa-ring-bg { stroke: var(--line); }
+.santa-ring-fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; }
+.santa-pad.charging .santa-ring-fg { stroke-dashoffset: 0; transition: stroke-dashoffset var(--charge, 350ms) linear; }
+.santa-pad.revealed .santa-ring-fg { stroke: var(--on-accent); stroke-dashoffset: 0; }
+.santa-pad.revealed .santa-ring-bg { stroke: var(--on-accent); opacity: 0.3; }

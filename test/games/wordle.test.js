@@ -2,6 +2,7 @@ import { test, eq } from '../harness.js';
 import {
   scoreGuess, mergeKeys, isValidGuess, roundStatus, freshState, normalizeState, submitGuess, nextRound,
   currentStatus, summaryText, validateWords, cleanWord, solvedCount, isFinished, tileLabel, guessAnnouncement,
+  done, guessesUsed, bestWord, shareText,
 } from '../../js/games/wordle-logic.js';
 
 const str = (guess, answer) => scoreGuess(guess, answer).join('');
@@ -104,4 +105,23 @@ test('wordle: tile and guess labels', () => {
   eq(tileLabel(3, 1, 'D', null), 'Row 3, letter 1, D');
   eq(tileLabel(3, 1, '', null), 'Row 3, letter 1, empty');
   eq(guessAnnouncement(1, 'AB', ['c', 'a']), 'Guess 1: A correct spot, B not in word');
+});
+
+test('wordle: done, guessesUsed, bestWord', () => {
+  const def = { w: ['CRANE', 'CAKE'] };
+  eq(done(def, null), false);
+  eq(done({ w: [] }, null), false);
+  const s = { r: 2, g: [['BUILD', 'CRANE'], ['CAKE']] };
+  eq(done(def, s), true);
+  eq(done(def, { r: 1, g: [['CRANE'], []] }), false);
+  eq(guessesUsed(def, s), 3);
+  eq(bestWord(def, s), { word: 'CAKE', guesses: 1 });
+  eq(bestWord(def, { r: 2, g: [['BUILD', 'BUILD', 'BUILD', 'BUILD', 'BUILD', 'BUILD'], ['CAKE']] }).word, 'CAKE');
+});
+
+test('wordle: shareText emoji grid', () => {
+  const def = { w: ['CRANE', 'CAKE'] };
+  const s = { r: 2, g: [['BUILD', 'CRANE'], ['CAKE']] };
+  eq(shareText(def, s, 'Ann'), 'Ann Wordle 2/2\n\n⬛⬛⬛⬛⬛\n🟩🟩🟩🟩🟩\n\n🟩🟩🟩🟩');
+  eq(shareText(def, s).split('\n')[0], 'Wordle 2/2');
 });

@@ -85,3 +85,16 @@ test('mixer: starters skip duplicates', () => {
   const r = mergeStarters(['Hello?'], ['hello?', 'New one']);
   eq(r, { items: ['Hello?', 'New one'], added: 1 });
 });
+
+import { isDone as mixerDone, peopleMet, shareText as mixerShare } from '../../js/games/mixer-logic.js';
+
+test('mixer people met, done and share text', () => {
+  eq(peopleMet([[0, 'Ann'], [1, 'ann '], [2, ''], [3, 'Bo']]), 2);
+  const def = { q: ['a', 'b'] };
+  eq(mixerDone(def, null), false);
+  eq(mixerDone(def, { a: [[0, ''], [1, 'x']] }), true);
+  eq(game.done(def, { a: [[0, '']] }), false);
+  eq(game.done(def, { a: [[0, ''], [1, '']] }), true);
+  eq(mixerShare('Do', 3, 2), 'I asked 3 mixer questions and met 2 people at Do 💬');
+  eq(mixerShare('', 1, 0), 'I asked 1 mixer question 💬');
+});

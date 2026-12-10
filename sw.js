@@ -1,4 +1,4 @@
-const CACHE = 'party-v17';
+const CACHE = 'party-v19';
 
 const ASSETS = [
   './',
@@ -50,8 +50,11 @@ const ASSETS = [
   './js/components/modal.js',
   './js/components/parties-logic.js',
   './js/components/parts.js',
+  './js/components/passport-logic.js',
+  './js/components/passport.js',
   './js/components/qr.js',
   './js/components/rows.js',
+  './js/components/result-card.js',
   './js/components/share.js',
   './js/components/theme-picker.js',
   './js/components/toast.js',
@@ -63,10 +66,12 @@ const ASSETS = [
   './js/core/confetti.js',
   './js/core/dom.js',
   './js/core/events.js',
+  './js/core/feel.js',
   './js/core/files.js',
   './js/core/icons.js',
   './js/core/math.js',
   './js/core/smooth-height.js',
+  './js/core/sound.js',
   './js/core/svg.js',
   './js/core/time.js',
   './js/core/wakelock.js',

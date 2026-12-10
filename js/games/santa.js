@@ -2,7 +2,9 @@ import { button, cls, div, h3, iconButton, labeledButton, option, p, plainButton
 import { iconId } from '../core/icons.js';
 import { evt, keys } from '../core/events.js';
 import { tipLabel } from '../components/parts.js';
-import { celebrate } from '../data/juice.js';
+import { reducedMotion } from '../core/feel.js';
+import { svg } from '../core/svg.js';
+import { feel } from '../data/juice.js';
 import { MIN_GUESTS, checkAssignment, drawNames, validateGuests } from './santa-logic.js';
 
 const STR = {
@@ -57,6 +59,8 @@ const STR = {
 
 const MAX_TEXT = 200;
 const PEEK_MS = 5000;
+const CHARGE_MS = 350;
+const FADE_MS = 220;
 
 function blank() {
   return {};
@@ -260,32 +264,63 @@ function playPerson(root, ctx, person) {
   const abort = new AbortController();
   const { signal } = abort;
   let peekTimer = 0;
+  let chargeTimer = 0;
+  let fadeTimer = 0;
+  let shown = false;
 
   const name = p('santa-name');
   name.setAttribute('aria-live', 'polite');
   name.setAttribute('role', 'status');
   const label = span('santa-pad-label', STR.hold);
-  const pad = plainButton(label, 'santa-pad');
+  const ring = svg('svg', { viewBox: '0 0 44 44', class: 'santa-ring', 'aria-hidden': 'true' });
+  ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'santa-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'santa-ring-fg' }));
+  ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
+  const pad = plainButton(ring, 'santa-pad');
+  pad.append(label);
   pad.setAttribute('aria-label', STR.hold);
   const peek = button(STR.showFive, STR.showFive, 'santa-peek');
 
   const show = () => {
+    if (shown) return;
+    shown = true;
+    clearTimeout(chargeTimer);
+    clearTimeout(fadeTimer);
+    pad.classList.remove('charging');
     name.textContent = person;
+    void name.offsetWidth;
+    name.classList.add('santa-in');
     pad.classList.add(cls.revealed);
     label.textContent = STR.holding;
+    feel('reveal');
     if (!state.s) {
       state = { ...state, s: 1 };
       ctx.save(state);
-      celebrate();
     }
+  };
+  const charge = () => {
+    if (shown || chargeTimer) return;
+    pad.classList.add('charging');
+    chargeTimer = setTimeout(() => {
+      chargeTimer = 0;
+      show();
+    }, reducedMotion() ? 0 : CHARGE_MS);
   };
   const hide = () => {
     clearTimeout(peekTimer);
+    clearTimeout(chargeTimer);
     peekTimer = 0;
-    name.textContent = '';
+    chargeTimer = 0;
+    pad.classList.remove('charging');
     pad.classList.remove(cls.revealed);
     label.textContent = STR.hold;
     peek.disabled = false;
+    if (!shown) return;
+    shown = false;
+    name.classList.remove('santa-in');
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => {
+      name.textContent = '';
+    }, reducedMotion() ? 0 : FADE_MS);
   };
 
   pad.addEventListener(evt.pointerdown, (e) => {
@@ -295,14 +330,14 @@ function playPerson(root, ctx, person) {
     } catch {
       // capture is best effort
     }
-    show();
+    charge();
   });
   for (const type of [evt.pointerup, evt.pointercancel, evt.lostpointercapture, evt.pointerleave]) pad.addEventListener(type, hide);
   pad.addEventListener(evt.contextmenu, (e) => e.preventDefault());
   pad.addEventListener(evt.keydown, (e) => {
     if (e.key === keys.space || e.key === keys.enter) {
       e.preventDefault();
-      if (!e.repeat) show();
+      if (!e.repeat) charge();
     }
   });
   pad.addEventListener(evt.keyup, hide);
@@ -332,6 +367,8 @@ function playPerson(root, ctx, person) {
   root.replaceChildren(box);
   return () => {
     clearTimeout(peekTimer);
+    clearTimeout(chargeTimer);
+    clearTimeout(fadeTimer);
     abort.abort();
   };
 }
@@ -400,8 +437,13 @@ function answerKey(def, ctx) {
   return box;
 }
 
+export function done(def, state) {
+  return Boolean(state?.s);
+}
+
 export default {
   type: 'santa',
+  done,
   label: 'Secret Santa',
   icon: '🎅',
   personal: true,

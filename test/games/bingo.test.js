@@ -5,6 +5,9 @@ import {
   cardSeed,
   completedLines,
   defFrom,
+  done,
+  peopleMet,
+  shareText,
   freeIndex,
   linesFor,
   markCell,
@@ -92,4 +95,14 @@ test('bingo: summary', () => {
   eq(summaryText(def, { m: [[3, ''], [5, '']] }), 'Bingo!');
   eq(game.summary(def, { m: [[3, '']] }), '2/9');
   eq(game.answerKey(def, {}), null);
+});
+
+test('bingo: done, peopleMet, shareText', () => {
+  const def = { n: 3, i: PROMPTS };
+  eq(done(def, null), false);
+  eq(done(def, { m: [[0, 'A'], [1, 'B']] }), false);
+  eq(done(def, { m: [[0, 'A'], [1, 'B'], [2, 'C']] }), true);
+  eq(peopleMet([[0, 'Ann'], [1, 'ann '], [2, ''], [3, 'Bo']]), 2);
+  eq(shareText('Ann', 2, 11, 7), 'Ann People Bingo: 2 lines, 11 squares, 7 people met');
+  eq(shareText('', 1, 1, 0), 'People Bingo: 1 line, 1 square');
 });

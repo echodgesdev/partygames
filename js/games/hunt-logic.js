@@ -14,3 +14,7 @@ export function progressText(state, count) {
   const found = checkedFrom(state, count).length;
   return found ? `${found}/${count}` : '';
 }
+
+export function allChecked(state, count) {
+  return count > 0 && checkedFrom(state, count).length === count;
+}

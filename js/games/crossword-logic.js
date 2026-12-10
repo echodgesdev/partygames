@@ -1,3 +1,5 @@
+import { clockTime } from '../core/time.js';
+
 export const MIN_LEN = 2;
 export const MAX_LEN = 15;
 export const MAX_CLUE = 80;
@@ -256,9 +258,27 @@ export function entryFilled(entry, guess) {
   return entry.cells.every((i) => guess[i] && guess[i] !== EMPTY);
 }
 
+export function entryCorrect(lay, entry, guess) {
+  return entry.cells.every((i) => guess[i] === lay.cells[i]);
+}
+
+const count = (n) => (Number.isFinite(n) && n > 0 ? Math.round(n) : 0);
+
 export function normalizeState(lay, state) {
   const g = normalizeGuess(lay, state?.g);
-  return { g, done: state?.d === 1 || isSolved(lay, g) };
+  return { g, done: state?.d === 1 || isSolved(lay, g), t: count(state?.t), k: count(state?.k) };
+}
+
+export function done(def, state) {
+  if (!state) return false;
+  const lay = layoutFor(def);
+  return lay.entries.length > 0 && normalizeState(lay, state).done;
+}
+
+export function shareText(partyName, ms, checks) {
+  const parts = [`${partyName ? `${partyName} ` : ''}Crossword solved`];
+  if (ms > 0) parts.push(`in ${clockTime(ms)}`);
+  return `${parts.join(' ')}${checks ? ` (${checks} ${checks === 1 ? 'check' : 'checks'})` : ''}`;
 }
 
 export function summaryText(def, state) {

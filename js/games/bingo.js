@@ -1,5 +1,6 @@
 import { button, classes, cls, div, input, p, plainButton, span } from '../core/dom.js';
-import { celebrate } from '../data/juice.js';
+import { celebrate, feel } from '../data/juice.js';
+import { resultCard } from '../components/result-card.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../components/list-editor.js';
@@ -14,7 +15,10 @@ import {
   cardSeed,
   cleanPrompts,
   completedLines,
+  done as isDone,
   defFrom,
+  peopleMet,
+  shareText,
   markCell,
   markedFrom,
   markedSet,
@@ -25,7 +29,15 @@ import {
   validateDef,
 } from './bingo-logic.js';
 
+const STAMP_CLASS = 'bingo-stamp';
+const GLOW_CLASS = 'bingo-glow';
+const GLOW_STEP_MS = 90;
+
 const STR = {
+  statSquares: 'Squares',
+  statLines: 'Lines',
+  statPeople: 'People met',
+  resultTitle: 'Bingo!',
   placeholder: 'Find someone who…',
   add: 'Add prompt',
   hint: 'Each square says "Find someone who…". Add more prompts than a card needs and every guest gets a different mix. Guests tap a square when they find that person.',
@@ -119,6 +131,8 @@ function play(root, ctx) {
   const card = buildCard(prompts, n, cardSeed(ctx.gameId, ctx.guest));
   let marks = markedFrom(ctx.state, n);
   let lineCount = completedLines(n, marks).length;
+  let stamped = -1;
+  let results = null;
 
   const banner = div({ class: 'bingo-banner', 'aria-hidden': 'true' }, STR.bingo);
   const count = span('bingo-lines');
@@ -146,6 +160,7 @@ function play(root, ctx) {
       tick.append(icon(iconId.check));
       cell.replaceChildren();
       cell.classList.toggle(cls.done, on);
+      cell.classList.toggle(STAMP_CLASS, index === stamped);
       if (text !== null) cell.setAttribute('aria-haspopup', 'dialog');
       if (text === null) {
         cell.classList.add('bingo-free');
@@ -161,20 +176,63 @@ function play(root, ctx) {
     const lines = completedLines(n, marks).length;
     count.textContent = STR.lines(lines);
     banner.hidden = lines === 0;
+    stamped = -1;
+    paintResults(lines);
+  }
+
+  function paintResults(lines) {
+    results?.remove();
+    results = null;
+    if (!lines) return;
+    const squares = markedSet(marks, n).size;
+    const people = peopleMet(marks);
+    const stats = [{ label: STR.statSquares, value: squares }, { label: STR.statLines, value: lines }];
+    if (people) stats.push({ label: STR.statPeople, value: people });
+    results = resultCard({
+      glyph: '🎯',
+      title: STR.resultTitle,
+      sub: ctx.partyName ?? '',
+      stats,
+      share: { title: `${ctx.partyName ? `${ctx.partyName} ` : ''}People Bingo`, text: shareText(ctx.partyName ?? '', lines, squares, people) },
+    });
+    grid.after(results);
+  }
+
+  function glow(lines) {
+    const seen = new Set();
+    for (const line of lines) {
+      line.forEach((c, at) => {
+        if (seen.has(c)) return;
+        seen.add(c);
+        const cell = cells[c];
+        cell.classList.remove(GLOW_CLASS);
+        void cell.offsetWidth;
+        cell.style.setProperty('--glow-delay', `${at * GLOW_STEP_MS}ms`);
+        cell.classList.add(GLOW_CLASS);
+      });
+    }
   }
 
   function commit(next, spoken) {
+    const before = completedLines(n, marks).map((line) => line.join());
+    const added = next.find(([c]) => !marks.some(([m]) => m === c));
     marks = next;
     ctx.save({ m: marks });
+    stamped = added ? added[0] : -1;
     render();
+    const fresh = completedLines(n, marks).filter((line) => !before.includes(line.join()));
     const lines = completedLines(n, marks).length;
     live.textContent = lines > lineCount ? `${spoken}. ${STR.bingoLive(lines)}` : spoken;
-    if (lines > lineCount) celebrate();
+    if (fresh.length) glow(fresh);
+    if (lines > lineCount && lineCount === 0) celebrate();
+    else if (lines > lineCount) feel('good');
+    else feel(added ? 'stamp' : 'tap');
     lineCount = lines;
   }
 
   function openCell(index) {
     const text = card[index];
+    feel('tap');
     const on = marks.some(([c]) => c === index);
     if (!on) {
       const who = input({ class: 'field', type: 'text', maxlength: MAX_NAME, placeholder: STR.whoPlaceholder, 'aria-label': STR.whoLabel, autocomplete: 'off' });
@@ -224,4 +282,5 @@ export default {
   play,
   answerKey,
   summary,
+  done: isDone,
 };

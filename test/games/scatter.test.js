@@ -92,3 +92,16 @@ test('scatter: summary shows points once a round is saved', () => {
   eq(game.summary(def, { r: [['A', 2], ['B', 1]] }), '3 pts');
   eq(game.answerKey(def, {}), null);
 });
+
+import { bestRound, done as roundsDone, shareText as scatterShare } from '../../js/games/scatter-logic.js';
+
+test('scatter best round, done and share text', () => {
+  const def = { c: ['A', 'B', 'C'] };
+  eq(bestRound([]), 0);
+  eq(bestRound([['A', 1], ['B', 3], ['C', 2]]), 3);
+  eq(roundsDone(def, null), false);
+  eq(roundsDone(def, { r: [['A', 2]] }), true);
+  eq(game.done(def, { r: [['A', 2]] }), true);
+  eq(game.done(def, null), false);
+  eq(scatterShare('Pub', 1, 5), 'I scored 5 over 1 round of Letter Categories at Pub 🗂️');
+});
