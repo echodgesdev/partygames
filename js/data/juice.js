@@ -1,6 +1,6 @@
 import { confetti } from '../core/confetti.js';
 import { haptic } from '../core/feel.js';
-import { playSound } from '../core/sound.js';
+import { SOUND_PACKS, playSound } from '../core/sound.js';
 import { readPref, writePref } from './prefs.js';
 import { OWN_BURST } from './custom-theme.js';
 import { CUSTOM_THEME, THEMES, activeStyle } from './theme.js';
@@ -26,6 +26,19 @@ export const JUICE = Object.freeze({
   custom: { motion: 'fall', glyphs: ['🎉', '✨', null, null], count: 34, size: [16, 30], duration: [1800, 2800] },
 });
 
+// The sound pack (SOUND_PACKS in core/sound.js) each theme plays; a Custom party picks its own (style.sound).
+export const THEME_SOUNDS = Object.freeze({
+  midnight: 'sparkle', confetti: 'classic', tiki: 'marimba', lodge: 'jingle', spooky: 'spooky', disco: 'retro', garden: 'marimba',
+  arcade: 'retro', champagne: 'sparkle', fiesta: 'marimba', ocean: 'bubbly', candy: 'jingle', wedding: 'sparkle', july4: 'fanfare',
+  custom: 'classic',
+});
+
+// The pack for a theme id and, for Custom, its style.
+export function soundPackFor(id, style) {
+  if (id === 'custom') return SOUND_PACKS[style?.sound] ?? THEME_SOUNDS.custom;
+  return THEME_SOUNDS[id] ?? THEME_SOUNDS.custom;
+}
+
 // Sound is off until the player turns it on (the speaker button on game screens). Stored per phone.
 export function soundOn() {
   return readPref(SOUND_PREF, false) === true;
@@ -39,7 +52,7 @@ export function setSoundOn(on) {
 // kinds: tap, tick, good, bad, win, warn, stamp, reveal (see HAPTICS in core/feel.js and core/sound.js).
 export function feel(kind) {
   haptic(kind);
-  if (soundOn()) playSound(kind);
+  if (soundOn()) playSound(kind, soundPackFor(globalThis.document?.documentElement.dataset.theme, activeStyle()));
 }
 
 // A Custom party's transitions (style.burst): one per celebration motion, as [burst number, motion]. Fall is

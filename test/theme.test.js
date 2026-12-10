@@ -88,7 +88,7 @@ test('applyTheme falls back to 0 for a bad index', () => {
 
 test('applyTheme paints a custom style inline and removes it for other themes', () => {
   withDocument((bar, scheme, root) => {
-    const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 2, emoji: ['🎂'], burst: 0, texture: 0 };
+    const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 2, emoji: ['🎂'], burst: 0, texture: 0, sound: 0 };
     applyTheme(CUSTOM_THEME, style);
     eq(root.dataset.theme, 'custom');
     eq(root.style.getPropertyValue('--bg'), '#fff3e0', 'the picked background');

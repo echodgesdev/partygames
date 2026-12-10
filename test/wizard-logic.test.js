@@ -233,7 +233,7 @@ test('wizard: open party switching names what goes, removes it, and keeps open t
 });
 
 test('wizard: a custom style is kept only for the custom theme, through save, revive and edit', async () => {
-  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 3, emoji: ['🎂', '🥳'], burst: 2, texture: 7 };
+  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 3, emoji: ['🎂', '🥳'], burst: 2, texture: 7, sound: 3 };
   const draft = sampleDraft();
   draft.party.theme = 14;
   draft.party.style = style;

@@ -147,19 +147,19 @@ test('custom theme: cleanEmoji keeps up to 4 distinct single emoji', () => {
 });
 
 test('custom theme: cleanStyle repairs, or refuses bad colours', () => {
-  eq(cleanStyle({ bg: '#AABBCC', main: '112233', second: '445566', font: 3, emoji: ['🦄'], burst: 6, texture: 4 }), { bg: 'aabbcc', main: '112233', second: '445566', font: 3, emoji: ['🦄'], burst: 6, texture: 4 });
-  eq(cleanStyle({ bg: 'aabbcc', main: '112233', second: '445566', font: 99, emoji: [], burst: 32, texture: -1 }), { bg: 'aabbcc', main: '112233', second: '445566', font: 0, emoji: [...DEFAULT_STYLE.emoji], burst: 0, texture: 0 }, 'unknown font, explosion and texture fall back');
+  eq(cleanStyle({ bg: '#AABBCC', main: '112233', second: '445566', font: 3, emoji: ['🦄'], burst: 6, texture: 4, sound: 5 }), { bg: 'aabbcc', main: '112233', second: '445566', font: 3, emoji: ['🦄'], burst: 6, texture: 4, sound: 5 });
+  eq(cleanStyle({ bg: 'aabbcc', main: '112233', second: '445566', font: 99, emoji: [], burst: 32, texture: -1, sound: 8 }), { bg: 'aabbcc', main: '112233', second: '445566', font: 0, emoji: [...DEFAULT_STYLE.emoji], burst: 0, texture: 0, sound: 0 }, 'unknown font, transition, texture and sound fall back');
   eq(cleanStyle({ bg: 'aabbcc', main: '112233' }), null);
   eq([cleanStyle(null), cleanStyle('x'), cleanStyle([])], [null, null, null]);
 });
 
 test('custom theme: the stored form round-trips', () => {
-  const style = { bg: 'aabbcc', main: '112233', second: '445566', font: 4, emoji: ['🎉', '👩‍👩‍👧', '🇬🇧', '1️⃣'], burst: 9, texture: 12 };
+  const style = { bg: 'aabbcc', main: '112233', second: '445566', font: 4, emoji: ['🎉', '👩‍👩‍👧', '🇬🇧', '1️⃣'], burst: 9, texture: 12, sound: 6 };
   const code = styleCode(style);
   eq(code, 'aabbcc112233445566🎉👩‍👩‍👧🇬🇧1️⃣', 'colours run together, then the emoji; font, explosion and texture go in the settings bits');
-  eq(styleFromCode(code, 4, 9, 12), style);
+  eq(styleFromCode(code, 4, 9, 12, 6), style);
   eq(styleCode(null), styleCode(DEFAULT_STYLE));
-  eq(styleFromCode(['aabbcc', '112233', '445566', 4, '🎉']), { bg: 'aabbcc', main: '112233', second: '445566', font: 4, emoji: ['🎉'], burst: 0, texture: 0 }, 'a version 2 style');
+  eq(styleFromCode(['aabbcc', '112233', '445566', 4, '🎉']), { bg: 'aabbcc', main: '112233', second: '445566', font: 4, emoji: ['🎉'], burst: 0, texture: 0, sound: 0 }, 'a version 2 style');
   for (const bad of [null, 'x', 'aabbcc11223344556', 'zzbbcc112233445566🎉', [], ['aabbcc'], ['aabbcc', '112233', '445566', 0, 5], ['zz', '112233', '445566', 0, '🎉']]) eq(styleFromCode(bad), null, JSON.stringify(bad));
 });
 

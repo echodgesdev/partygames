@@ -1,9 +1,10 @@
-// The Custom theme builder under the theme grid: three colours, a logo font, up to 4 emoji, a transition and a texture.
+// The Custom theme builder under the theme grid: three colours, a logo font, up to 4 emoji, a transition, a texture and sounds.
 import { cls, div, iconButton, input, label, labeledButton, plainButton, setPressed, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { confetti } from '../core/confetti.js';
 import { iconId } from '../core/icons.js';
 import { shuffle } from '../core/math.js';
+import { SOUND_PACKS, playSound } from '../core/sound.js';
 import { FONTS, MAX_EMOJI, cleanStyle, customTokens, defaultStyle, emojiIn } from '../data/custom-theme.js';
 import { TRANSITIONS, customJuice, transitionOf } from '../data/juice.js';
 import { TEXTURE_CHOICES, THEMES, textureChoice } from '../data/theme.js';
@@ -13,7 +14,7 @@ import { tipLabel } from '../ui/parts.js';
 
 const STR = {
   title: 'Custom',
-  hint: 'Pick a background, two colors, a font for the party name, up to 4 emoji, a transition and a texture. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
+  hint: 'Pick a background, two colors, a font for the party name, up to 4 emoji, a transition, a texture and sounds. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
   colours: { bg: 'Background', main: 'Main Color', second: 'Second Color' },
   font: 'Font',
   emoji: (n) => `Emoji (${n} of ${MAX_EMOJI})`,
@@ -31,7 +32,11 @@ const STR = {
     grid: 'Grid', scanlines: 'Scanlines', stripes: 'Stripes', clouds: 'Clouds', waves: 'Waves',
   },
   shuffle: 'Shuffle emoji',
+  sound: 'Sounds',
+  soundHint: 'The taps, cheers and buzzers in every game (when the speaker is on). Tap one to hear it.',
+  packs: { classic: 'Classic', sparkle: 'Sparkle', retro: 'Retro', marimba: 'Marimba', spooky: 'Spooky', jingle: 'Jingle', bubbly: 'Bubbly', fanfare: 'Fanfare' },
 };
+const PACK_GLYPHS = { classic: '🎶', sparkle: '🔔', retro: '👾', marimba: '🥁', spooky: '👻', jingle: '🛷', bubbly: '🫧', fanfare: '🎺' };
 // The top line of each transition pill: a hint of the motion (the celebration itself uses the party's emoji).
 const MOTION_GLYPHS = { fall: '🌧️', sway: '🍃', rise: '🎈', burst: '💥', pop: '✨', cannon: '🎉' };
 
@@ -185,6 +190,20 @@ export function styleBuilder(getStyle, onStyle) {
     },
   );
 
+  // Sounds (tapping one plays its win sound, even with the speaker off: the tap asks to hear it)
+  const sounds = pillGrid(
+    STR.sound,
+    SOUND_PACKS.map((pack, n) => [n, span({ class: 'style-pill-glyph', 'aria-hidden': 'true' }, PACK_GLYPHS[pack]), STR.packs[pack]]),
+    () => style.sound,
+    (n) => {
+      if (style.sound !== n) {
+        style = { ...style, sound: n };
+        commit();
+      }
+      playSound('win', SOUND_PACKS[n]);
+    },
+  );
+
   function paintSwatches() {
     const tokens = customTokens(style);
     const scheme = tokens['color-scheme'];
@@ -282,6 +301,7 @@ export function styleBuilder(getStyle, onStyle) {
     renderEmoji();
     bursts.render();
     textures.render();
+    sounds.render();
     paintSwatches();
   }
 
@@ -293,7 +313,9 @@ export function styleBuilder(getStyle, onStyle) {
   burstBox.append(tipLabel(STR.burst, STR.burstHint), bursts.row);
   const textureBox = div('stack tight');
   textureBox.append(tipLabel(STR.texture, STR.textureHint), textures.row);
-  box.append(tipLabel(STR.title, STR.hint), colourRow, fontBox, emojiBox, burstBox, textureBox);
+  const soundBox = div('stack tight');
+  soundBox.append(tipLabel(STR.sound, STR.soundHint), sounds.row);
+  box.append(tipLabel(STR.title, STR.hint), colourRow, fontBox, emojiBox, burstBox, textureBox, soundBox);
   sync();
   return { el: box, sync };
 }

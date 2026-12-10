@@ -1,6 +1,7 @@
 import { CUSTOM_THEME, THEMES, paintTheme, textureChoice } from '../data/theme.js';
 import { FONTS, cleanEmoji, defaultStyle, hex6 } from '../data/custom-theme.js';
-import { JUICE, transitionOf } from '../data/juice.js';
+import { JUICE, THEME_SOUNDS, transitionOf } from '../data/juice.js';
+import { SOUND_PACKS } from '../core/sound.js';
 import { div, span, plainButton } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { LOGOS, partyLogo } from './party-logo.js';
@@ -48,7 +49,7 @@ export function themePicker(value, onChange, getName, custom = null) {
   const panel = custom ? div('theme-custom') : null;
   let builder = null;
 
-  // A first custom style from the theme on screen: its colours, logo font, celebration emoji, transition and texture.
+  // A first custom style from the theme on screen: its colours, logo font, celebration emoji, transition, texture and sounds.
   function seedStyle(from) {
     const theme = THEMES[from];
     const css = getComputedStyle(swatches[from]);
@@ -64,6 +65,7 @@ export function themePicker(value, onChange, getName, custom = null) {
       emoji: emoji.length ? emoji : base.emoji,
       burst: from === CUSTOM_THEME ? base.burst : transitionOf(from + 1),
       texture: from === CUSTOM_THEME ? base.texture : textureChoice(from + 1),
+      sound: from === CUSTOM_THEME ? base.sound : Math.max(0, SOUND_PACKS.indexOf(THEME_SOUNDS[theme.id])),
     };
   }
 

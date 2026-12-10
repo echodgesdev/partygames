@@ -110,7 +110,20 @@ export function mount(root, params) {
   let tried = false;
   let stepCleanup = null;
   let barWatch = null;
+  let stepsEl = null;
+  let stepsFrame = 0;
   let problemsBox = null;
+
+  // The step ribbon is frosted only while it is stuck under the header (its top at the header's bottom).
+  function paintSteps() {
+    if (!stepsEl?.isConnected) return;
+    const header = document.querySelector('.hdr')?.getBoundingClientRect().bottom ?? 0;
+    stepsEl.classList.toggle(cls.covering, stepsEl.getBoundingClientRect().top <= header + 0.5 && scrollY > 0);
+  }
+  window.addEventListener(evt.scroll, () => {
+    cancelAnimationFrame(stepsFrame);
+    stepsFrame = requestAnimationFrame(paintSteps);
+  }, { passive: true, signal: abort.signal });
 
   const autosave = createAutosave({
     snapshot: () => (draft ? clone(draft) : null),
@@ -247,7 +260,8 @@ export function mount(root, params) {
     const reset = iconButton(draft.editing ? iconId.xmark : iconId.rotateLeft, draft.editing ? STR.discard : STR.startOver);
     reset.addEventListener(evt.click, resetDraft);
     const page = div(classes('page', 'stack', 'with-bar', 'wizard'));
-    page.append(stepIndicator(step, reachable, go));
+    const steps = stepIndicator(step, reachable, go);
+    page.append(steps);
     if (draft.editing) page.append(editWarning());
 
     let focus = null;
@@ -286,6 +300,8 @@ export function mount(root, params) {
 
     root.replaceChildren(screenHeader(title, routes.home, reset), page, bar);
     watchBar(bar, end);
+    stepsEl = steps;
+    paintSteps();
     focus?.();
   }
 
@@ -437,6 +453,7 @@ export function mount(root, params) {
     stepCleanup?.();
     barWatch?.disconnect();
     if (draft && !finished) autosave.flush();
+    cancelAnimationFrame(stepsFrame);
     abort.abort();
   };
 }
