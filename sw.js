@@ -1,4 +1,4 @@
-const CACHE = 'party-v65';
+const CACHE = 'party-v67';
 
 const ASSETS = [
   './',

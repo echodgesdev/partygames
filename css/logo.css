@@ -49,8 +49,9 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  padding: 0.04em 0.1em;
-  margin: -0.04em -0.1em;
+  /* The fill shows only inside this box (background-clip: text): room below for script descenders (g, y, p), taken back by the margin. */
+  padding: 0.04em 0.1em 0.3em;
+  margin: -0.04em -0.1em -0.3em;
   background: var(--logo-fill);
   -webkit-background-clip: text;
   background-clip: text;

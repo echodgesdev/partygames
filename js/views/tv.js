@@ -96,7 +96,8 @@ export function mount(root, params) {
     const stage = div('tv-stage');
     stage.append(qrCard(session), panel);
 
-    const exit = iconLink(iconId.xmark, STR.exit, session.isHost ? routes.host(id) : routes.party(id), 'tv-exit');
+    // Back to the lobby for everyone (the host's bar is there), never the host tools page.
+    const exit = iconLink(iconId.xmark, STR.exit, routes.party(id), 'tv-exit');
     const fs = button(STR.fullscreen, null, 'tv-fs');
     const controls = div('tv-controls');
     controls.append(fs, exit);

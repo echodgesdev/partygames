@@ -536,6 +536,12 @@ function register() {
     eq(app.all('.hdr-shared > *').map((el) => el.getAttribute('aria-label')).slice(-2), ['Show party QR code', 'Sound off'], 'the sound toggle right after the QR code');
     eq(app.all('.hdr-nav a').map((el) => [el.getAttribute('aria-label'), el.getAttribute('href')]), [['Back', routes.home]], 'only Back, to home, on the left');
 
+    app.query('.host-dock a[href$="/tv"]').click();
+    await app.waitFor(() => app.query('.tv-exit'), 'TV Mode');
+    eq(app.query('.tv-exit').getAttribute('href'), routes.party(party.id), 'Exit TV Mode goes back to the lobby');
+    app.query('.tv-exit').click();
+    await app.waitFor(() => app.query('.host-dock') && app.query('.card'), 'the host lobby again');
+
     await app.click('Host Tools');
     await app.waitFor(() => app.query('dialog.host-menu-modal[open]'), 'the host tools menu');
     for (const item of ['Edit Party', 'Guest List', 'Answer Keys & Access Codes', 'QR Code & Print', 'Print Host Pack', 'Leave Host Mode']) await app.seeButton(item);
