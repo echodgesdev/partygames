@@ -24,6 +24,7 @@ export function christmasParty() {
     name: 'Christmas Party',
     theme: 11,
     date: '2026-12-19',
+    caption: 'Merry Christmas!',
     games: [
       { id: 'wd', type: 'wordle', name: 'Holiday Wordle', lock: null, def: { w: ['SNOW', 'MERRY', 'TINSEL', 'JINGLE'] } },
       { id: 'xw', type: 'crossword', name: 'Holiday Crossword', lock: null, def: { w: [
@@ -49,7 +50,6 @@ export function christmasParty() {
         ['Which country is usually credited with starting the Christmas tree tradition?', ['England', 'Norway', 'United States', 'Germany'], 3, 10],
       ] } },
       { id: 'ag', type: 'agent', name: 'Secret elf missions', lock: null, def: { b: 'Complete your mission before dessert without anyone catching on. If someone guesses it, you are out!' } },
-      { id: 'pb', type: 'photobooth', name: 'Photo Booth', lock: null, def: { c: 'Merry Christmas!' } },
       { id: 'we', type: 'elephant', name: 'White elephant', lock: null, def: { p: [...NAMES] } },
       { id: 'ck', type: 'checklist', name: 'Tonight', lock: null, def: { i: [
         ['18:00', 'Arrive and grab a hot cocoa'], ['18:30', 'Ugly sweater photos'], ['19:00', 'Dinner'],

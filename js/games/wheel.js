@@ -5,8 +5,8 @@ import { iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { annularSector, polar, svg } from '../core/svg.js';
 import { feel } from '../data/juice.js';
-import { listEditor } from '../components/list-editor.js';
-import { confirmDialog } from '../components/modal.js';
+import { listEditor } from '../ui/list-editor.js';
+import { confirmDialog } from '../ui/modal.js';
 import {
   MAX_OPTIONS,
   MAX_TEXT,

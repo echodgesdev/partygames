@@ -2,7 +2,7 @@ import { a, div, h2, p, pre } from '../js/core/dom.js';
 import { readPref, writePref, removePref } from '../js/data/prefs.js';
 import { applyTheme } from '../js/data/theme.js';
 import { GAME_TYPES, gameType } from '../js/games/index.js';
-import { screenHeader } from '../js/components/parts.js';
+import { screenHeader } from '../js/ui/parts.js';
 import { DEV_GAME_ID, GUESTS, SAMPLES, SECRETS } from './samples.js';
 
 const VIEWS = ['play', 'editor', 'key'];
@@ -108,7 +108,7 @@ function mount() {
   const def = SAMPLES[game.type] ?? game.blank();
   const body = div('stack page');
   body.append(nav());
-  app.replaceChildren(screenHeader(`${game.icon} ${game.label} - ${view}${isHost ? ' (host)' : ''}`, null), body);
+  app.replaceChildren(screenHeader(`${game.label} - ${view}${isHost ? ' (host)' : ''}`, null), body);
   if (view === 'editor') {
     mountEditor(game, body, guests);
     return;

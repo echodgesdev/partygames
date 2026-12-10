@@ -6,6 +6,7 @@ export const views = Object.freeze({
   parties: 'parties',
   party: 'party',
   game: 'game',
+  photos: 'photos',
   host: 'host',
   hostGuests: 'host-guests',
   hostKeys: 'host-keys',
@@ -35,6 +36,7 @@ export const routes = Object.freeze({
   invite: (code, key) => `${IMPORT_PREFIX}${code}/${key}`,
   party: (id) => `#/party/${id}`,
   game: (id, gameId) => `#/party/${id}/game/${gameId}`,
+  photos: (id) => `#/party/${id}/photos`,
   host: (id) => `#/party/${id}/host`,
   hostGuests: (id) => `#/party/${id}/host/guests`,
   hostKeys: (id) => `#/party/${id}/host/keys`,
@@ -61,6 +63,7 @@ export function parseRoute(hash) {
   if (first !== 'party' || !id || rest.length) return NOT_FOUND;
   if (!section) return { view: views.party, params: { id } };
   if (section === 'game') return sub && parts.length === 4 ? { view: views.game, params: { id, gameId: sub } } : NOT_FOUND;
+  if (section === views.photos) return parts.length === 3 ? { view: views.photos, params: { id } } : NOT_FOUND;
   if (section !== 'host') return NOT_FOUND;
   if (!sub) return parts.length === 3 ? { view: views.host, params: { id } } : NOT_FOUND;
   return HOST_PAGES[sub] ? { view: HOST_PAGES[sub], params: { id } } : NOT_FOUND;

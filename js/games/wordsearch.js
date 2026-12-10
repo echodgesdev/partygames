@@ -1,10 +1,10 @@
 import { classes, cls, div, li, p, span, ul } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
-import { listEditor } from '../components/list-editor.js';
-import { choiceToggle, labeledField } from '../components/rows.js';
+import { listEditor } from '../ui/list-editor.js';
+import { choiceToggle, labeledField } from '../ui/rows.js';
 import {
   MAX_WORDS,
   SIZES,

@@ -4,12 +4,12 @@ import { icon, iconId } from '../core/icons.js';
 import { reducedMotion } from '../core/feel.js';
 import { clamp } from '../core/math.js';
 import { svg } from '../core/svg.js';
-import { stepper } from '../components/controls.js';
-import { choiceToggle } from '../components/rows.js';
-import { tipLabel } from '../components/parts.js';
-import { confirmDialog } from '../components/modal.js';
+import { stepper } from '../ui/controls.js';
+import { choiceToggle } from '../ui/rows.js';
+import { tipLabel } from '../ui/parts.js';
+import { confirmDialog } from '../ui/modal.js';
 import { feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import {
   EXTRAS, GOOD_PLAYERS, MAX_GAMES, MAX_WOLVES, MIN_PLAYERS, ROLES, WOLF,
   autoWolves, checkDeal, checkWin, cleanExtras, dealProblem, dealRoles, gameRoles, isNight, narratorSteps, roleCounts, wolvesFor,

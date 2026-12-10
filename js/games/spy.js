@@ -6,9 +6,9 @@ import { reducedMotion } from '../core/feel.js';
 import { svg } from '../core/svg.js';
 import { clockTime } from '../core/time.js';
 import { feel } from '../data/juice.js';
-import { infoTip, tipLabel } from '../components/parts.js';
-import { listEditor } from '../components/list-editor.js';
-import { segToggle, stepper } from '../components/controls.js';
+import { infoTip, tipLabel } from '../ui/parts.js';
+import { listEditor } from '../ui/list-editor.js';
+import { segToggle, stepper } from '../ui/controls.js';
 import {
   BUILT_IN_PLACES, DEFAULT_ROUNDS, MAX_PLACES, MAX_ROUNDS, MIN_ROUNDS,
   checkGuests, cleanPlaces, dealRounds, isSpy, placesOf, spiesOf, spyNames,

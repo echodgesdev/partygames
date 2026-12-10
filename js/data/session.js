@@ -10,6 +10,7 @@ import {
   getPartyCode,
   getPlayerName,
   getProgress,
+  getStamps,
   getUnlocked,
   isPlusOne,
   setGuestKey,
@@ -18,8 +19,15 @@ import {
   setPlayerName,
   setPlusOne,
   setProgress,
+  setStamps,
   setUnlocked,
 } from './party-store.js';
+
+// Every party has a built-in Photo Booth outside party.games, kept under this id (not [a-z0-9], so never a wizard game id).
+// Its progress is saved against a fixed def, so changing the party caption keeps everyone's photos.
+export const BOOTH_ID = '@booth';
+export const BOOTH_TYPE = 'photobooth';
+const BOOTH_KEY = null;
 
 export const role = Object.freeze({ host: 'host', guest: 'guest', plus: 'plus' });
 
@@ -49,6 +57,20 @@ function openGuest(id, key) {
   return { name: getPlayerName(id) || OPEN_NAME, key, secrets: {} };
 }
 
+// A party made before the booth was built in may have a photobooth game: its saved photos (and its seen stamp) move to the built-in booth.
+function adoptOldBooth(session) {
+  if (getProgress(session.id, BOOTH_ID, BOOTH_KEY) != null) return;
+  for (const game of session.party.games) {
+    if (game.type !== BOOTH_TYPE || game.def == null) continue;
+    const state = getProgress(session.id, game.id, game.def);
+    if (state == null) continue;
+    setProgress(session.id, BOOTH_ID, BOOTH_KEY, state);
+    const seen = getStamps(session.id);
+    if (seen.includes(game.id) && !seen.includes(BOOTH_ID)) setStamps(session.id, [...seen, BOOTH_ID]);
+    return;
+  }
+}
+
 function showTheme(session) {
   if (globalThis.document) applyTheme(session.party.theme, session.party.style);
 }
@@ -67,14 +89,17 @@ async function asGuestView(session, guest) {
     if (!game.def) setUnlocked(session.id, game.id, '');
   }
   Object.assign(session, { party, role: role.guest, guest, isHost: false, pin: null });
+  adoptOldBooth(session);
 }
 
 function asHostView(session, party) {
   Object.assign(session, { party, role: role.host, guest: null, isHost: true, pin: getHostPin(session.id) });
+  adoptOldBooth(session);
 }
 
 function asPlusOneView(session) {
   Object.assign(session, { party: publicView(session.opened), role: role.plus, guest: PLUS_ONE, isHost: false, pin: null });
+  adoptOldBooth(session);
 }
 
 function asVisitor(session) {
@@ -201,8 +226,12 @@ export async function unlock(session, gameId, code) {
   return true;
 }
 
+function progressDef(game) {
+  return game.id === BOOTH_ID ? BOOTH_KEY : game.def;
+}
+
 export function gameState(session, game) {
-  return isPlayable(game) ? getProgress(session.id, game.id, game.def) : null;
+  return isPlayable(game) ? getProgress(session.id, game.id, progressDef(game)) : null;
 }
 
 // The ctx a game module's play() and answerKey() receive.
@@ -211,7 +240,7 @@ export function gameCtx(session, game) {
     gameId: game.id,
     def: game.def,
     state: gameState(session, game),
-    save: (state) => setProgress(session.id, game.id, game.def, state), // false when storage is full
+    save: (state) => setProgress(session.id, game.id, progressDef(game), state), // false when storage is full
     guest: session.guest,
     isHost: session.isHost,
     guests: session.isHost ? session.party.guests : null,

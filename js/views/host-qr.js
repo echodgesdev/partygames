@@ -1,8 +1,8 @@
 import { partyMessage } from '../components/invite-logic.js';
-import { meter } from '../components/parts.js';
+import { meter } from '../ui/parts.js';
 import { openPrintDialog, removePrintPack } from '../components/print-pack.js';
-import { qrSheet, qrVersion, usage } from '../components/qr.js';
-import { copyText, shareText } from '../components/share.js';
+import { qrSheet, qrVersion, usage } from '../ui/qr.js';
+import { copyText, shareText } from '../ui/share.js';
 import { classes, div, labeledButton, p } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';

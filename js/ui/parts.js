@@ -9,23 +9,11 @@ const METER_WARN = 0.6;
 
 const STR = {
   locked: 'locked',
-  nav: 'Navigation',
   tools: 'Party tools',
   moreAbout: (topic) => `${strings.moreInfo}: ${topic}`,
 };
 
 const SPARKLES = 3;
-
-// The bar always offers Home and My parties next to the back link, except a link to the screen
-// you are on or one the back link already covers.
-function navLinks(backHref, compact) {
-  const here = globalThis.location?.hash ?? '';
-  const links = [];
-  if (backHref) links.push(iconLink(iconId.chevronLeft, strings.back, backHref));
-  if (backHref !== routes.home) links.push(iconLink(iconId.house, strings.home, routes.home));
-  if (here !== routes.parties && !compact) links.push(iconLink(iconId.calendar, strings.myParties, routes.parties));
-  return links;
-}
 
 function juicedTitle(title) {
   const wrap = div('hdr-juice');
@@ -34,22 +22,21 @@ function juicedTitle(title) {
   return wrap;
 }
 
-// Two rows: a sticky toolbar (nav group on the left; the screen's actions and the party tools on the right)
-// and a title row under it that scrolls away. Options:
+// Two rows: a sticky toolbar (the back link on the left; the screen's actions, the party tools and the end buttons on
+// the right) and a title row under it that scrolls away. Options:
 //   title: the h1 text (and its accessible name); heading: a node shown as the h1 instead of the text (the party logo);
 //   logo: a node shown above the title; back: back link href; actions: neutral buttons; tools: party tool buttons;
-//   compact: one row, the title inside the toolbar (game screens).
-export function headerBar({ title, heading = null, logo = null, back = null, actions = [], tools = [], compact = false }) {
+//   end: neutral buttons after the tools (the game screens' sound toggle);
+//   compact: a smaller one-line title (game screens, so the game keeps its room).
+export function headerBar({ title, heading = null, logo = null, back = null, actions = [], tools = [], end = [], compact = false }) {
   const wrap = div(classes('hdr-wrap', compact && 'compact'));
   const bar = header('hdr');
-  const nav = navLinks(back, compact);
-  if (nav.length) {
-    const group = div({ class: 'hdr-nav', role: 'group', 'aria-label': STR.nav });
-    group.append(...nav);
-    bar.append(group);
+  if (back) {
+    const nav = div('hdr-nav');
+    nav.append(iconLink(iconId.chevronLeft, strings.back, back));
+    bar.append(nav);
   }
-  if (compact) bar.append(h1('hdr-title', title));
-  else bar.append(span('hdr-gap'));
+  bar.append(span('hdr-gap'));
   if (actions.length) {
     const box = div('hdr-actions');
     box.append(...actions);
@@ -60,8 +47,12 @@ export function headerBar({ title, heading = null, logo = null, back = null, act
     box.append(...tools);
     bar.append(box);
   }
+  if (end.length) {
+    const box = div('hdr-actions');
+    box.append(...end);
+    bar.append(box);
+  }
   wrap.append(bar);
-  if (compact) return wrap;
   const head = div('hdr-head');
   if (logo) head.append(logo);
   if (heading) {

@@ -1,24 +1,28 @@
-// The party toolbar for every party screen: the party QR for everyone; Guest list and the host tools menu (⋯) for the host.
-import { div, iconButton, iconLink, labeledButton, p } from '../core/dom.js';
+// The party toolbar for every party screen: the passport and Photo Booth buttons, the party QR for everyone;
+// Guest list and the host tools menu (⋯) for the host.
+import { cls, div, iconButton, iconLink, labeledButton, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { partyUrl } from '../data/codec.js';
 import { getDraft, getHostPin, setDraft } from '../data/party-store.js';
-import { leave } from '../data/session.js';
+import { gameState, leave } from '../data/session.js';
+import { boothGame } from '../games/index.js';
+import { reelDone } from '../games/photobooth-logic.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 import { partyMessage } from './invite-logic.js';
-import { confirmDialog, openModal } from './modal.js';
-import { card, headerBar } from './parts.js';
+import { confirmDialog, openModal } from '../ui/modal.js';
+import { card, headerBar } from '../ui/parts.js';
 import { partyLogo } from './party-logo.js';
 import { passportButton } from './passport.js';
 import { openPrintDialog } from './print-pack.js';
-import { renderQr } from './qr.js';
-import { modalRow } from './rows.js';
-import { copyText, shareText } from './share.js';
+import { renderQr } from '../ui/qr.js';
+import { modalRow } from '../ui/rows.js';
+import { copyText, shareText } from '../ui/share.js';
 
 const STR = {
   qr: 'Show party QR code',
+  booth: 'Photo Booth',
   guests: 'Guest List',
   menu: 'Host Tools',
   shareTitle: 'Share This Party',
@@ -49,6 +53,7 @@ const STR = {
 };
 
 const STEP_GAMES = 'games';
+const GLINTS = 2;
 
 // A dialog opened from a screen closes when the screen changes (back button, a link inside it).
 function closeOnNavigate(modal) {
@@ -138,11 +143,23 @@ export function openHostMenu(session, options = {}) {
   return closeOnNavigate(modal);
 }
 
-function toolButtons(session, { lobby, compact, onLeft }) {
+// The built-in Photo Booth: a camera that sparkles until this phone has filled the whole reel once.
+function boothButton(session) {
+  const btn = iconLink(iconId.camera, STR.booth, routes.photos(session.id), 'hdr-booth');
+  const booth = boothGame(session.party);
+  if (!reelDone(gameState(session, booth))) {
+    btn.classList.add(cls.sparkle);
+    for (let i = 0; i < GLINTS; i++) btn.append(span({ class: 'hdr-booth-glint', 'aria-hidden': 'true' }, '✦'));
+  }
+  return btn;
+}
+
+function toolButtons(session, { lobby, compact, booth, onLeft }) {
   const qr = iconButton(iconId.qrcode, STR.qr);
   qr.addEventListener(evt.click, () => openPartyShare(session));
-  const stamps = session.role && (lobby || compact) ? passportButton(session) : null;
-  const tools = stamps ? [stamps, qr] : [qr];
+  const inParty = session.role && (lobby || compact);
+  const stamps = inParty ? passportButton(session) : null;
+  const tools = [stamps, inParty && !booth ? boothButton(session) : null, qr].filter(Boolean);
   if (!session.isHost || compact) return tools;
   if (!session.party.open && (globalThis.location?.hash ?? '') !== routes.hostGuests(session.id)) tools.push(iconLink(iconId.users, STR.guests, routes.hostGuests(session.id)));
   const more = iconButton(iconId.ellipsisVertical, STR.menu);
@@ -152,12 +169,12 @@ function toolButtons(session, { lobby, compact, onLeft }) {
 }
 
 // The header for a party screen. lobby: the party logo is the title. compact: one row (game screens, QR only).
-// onLeft: called after "Leave host mode" instead of going to the lobby (the lobby itself re-renders).
-export function partyHeader(session, { title, back = null, actions = [], lobby = false, compact = false, onLeft = null }) {
-  const tools = toolButtons(session, { lobby, compact, onLeft });
-  if (compact) return headerBar({ title, back, actions, tools, compact });
+// booth: the Photo Booth screen itself (no camera button). end: buttons after the party tools (sound toggle). onLeft: called after "Leave host mode" instead of going to the lobby (the lobby itself re-renders).
+export function partyHeader(session, { title, back = null, actions = [], end = [], lobby = false, compact = false, booth = false, onLeft = null }) {
+  const tools = toolButtons(session, { lobby, compact, booth, onLeft });
+  if (compact) return headerBar({ title, back, actions, tools, end, compact });
   if (lobby) {
-    return headerBar({ title: session.party.name, heading: partyLogo(session.party, { size: 'md', animate: true }), back, actions, tools });
+    return headerBar({ title: session.party.name, heading: partyLogo(session.party, { size: 'md', animate: true }), back, actions, tools, end });
   }
-  return headerBar({ title, logo: partyLogo(session.party, { size: 'sm' }), back, actions, tools });
+  return headerBar({ title, logo: partyLogo(session.party, { size: 'sm' }), back, actions, tools, end });
 }

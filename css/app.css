@@ -818,7 +818,7 @@ button.row:active {
 }
 
 /* Screen changes (app.js): a short cross-fade with a 12px slide (data-nav), and on lobby <-> game the
-   tapped card's icon and title morph into the game header (data-morph; app.js names the card side). */
+   tapped card's title morphs into the game header's title (data-morph; app.js names the card side). */
 ::view-transition-group(*) {
   animation-duration: 0.26s;
   animation-timing-function: var(--ease);
@@ -844,10 +844,6 @@ button.row:active {
 
 :root[data-nav='back']::view-transition-new(root) {
   animation-name: nav-in-right;
-}
-
-:root[data-morph] .game-hdr .game-hdr-icon {
-  view-transition-name: game-icon;
 }
 
 :root[data-morph] .game-hdr .hdr-title {

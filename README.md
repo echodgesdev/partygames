@@ -2,7 +2,7 @@
 
 Party games on your guests' phones, with no app to install and no server. You build a party on your phone (games, answers, a key for each guest). The whole party goes into one link, printed as one QR code. Guests scan it, type their 3-character key and play. Nothing is sent anywhere: each phone keeps its own copy.
 
-Games, grouped for the host: Pastimes (Wordle, Crossword, Word Search, Puzzle Slider), Party games (Trivia, Charades, Headbands, Spy Among Us, Werewolf, Letter Categories, Scavenger Hunt), Icebreakers (Mixer Questions, Would You Rather, People Bingo, Secret Agent) and Extras (Secret Santa, Photo Booth, Spin the Wheel, White Elephant, Prize Draw, Party Checklist). Secret Santa, Spy Among Us and Werewolf are dealt in the wizard: if you add a guest later, deal again.
+Games, grouped for the host: Pastimes (Wordle, Crossword, Word Search, Puzzle Slider), Party Games (Trivia, Charades, Headbands, Spy Among Us, Werewolf, Letter Categories, Scavenger Hunt), Icebreakers (Mixer Questions, Would You Rather, People Bingo, Secret Agent) and Extras (Secret Santa, Spin the Wheel, White Elephant, Prize Draw, Party Checklist). Every party also has a built-in Photo Booth (the camera button at the top of the lobby; set its caption on the Finish step). Each guest's party passport (the stamp button) fills as they finish games; **Reset Passport** in it clears that phone's progress for the party. Secret Santa, Spy Among Us and Werewolf are dealt in the wizard: if you add a guest later, deal again.
 
 ## Publish it on GitHub Pages
 
@@ -14,13 +14,13 @@ The party link uses whatever address the site is opened from. **Build the party 
 
 ## Host a party, step by step
 
-1. Open the site and tap **Start a party**.
+1. Open the site and tap **Start A Party**.
 2. **Name**: the party name and a color theme. The whole app takes these colors for your guests.
 3. **Guests**: add each guest (or paste a list, one name per line). Each gets a 3-character key. Add a few spare names ("Guest 1", "Guest 2") for plus-ones.
-4. **Games**: tap **Add a game**, pick a type, give it a name and fill it in. You can add the same type more than once.
+4. **Games**: tap **Add A Game**, pick a type, give it a name and fill it in. You can add the same type more than once.
    - **Lock behind an access key**: the game stays closed until you say its key out loud. Trivia is always locked, so everyone starts together.
    - Secret Agent needs guests: you write one mission per guest. Each guest sees only their own.
-   - White Elephant: tap **Copy guest list**. On the night, your phone shows the gift order; guests only see the names.
+   - White Elephant: tap **Copy Guest List**. On the night, your phone shows the gift order; guests only see the names.
    - Puzzle Slider: pick one of the six built-in artworks (they work offline), or paste a picture web address (`https://...`). Short addresses save QR space.
 5. **Finish**: choose a host PIN (4-6 characters). It opens the host screens on any phone. Do not share it.
 6. Watch the size meter: under 60% is easy to scan; over 60% print it large; over 100% will not fit, so trim the games.
@@ -28,20 +28,20 @@ The party link uses whatever address the site is opened from. **Build the party 
 
 ## On the night
 
-Open the party on your phone (Home → your party, or scan the sign and choose **I'm the host** with your PIN). **Host tools** has:
+Open the party on your phone (Home → your party, or scan the sign and choose **I'm The Host** with your PIN). **Host Tools** has:
 
 | Screen | Use |
 |---|---|
-| Guest list | Each guest's key. **Hide keys** masks them; tap a guest to show only their key full-screen. |
-| Answer keys & access codes | The codes to read out for locked games, and the answers (Wordle words, trivia answers, every mission). |
-| Party QR code | Show, print, copy or share the link again. |
-| Play / view the games | The lobby, as the host. White Elephant shows your secret order here (reshuffle if you need to). |
+| Guest List | Each guest's key. **Hide Keys** masks them; tap a guest to show only their key full-screen. |
+| Answer Keys & Access Codes | The codes to read out for locked games, and the answers (Wordle words, trivia answers, every mission). |
+| Party QR Code | Show, print, copy or share the link again. |
+| Play / View The Games | The lobby, as the host. White Elephant shows your secret order here (reshuffle if you need to). |
 
-Guests: scan → **I'm a guest** → key → lobby. Their progress is kept if they reload or come back later.
+Guests: scan → **I'm A Guest** → key → lobby. Their progress is kept if they reload or come back later.
 
 ## Changing the party
 
-Host tools → **Edit party games** (or Home → **Edit a party** and paste the link with your PIN). Saving makes a **new QR code**: print it and ask everyone to scan again. Guest keys stay the same, progress in games you did not change is kept, and games you changed start fresh.
+Host Tools → **Edit Party Games** (or Home → **Edit A Party** and paste the link with your PIN). Saving makes a **new QR code**: print it and ask everyone to scan again. Guest keys stay the same, progress in games you did not change is kept, and games you changed start fresh.
 
 ## Limits
 
@@ -58,15 +58,15 @@ Needs Node 18 or newer; no install step, no dependencies.
 |---|---|
 | Dev server | `node dev/serve.mjs`, then open http://localhost:8123/ |
 | Tests (Node) | `node test/run-node.mjs` |
-| Tests (browser) | http://localhost:8123/test/ with the dev server running |
-| One game on its own | http://localhost:8123/dev/game.html |
+| Tests (browser) | http://127.0.0.1:8123/test/ with the dev server running |
+| One game on its own | http://127.0.0.1:8123/dev/game.html |
 
-Contributor notes are in [CLAUDE.md](CLAUDE.md).
+Contributor notes are in [CLAUDE.md](CLAUDE.md); how the code is organised is in [docs/architecture.md](docs/architecture.md).
 
 ## Credits
 
 - Font: [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) by The Fredoka Project Authors, SIL Open Font License 1.1 (`css/fonts/`, license in `css/fonts/OFL.txt`).
-- QR code reader (Join a party, on browsers without a built-in reader): [jsQR](https://github.com/cozmo/jsQR) by Cosmo Wolfe, Apache License 2.0 (`js/vendor/jsQR.js`, license in `js/vendor/jsQR.LICENSE.txt`).
+- QR code reader (Join A Party, on browsers without a built-in reader): [jsQR](https://github.com/cozmo/jsQR) by Cosmo Wolfe, Apache License 2.0 (`js/vendor/jsQR.js`, license in `js/vendor/jsQR.LICENSE.txt`).
 - QR code generator: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT license (`js/vendor/qrcode.js`). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 - Icons: [Font Awesome Free](https://fontawesome.com) 6.7.2 by Fonticons, Inc., CC BY 4.0. A few simple icons (chevron up, dice, copy, eye, gear, house, image, key, print, QR code, rotate, shuffle, users) were drawn as simple paths for this project with AI help. See `js/core/icons.js`. The app icon (`dev/icons.mjs`) was also drawn in code with AI help.
 - Built-in puzzle pictures (`img/puzzles/`): public-domain artworks from the [Art Institute of Chicago](https://www.artic.edu/open-access/open-access-images), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/):

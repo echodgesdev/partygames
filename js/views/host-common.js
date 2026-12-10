@@ -1,5 +1,5 @@
 import { div, p } from '../core/dom.js';
-import { mountNotFound } from '../components/parts.js';
+import { mountNotFound } from '../ui/parts.js';
 import { partyHeader } from '../components/party-bar.js';
 import { loadSession } from '../data/session.js';
 import { routes } from '../routes.js';

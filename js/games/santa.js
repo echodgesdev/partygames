@@ -1,7 +1,7 @@
 import { button, cls, div, h3, iconButton, labeledButton, option, p, plainButton, select, span, setPressed, textarea } from '../core/dom.js';
 import { iconId } from '../core/icons.js';
 import { evt, keys } from '../core/events.js';
-import { tipLabel } from '../components/parts.js';
+import { tipLabel } from '../ui/parts.js';
 import { reducedMotion } from '../core/feel.js';
 import { svg } from '../core/svg.js';
 import { feel } from '../data/juice.js';

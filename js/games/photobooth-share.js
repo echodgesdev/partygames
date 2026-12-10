@@ -5,10 +5,10 @@ import { saveFile, safeFileName } from '../core/files.js';
 import { dateStamp } from '../core/time.js';
 import { celebrate } from '../data/juice.js';
 import { activeStyle } from '../data/theme.js';
-import { openModal } from '../components/modal.js';
+import { openModal } from '../ui/modal.js';
 import { drawPartyLogo, logoSpec } from '../components/party-logo.js';
-import { choiceToggle, modalRow } from '../components/rows.js';
-import { toast } from '../components/toast.js';
+import { choiceToggle, modalRow } from '../ui/rows.js';
+import { toast } from '../ui/toast.js';
 import { APPS, CAPTION_LINES, LAYOUTS, appLink, appsFor, cardLayout, confettiBits, coverCrop, keepsakeLayout, wrapLines } from './photobooth-logic.js';
 
 const STR = {

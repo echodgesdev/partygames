@@ -244,3 +244,22 @@ test('wizard: a custom style is kept only for the custom theme, through save, re
   draft.party.theme = 15;
   eq(validateStep(draft, 'name').length, 1, 'past the last theme');
 });
+
+test('wizard: the Photo Booth caption is cleaned on save, and an old photobooth game moves into it on edit', async () => {
+  const draft = sampleDraft();
+  eq(draft.party.caption, '', 'a new draft has no caption');
+  draft.party.caption = '  Merry   Christmas! ';
+  eq(cleanParty(draft.party).caption, 'Merry Christmas!');
+  eq(cleanParty({ ...draft.party, caption: 'x'.repeat(60) }).caption.length, 40, 'capped');
+  const host = await (await openParty(await encodeParty(cleanParty(draft.party), draft.pin))).asHost(draft.pin);
+  eq(draftFromParty(host, draft.pin).party.caption, 'Merry Christmas!', 'edit keeps it');
+  eq(reviveDraft(JSON.parse(JSON.stringify(draft))).party.caption, draft.party.caption, 'revive keeps it');
+
+  const old = { ...cleanParty(sampleDraft().party), caption: '' };
+  old.games.push({ id: '9', type: 'photobooth', name: 'Photo Booth', lock: null, def: { c: 'Old caption' } });
+  const edit = draftFromParty(old, '1234');
+  eq(edit.party.games.map((g) => g.type), ['wordle', 'trivia', 'agent'], 'the photobooth game is dropped');
+  eq(edit.party.caption, 'Old caption', 'its caption moves to the party');
+  eq(draftFromParty({ ...old, caption: 'Mine' }, '1234').party.caption, 'Mine', 'a party caption wins');
+  eq(reviveDraft({ party: { id: 'abc123', games: old.games } }).party.games.some((g) => g.type === 'photobooth'), false, 'revive drops it too');
+});

@@ -1,10 +1,10 @@
 import { button, classes, cls, div, h3, iconButton, input, labeledButton, li, ol, p, plainButton, span, strong } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
-import { toast } from '../components/toast.js';
+import { toast } from '../ui/toast.js';
 import {
   DIRS, EMPTY, MAX_CLUE, MAX_LEN, MAX_WORDS, MIN_LEN, MIN_WORDS,
   cellLabel, cleanAnswer, done as isDone, entriesAt, entryAt, entryCorrect, entryFilled, filledCount, isSolved, layout, layoutFor, letterTotal,

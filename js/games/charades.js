@@ -3,9 +3,9 @@ import { evt } from '../core/events.js';
 import { feel } from '../data/juice.js';
 import { countUp } from '../core/feel.js';
 import { turnTimer, WARN_SECONDS } from '../core/turn-timer.js';
-import { endGame, liveRegion, paintTension } from '../components/game-kit.js';
+import { endGame, liveRegion, paintTension } from '../ui/game-kit.js';
 import { randomInt } from '../core/math.js';
-import { confirmDialog } from '../components/modal.js';
+import { confirmDialog } from '../ui/modal.js';
 import { rollScore, shakeTimeUp, swapWord, validateWords, wordsEditor } from './word-turns.js';
 import {
   MAX_WORD,

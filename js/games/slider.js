@@ -2,12 +2,12 @@ import { button, classes, cls, div, iconButton, img, p, plainButton, setPressed,
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import { clamp } from '../core/math.js';
 import { clockTime } from '../core/time.js';
-import { choiceToggle } from '../components/rows.js';
-import { textField } from '../components/controls.js';
-import { confirmDialog } from '../components/modal.js';
+import { choiceToggle } from '../ui/rows.js';
+import { textField } from '../ui/controls.js';
+import { confirmDialog } from '../ui/modal.js';
 import { BUILT_INS, SIZES, builtIn, builtInRef, done, isPicture, isSolved, isValidBoard, move, pictureUrl, shareText, shuffleBoard, tileBackground, tileLabel } from './slider-logic.js';
 
 const STR = {

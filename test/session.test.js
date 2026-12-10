@@ -1,8 +1,9 @@
 import { test, eq } from './harness.js';
 import { encodeParty, newPartyId } from '../js/data/codec.js';
-import { getGuestKey, getHostPin, getPlayerName, isPlusOne, putParty } from '../js/data/party-store.js';
-import { plusOnePlays } from '../js/games/index.js';
+import { getGuestKey, getHostPin, getPlayerName, getProgress, getStamps, isPlusOne, putParty, setProgress, setStamps } from '../js/data/party-store.js';
+import { boothGame, plusOnePlays } from '../js/games/index.js';
 import {
+  BOOTH_ID,
   dropSession,
   enterAsGuest,
   enterAsHost,
@@ -11,6 +12,7 @@ import {
   findGame,
   isOpenKey,
   gameCtx,
+  gameState,
   isPlayable,
   leave,
   loadSession,
@@ -167,4 +169,38 @@ test('session: enterOpen refuses a guest-list party; an open key is dropped when
   const next = await loadSession(open.id);
   eq(next.role, null);
   eq(getGuestKey(open.id), null);
+});
+
+test('session: the built-in Photo Booth keeps photos when the caption changes', async () => {
+  const p = { ...party(), caption: 'Hi' };
+  putParty(p.id, await encodeParty(p, PIN), p.name);
+  const s = await loadSession(p.id);
+  await enterAsGuest(s, 'AAA');
+  const booth = boothGame(s.party);
+  eq(booth.def, { c: 'Hi' });
+  gameCtx(s, booth).save({ p: [], r: 1 });
+  putParty(p.id, await encodeParty({ ...p, caption: 'Hello' }, PIN), p.name);
+  const next = await loadSession(p.id);
+  const again = boothGame(next.party);
+  eq([again.def, gameState(next, again)], [{ c: 'Hello' }, { p: [], r: 1 }]);
+});
+
+test('session: an old photobooth game hands its photos and seen stamp to the built-in booth', async () => {
+  const old = { id: 'pb', type: 'photobooth', name: 'Photo Booth', lock: null, def: { c: 'Merry Christmas!' } };
+  const p = { ...party(), games: [...party().games, old] };
+  putParty(p.id, await encodeParty(p, PIN), p.name);
+  const saved = { p: ['data:image/jpeg;base64,AAAA'], d: 1 };
+  setProgress(p.id, 'pb', old.def, saved);
+  setStamps(p.id, ['pb']);
+  const s = await loadSession(p.id);
+  await enterAsGuest(s, 'BBB');
+  const booth = boothGame(s.party);
+  eq(booth.def, { c: 'Merry Christmas!' }, 'the old caption');
+  eq(gameState(s, booth), saved, 'the photos moved');
+  eq(getStamps(p.id), ['pb', BOOTH_ID], 'the stamp is not shown again');
+  gameCtx(s, booth).save({ p: [] });
+  dropSession(p.id);
+  await loadSession(p.id);
+  eq(gameState(s, booth), { p: [] }, 'copied once: later booth saves are not overwritten');
+  eq(getProgress(p.id, 'pb', old.def), saved, 'the old record stays');
 });

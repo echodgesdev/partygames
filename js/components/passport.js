@@ -1,16 +1,17 @@
 // The party passport: a header button (a stamp icon in a progress ring) that opens the badge sheet, and the lobby's
 // greeting line, which plays the new-stamp moment on that button.
-import { a, cls, div, p, plainButton, span } from '../core/dom.js';
+import { a, cls, div, labeledButton, p, plainButton, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { reducedMotion } from '../core/feel.js';
 import { svg } from '../core/svg.js';
 import { celebrate, feel } from '../data/juice.js';
-import { getStamps, hasStamps, setStamps } from '../data/party-store.js';
-import { gameState, isPlayable, role } from '../data/session.js';
-import { gameType, plusOnePlays } from '../games/index.js';
+import { clearPartyProgress, getStamps, hasStamps, setStamps } from '../data/party-store.js';
+import { BOOTH_ID, gameState, isPlayable, role } from '../data/session.js';
+import { boothGame, gameType, isListed, plusOnePlays } from '../games/index.js';
 import { routes } from '../routes.js';
-import { openModal } from './modal.js';
-import { modalRow } from './rows.js';
+import { confirmDialog, openModal } from '../ui/modal.js';
+import { modalRow } from '../ui/rows.js';
+import { toast } from '../ui/toast.js';
 import { greeting, isStamped, newStamps, passport, passportLabel } from './passport-logic.js';
 import { todayKey } from './parties-logic.js';
 
@@ -19,6 +20,11 @@ const STR = {
   complete: 'Passport complete!',
   badgeStamped: 'stamped',
   badgeOpen: 'not stamped yet',
+  reset: 'Reset Passport',
+  resetTitle: 'Reset Your Passport?',
+  resetMessage: 'This clears every stamp and all your game progress for this party on this phone, Photo Booth photos included. It cannot be undone.',
+  resetGo: 'Reset Everything',
+  resetDone: 'Passport reset',
 };
 const START_MS = 350; // after the lobby cards have popped in
 const RING_MS = 600;
@@ -30,9 +36,16 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 // A hand-drawn 24×24 rubber stamp: knob, neck, flared head and base.
 const STAMP = 'M12 2.5a3.2 3.2 0 0 0-1.4 6.1V12H7a3 3 0 0 0-3 3v1.5h16V15a3 3 0 0 0-3-3h-3.6V8.6A3.2 3.2 0 0 0 12 2.5zM4 18.5h16v2.5H4z';
 
-// The passport's games in lobby order: [{ id, name, glyph, stamped, playable }] (a plus-one sees only the open ones).
+function gameHref(session, game) {
+  if (!isPlayable(game)) return routes.party(session.id);
+  return game.id === BOOTH_ID ? routes.photos(session.id) : routes.game(session.id, game.id);
+}
+
+// The passport's games in lobby order, then the built-in Photo Booth: [{ id, name, glyph, stamped, playable, href }]
+// (a plus-one sees only the open ones).
 export function passportGames(session) {
-  const games = session.role === role.plus ? session.party.games.filter(plusOnePlays) : session.party.games;
+  const listed = session.party.games.filter(isListed);
+  const games = [...(session.role === role.plus ? listed.filter(plusOnePlays) : listed), boothGame(session.party)];
   return games.map((game) => {
     const type = gameType(game.type);
     return {
@@ -41,6 +54,7 @@ export function passportGames(session) {
       glyph: type.icon,
       stamped: isStamped(type, game.def, gameState(session, game)),
       playable: isPlayable(game),
+      href: gameHref(session, game),
     };
   });
 }
@@ -74,7 +88,7 @@ function stampIcon() {
 
 function badge(game) {
   const label = `${game.name}, ${game.stamped ? STR.badgeStamped : STR.badgeOpen}`;
-  const node = a({ class: 'passport-badge', href: game.playable ? routes.game(game.partyId, game.id) : routes.party(game.partyId), 'aria-label': label });
+  const node = a({ class: 'passport-badge', href: game.href, 'aria-label': label });
   node.classList.toggle(cls.done, game.stamped);
   node.append(span({ class: 'passport-badge-glyph', 'aria-hidden': 'true' }, game.glyph));
   node.append(span({ class: 'passport-badge-name', 'aria-hidden': 'true' }, game.name));
@@ -84,7 +98,7 @@ function badge(game) {
 
 // The sheet: a big ring with 'stamped/total' inside and one badge per game (tap one to go to that game).
 export function openPassport(session) {
-  const games = passportGames(session).map((game) => ({ ...game, partyId: session.id }));
+  const games = passportGames(session);
   const book = passport(games);
   const big = div({ class: 'passport-big', role: 'img', 'aria-label': passportLabel(book.count, book.total) });
   big.append(ring(book.count / (book.total || 1)));
@@ -95,7 +109,17 @@ export function openPassport(session) {
   grid.append(...games.map(badge));
   const rows = [modalRow(null, sum), modalRow(null, grid)];
   if (book.complete) rows.push(modalRow(null, div({ class: 'passport-complete', role: 'status' }, STR.complete)));
+  const resetBtn = labeledButton(null, STR.reset, 'danger passport-reset');
+  rows.push(modalRow(null, resetBtn));
   const modal = openModal(STR.title, ...rows);
+  resetBtn.addEventListener(evt.click, async () => {
+    modal.close();
+    const yes = await confirmDialog({ title: STR.resetTitle, message: STR.resetMessage, confirmLabel: STR.resetGo, danger: true });
+    if (!yes) return;
+    clearPartyProgress(session.id);
+    toast(STR.resetDone);
+    window.dispatchEvent(new Event(evt.hashchange)); // redraw this screen from the cleared state
+  });
   modal.classList.add('passport-modal');
   const watch = new AbortController();
   window.addEventListener(evt.hashchange, () => modal.close(), { signal: watch.signal });

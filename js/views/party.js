@@ -1,14 +1,14 @@
 import { a, classes, cls, div, h1, labeledButton, p, plainButton, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { textField } from '../components/controls.js';
-import { card, codeField, emptyState, fieldError, infoTip, mountNotFound } from '../components/parts.js';
+import { textField } from '../ui/controls.js';
+import { card, codeField, emptyState, fieldError, infoTip, mountNotFound } from '../ui/parts.js';
 import { partyHeader } from '../components/party-bar.js';
 import { lobbyTop, passportGames } from '../components/passport.js';
 import { isStamped } from '../components/passport-logic.js';
 import { showSplash } from '../components/splash.js';
-import { confirmDialog, openModal } from '../components/modal.js';
-import { modalRow } from '../components/rows.js';
+import { confirmDialog, openModal } from '../ui/modal.js';
+import { modalRow } from '../ui/rows.js';
 import {
   enterAsGuest,
   enterAsHost,
@@ -23,7 +23,7 @@ import {
   unlock,
 } from '../data/session.js';
 import { celebrate, feel } from '../data/juice.js';
-import { gameType, plusOnePlays } from '../games/index.js';
+import { gameType, isListed, plusOnePlays } from '../games/index.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
@@ -267,7 +267,8 @@ export function mount(root, params) {
   function renderLobby() {
     const plus = session.role === role.plus;
     const body = div(classes('page', 'stack'));
-    const games = plus ? session.party.games.filter(plusOnePlays) : session.party.games;
+    const listed = session.party.games.filter(isListed);
+    const games = plus ? listed.filter(plusOnePlays) : listed;
     top?.stop();
     top = lobbyTop({
       partyId: id,
@@ -279,13 +280,13 @@ export function mount(root, params) {
     body.append(top.el);
     if (games.length) body.append(...games.map(gameCard));
     else body.append(emptyState(STR.noGames));
-    if (plus && games.length < session.party.games.length) body.append(p('muted guest-plus-note', STR.plusOneNote));
+    if (plus && games.length < listed.length) body.append(p('muted guest-plus-note', STR.plusOneNote));
     body.append(leaveFooter());
     const onLeft = () => {
       step = 'choice';
       renderWelcome();
     };
-    const header = partyHeader(session, { lobby: true, back: session.isHost ? routes.home : null, onLeft });
+    const header = partyHeader(session, { lobby: true, back: routes.home, onLeft });
     root.replaceChildren(header, body);
     top.play(header.querySelector('.passport-btn'));
   }

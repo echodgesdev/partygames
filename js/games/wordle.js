@@ -1,5 +1,5 @@
 import { button, classes, div, iconButton, input, ol, li, p, span, strong } from '../core/dom.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import { wait } from '../core/feel.js';
 import { celebrate, feel } from '../data/juice.js';
 import { evt, keys } from '../core/events.js';

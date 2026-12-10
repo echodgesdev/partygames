@@ -5,15 +5,16 @@ import { icon, iconId } from '../core/icons.js';
 import { encodeParty, partyUrl } from '../data/codec.js';
 import { CUSTOM_THEME, THEMES, applyTheme } from '../data/theme.js';
 import { GAME_TYPES } from '../games/index.js';
+import { MAX_CAPTION, MAX_PHOTOS } from '../games/photobooth-logic.js';
 import { routes } from '../routes.js';
-import { textField } from './controls.js';
-import { confirmDialog } from './modal.js';
-import { choiceToggle } from './rows.js';
-import { codeField, infoTip, meter, tipLabel } from './parts.js';
-import { usage } from './qr.js';
+import { textField } from '../ui/controls.js';
+import { confirmDialog } from '../ui/modal.js';
+import { choiceToggle } from '../ui/rows.js';
+import { codeField, infoTip, meter, tipLabel } from '../ui/parts.js';
+import { usage } from '../ui/qr.js';
 import { themePicker } from './theme-picker.js';
 import { celebrate } from '../data/juice.js';
-import { toast } from './toast.js';
+import { toast } from '../ui/toast.js';
 import {
   MAX_GUEST_NAME,
   MAX_PARTY_NAME,
@@ -84,6 +85,10 @@ const STR = {
   pin: 'Host PIN',
   pinPlaceholder: '4-6 characters',
   pinHint: 'You type this PIN to open the host screens: answer keys, missions and access keys. Do not share it.',
+  caption: 'Photo Booth Caption',
+  captionField: 'Photo Booth caption',
+  captionPlaceholder: 'e.g. Merry Christmas!',
+  captionHint: `Every party has a Photo Booth (the camera button at the top). Guests take ${MAX_PHOTOS} photos and save them as a strip with the party name, this caption and the date. Optional.`,
   summary: 'Summary',
   sumName: 'Party',
   sumTheme: 'Theme',
@@ -382,6 +387,13 @@ export function finishStep(draft, change) {
     change();
   });
 
+  const caption = textField(STR.captionPlaceholder, 'wizard-caption', { maxlength: MAX_CAPTION, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': STR.captionField });
+  caption.value = party.caption ?? '';
+  caption.addEventListener(evt.input, () => {
+    party.caption = caption.value;
+    change();
+  });
+
   const locked = party.games.filter(isLocked).map((g) => `${g.name} (${String(g.lock).toUpperCase()})`);
   const rows = [
     [STR.sumName, party.name.trim()],
@@ -398,6 +410,6 @@ export function finishStep(draft, change) {
     row.append(main);
     summary.append(row);
   }
-  box.append(labeledField(STR.pin, pin, STR.pinHint), div('section-label', STR.summary), summary);
+  box.append(labeledField(STR.pin, pin, STR.pinHint), labeledField(STR.caption, caption, STR.captionHint), div('section-label', STR.summary), summary);
   return { el: box, focus: () => (draft.pin ? null : pin.focus()) };
 }

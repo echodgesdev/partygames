@@ -2,14 +2,14 @@ import { button, classes, div, input, li, ol, p, plainButton, span, strong } fro
 import { feel } from '../data/juice.js';
 import { countUp, wait } from '../core/feel.js';
 import { turnTimer } from '../core/turn-timer.js';
-import { endGame, liveRegion, paintTension } from '../components/game-kit.js';
+import { endGame, liveRegion, paintTension } from '../ui/game-kit.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { clockTime } from '../core/time.js';
-import { choiceToggle, labeledField } from '../components/rows.js';
-import { listEditor } from '../components/list-editor.js';
-import { confirmDialog } from '../components/modal.js';
+import { choiceToggle, labeledField } from '../ui/rows.js';
+import { listEditor } from '../ui/list-editor.js';
+import { confirmDialog } from '../ui/modal.js';
 import {
   DEFAULT_TIME,
   LETTERS,

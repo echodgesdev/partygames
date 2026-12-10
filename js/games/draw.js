@@ -4,9 +4,9 @@ import { wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
-import { confirmDialog } from '../components/modal.js';
-import { listEditor } from '../components/list-editor.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
+import { confirmDialog } from '../ui/modal.js';
+import { listEditor } from '../ui/list-editor.js';
 import {
   MAX_NAME,
   MAX_PRIZE,

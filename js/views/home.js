@@ -1,4 +1,4 @@
-import { card, infoTip } from '../components/parts.js';
+import { card, infoTip } from '../ui/parts.js';
 import { formatPartyDate, splitParties, todayKey } from '../components/parties-logic.js';
 import { reviveDraft } from '../components/wizard-logic.js';
 import { a, classes, div, h1, iconLink, newId, p, span } from '../core/dom.js';

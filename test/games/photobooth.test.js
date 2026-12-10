@@ -4,6 +4,7 @@ import {
   LAYOUTS,
   MAX_PHOTOS,
   addPhoto,
+  boothState,
   appLink,
   appsFor,
   CAPTION_LINES,
@@ -20,6 +21,7 @@ import {
   gridCells,
   keepsakeLayout,
   photosOf,
+  reelDone,
   removePhoto,
   summaryText,
   wrapLines,
@@ -41,7 +43,6 @@ test('photobooth: module contract basics', () => {
   eq(game.icon, '📸');
   eq(game.blank(), {});
   eq(game.answerKey({}, {}), null);
-  eq(typeof game.help, 'string');
 });
 
 test('photobooth: caption is optional, trimmed and never stored empty', () => {
@@ -241,4 +242,17 @@ test('photobooth: done when the reel is full or saved', () => {
   eq(boothDone({}, { p: Array(MAX_PHOTOS - 1).fill(url) }), false);
   eq(boothDone({}, { p: Array(MAX_PHOTOS).fill(url) }), true);
   eq(boothDone({}, { p: Array(4).fill(url) }), true, 'an old reel of 4 still counts');
+});
+
+test('photobooth: a full reel is remembered (r) after photos are deleted, and keeps the stamp', () => {
+  const url = 'data:image/jpeg;base64,AAAA';
+  eq(reelDone(null), false);
+  eq(reelDone({ p: [url, url] }), false);
+  eq(reelDone({ p: Array(MAX_PHOTOS).fill(url) }), true, 'an old full save without r');
+  eq(reelDone({ p: [url], r: 1 }), true);
+  eq(boothState([url]), { p: [url] });
+  eq(boothState([url], { saved: true }), { p: [url], d: 1 });
+  eq(boothState(Array(MAX_PHOTOS).fill(url)).r, 1, 'filling the reel sets r');
+  eq(boothState([url], { reel: true }), { p: [url], r: 1 }, 'r stays after a delete');
+  eq(boothDone({}, { p: [], r: 1 }), true);
 });

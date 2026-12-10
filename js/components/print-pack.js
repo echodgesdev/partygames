@@ -1,7 +1,7 @@
 // The printable host pack: QR poster, guest key slips, guest list and answer keys (print.css lays it out).
-import { openModal } from './modal.js';
-import { qrSheet, qrVersion } from './qr.js';
-import { chipsRow, modalRow } from './rows.js';
+import { openModal } from '../ui/modal.js';
+import { qrSheet, qrVersion } from '../ui/qr.js';
+import { chipsRow, modalRow } from '../ui/rows.js';
 import { div, h2, h3, labeledButton, p, section, span, table, tbody, td, th, thead, tr } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';

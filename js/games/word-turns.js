@@ -3,8 +3,8 @@ import { button, div, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { countUp, wait } from '../core/feel.js';
 import { celebrate, feel } from '../data/juice.js';
-import { choiceToggle } from '../components/rows.js';
-import { listEditor } from '../components/list-editor.js';
+import { choiceToggle } from '../ui/rows.js';
+import { listEditor } from '../ui/list-editor.js';
 import {
   DEFAULT_SECONDS,
   MAX_WORD,

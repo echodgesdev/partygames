@@ -2,10 +2,10 @@ import { cls, div, labeledButton, li, ol, p, plainButton, span, ul } from '../co
 import { evt } from '../core/events.js';
 import { wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
-import { confirmDialog } from '../components/modal.js';
-import { liveRegion } from '../components/game-kit.js';
+import { confirmDialog } from '../ui/modal.js';
+import { liveRegion } from '../ui/game-kit.js';
 import { feel } from '../data/juice.js';
-import { listEditor } from '../components/list-editor.js';
+import { listEditor } from '../ui/list-editor.js';
 import { isValidOrder, newOrder, nextUp, orderFrom, toggleGone } from './elephant-logic.js';
 
 const GIFT = '🎁';

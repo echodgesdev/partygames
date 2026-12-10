@@ -1,6 +1,6 @@
 import { test, eq } from './harness.js';
 import qrcode from '../js/vendor/qrcode.js';
-import { usage, qrVersion } from '../js/components/qr.js';
+import { usage, qrVersion } from '../js/ui/qr.js';
 
 const BASE = 'https://example.github.io/party/#/p/';
 const DATA_BITS = 2956 * 8;

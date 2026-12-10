@@ -1,11 +1,11 @@
 import { cls, div, li, plainButton, span, ul } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import { countUp } from '../core/feel.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { listEditor } from '../components/list-editor.js';
-import { meter } from '../components/parts.js';
+import { listEditor } from '../ui/list-editor.js';
+import { meter } from '../ui/parts.js';
 import { allChecked, checkedFrom, progressText, toggleChecked } from './hunt-logic.js';
 
 const STR = {

@@ -1,5 +1,6 @@
 import { test, eq } from './harness.js';
-import { CATEGORIES, GAME_TYPES, categoryOf, gameType } from '../js/games/index.js';
+import { CATEGORIES, GAME_TYPES, boothCaption, boothGame, categoryOf, gameType, isListed } from '../js/games/index.js';
+import { BOOTH_ID } from '../js/data/session.js';
 
 const TYPES = ['wordle', 'crossword', 'wordsearch', 'slider', 'trivia', 'charades', 'headbands', 'spy', 'werewolf', 'scatter', 'hunt', 'mixer', 'wyr', 'bingo', 'agent', 'santa', 'photobooth', 'wheel', 'elephant', 'draw', 'checklist'];
 const METHODS = ['blank', 'validate', 'editor', 'play', 'answerKey', 'summary'];
@@ -34,8 +35,21 @@ test('blank defs are JSON-safe and validate returns a list of strings', () => {
   }
 });
 
-test('every game type is in exactly one category, in display order', () => {
-  eq(CATEGORIES.flatMap((c) => c.types), TYPES);
-  for (const type of TYPES) eq(typeof categoryOf(type)?.label, 'string', type);
+test('every game type the host can add is in exactly one category, in display order; the built-in Photo Booth in none', () => {
+  eq(CATEGORIES.flatMap((c) => c.types), TYPES.filter((type) => type !== 'photobooth'));
+  for (const type of TYPES.filter((t) => t !== 'photobooth')) eq(typeof categoryOf(type)?.label, 'string', type);
+  eq(categoryOf('photobooth'), null);
   eq(categoryOf('nope'), null);
+});
+
+test('every party has a built-in Photo Booth; an old photobooth game is hidden and lends its caption', () => {
+  eq(boothGame({ games: [] }), { id: BOOTH_ID, type: 'photobooth', name: 'Photo Booth', lock: null, def: {} });
+  eq(boothGame({ caption: ' Cheers ', games: [] }).def, { c: 'Cheers' });
+  eq(/^[a-z0-9]+$/.test(BOOTH_ID), false, 'never a wizard game id');
+  const old = { id: 'pb', type: 'photobooth', name: 'Photo Booth', lock: null, def: { c: 'Merry Christmas!' } };
+  const hunt = { id: 'h', type: 'hunt', name: 'Hunt', lock: null, def: { i: ['Sock'] } };
+  eq([isListed(old), isListed(hunt)], [false, true]);
+  eq(boothCaption({ caption: '', games: [hunt, old] }), 'Merry Christmas!', 'the old game lends its caption');
+  eq(boothCaption({ caption: 'Ours', games: [old] }), 'Ours', 'the party caption wins');
+  eq(boothCaption({ games: [{ ...old, def: null }] }), '', 'a locked old booth has no caption to lend');
 });

@@ -2,10 +2,10 @@ import { button, classes, div, h2, iconButton, input, labeledButton, ol, li, p, 
 import { feel } from '../data/juice.js';
 import { evt } from '../core/events.js';
 import { countUp, wait } from '../core/feel.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import { iconId } from '../core/icons.js';
 import { clamp } from '../core/math.js';
-import { textField } from '../components/controls.js';
+import { textField } from '../ui/controls.js';
 import {
   DEFAULT_POINTS,
   MAX_CHOICES,

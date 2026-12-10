@@ -1,4 +1,6 @@
-# Party Game Manager — scope and subagent plan
+# Party Game Manager — original scope and subagent plan (history)
+
+> **Out of date: kept for history only.** This is the plan the first build followed. Much has changed since: the per-section AES sealing was replaced by one compressed, scrambled block; there are 21 game types, 15 themes, open parties, plus-ones, a party passport and a built-in Photo Booth. For how the app works now, read [CLAUDE.md](../../CLAUDE.md) (contracts) and [docs/architecture.md](../architecture.md) (structure).
 
 ## Context
 

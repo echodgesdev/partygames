@@ -1,12 +1,12 @@
 import { button, cls, div, labeledButton, li, p, plainButton, span, ul } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
-import { confirmDialog } from '../components/modal.js';
-import { listEditor } from '../components/list-editor.js';
-import { meter } from '../components/parts.js';
-import { toast } from '../components/toast.js';
+import { confirmDialog } from '../ui/modal.js';
+import { listEditor } from '../ui/list-editor.js';
+import { meter } from '../ui/parts.js';
+import { toast } from '../ui/toast.js';
 import {
   MAX_QUESTIONS,
   MAX_SIDE,

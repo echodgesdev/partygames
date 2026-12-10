@@ -1,5 +1,5 @@
 import { button, cls, div, h3, p, plainButton, span, textarea } from '../core/dom.js';
-import { tipLabel } from '../components/parts.js';
+import { tipLabel } from '../ui/parts.js';
 import { evt, keys } from '../core/events.js';
 import { reducedMotion } from '../core/feel.js';
 import { svg } from '../core/svg.js';

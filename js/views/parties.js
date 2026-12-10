@@ -1,8 +1,8 @@
 // My parties: every party on this phone, upcoming and past, with remove and backup.
-import { confirmDialog } from '../components/modal.js';
-import { card, emptyState, infoTip, screenHeader } from '../components/parts.js';
+import { confirmDialog } from '../ui/modal.js';
+import { card, emptyState, infoTip, screenHeader } from '../ui/parts.js';
 import { formatPartyDate, splitParties, todayKey } from '../components/parties-logic.js';
-import { shareText } from '../components/share.js';
+import { shareText } from '../ui/share.js';
 import { a, classes, div, iconButton, labeledButton, newId } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';

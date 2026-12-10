@@ -9,7 +9,7 @@ import { mount as mountHost } from './views/host.js';
 import { mount as mountHostGuests } from './views/host-guests.js';
 import { mount as mountHostKeys } from './views/host-keys.js';
 import { mount as mountHostQr } from './views/host-qr.js';
-import { mountNotFound } from './components/parts.js';
+import { mountNotFound } from './ui/parts.js';
 import { evt } from './core/events.js';
 import { reducedMotion } from './core/feel.js';
 import { views, parseRoute } from './routes.js';
@@ -19,7 +19,7 @@ const TRANSITION_WAIT_MS = 250;
 const NAV = Object.freeze({ forward: 'forward', back: 'back' });
 const MORPH = Object.freeze({ open: 'open', close: 'close' });
 // Lobby card parts that morph into the game header (the header side is named in app.css under data-morph).
-const MORPH_NAMES = Object.freeze([['.card-icon', 'game-icon'], ['.card-title', 'game-title']]);
+const MORPH_NAMES = Object.freeze([['.card-title', 'game-title']]);
 
 const MOUNTS = {
   [views.home]: mountHome,
@@ -29,6 +29,7 @@ const MOUNTS = {
   [views.parties]: mountParties,
   [views.party]: mountParty,
   [views.game]: mountGame,
+  [views.photos]: mountGame, // the built-in Photo Booth: game.js without a gameId
   [views.host]: mountHost,
   [views.hostGuests]: mountHostGuests,
   [views.hostKeys]: mountHostKeys,

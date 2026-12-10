@@ -46,6 +46,7 @@ export function typicalParty() {
     name: 'Sam\'s 30th Birthday Bash',
     theme: 5,
     date: '',
+    caption: '',
     games: [
       { id: 'tr', type: 'trivia', name: 'How well do you know Sam?', lock: 'QUIZ7', def: TRIVIA },
       { id: 'wd', type: 'wordle', name: 'Party Wordle', lock: null, def: { w: ['PARTY', 'CAKE', 'BALLOON', 'GIFTS', 'DANCE'] } },
@@ -80,6 +81,7 @@ export function smallParty() {
     name: 'Games night',
     theme: 2,
     date: '',
+    caption: '',
     games: [
       { id: 'wd', type: 'wordle', name: 'Wordle', lock: null, def: { w: ['PIZZA', 'GAMES', 'NIGHT'] } },
       { id: 'tr', type: 'trivia', name: 'Quiz', lock: 'ABC', def: { q: TRIVIA.q.slice(0, 5) } },

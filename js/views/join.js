@@ -1,10 +1,10 @@
-import { fieldError, screenHeader } from '../components/parts.js';
+import { fieldError, screenHeader } from '../ui/parts.js';
 import { canvas, classes, div, labeledButton, p, textarea, video } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { looksLikeBackup, restoreBackup } from '../data/backup.js';
 import { extractCode } from '../data/codec.js';
-import { toast } from '../components/toast.js';
+import { toast } from '../ui/toast.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 

@@ -13,6 +13,7 @@ function party() {
     name: 'Zoë\'s party 🎉',
     theme: 7,
     date: '',
+    caption: '',
     games: [
       { id: 'w1', type: 'wordle', name: 'Wörds 🔤', lock: null, def: { w: ['PARTY', 'CAKE'] } },
       { id: 't1', type: 'trivia', name: 'Quiz', lock: 'QZ9', def: { q: [['Qui a gagné? 🏆', ['Moi', 'Toi'], 1, 10]] } },
@@ -121,7 +122,7 @@ test('codec two encodes differ (new salt) and both open', async () => {
 });
 
 test('codec empty party', async () => {
-  const empty = { id: '000000', name: '', theme: 0, date: '', games: [], guests: [] };
+  const empty = { id: '000000', name: '', theme: 0, date: '', caption: '', games: [], guests: [] };
   const opened = await openParty(await encodeParty(empty, '0000'));
   eq(opened.party, empty);
   eq(await opened.asHost('0000'), empty);
@@ -258,4 +259,24 @@ test('codec: a custom style costs little QR space', async () => {
   console.log(`codec custom style: +${b - a} bytes on the typical party (${a} -> ${b})`);
   eq(b - a < 60, true, 'under 60 bytes');
   eq((await (await openParty(await encodeParty(custom, '2468'))).asHost('2468')).style, style);
+});
+
+test('codec keeps the Photo Booth caption, costs nothing when empty, and old codes open with none', async () => {
+  const captioned = { ...party(), caption: 'Merry Christmas!' };
+  const opened = await openParty(await encodeParty(captioned, PIN));
+  eq(opened.party.caption, 'Merry Christmas!', 'public view');
+  eq(await opened.asHost(PIN), captioned, 'host view round-trips');
+  const plain = await openParty(await encodeParty(party(), PIN));
+  eq([plain.party.caption, plain.party.date, 'open' in plain.party, 'style' in plain.party], ['', '', false, false], 'no caption, and the placeholders read as none');
+  const all = { ...party(), theme: 14, style: { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂'] }, date: '2026-12-19', open: true, guests: [], caption: 'Cheers' };
+  const full = await (await openParty(await encodeParty(all, PIN))).asHost(PIN);
+  eq([full.date, full.open, full.style, full.caption], [all.date, true, all.style, 'Cheers'], 'with a date, open and a style');
+  const dated = await openParty(await encodeParty({ ...party(), date: '2026-12-19', caption: 'Hi' }, PIN));
+  eq([dated.party.date, dated.party.caption, 'open' in dated.party], ['2026-12-19', 'Hi', false], 'with a date only');
+  const size = async (p) => fromBase41((await encodeParty(p, '2468')).slice(0, -1)).length;
+  const base = typicalParty();
+  eq(await size({ ...base, caption: '' }), await size(base), '0 bytes when empty');
+  const [a, b] = [await size(base), await size({ ...base, caption: 'Merry Christmas!' })];
+  console.log(`codec caption: +${b - a} bytes for a 16-character caption on the typical party (${a} -> ${b})`);
+  eq(b - a < 30, true, 'a caption costs little');
 });

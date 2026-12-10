@@ -1,11 +1,11 @@
 import { button, classes, cls, div, input, p, plainButton, span } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../components/game-kit.js';
+import { endGame, liveRegion } from '../ui/game-kit.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { listEditor } from '../components/list-editor.js';
-import { openModal } from '../components/modal.js';
-import { choiceToggle, labeledField, modalRow } from '../components/rows.js';
+import { listEditor } from '../ui/list-editor.js';
+import { openModal } from '../ui/modal.js';
+import { choiceToggle, labeledField, modalRow } from '../ui/rows.js';
 import {
   MAX_NAME,
   MAX_PROMPT,

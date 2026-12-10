@@ -148,6 +148,25 @@ test('store: passport stamps per party', () => {
   eq(store.hasStamps('bbbbbb'), false);
 });
 
+test('store: clearPartyProgress resets play for one party only', () => {
+  reset();
+  store.setGuestKey('aaaaaa', 'k3y');
+  store.setUnlocked('aaaaaa', 'g1', 'OPEN');
+  store.setProgress('aaaaaa', 'g1', DEF, { n: 1 });
+  store.setProgress('aaaaaa', '@booth', DEF, { p: ['x'], r: 1 });
+  store.setStamps('aaaaaa', ['g1']);
+  store.setProgress('bbbbbb', 'g1', DEF, { n: 2 });
+  store.setStamps('bbbbbb', ['g1']);
+  store.clearPartyProgress('aaaaaa');
+  eq(store.getProgress('aaaaaa', 'g1', DEF), null);
+  eq(store.getProgress('aaaaaa', '@booth', DEF), null);
+  eq(store.hasStamps('aaaaaa'), false);
+  eq(store.getGuestKey('aaaaaa'), 'K3Y');
+  eq(store.getUnlocked('aaaaaa'), { g1: 'OPEN' });
+  eq(store.getProgress('bbbbbb', 'g1', DEF), { n: 2 });
+  eq(store.getStamps('bbbbbb'), ['g1']);
+});
+
 test('store: draft set, get, clear', () => {
   reset();
   eq(store.getDraft(), null);

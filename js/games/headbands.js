@@ -6,7 +6,7 @@ import { holdWakeLock } from '../core/wakelock.js';
 import { countUp } from '../core/feel.js';
 import { feel } from '../data/juice.js';
 import { turnTimer } from '../core/turn-timer.js';
-import { endGame, liveRegion, paintTension } from '../components/game-kit.js';
+import { endGame, liveRegion, paintTension } from '../ui/game-kit.js';
 import { rollScore, shakeTimeUp, swapWord, validateWords, wordsEditor } from './word-turns.js';
 import {
   ANSWER,

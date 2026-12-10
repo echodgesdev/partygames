@@ -1,4 +1,4 @@
-/* Shared list editor (js/components/list-editor.js); this file is always loaded. */
+/* Shared list editor (js/ui/list-editor.js); this file is always loaded. */
 .list-editor-list {
   display: grid;
   gap: 8px;

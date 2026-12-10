@@ -190,6 +190,13 @@ export function clearProgress(id, gameId) {
   removePref(progressKey(id, gameId));
 }
 
+// Reset this phone's play for a party: every game's progress (Photo Booth photos included) and the stamps already shown.
+// Who this phone is (guest key, host PIN, name) and unlocked game codes stay.
+export function clearPartyProgress(id) {
+  for (const name of listPrefs(`${KEY_PROGRESS}${id}.`)) removePref(name);
+  removePref(KEY_STAMPS + id);
+}
+
 // Passport stamps already shown (animated) in the lobby, as game ids. hasStamps: setStamps was ever called (the lobby was seen).
 export function getStamps(id) {
   const list = readPref(KEY_STAMPS + id, null);

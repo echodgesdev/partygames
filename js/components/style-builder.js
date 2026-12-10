@@ -3,8 +3,8 @@ import { cls, div, input, label, labeledButton, plainButton, setPressed, span } 
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { FONTS, MAX_EMOJI, cleanStyle, defaultStyle, emojiIn } from '../data/custom-theme.js';
-import { textField } from './controls.js';
-import { tipLabel } from './parts.js';
+import { textField } from '../ui/controls.js';
+import { tipLabel } from '../ui/parts.js';
 
 const STR = {
   title: 'Your Style',

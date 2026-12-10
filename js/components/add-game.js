@@ -3,9 +3,9 @@ import { classes, cls, div, iconButton, input, label, labeledButton, span } from
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { CATEGORIES, categoryOf, gameType } from '../games/index.js';
-import { textField } from './controls.js';
-import { confirmDialog, openModal } from './modal.js';
-import { card, codeField, emptyState, infoTip, tipLabel } from './parts.js';
+import { textField } from '../ui/controls.js';
+import { confirmDialog, openModal } from '../ui/modal.js';
+import { card, codeField, emptyState, infoTip, tipLabel } from '../ui/parts.js';
 import { labeledField, problemList, sizeMeter } from './wizard.js';
 import { strings } from '../strings.js';
 import {
@@ -47,7 +47,6 @@ const STR = {
     wordsearch: 'Find the hidden words in a grid of letters.',
     headbands: 'Phone on your forehead; friends give clues.',
     mixer: 'Questions to ask other guests while you mingle.',
-    photobooth: 'Guests keep three photos and save a keepsake strip.',
     santa: 'Draw names; each guest sees only who they buy for.',
     spy: 'Everyone knows the place except the spy. Find them!',
     werewolf: 'Secret roles, a night and a day. You narrate.',

@@ -99,12 +99,6 @@
   justify-content: center;
 }
 
-.game-hdr-icon {
-  flex: none;
-  font-size: 22px;
-  line-height: 1;
-}
-
 .card.done .card-icon {
   position: relative;
 }

@@ -68,6 +68,19 @@ export function photosOf(state) {
   return list.filter((url) => typeof url === 'string' && DATA_URL.test(url)).slice(-MAX_PHOTOS);
 }
 
+// The reel was filled (every photo slot) at least once on this phone: `r` keeps it true after a photo is deleted.
+export function reelDone(state) {
+  return state?.r === 1 || photosOf(state).length >= MAX_PHOTOS;
+}
+
+// The state to save: the photos, `d` once saved or shared, `r` once the reel was full.
+export function boothState(photos, { saved = false, reel = false } = {}) {
+  const state = { p: photos };
+  if (saved) state.d = 1;
+  if (reel || photos.length >= MAX_PHOTOS) state.r = 1;
+  return state;
+}
+
 export function addPhoto(photos, url) {
   const next = [...photos, url];
   const dropped = Math.max(0, next.length - MAX_PHOTOS);

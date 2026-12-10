@@ -1,5 +1,5 @@
 import { hostToolList } from '../components/party-bar.js';
-import { card } from '../components/parts.js';
+import { card } from '../ui/parts.js';
 import { removePrintPack } from '../components/print-pack.js';
 import { classes, div } from '../core/dom.js';
 import { hostHeader, mountHostScreen } from './host-common.js';

@@ -1,12 +1,12 @@
-import { button, div, setPressed, setTitle, span } from '../core/dom.js';
+import { button, div, setPressed, setTitle } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { svg } from '../core/svg.js';
 import { holdWakeLock } from '../core/wakelock.js';
-import { mountNotFound } from '../components/parts.js';
+import { mountNotFound } from '../ui/parts.js';
 import { partyHeader } from '../components/party-bar.js';
 import { feel, setSoundOn, soundOn } from '../data/juice.js';
 import { findGame, gameCtx, isPlayable, loadSession, role } from '../data/session.js';
-import { gameType, plusOnePlays } from '../games/index.js';
+import { boothGame, gameType, isListed, plusOnePlays } from '../games/index.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
@@ -64,7 +64,12 @@ export function mount(root, params) {
       location.replace(routes.party(params.id));
       return;
     }
-    const game = findGame(session, params.gameId);
+    const booth = !params.gameId;
+    const game = booth ? boothGame(session.party) : findGame(session, params.gameId);
+    if (game && !isListed(game) && !booth) {
+      location.replace(routes.photos(params.id));
+      return;
+    }
     if (!game) {
       mountNotFound(root, STR.gameNotFound);
       return;
@@ -76,9 +81,8 @@ export function mount(root, params) {
     const type = gameType(game.type);
     const body = div('guest-game');
     const screen = div('screen');
-    const hdr = partyHeader(session, { title: game.name, back: routes.party(params.id), actions: [soundButton()], compact: true });
-    hdr.querySelector('.hdr').classList.add('game-hdr');
-    hdr.querySelector('.hdr-title').before(span({ class: 'game-hdr-icon', 'aria-hidden': 'true' }, type.icon));
+    const hdr = partyHeader(session, { title: game.name, back: routes.party(params.id), end: [soundButton()], compact: true, booth });
+    hdr.classList.add('game-hdr');
     screen.append(hdr, body);
     root.replaceChildren(screen);
     holdWakeLock(abort.signal);

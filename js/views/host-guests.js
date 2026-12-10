@@ -1,9 +1,9 @@
 import { inviteMessage } from '../components/invite-logic.js';
-import { emptyState, infoTip } from '../components/parts.js';
-import { openModal } from '../components/modal.js';
-import { renderQr } from '../components/qr.js';
-import { modalRow } from '../components/rows.js';
-import { copyText, shareText } from '../components/share.js';
+import { emptyState, infoTip } from '../ui/parts.js';
+import { openModal } from '../ui/modal.js';
+import { renderQr } from '../ui/qr.js';
+import { modalRow } from '../ui/rows.js';
+import { copyText, shareText } from '../ui/share.js';
 import { classes, div, iconButton, labeledButton, newId, p, plainButton, setPressed, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';

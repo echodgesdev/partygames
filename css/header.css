@@ -1,4 +1,4 @@
-/* App header (components/parts.js headerBar): the sticky toolbar with its nav and tools pills, and the title row with sparkles. */
+/* App header (ui/parts.js headerBar): the sticky toolbar with its back pill and tools pill, and the title row with sparkles. */
 .hdr {
   --hover: rgba(255, 255, 255, 0.1);
   position: sticky;
@@ -125,6 +125,24 @@
   overflow-wrap: anywhere;
 }
 
+/* Game screens (compact): the same title under the toolbar, smaller and on one line, so the game keeps its room. */
+.compact .hdr-head {
+  padding: 4px 16px 0;
+}
+
+.compact .hdr-juice {
+  padding: 2px 22px;
+}
+
+.compact .hdr-head .hdr-title {
+  font-size: 22px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+}
+
 .hdr-juice {
   position: relative;
   max-width: 100%;
@@ -180,4 +198,32 @@
 .hdr .btn.icon {
   padding: 0;
   font-size: 17px;
+}
+
+/* The built-in Photo Booth button (party-bar.js): two glints twinkle on the camera until this phone has filled the reel once. */
+.hdr .hdr-booth {
+  position: relative;
+}
+
+.hdr-booth.sparkle .fa {
+  animation: hdr-booth-glow 2.4s ease-in-out infinite;
+}
+
+.hdr-booth-glint {
+  position: absolute;
+  color: var(--on-accent);
+  font-size: 10px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 2px var(--accent-2));
+  animation: hdr-twinkle 2.4s ease-in-out infinite;
+}
+
+.hdr-booth-glint:nth-of-type(1) { top: 6px; right: 6px; }
+.hdr-booth-glint:nth-of-type(2) { bottom: 7px; left: 6px; font-size: 8px; animation-delay: 1.2s; }
+
+@keyframes hdr-booth-glow {
+  0%,
+  100% { filter: none; }
+  50% { filter: drop-shadow(0 0 4px var(--accent-2)); }
 }

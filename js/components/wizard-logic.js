@@ -2,7 +2,8 @@
 import { randomInt } from '../core/math.js';
 import { cleanStyle } from '../data/custom-theme.js';
 import { CUSTOM_THEME, THEME_COUNT, styleOf } from '../data/theme.js';
-import { gameType } from '../games/index.js';
+import { boothCaption, gameType, isListed } from '../games/index.js';
+import { cleanCaption } from '../games/photobooth-logic.js';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -108,9 +109,10 @@ function keptStyle(party) {
 }
 
 export function newDraft(id) {
-  return { party: { id, name: '', theme: 0, games: [], guests: [] }, pin: '', editing: false, step: STEPS[0] };
+  return { party: { id, name: '', theme: 0, caption: '', games: [], guests: [] }, pin: '', editing: false, step: STEPS[0] };
 }
 
+// The draft for editing a saved party. A photobooth game from before the booth was built in is dropped; its caption becomes the party's.
 export function draftFromParty(party, pin, step = 'games') {
   const copy = JSON.parse(JSON.stringify(party));
   return {
@@ -120,8 +122,9 @@ export function draftFromParty(party, pin, step = 'games') {
       theme: Number.isInteger(copy.theme) ? copy.theme : 0,
       ...keptStyle(copy),
       date: DATE_RE.test(copy.date ?? '') ? copy.date : '',
+      caption: boothCaption(copy),
       ...(copy.open ? { open: true } : {}),
-      games: (copy.games ?? []).map((g) => ({ id: g.id, type: g.type, name: g.name ?? '', lock: g.lock || null, def: g.def ?? null })),
+      games: (copy.games ?? []).filter(isListed).map((g) => ({ id: g.id, type: g.type, name: g.name ?? '', lock: g.lock || null, def: g.def ?? null })),
       guests: (copy.guests ?? []).map((g) => ({ name: g.name ?? '', key: normalizeCode(g.key), secrets: { ...(g.secrets ?? {}) } })),
     },
     pin: normalizeCode(pin),
@@ -141,8 +144,9 @@ export function reviveDraft(value) {
       theme: Number.isInteger(party.theme) ? party.theme : 0,
       ...keptStyle(party),
       date: DATE_RE.test(party.date ?? '') ? party.date : '',
+      caption: typeof party.caption === 'string' ? party.caption : '',
       ...(party.open === true ? { open: true } : {}),
-      games: Array.isArray(party.games) ? party.games.filter((g) => g && typeof g.id === 'string') : [],
+      games: Array.isArray(party.games) ? party.games.filter((g) => g && typeof g.id === 'string' && isListed(g)) : [],
       guests: Array.isArray(party.guests)
         ? party.guests.filter((g) => g && typeof g.key === 'string').map((g) => ({ ...g, secrets: g.secrets ?? {} }))
         : [],
@@ -357,6 +361,7 @@ export function cleanParty(party) {
     theme: party.theme,
     ...(party.theme === CUSTOM_THEME ? { style: styleOf(party.theme, party.style) } : {}),
     date: DATE_RE.test(party.date ?? '') ? party.date : '',
+    caption: cleanCaption(party.caption),
     ...(party.open ? { open: true } : {}),
     games: party.games.map((g) => ({
       id: g.id,

@@ -3,12 +3,12 @@ import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { celebrate, feel } from '../data/juice.js';
 import { THEMES, activeStyle } from '../data/theme.js';
-import { liveRegion } from '../components/game-kit.js';
-import { openModal } from '../components/modal.js';
+import { liveRegion } from '../ui/game-kit.js';
+import { openModal } from '../ui/modal.js';
 import { partyLogo } from '../components/party-logo.js';
-import { textField } from '../components/controls.js';
-import { modalRow } from '../components/rows.js';
-import { toast } from '../components/toast.js';
+import { textField } from '../ui/controls.js';
+import { modalRow } from '../ui/rows.js';
+import { toast } from '../ui/toast.js';
 import { createSharer } from './photobooth-share.js';
 import {
   LAYOUTS,
@@ -16,18 +16,19 @@ import {
   MAX_PHOTOS,
   PHOTO_QUALITY,
   addPhoto,
+  boothState,
   captionOf,
   captureSize,
   completesReel,
   defFromCaption,
   photosOf,
+  reelDone,
   removePhoto,
   summaryText,
   validateDef,
 } from './photobooth-logic.js';
 
 const STR = {
-  help: `Guests take up to ${MAX_PHOTOS} photos on their own phone to remember the night, then save them as a film strip or collage with the party name, your caption and the date. Photos stay on each guest's phone.`,
   captionLabel: 'Caption On The Strip (Optional)',
   captionPlaceholder: 'e.g. Merry Christmas!',
   tooLong: `Keep the caption under ${MAX_CAPTION} characters`,
@@ -123,6 +124,7 @@ function play(root, ctx) {
   let busy = false;
   let warned = false;
   let saved = Boolean(ctx.state?.d);
+  let reel = reelDone(ctx.state);
   let disposed = false;
   let timer = 0;
   let layout = LAYOUTS.strip;
@@ -168,7 +170,8 @@ function play(root, ctx) {
   function persist() {
     let ok = true;
     try {
-      ok = ctx.save(saved ? { p: photos, d: 1 } : { p: photos }) !== false;
+      reel = reel || photos.length >= MAX_PHOTOS;
+      ok = ctx.save(boothState(photos, { saved, reel })) !== false;
     } catch {
       ok = false;
     }
@@ -453,7 +456,7 @@ function play(root, ctx) {
 }
 
 export function done(def, state) {
-  return Boolean(state?.d) || photosOf(state).length >= MAX_PHOTOS;
+  return Boolean(state?.d) || reelDone(state);
 }
 
 export default {
@@ -461,7 +464,6 @@ export default {
   done,
   label: 'Photo Booth',
   icon: '📸',
-  help: STR.help,
   blank,
   validate,
   editor,

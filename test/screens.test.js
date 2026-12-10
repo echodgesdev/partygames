@@ -3,10 +3,11 @@
 import { eq, skipped, test } from './harness.js';
 import { backupText } from '../js/data/backup.js';
 import { todayKey } from '../js/components/parties-logic.js';
-import { encodeParty, inviteUrl, newPartyId, partyUrl } from '../js/data/codec.js';
-import { getDraft, getGuestKey, getHostPin, getPartyCode, getStamps, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setProgress, setUnlocked, setDraft } from '../js/data/party-store.js';
+import { encodeParty, inviteUrl, newPartyId, openParty, partyUrl } from '../js/data/codec.js';
+import { getDraft, getGuestKey, getHostPin, getPartyCode, getProgress, getStamps, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setProgress, setUnlocked, setDraft } from '../js/data/party-store.js';
 import { THEMES } from '../js/data/theme.js';
-import { GAME_TYPES, gameType } from '../js/games/index.js';
+import { gameCtx } from '../js/data/session.js';
+import { GAME_TYPES, boothGame, categoryOf, gameType } from '../js/games/index.js';
 import { routes } from '../js/routes.js';
 import { DEV_GAME_ID, GUESTS, SAMPLES, SECRETS } from '../dev/samples.js';
 
@@ -16,6 +17,10 @@ const SETTLE_MS = 80;
 const PIN = 'HOST1';
 const BASE = 'https://example.test/';
 const PREFIX = 'party.';
+const BOOTH = 'Photo Booth';
+const PIC = 'data:image/jpeg;base64,AAAA';
+// Game types the host can add (the Photo Booth is built into every party).
+const ADDABLE = GAME_TYPES.filter((mod) => categoryOf(mod.type));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
@@ -183,9 +188,14 @@ function smallParty(name = 'Small Party') {
   };
 }
 
-// One game of every type, each from its sample def. Trivia (requiresLock) gets the code TRV.
+// Saves the built-in Photo Booth's progress as this phone would (a fake session: no theme is applied to the test page).
+function saveBooth(party, state) {
+  gameCtx({ id: party.id, party, guest: null, isHost: false }, boothGame(party)).save(state);
+}
+
+// One game of every type the host can add, each from its sample def. Trivia (requiresLock) gets the code TRV.
 function everyGameParty() {
-  const games = GAME_TYPES.map((mod, i) => {
+  const games = ADDABLE.map((mod, i) => {
     if (!SAMPLES[mod.type]) throw new Error(`dev/samples.js has no sample for "${mod.type}"`);
     return {
       id: String.fromCharCode(97 + i),
@@ -239,6 +249,33 @@ function register() {
     eq(listParties().some((x) => x.name === 'Undated'), false);
   });
 
+  screenTest('header: only Back on the left, My Parties only on home, titles under the toolbar without emoji', async (app) => {
+    const party = smallParty();
+    await save(party);
+    setGuestKey(party.id, 'AAA');
+    const navLinks = () => app.all('.hdr a, .hdr button').filter((el) => ['Home', 'My Parties'].includes(el.getAttribute('aria-label')));
+    const backHref = () => app.all('.hdr-nav a').map((el) => el.getAttribute('href'));
+    await app.open('#/');
+    await app.seeButton('Start A Party');
+    eq(Boolean(app.find('My Parties')), true, 'My Parties on home');
+    const screens = [
+      [routes.join, 'Join A Party', routes.home],
+      [routes.parties, 'My Parties', routes.home],
+      [routes.newParty, 'Start A Party', routes.home],
+      [routes.party(party.id), party.name, routes.home],
+      [routes.game(party.id, 'a'), 'Hunt', routes.party(party.id)],
+      [routes.photos(party.id), BOOTH, routes.party(party.id)],
+    ];
+    for (const [hash, title, back] of screens) {
+      await app.open(hash);
+      await app.waitFor(() => app.query('.hdr-head .hdr-title')?.textContent === title || app.query('.hdr-head .hdr-title')?.getAttribute('aria-label') === title, `the ${title} title under the toolbar`);
+      eq(navLinks().length, 0, `no Home or My Parties on ${hash}`);
+      eq(backHref(), [back], `Back on ${hash}`);
+      eq(app.query('.hdr .hdr-title'), null, `no title on the toolbar on ${hash}`);
+    }
+    eq(app.query('.game-hdr-icon'), null, 'no game emoji in the game title');
+  });
+
   screenTest('my parties: empty state starts a party', async (app) => {
     await app.open(routes.parties);
     await app.waitText('No parties on this phone yet.');
@@ -278,12 +315,13 @@ function register() {
     await app.waitText('That key is not right');
     await app.type('Your key', 'aaa');
     await app.waitText('Welcome, Ann!');
-    await app.seeButton('Party passport, 0 of 3 stamped');
+    await app.seeButton('Party passport, 0 of 4 stamped');
     eq(app.all('.passport-slot').length, 0, 'no passport strip in the lobby body');
-    await app.click('Party passport, 0 of 3 stamped');
+    await app.click('Party passport, 0 of 4 stamped');
     await app.waitFor(() => app.query('dialog.passport-modal[open]'), 'the passport sheet');
-    await app.waitText('0/3');
-    eq(app.all('.passport-badge').length, party.games.length, 'one badge per game');
+    await app.waitText('0/4');
+    eq(app.all('.passport-badge').length, party.games.length + 1, 'one badge per game, plus the Photo Booth');
+    eq(app.query('.passport-badge:last-child')?.getAttribute('href'), routes.photos(party.id), 'the Photo Booth badge opens the booth');
     eq(app.all('.passport-badge.done').length, 0, 'no stamped badges yet');
     app.query('dialog.passport-modal .modal-close').click();
     await app.waitGone('dialog.passport-modal[open]', 'the passport sheet to close');
@@ -307,24 +345,71 @@ function register() {
     setProgress(party.id, 'a', party.games[0].def, { c: [0, 1] }); // every item found: stamped with or without hunt.done
     await app.open(routes.party(party.id));
     await app.waitText("It's party day, Ann!");
-    await app.seeButton('Party passport, 1 of 3 stamped');
+    await app.seeButton('Party passport, 1 of 4 stamped');
     eq(app.all('.card.done').length, 1, 'one stamped card');
     eq(getStamps(party.id), ['a'], 'the stamp is remembered');
-    await app.click('Party passport, 1 of 3 stamped');
-    await app.waitText('1/3');
+    await app.click('Party passport, 1 of 4 stamped');
+    await app.waitText('1/4');
     eq(app.all('.passport-badge.done').length, 1, 'one stamped badge');
     app.query('dialog.passport-modal .modal-close').click();
     await app.waitGone('dialog.passport-modal[open]', 'the passport sheet to close');
 
     await app.click('Hunt');
     await app.waitFor(() => app.query('.guest-game > *'), 'the Hunt screen');
-    await app.seeButton('Party passport, 1 of 3 stamped');
+    await app.seeButton('Party passport, 1 of 4 stamped');
+    await app.seeButton(BOOTH);
     await app.click('Sound off');
     await app.waitFor(() => app.find('Sound on')?.getAttribute('aria-pressed') === 'true', 'sound to turn on');
     await app.click('Sound on');
     await app.waitFor(() => app.find('Sound off')?.getAttribute('aria-pressed') === 'false', 'sound to turn off');
     await app.back();
     await app.waitFor(() => !app.query('.guest-game') && app.query('.card'), 'the lobby again');
+
+    await app.click('Party passport, 1 of 4 stamped');
+    await app.click('Reset Passport');
+    await app.waitText('Reset Your Passport?');
+    await app.click('Cancel');
+    eq(getStamps(party.id), ['a'], 'cancel keeps the stamps');
+    await app.click('Party passport, 1 of 4 stamped');
+    await app.click('Reset Passport');
+    await app.click('Reset Everything');
+    await app.seeButton('Party passport, 0 of 4 stamped');
+    eq(app.all('.card.done').length, 0, 'no stamped cards after the reset');
+    eq(getProgress(party.id, 'a', party.games[0].def), null, 'game progress cleared');
+    await app.waitText("It's party day, Ann!"); // still signed in as the same guest
+  });
+
+  screenTest('photo booth: the toolbar camera sparkles until the reel is full, for a guest and the host; never a lobby card', async (app) => {
+    const party = smallParty();
+    party.games.push({ id: 'pb', type: 'photobooth', name: 'Old Booth', lock: null, def: { c: 'Old caption' } }); // an old code's booth game
+    await save(party);
+    setGuestKey(party.id, 'BBB');
+    await app.open(routes.party(party.id));
+    await app.waitText('Welcome, Bob!');
+    const camera = await app.waitFor(() => app.query(`.hdr-tools a[aria-label="${BOOTH}"]`), 'the Photo Booth button');
+    eq(camera.classList.contains('sparkle'), true, 'it sparkles before the reel is full');
+    eq(app.all('.card-title').some((el) => [BOOTH, 'Old Booth'].includes(el.textContent)), false, 'no Photo Booth card');
+    eq(app.all('.card').length, party.games.length - 1, 'one card per listed game');
+    await app.click(BOOTH);
+    await app.waitFor(() => app.query('.guest-game .photobooth'), 'the Photo Booth screen');
+    eq(app.query('.hdr-title')?.textContent, BOOTH);
+    await app.seeButton('Party passport, 0 of 4 stamped');
+    app.query('.hdr a').click();
+    await app.waitFor(() => app.query('.card'), 'the lobby');
+
+    saveBooth(party, { p: [PIC], r: 1 }); // the reel was filled once, then photos deleted
+    clearGuestKey(party.id);
+    setHostPin(party.id, PIN);
+    app.close();
+    await app.open(routes.party(party.id));
+    await app.waitText('Welcome back, host');
+    const plain = await app.waitFor(() => app.query(`.hdr-tools a[aria-label="${BOOTH}"]`), 'the host Photo Booth button');
+    eq([plain.classList.contains('sparkle'), app.all('.hdr-booth-glint').length], [false, 0], 'a plain icon once the reel was full');
+    await app.seeButton('Party passport, 1 of 4 stamped');
+    await app.click(BOOTH);
+    await app.waitFor(() => app.query('.guest-game .photobooth'), 'the host Photo Booth screen');
+    await app.open(routes.game(party.id, 'pb'));
+    await app.waitFor(() => app.query('.guest-game .photobooth') && app.query('html').ownerDocument.defaultView.location.hash === routes.photos(party.id), 'the old booth link to land on the built-in booth');
   });
 
   screenTest('every game opens, as a guest and as the host', async (app) => {
@@ -342,6 +427,12 @@ function register() {
         app.query('.hdr a').click();
         await app.waitFor(() => !app.query('.guest-game') && app.query('.card'), `the lobby after ${game.name}`);
       }
+      await app.click(BOOTH);
+      await app.waitFor(() => app.query('.guest-game .photobooth'), 'the Photo Booth screen');
+      eq(app.query('.hdr-booth'), null, 'no camera button on the booth itself');
+      await app.settle();
+      app.query('.hdr a').click();
+      await app.waitFor(() => !app.query('.guest-game') && app.query('.card'), 'the lobby after the Photo Booth');
     }
 
     setGuestKey(party.id, party.guests[0].key);
@@ -367,7 +458,7 @@ function register() {
     await app.waitFor(() => app.query('.passport-hello')?.textContent.includes('host'), 'the host lobby');
     eq(app.all('.page a, .page button').some((el) => el.textContent.trim() === 'Host Tools'), false, 'no Host tools button in the lobby');
     eq(Boolean(app.query('.hdr-tools [aria-label="Guest List"]')), true, 'a Guest list icon in the toolbar');
-    eq(Boolean(app.query('.hdr-nav [aria-label="My Parties"]')), true, 'nav links grouped on the left');
+    eq(app.all('.hdr-nav a').map((el) => [el.getAttribute('aria-label'), el.getAttribute('href')]), [['Back', routes.home]], 'only Back, to home, on the left');
 
     await app.click('Host Tools');
     await app.waitFor(() => app.query('dialog.host-menu-modal[open]'), 'the host tools menu');
@@ -484,11 +575,13 @@ function register() {
     await app.click('Next');
 
     await app.type('Host PIN', 'wiz1');
+    await app.type('Photo Booth caption', 'Cheers!');
     await app.click('Finish');
     await app.waitText('Party saved');
     await app.waitFor(() => /\d+% full/.test(app.query('.meter')?.textContent ?? ''), 'the "% full" meter');
     await app.waitFor(() => app.query('.qr-sheet svg'), 'the QR code picture');
     eq(listParties().map((p) => ({ name: p.name, date: p.date })), [{ name: 'Wizard Party', date: '2030-05-04' }]);
+    eq((await openParty(getPartyCode(listParties()[0].id))).party.caption, 'Cheers!', 'the caption is in the code');
   });
 
   screenTest('wizard: a custom theme with picked colours, font and emoji dresses the lobby', async (app) => {
@@ -569,7 +662,12 @@ function register() {
     setDraft({ party: { id: newPartyId(), name: 'Draft', theme: 0, games: [], guests: [] }, pin: '', editing: false, step: 'games' });
     await app.open('#/new');
     await app.waitText('0 games');
-    for (const mod of GAME_TYPES) {
+    await app.click('Add A Game');
+    await app.waitText('Pick A Game');
+    eq(app.all('dialog[open] .card-title').some((el) => el.textContent === BOOTH), false, 'the built-in Photo Booth is not in the picker');
+    app.query('dialog[open] .modal-close').click();
+    await app.waitGone('dialog[open]', 'the picker to close');
+    for (const mod of ADDABLE) {
       await app.click('Add A Game');
       await app.waitText('Pick A Game');
       await app.click(mod.label);

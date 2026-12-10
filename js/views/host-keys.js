@@ -1,9 +1,10 @@
-import { emptyState, tipLabel } from '../components/parts.js';
+import { emptyState, tipLabel } from '../ui/parts.js';
 import { answerKeyNode, openPrintDialog, removePrintPack } from '../components/print-pack.js';
-import { accordionRow } from '../components/rows.js';
+import { accordionRow } from '../ui/rows.js';
 import { classes, div, labeledButton, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
+import { isListed } from '../games/index.js';
 import { hostHeader, mountHostScreen } from './host-common.js';
 
 const STR = {
@@ -60,7 +61,7 @@ function keyRow(session, game) {
 export function mount(root, params) {
   const { id } = params;
   return mountHostScreen(root, id, (session, onCleanup) => {
-    const games = session.party.games;
+    const games = session.party.games.filter(isListed);
     const page = div(classes('stack', 'page'));
     const printBtn = labeledButton(iconId.print, STR.print);
     printBtn.addEventListener(evt.click, () => openPrintDialog(session));

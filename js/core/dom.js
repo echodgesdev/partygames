@@ -16,6 +16,7 @@ export const cls = Object.freeze({
   pressed: 'pressed',
   resizing: 'resizing',
   revealed: 'revealed',
+  sparkle: 'sparkle',
   warn: 'warn',
 });
 

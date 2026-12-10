@@ -1,7 +1,7 @@
 // Party wizard for #/new and #/edit (params.mode is wizardMode.new or wizardMode.edit).
 import { gamesStep } from '../components/add-game.js';
-import { confirmDialog } from '../components/modal.js';
-import { card, codeField, screenHeader, tipLabel } from '../components/parts.js';
+import { confirmDialog } from '../ui/modal.js';
+import { card, codeField, screenHeader, tipLabel } from '../ui/parts.js';
 import {
   SIZE_MAX,
   editWarning,
@@ -42,7 +42,7 @@ import {
 } from '../data/party-store.js';
 import { celebrate } from '../data/juice.js';
 import { applyTheme } from '../data/theme.js';
-import { usage } from '../components/qr.js';
+import { usage } from '../ui/qr.js';
 import { routes, wizardMode } from '../routes.js';
 import { strings } from '../strings.js';
 

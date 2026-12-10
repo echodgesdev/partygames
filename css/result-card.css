@@ -1,4 +1,4 @@
-/* End-of-game results card (components/result-card.js) */
+/* End-of-game results card (ui/result-card.js) */
 .result-card {
   display: flex;
   flex-direction: column;
