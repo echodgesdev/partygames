@@ -531,7 +531,9 @@ function register() {
     await app.splashLine((line) => line.includes('host'), 'a greeting for the host');
     await app.seeButton('Host Tools');
     eq(app.all('.page a, .page button').some((el) => el.textContent.trim() === 'Host Tools'), false, 'no Host tools button in the lobby');
-    eq(Boolean(app.query('.hdr-tools [aria-label="Guest List"]')), true, 'a Guest list icon in the toolbar');
+    eq(app.all('.host-dock .host-dock-label').map((el) => el.textContent), ['Guest List', 'TV Mode', 'Host Tools'], 'the host bar at the bottom');
+    eq(app.query('.hdr-tools'), null, 'no host pill in the lobby toolbar');
+    eq(app.all('.hdr-shared > *').map((el) => el.getAttribute('aria-label')).slice(-2), ['Show party QR code', 'Sound off'], 'the sound toggle right after the QR code');
     eq(app.all('.hdr-nav a').map((el) => [el.getAttribute('aria-label'), el.getAttribute('href')]), [['Back', routes.home]], 'only Back, to home, on the left');
 
     await app.click('Host Tools');

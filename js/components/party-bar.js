@@ -1,8 +1,8 @@
-// The party toolbar for every party screen: the passport and Photo Booth buttons, the party QR for everyone;
-// Guest list and the host tools menu (⋯) for the host.
-import { cls, div, iconButton, iconLink, labeledButton, p, span } from '../core/dom.js';
+// The party toolbar for every party screen: the passport and Photo Booth buttons, the party QR for everyone; for the host
+// a labelled bar at the bottom (Guest List, TV Mode, Host Tools), or just ⋯ at the top on game screens.
+import { a, cls, div, iconButton, iconLink, labeledButton, p, span } from '../core/dom.js';
+import { icon, iconId } from '../core/icons.js';
 import { evt } from '../core/events.js';
-import { iconId } from '../core/icons.js';
 import { partyUrl } from '../data/codec.js';
 import { getDraft, getHostPin, setDraft } from '../data/party-store.js';
 import { gameState, leave } from '../data/session.js';
@@ -19,6 +19,7 @@ import { passportButton, passportGames } from './passport.js';
 import { passport } from './passport-logic.js';
 import { openPrintDialog } from './print-pack.js';
 import { renderQr } from '../ui/qr.js';
+import { soundButton } from '../ui/sound-button.js';
 import { modalRow } from '../ui/rows.js';
 import { copyText, shareText } from '../ui/share.js';
 
@@ -26,6 +27,7 @@ const STR = {
   qr: 'Show party QR code',
   booth: 'Photo Booth',
   guests: 'Guest List',
+  hostOnly: 'Host only',
   menu: 'Host Tools',
   shareTitle: 'Share This Party',
   shareNote: 'Let someone at the party scan this, or send them the link. They need their own key from the host, or they can join as a plus-one.',
@@ -162,25 +164,45 @@ function boothButton(session, sparkle) {
   return btn;
 }
 
-function toolButtons(session, { lobby, compact, booth, onLeft }) {
+function toolButtons(session, { compact, booth, onLeft }) {
   const qr = iconButton(iconId.qrcode, STR.qr);
   qr.addEventListener(evt.click, () => openPartyShare(session));
-  const inParty = session.role && (lobby || compact);
+  // Every party screen with a role gets the passport and camera (the booth screen leaves out its own camera).
+  const inParty = Boolean(session.role);
   // One thing sparkles at a time: the camera until the reel was filled once, then the passport until it is complete.
   const boothSparkles = !reelDone(gameState(session, boothGame(session.party)));
   const stamps = inParty ? passportButton(session) : null;
   if (stamps && !boothSparkles && !passport(passportGames(session)).complete) addGlints(stamps);
-  const shared = [stamps, inParty && !booth ? boothButton(session, boothSparkles) : null, qr].filter(Boolean);
+  // The lobby and host screens have the speaker right after the QR code (game screens put it at the far end instead).
+  const shared = [stamps, inParty && !booth ? boothButton(session, boothSparkles) : null, qr, inParty && !compact ? soundButton() : null].filter(Boolean);
   if (!session.isHost) return { shared, host: [] };
-  // Host-only actions, in the colourful pill. Game screens leave out Guest List (it is in the menu) to keep room for the sound toggle.
-  const host = [];
-  if (!compact && !session.party.open && (globalThis.location?.hash ?? '') !== routes.hostGuests(session.id)) host.push(iconLink(iconId.users, STR.guests, routes.hostGuests(session.id)));
-  host.push(iconLink(iconId.tv, STR.tv, routes.tv(session.id)));
-  const more = iconButton(iconId.ellipsisVertical, STR.menu);
+  // Game screens keep only ⋯ in a small colourful pill at the top, so the bottom of a game (keyboards, boards) stays clear.
+  // Everywhere else the host actions are the labelled bottom bar (hostDock).
+  if (!compact) return { shared, host: [] };
+  const more = iconButton(iconId.wrench, STR.menu);
   more.setAttribute('aria-haspopup', 'dialog');
   more.addEventListener(evt.click, () => openHostMenu(session, { onLeft }));
-  host.push(more);
-  return { shared, host };
+  return { shared, host: [more] };
+}
+
+// The host's bar at the bottom of the lobby and host screens: Guest List (guest-list parties), TV Mode and Host Tools, labelled.
+function hostDock(session, onLeft) {
+  const dock = div({ class: 'host-dock', role: 'group', 'aria-label': STR.hostOnly });
+  const item = (node, glyph, label) => {
+    node.append(icon(glyph), span('host-dock-label', label));
+    return node;
+  };
+  if (!session.party.open) {
+    const guests = item(a({ class: 'btn host-dock-btn', href: routes.hostGuests(session.id) }), iconId.users, STR.guests);
+    if ((globalThis.location?.hash ?? '') === routes.hostGuests(session.id)) guests.setAttribute('aria-current', 'page');
+    dock.append(guests);
+  }
+  dock.append(item(a({ class: 'btn host-dock-btn', href: routes.tv(session.id) }), iconId.tv, STR.tv));
+  const more = item(labeledButton(null, '', 'host-dock-btn'), iconId.wrench, STR.menu);
+  more.setAttribute('aria-haspopup', 'dialog');
+  more.addEventListener(evt.click, () => openHostMenu(session, { onLeft }));
+  dock.append(more);
+  return dock;
 }
 
 function partyBar(session, { title, back, actions, end, lobby, compact, shared, tools }) {
@@ -193,10 +215,16 @@ function partyBar(session, { title, back, actions, end, lobby, compact, shared, 
 
 // The header for a party screen. lobby: the party logo is the title. compact: one row (game screens, QR only).
 // booth: the Photo Booth screen itself (no camera button). end: buttons after the party tools (sound toggle). onLeft: called after "Leave host mode" instead of going to the lobby (the lobby itself re-renders).
-// In the demo party the header also carries the demo dock (fixed to the bottom of the screen).
+// The header also carries the bars fixed to the bottom of the screen (.bottom-docks): the host's bar (not on game
+// screens), and under it the demo's bar in the demo party.
 export function partyHeader(session, { title, back = null, actions = [], end = [], lobby = false, compact = false, booth = false, onLeft = null }) {
-  const { shared, host } = toolButtons(session, { lobby, compact, booth, onLeft });
+  const { shared, host } = toolButtons(session, { compact, booth, onLeft });
   const wrap = partyBar(session, { title, back, actions, end, lobby, compact, shared, tools: host });
-  if (isDemo(session)) wrap.append(demoBanner(session));
+  const docks = [session.isHost && !compact ? hostDock(session, onLeft) : null, isDemo(session) ? demoBanner(session) : null].filter(Boolean);
+  if (docks.length) {
+    const stack = div('bottom-docks');
+    stack.append(...docks);
+    wrap.append(stack);
+  }
   return wrap;
 }

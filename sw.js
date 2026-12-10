@@ -1,4 +1,4 @@
-const CACHE = 'party-v59';
+const CACHE = 'party-v65';
 
 const ASSETS = [
   './',
@@ -148,6 +148,7 @@ const ASSETS = [
   './js/ui/result-card.js',
   './js/ui/rows.js',
   './js/ui/share.js',
+  './js/ui/sound-button.js',
   './js/ui/toast.js',
   './js/vendor/jsQR.LICENSE.txt',
   './js/vendor/jsQR.js',

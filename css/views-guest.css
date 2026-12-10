@@ -218,25 +218,14 @@
   }
 }
 
-/* Try A Demo Party (components/demo.js): one row docked at the bottom of every demo screen, and the access-code tip
+/* Try A Demo Party (components/demo.js): its row in the bottom stack (.bottom-docks, header.css), and the access-code tip
    beside the locked Trivia card's lock. */
-:root:has(.demo-dock) #app {
-  padding-bottom: calc(52px + var(--dock-gap) * 2);
-}
-
 .demo-dock {
-  position: fixed;
-  left: calc(env(safe-area-inset-left) + var(--dock-gap));
-  right: calc(env(safe-area-inset-right) + var(--dock-gap));
-  bottom: calc(env(safe-area-inset-bottom) + var(--dock-gap));
-  z-index: 10;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 6px;
-  max-width: 560px;
   min-height: 52px;
-  margin: 0 auto;
   padding: 6px;
   border: 1px solid var(--glass-edge);
   border-radius: var(--r-lg);
