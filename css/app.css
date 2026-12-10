@@ -1689,6 +1689,7 @@ textarea {
 .passport-sum {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
 .passport-big {

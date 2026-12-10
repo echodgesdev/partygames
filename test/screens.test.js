@@ -282,7 +282,7 @@ function register() {
     eq(app.all('.passport-slot').length, 0, 'no passport strip in the lobby body');
     await app.click('Party passport, 0 of 3 stamped');
     await app.waitFor(() => app.query('dialog.passport-modal[open]'), 'the passport sheet');
-    await app.waitText('0 of 3');
+    await app.waitText('0/3');
     eq(app.all('.passport-badge').length, party.games.length, 'one badge per game');
     eq(app.all('.passport-badge.done').length, 0, 'no stamped badges yet');
     app.query('dialog.passport-modal .modal-close').click();
@@ -311,7 +311,7 @@ function register() {
     eq(app.all('.card.done').length, 1, 'one stamped card');
     eq(getStamps(party.id), ['a'], 'the stamp is remembered');
     await app.click('Party passport, 1 of 3 stamped');
-    await app.waitText('33%');
+    await app.waitText('1/3');
     eq(app.all('.passport-badge.done').length, 1, 'one stamped badge');
     app.query('dialog.passport-modal .modal-close').click();
     await app.waitGone('dialog.passport-modal[open]', 'the passport sheet to close');
