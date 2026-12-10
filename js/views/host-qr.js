@@ -11,7 +11,7 @@ import { strings } from '../strings.js';
 import { hostHeader, mountHostScreen } from './host-common.js';
 
 const STR = {
-  title: 'Party QR code',
+  title: 'Party QR Code',
   saved: 'Party saved. Show this code at the door so guests can scan it.',
   note: 'Scan to join the party',
   print: 'Print',

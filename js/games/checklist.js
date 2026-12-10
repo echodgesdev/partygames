@@ -11,14 +11,14 @@ import { allChecked, checkedFrom, progressText, toggleChecked } from './hunt-log
 const STR = {
   placeholder: 'What happens',
   timePlaceholder: 'Time',
-  add: 'Add line',
+  add: 'Add Line',
   hint: 'The plan for the night. The time is optional.',
   none: 'Add at least one line',
   noText: (n) => `Line ${n} has a time but no text`,
   done: (n, total) => `${n} of ${total} done`,
   progressLabel: 'Lines done',
-  allDone: 'Everything is done!',
-  statDone: 'Lines done',
+  allDone: 'Everything Is Done!',
+  statDone: 'Lines Done',
 };
 
 const TIME_MAX = 8;

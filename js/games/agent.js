@@ -8,15 +8,16 @@ import { feel } from '../data/juice.js';
 const STR = {
   greeting: 'Agent',
   briefing: 'Briefing',
-  hold: 'Hold to reveal your mission',
-  holding: 'Release to hide',
-  showFive: 'Show for 5 seconds',
+  hold: 'Hold To Reveal Your Mission',
+  holding: 'Release To Hide',
+  showFive: 'Show For 5 Seconds',
   secret: 'Keep it secret. Do not show anyone this screen.',
   noMission: 'No mission for you tonight',
   noMissionSub: 'Relax, enjoy the party, and keep an eye on everyone else. You might spot an agent at work.',
   hostNote: 'Your list of missions is under the answer keys. Read it out at the end of the night.',
   hostSub: 'Every guest has their own private mission on their own phone.',
   briefingLabel: 'Briefing for all agents (optional)',
+  briefingTitle: 'Briefing For All Agents (Optional)',
   briefingHint: 'Shown to every guest, e.g. when the mission ends.',
   guests: 'Missions',
   missionFor: 'Mission for',
@@ -61,7 +62,7 @@ function editor(def, onChange, ctx) {
     else delete current.b;
     onChange(current);
   });
-  box.append(tipLabel(STR.briefingLabel, STR.briefingHint), briefing);
+  box.append(tipLabel(STR.briefingTitle, STR.briefingHint), briefing);
 
   box.append(div('section-label', STR.guests));
   if (!ctx.guests.length) {

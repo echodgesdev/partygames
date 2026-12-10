@@ -4,22 +4,23 @@ import { iconId } from '../core/icons.js';
 import { saveFile, safeFileName } from '../core/files.js';
 import { dateStamp } from '../core/time.js';
 import { celebrate } from '../data/juice.js';
+import { activeStyle } from '../data/theme.js';
 import { openModal } from '../components/modal.js';
-import { drawPartyLogo } from '../components/party-logo.js';
+import { drawPartyLogo, logoSpec } from '../components/party-logo.js';
 import { choiceToggle, modalRow } from '../components/rows.js';
 import { toast } from '../components/toast.js';
-import { APPS, LAYOUTS, appLink, appsFor, confettiBits, coverCrop, keepsakeLayout } from './photobooth-logic.js';
+import { APPS, CAPTION_LINES, LAYOUTS, appLink, appsFor, cardLayout, confettiBits, coverCrop, keepsakeLayout, wrapLines } from './photobooth-logic.js';
 
 const STR = {
   shareTo: (app) => `Share to ${app}`,
-  saveTitle: 'Save your keepsake',
+  saveTitle: 'Save Your Keepsake',
   layoutLabel: 'Layout',
-  strip: 'Film strip',
+  strip: 'Film Strip',
   collage: 'Collage',
   drawing: 'Making your keepsake…',
-  saveImage: 'Save or share…',
+  saveImage: 'Save Or Share…',
   saveImageTitle: 'Opens your share sheet to reach any app, or saves the picture to this device',
-  shareLabel: 'Share to',
+  shareLabel: 'Share To',
   apps: { [APPS.instagram]: 'Instagram', [APPS.facebook]: 'Facebook', [APPS.whatsapp]: 'WhatsApp', [APPS.messages]: 'Messages' },
   copiedFor: (app) => `Picture copied. Paste it into ${app}.`,
   chooseApp: (app) => `Choose ${app} in the list`,
@@ -38,7 +39,8 @@ const EVENT_AFTERPRINT = 'afterprint';
 const APP_WAIT_MS = 1500;
 const MIME = Object.freeze({ jpeg: 'image/jpeg', png: 'image/png' });
 const MIN_TEXT = 0.45;
-const CONFETTI = Object.freeze({ strip: 90, collage: 150 });
+const MIN_CAPTION = 0.7;
+const CONFETTI = Object.freeze({ strip: 90, collage: 120 });
 
 // --- Keepsake drawing ---------------------------------------------------------
 
@@ -50,6 +52,8 @@ function readTokens() {
     accent2: read('--accent-2', '#c6d74c'),
     onAccent: read('--on-accent', '#0a1219'),
     bg: read('--bg', '#0f1923'),
+    fg: read('--fg', '#ffffff'),
+    muted: read('--muted', '#9fb0bf'),
     ink: read('--nav-bg', '#0a1219'),
     paper: read('--nav-fg', '#ffffff'),
     spark: read('--warn', '#ffc43d'),
@@ -91,9 +95,28 @@ function fitText(pen, text, { maxW, size }, weight, font) {
     px -= 2;
     pen.font = `${weight} ${px}px ${font}`;
   }
+  return trimTo(pen, text, maxW);
+}
+
+function trimTo(pen, text, maxW) {
   let out = text;
   while (pen.measureText(out).width > maxW && out.length > 1) out = `${out.slice(0, -2)}…`;
   return out;
+}
+
+// The caption in up to CAPTION_LINES lines, shrunk a little if needed; leaves pen.font set to the size used.
+function captionLines(pen, text, { maxW, size }, font) {
+  if (!text) return [];
+  const measure = (line) => pen.measureText(line).width;
+  let px = size;
+  let lines;
+  for (;;) {
+    pen.font = `600 ${px}px ${font}`;
+    lines = wrapLines(text, measure, maxW, CAPTION_LINES);
+    if (lines.every((line) => measure(line) <= maxW) || px <= size * MIN_CAPTION) break;
+    px -= 1;
+  }
+  return lines.map((line) => trimTo(pen, line, maxW));
 }
 
 function drawPhoto(pen, picture, box, radius) {
@@ -135,47 +158,87 @@ function drawBackground(pen, plan, t, layout) {
   pen.stroke();
 }
 
-// The party logo for the theme on a plate in the page colour, then the caption under it.
-async function drawHeader(pen, plan, t, title, caption) {
-  const box = caption ? plan.logo : plan.logoSolo;
-  const pad = box.h * 0.08;
-  pen.save();
-  pen.shadowColor = withAlpha(t.ink, 0.3);
-  pen.shadowBlur = box.h / 6;
-  pen.shadowOffsetY = box.h / 30;
-  pen.fillStyle = withAlpha(t.bg, 0.94);
-  roundRect(pen, box.x, box.y, box.w, box.h, box.h / 5);
-  pen.fill();
-  pen.restore();
-  await drawPartyLogo(pen, { name: title }, { x: box.x + pad, y: box.y + pad * 0.7, width: box.w - 2 * pad, height: box.h - 1.4 * pad });
-  if (caption) {
-    pen.textAlign = 'center';
-    pen.textBaseline = 'alphabetic';
-    pen.fillStyle = t.onAccent;
-    const line = fitText(pen, caption, plan.caption, 500, t.font);
-    pen.fillText(line, plan.caption.x, plan.caption.y);
-  }
+// The page theme's logo already ends in a divider or an ornament row.
+function logoHasRule() {
+  const id = document.documentElement.dataset.theme;
+  const spec = logoSpec(id, id === 'custom' ? activeStyle() : undefined);
+  return Boolean(spec?.rule || spec?.below);
 }
 
-function drawFooter(pen, plan, t, logo, date) {
-  const f = plan.foot;
+// The party card in the last cell: a plate in the page colour with an accent frame, the party logo,
+// a short divider, the caption and the date.
+async function drawCard(pen, plan, t, title, caption, date) {
+  const box = plan.card;
+  const frame = Math.max(3, box.w / 110);
+  pen.save();
+  pen.shadowColor = withAlpha(t.ink, 0.4);
+  pen.shadowBlur = box.h / 12;
+  pen.shadowOffsetY = box.h / 40;
+  pen.fillStyle = t.bg;
+  roundRect(pen, box.x, box.y, box.w, box.h, plan.radius);
+  pen.fill();
+  pen.restore();
+  pen.save();
+  pen.strokeStyle = t.accent;
+  pen.lineWidth = frame;
+  roundRect(pen, box.x + frame / 2, box.y + frame / 2, box.w - frame, box.h - frame, Math.max(2, plan.radius - frame / 2));
+  pen.stroke();
+  const probe = cardLayout(box, CAPTION_LINES);
+  const inset = probe.pad * 0.45;
+  pen.globalAlpha = 0.35;
+  pen.lineWidth = Math.max(1, frame / 3);
+  roundRect(pen, box.x + inset, box.y + inset, box.w - 2 * inset, box.h - 2 * inset, Math.max(2, plan.radius - inset / 2));
+  pen.stroke();
+  pen.restore();
+
+  pen.textAlign = 'center';
   pen.textBaseline = 'middle';
-  pen.fillStyle = t.onAccent;
-  let x = f.x;
-  if (logo) {
+  const lines = captionLines(pen, caption, probe.caption, t.font);
+  const captionFont = pen.font;
+  const spec = cardLayout(box, lines.length);
+  await drawPartyLogo(pen, { name: title }, { x: spec.logo.x, y: spec.logo.y, width: spec.logo.w, height: spec.logo.h });
+
+  pen.textAlign = 'center';
+  pen.textBaseline = 'middle';
+  if (lines.length && !logoHasRule()) {
     pen.save();
-    pen.shadowColor = withAlpha(t.ink, 0.35);
-    pen.shadowBlur = f.logo / 6;
-    pen.drawImage(logo, x, f.y - f.logo / 2, f.logo, f.logo);
+    pen.strokeStyle = t.accent;
+    pen.lineWidth = Math.max(2, frame * 0.6);
+    pen.lineCap = 'round';
+    pen.beginPath();
+    pen.moveTo(spec.divider.x, spec.divider.y);
+    pen.lineTo(spec.divider.x + spec.divider.w, spec.divider.y);
+    pen.stroke();
     pen.restore();
-    x += f.logo + f.size * 0.4;
   }
+  if (lines.length) {
+    pen.font = captionFont;
+    pen.fillStyle = t.fg;
+    lines.forEach((line, i) => pen.fillText(line, spec.caption.x, spec.caption.ys[i]));
+  }
+  pen.fillStyle = t.muted;
+  pen.fillText(fitText(pen, date, spec.date, 500, t.font), spec.date.x, spec.date.y);
+}
+
+// A quiet credit under the photos: the app icon and the name, centred.
+function drawFooter(pen, plan, t, logo) {
+  const f = plan.foot;
+  pen.save();
+  pen.globalAlpha = 0.85;
+  pen.textBaseline = 'middle';
   pen.textAlign = 'left';
-  pen.font = `700 ${f.size}px ${t.font}`;
+  pen.fillStyle = t.onAccent;
+  pen.font = `600 ${f.size}px ${t.font}`;
+  const gap = f.size * 0.4;
+  const textW = pen.measureText(STR.brand).width;
+  const iconW = logo ? f.icon + gap : 0;
+  let x = f.x - (iconW + textW) / 2;
+  if (logo) {
+    pen.drawImage(logo, x, f.y - f.icon / 2, f.icon, f.icon);
+    x += iconW;
+  }
   pen.fillText(STR.brand, x, f.y);
-  pen.textAlign = 'right';
-  pen.font = `500 ${f.size}px ${t.font}`;
-  pen.fillText(date, f.x + f.w, f.y);
+  pen.restore();
 }
 
 function drawStrip(pen, plan, t, pictures) {
@@ -193,7 +256,7 @@ function drawStrip(pen, plan, t, pictures) {
     roundRect(pen, hole.x, hole.y, hole.w, hole.h, 4);
     pen.fill();
   }
-  plan.photos.forEach((box, i) => drawPhoto(pen, pictures[i], box, 10));
+  plan.photos.forEach((box, i) => drawPhoto(pen, pictures[i], box, plan.radius));
 }
 
 function drawCollage(pen, plan, t, pictures) {
@@ -204,7 +267,7 @@ function drawCollage(pen, plan, t, pictures) {
     pen.shadowBlur = 30;
     pen.shadowOffsetY = 10;
     pen.fillStyle = t.paper;
-    roundRect(pen, box.x, box.y, box.w, box.h, 20);
+    roundRect(pen, box.x, box.y, box.w, box.h, plan.radius);
     pen.fill();
     pen.restore();
     drawPhoto(pen, pictures[i], { x: box.x + pad, y: box.y + pad, w: box.w - 2 * pad, h: box.h - 2 * pad }, 12);
@@ -239,10 +302,10 @@ async function renderKeepsake({ photos, layout, title, caption, type = MIME.jpeg
   const pen = board.getContext('2d');
   const date = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
   drawBackground(pen, plan, t, layout);
-  await drawHeader(pen, plan, t, title, caption);
   if (layout === LAYOUTS.collage) drawCollage(pen, plan, t, pictures);
   else drawStrip(pen, plan, t, pictures);
-  drawFooter(pen, plan, t, logo, date);
+  await drawCard(pen, plan, t, title, caption, date);
+  drawFooter(pen, plan, t, logo);
   const blob = await new Promise((resolve, reject) => {
     board.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob'))), type, OUTPUT_QUALITY);
   });

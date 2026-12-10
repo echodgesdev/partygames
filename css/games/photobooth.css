@@ -195,6 +195,24 @@
   cursor: default;
 }
 
+.photobooth-card {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border-color: var(--accent);
+  background: var(--bg);
+  cursor: default;
+}
+
+.photobooth-card:active {
+  transform: none;
+}
+
+.photobooth-card .party-logo[data-size] {
+  --logo-base: 16px;
+  gap: 2px;
+}
+
 .photobooth-ghost {
   position: absolute;
   top: 0;

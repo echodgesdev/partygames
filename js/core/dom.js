@@ -4,6 +4,7 @@ export const cls = Object.freeze({
   active: 'active',
   away: 'away',
   blocked: 'blocked',
+  covering: 'covering',
   done: 'done',
   dragging: 'dragging',
   editing: 'editing',

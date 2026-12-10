@@ -3,7 +3,7 @@ import { getHostPin, getPartyCode, listParties, putParty, setHostPin } from './p
 
 const STR = {
   heading: (count, date) => `Party Games backup: ${count} ${count === 1 ? 'party' : 'parties'}, ${date}.`,
-  keep: 'Keep this somewhere safe. To restore, open Party Games, tap Join a party and paste all of this in.',
+  keep: 'Keep this somewhere safe. To restore, open Party Games, tap Join A Party and paste all of this in.',
   pin: (pin) => `Host PIN: ${pin}`,
 };
 

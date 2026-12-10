@@ -212,8 +212,8 @@ function register() {
   screenTest('home: title, buttons and the storage tip', async (app) => {
     await app.open('#/');
     await app.waitText('Party Games');
-    for (const wanted of ['Start a party', 'Join a party', 'My parties']) await app.seeButton(wanted);
-    eq(app.find('Edit a party'), null, 'Edit a party lives in the wizard now');
+    for (const wanted of ['Start A Party', 'Join A Party', 'My Parties']) await app.seeButton(wanted);
+    eq(app.find('Edit A Party'), null, 'Edit a party lives in the wizard now');
     await app.waitText('Games for your party, on every phone.');
     await app.click('More info');
     await app.waitFor(() => app.query('dialog.popover[open]')?.textContent.includes('this phone only'), 'the storage popover');
@@ -225,14 +225,14 @@ function register() {
     const dated = [['Past One', `${year - 1}-01-02`], ['Soon', today], ['Later', `${year + 1}-03-04`], ['Much Later', `${year + 2}-05-06`], ['Undated', '']];
     for (const [name, date] of dated) await save({ ...smallParty(name), date });
     await app.open('#/');
-    await app.waitText('Coming up');
+    await app.waitText('Coming Up');
     await app.waitFor(() => app.all('.home-coming .card').length === 3, 'three party cards');
     eq(app.all('.home-coming .card-title').map((el) => el.textContent), ['Soon', 'Later', 'Much Later']);
-    await app.click('More parties');
+    await app.click('More Parties');
     await app.waitText('Upcoming');
     await app.waitText('Past');
     eq(app.all('.parties-row .card-title').map((el) => el.textContent), ['Soon', 'Later', 'Much Later', 'Undated', 'Past One']);
-    eq(app.find('My parties'), null, 'no My parties link on My parties');
+    eq(app.find('My Parties'), null, 'no My parties link on My parties');
     await app.click('Remove Undated from this phone');
     await app.click('Remove');
     await app.waitFor(() => app.all('.parties-row').length === 4, 'the party to go');
@@ -242,16 +242,16 @@ function register() {
   screenTest('my parties: empty state starts a party', async (app) => {
     await app.open(routes.parties);
     await app.waitText('No parties on this phone yet.');
-    await app.click('Start a party');
-    await app.waitText('Party name');
+    await app.click('Start A Party');
+    await app.waitText('Party Name');
   });
 
   screenTest('join: junk shows an error, a real link opens the party', async (app) => {
     const party = smallParty();
     const code = await encodeParty(party, PIN);
     await app.open('#/');
-    await app.click('Join a party');
-    await app.waitText('Join a party');
+    await app.click('Join A Party');
+    await app.waitText('Join A Party');
     await app.type('https://.../#/p/...', 'hello there');
     await app.click('Join');
     await app.waitText('That is not a party link');
@@ -271,9 +271,9 @@ function register() {
     await app.open(routes.party(party.id));
     await app.waitText('Welcome to');
     await app.waitText(party.name);
-    for (const wanted of ["I'm a guest", "I'm the host", 'Go home']) await app.seeButton(wanted);
+    for (const wanted of ["I'm A Guest", "I'm The Host", 'Go Home']) await app.seeButton(wanted);
 
-    await app.click("I'm a guest");
+    await app.click("I'm A Guest");
     await app.type('Your key', 'zzz');
     await app.waitText('That key is not right');
     await app.type('Your key', 'aaa');
@@ -358,59 +358,59 @@ function register() {
     const party = { ...smallParty(), date: '2026-12-19' };
     const code = await save(party);
     await app.open(routes.party(party.id));
-    await app.click("I'm the host");
+    await app.click("I'm The Host");
     await app.type('Host PIN', '0000');
     await app.click('Enter');
     await app.waitText('That PIN is not right');
     await app.type('Host PIN', 'host1');
     await app.click('Enter');
     await app.waitFor(() => app.query('.passport-hello')?.textContent.includes('host'), 'the host lobby');
-    eq(app.all('.page a, .page button').some((el) => el.textContent.trim() === 'Host tools'), false, 'no Host tools button in the lobby');
-    eq(Boolean(app.query('.hdr-tools [aria-label="Guest list"]')), true, 'a Guest list icon in the toolbar');
-    eq(Boolean(app.query('.hdr-nav [aria-label="My parties"]')), true, 'nav links grouped on the left');
+    eq(app.all('.page a, .page button').some((el) => el.textContent.trim() === 'Host Tools'), false, 'no Host tools button in the lobby');
+    eq(Boolean(app.query('.hdr-tools [aria-label="Guest List"]')), true, 'a Guest list icon in the toolbar');
+    eq(Boolean(app.query('.hdr-nav [aria-label="My Parties"]')), true, 'nav links grouped on the left');
 
-    await app.click('Host tools');
+    await app.click('Host Tools');
     await app.waitFor(() => app.query('dialog.host-menu-modal[open]'), 'the host tools menu');
-    for (const item of ['Edit party games', 'Guest list', 'Answer keys & access codes', 'QR code & print', 'Print host pack', 'Leave host mode']) await app.seeButton(item);
-    await app.click('Guest list');
+    for (const item of ['Edit Party Games', 'Guest List', 'Answer Keys & Access Codes', 'QR Code & Print', 'Print Host Pack', 'Leave Host Mode']) await app.seeButton(item);
+    await app.click('Guest List');
     await app.waitText('AAA');
     await app.waitText('BBB');
     eq(app.openDialogs().length, 0, 'the menu closed');
 
     const copied = app.catchClipboard();
     await app.click("Show Ann's invite QR");
-    await app.waitText("Ann's invite");
+    await app.waitText("Ann's Invite");
     await app.waitFor(() => app.query('dialog[open] .guest-share-qr svg'), 'the invite QR');
-    await app.click('Copy invite');
+    await app.click('Copy Invite');
     await app.waitFor(() => copied().startsWith('Hi Ann! Here are the games for Small Party (Sat 19 Dec). Your key is AAA'), 'the invite message');
     eq(copied().endsWith(`AAA — enter it after you tap the link: ${partyUrl(code, new URL('../index.html', location.href).href)}`), true, 'the generic party link');
     app.query('dialog[open] .modal-close').click();
     await app.back();
 
     await app.click('Show party QR code');
-    await app.waitText('Share this party');
-    await app.click('Copy link');
+    await app.waitText('Share This Party');
+    await app.click('Copy Link');
     await app.waitFor(() => copied().startsWith("You're invited to Small Party (Sat 19 Dec)! Tap to see tonight's games: "), 'the party message');
     eq(copied().endsWith('Ask the host for your key.'), true);
     app.query('dialog[open] .modal-close').click();
 
-    await app.click('Host tools');
-    await app.click('Answer keys & access codes');
+    await app.click('Host Tools');
+    await app.click('Answer Keys & Access Codes');
     await app.waitText(PIN);
     await app.waitText('QZ1');
     for (const row of app.all('details')) row.open = true;
     await app.waitFor(() => app.all('.host-key-body').length === party.games.length, 'every answer key to open');
     await app.back();
 
-    await app.click('Host tools');
-    await app.click('QR code & print');
+    await app.click('Host Tools');
+    await app.click('QR Code & Print');
     await app.waitFor(() => /\d+% full/.test(app.query('.meter')?.textContent ?? ''), 'the "% full" meter');
     await app.waitFor(() => app.query('.qr-sheet svg'), 'the QR code picture');
 
     await app.open(routes.host(party.id));
-    await app.click('Leave host mode');
+    await app.click('Leave Host Mode');
     await app.click('Leave');
-    await app.waitText("I'm a guest");
+    await app.waitText("I'm A Guest");
     eq(getHostPin(party.id), null, 'host mode left');
   });
 
@@ -429,11 +429,11 @@ function register() {
     await save(party);
     await app.open(routes.party(party.id));
     await app.waitText('Anyone with the link can play');
-    eq(app.find("I'm a guest"), null, 'no key entry');
-    eq(app.find("I'm a plus-one"), null, 'no plus-one');
-    await app.seeButton("I'm the host");
+    eq(app.find("I'm A Guest"), null, 'no key entry');
+    eq(app.find("I'm A Plus-One"), null, 'no plus-one');
+    await app.seeButton("I'm The Host");
     await app.type('Your first name', 'Monica');
-    await app.click("Let's play");
+    await app.click("Let's Play");
     await app.waitText('Welcome, Monica!');
     eq(/^[0-9][A-Z0-9]{3}$/.test(getGuestKey(party.id) ?? ''), true, 'a per-phone key');
     await app.click('Quiz');
@@ -450,7 +450,7 @@ function register() {
     await save(party);
     setHostPin(party.id, PIN);
     await app.open(routes.hostKeys(party.id));
-    await app.waitText('Answer keys & access codes');
+    await app.waitText('Answer Keys & Access Codes');
     await app.waitText('TRV');
     const rows = app.all('details');
     eq(rows.length, party.games.length, 'one row per game');
@@ -462,7 +462,7 @@ function register() {
   screenTest('wizard: start a party, add a game, finish on the QR page', async (app) => {
     const hunt = gameType('hunt');
     await app.open('#/');
-    await app.click('Start a party');
+    await app.click('Start A Party');
     await app.type('Party name', 'Wizard Party');
     await app.type('Party date', '2030-05-04');
     await app.click(THEMES[2].name);
@@ -473,8 +473,8 @@ function register() {
     await app.waitText('1 guest');
     await app.click('Next');
 
-    await app.click('Add a game');
-    await app.waitText('Pick a game');
+    await app.click('Add A Game');
+    await app.waitText('Pick A Game');
     await app.click(hunt.label);
     await app.waitText(`New ${hunt.label}`);
     await app.type('Something to find', 'Sock');
@@ -494,7 +494,7 @@ function register() {
   screenTest('wizard: a custom theme with picked colours, font and emoji dresses the lobby', async (app) => {
     const hunt = gameType('hunt');
     await app.open('#/');
-    await app.click('Start a party');
+    await app.click('Start A Party');
     await app.type('Party name', 'Dream Party');
     await app.click('Custom');
     await app.waitFor(() => app.field('Background'), 'the style builder');
@@ -509,8 +509,8 @@ function register() {
     await app.click('Next');
 
     await app.click('Next');
-    await app.click('Add a game');
-    await app.waitText('Pick a game');
+    await app.click('Add A Game');
+    await app.waitText('Pick A Game');
     await app.click(hunt.label);
     await app.waitText(`New ${hunt.label}`);
     await app.type('Something to find', 'Sock');
@@ -535,23 +535,23 @@ function register() {
     setDraft({ party, pin: '', editing: false, step: 'guests' });
     await app.open(routes.newParty);
     await app.waitText('3 guests');
-    await app.click('Open party');
+    await app.click('Open Party');
     await app.waitText('Spy needs a guest list and will be removed. Your 3 guests will be removed too.');
     await app.click('Cancel');
     await app.waitGone('dialog[open]', 'the warning to close');
-    await app.waitFor(() => app.find('Guest list')?.getAttribute('aria-pressed') === 'true', 'cancel to keep Guest list');
+    await app.waitFor(() => app.find('Guest List')?.getAttribute('aria-pressed') === 'true', 'cancel to keep Guest list');
     eq(app.query('.wizard-open-note').hidden, true);
 
-    await app.click('Open party');
+    await app.click('Open Party');
     await app.click('Switch');
     await app.waitFor(() => !app.query('.wizard-open-note').hidden, 'the open party note');
     await app.waitText('Anyone with the link can play; no keys.');
     await app.click('Next');
     await app.waitText('2 games');
-    await app.click('Add a game');
-    await app.waitText('Pick a game');
+    await app.click('Add A Game');
+    await app.waitText('Pick A Game');
     const agent = app.all('dialog[open] .card').find((el) => el.textContent.includes(gameType('agent').label));
-    eq([agent.disabled, agent.textContent.includes('Needs a guest list')], [true, true], 'guest-only games are greyed out');
+    eq([agent.disabled, agent.textContent.includes('Needs A Guest List')], [true, true], 'guest-only games are greyed out');
     app.query('dialog[open] .modal-close').click();
     await app.settle();
     eq(getDraft().party.open, true, 'the draft is open');
@@ -561,8 +561,8 @@ function register() {
   screenTest('wizard: the name step links to Edit a party', async (app) => {
     await app.open(routes.newParty);
     await app.waitText('Already made one?');
-    await app.click('Edit a party');
-    await app.seeButton('Open party');
+    await app.click('Edit A Party');
+    await app.seeButton('Open Party');
   });
 
   screenTest('wizard: the add-game form opens for every game type', async (app) => {
@@ -570,8 +570,8 @@ function register() {
     await app.open('#/new');
     await app.waitText('0 games');
     for (const mod of GAME_TYPES) {
-      await app.click('Add a game');
-      await app.waitText('Pick a game');
+      await app.click('Add A Game');
+      await app.waitText('Pick A Game');
       await app.click(mod.label);
       const form = await app.waitFor(() => app.query('dialog.wizard-form-modal[open]'), `the ${mod.label} form`);
       await app.waitFor(() => form.textContent.includes(`New ${mod.label}`), `the ${mod.label} form title`);
@@ -592,7 +592,7 @@ function register() {
       entries.push({ name: party.name, url: partyUrl(code, BASE), pin });
     }
     await app.open(routes.parties);
-    await app.seeButton('Back up my parties');
+    await app.seeButton('Back Up My Parties');
     await app.waitText('Party One');
     await app.waitText('Party Two');
 
@@ -600,7 +600,7 @@ function register() {
     removeParty(two.id);
     eq(listParties().length, 0);
     await app.open(routes.join);
-    await app.waitText('Join a party');
+    await app.waitText('Join A Party');
     await app.type('https://.../#/p/...', backupText(entries, '1 Jan 2030'));
     await app.click('Join');
     await app.waitFor(() => app.all('.home-coming .card').length === 2, 'both parties on the home screen');

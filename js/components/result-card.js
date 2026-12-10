@@ -7,7 +7,7 @@ import { feel } from '../data/juice.js';
 import { shareText } from './share.js';
 
 const STR = {
-  share: 'Share result',
+  share: 'Share Result',
   copied: 'Result copied. Paste it to your friends.',
 };
 const STAGGER_MS = 220;

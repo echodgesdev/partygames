@@ -5,7 +5,7 @@ import { classes, div } from '../core/dom.js';
 import { hostHeader, mountHostScreen } from './host-common.js';
 
 const STR = {
-  title: 'Host tools',
+  title: 'Host Tools',
 };
 
 export function mount(root, params) {

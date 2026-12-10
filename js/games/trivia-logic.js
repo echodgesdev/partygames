@@ -60,7 +60,7 @@ export const STARTERS = [
   ['What is the capital of France?', ['Paris', 'Lyon', 'Nice', 'Rome'], 0, 10],
   ['How many sides does a hexagon have?', ['5', '6', '7', '8'], 1, 10],
   ['Which animal is the largest on Earth?', ['Elephant', 'Giraffe', 'Blue whale', 'Shark'], 2, 10],
-  ['What colour do you get mixing blue and yellow?', ['Green', 'Purple', 'Orange', 'Brown'], 0, 10],
+  ['What color do you get mixing blue and yellow?', ['Green', 'Purple', 'Orange', 'Brown'], 0, 10],
   ['How many continents are there?', ['5', '6', '7', '8'], 2, 10],
   ['What gas do plants take in from the air?', ['Oxygen', 'Nitrogen', 'Helium', 'Carbon dioxide'], 3, 15],
   ['Which is the longest river in Africa?', ['Nile', 'Congo', 'Niger', 'Thames'], 0, 15],

@@ -2,8 +2,10 @@ import { canvas, cls, div, img, labeledButton, iconButton, p, plainButton, span,
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { celebrate, feel } from '../data/juice.js';
+import { THEMES, activeStyle } from '../data/theme.js';
 import { liveRegion } from '../components/game-kit.js';
 import { openModal } from '../components/modal.js';
+import { partyLogo } from '../components/party-logo.js';
 import { textField } from '../components/controls.js';
 import { modalRow } from '../components/rows.js';
 import { toast } from '../components/toast.js';
@@ -25,12 +27,12 @@ import {
 } from './photobooth-logic.js';
 
 const STR = {
-  help: 'Guests take up to 4 photos on their own phone to remember the night, then save them as a film strip or collage with the party name, your caption and the date. Photos stay on each guest\'s phone.',
-  captionLabel: 'Caption on the strip (optional)',
+  help: `Guests take up to ${MAX_PHOTOS} photos on their own phone to remember the night, then save them as a film strip or collage with the party name, your caption and the date. Photos stay on each guest's phone.`,
+  captionLabel: 'Caption On The Strip (Optional)',
   captionPlaceholder: 'e.g. Merry Christmas!',
   tooLong: `Keep the caption under ${MAX_CAPTION} characters`,
   preview: 'Camera preview',
-  start: 'Start camera',
+  start: 'Start Camera',
   startHint: 'Strike a pose! Open the camera to take your photos.',
   starting: 'Starting the camera…',
   insecure: 'The camera only works on a secure (https) page. Open the party link again from the QR code.',
@@ -38,14 +40,14 @@ const STR = {
   blocked: 'The camera is blocked. Allow camera access for this site in your browser settings, then try again.',
   noCamera: 'No camera was found on this device.',
   busy: 'The camera is busy in another app. Close it and try again.',
-  retry: 'Try again',
-  shutter: 'Take photo',
+  retry: 'Try Again',
+  shutter: 'Take Photo',
   countAnnounce: 'Taking photo in 3 seconds',
   taken: (n) => `Photo ${n} of ${MAX_PHOTOS} taken`,
   reelFull: 'Reel full. Photos are ready to save.',
   photoOpen: (n) => `Photo ${n} of ${MAX_PHOTOS}, open`,
   cameraReady: 'Camera ready',
-  flip: 'Switch camera',
+  flip: 'Switch Camera',
   count: (n) => `${n}/${MAX_PHOTOS}`,
   full: 'Taking another replaces the oldest',
   replaced: 'Oldest photo replaced',
@@ -54,9 +56,9 @@ const STR = {
   delete: 'Delete',
   deleted: 'Photo deleted',
   undo: 'Undo',
-  save: 'Save strip',
+  save: 'Save Strip',
   storageFull: 'This phone is out of space for photos, so the newest may not be kept after you leave. You can still save your strip now.',
-  fallbackTitle: 'Party time!',
+  fallbackTitle: 'Party Time!',
 };
 
 const FACING = Object.freeze({ user: 'user', environment: 'environment' });
@@ -97,6 +99,12 @@ function sleep(ms, hold) {
 
 function reducedMotion() {
   return globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+}
+
+// The party as the page shows it (theme and custom style), for the logo tile at the end of the reel.
+function pageParty(name) {
+  const index = THEMES.findIndex((t) => t.id === document.documentElement.dataset.theme);
+  return { name, theme: Math.max(0, index), style: activeStyle() ?? undefined };
 }
 
 function animate(node, frames, ms, easing = 'cubic-bezier(0.2, 0.8, 0.2, 1)') {
@@ -150,6 +158,8 @@ function play(root, ctx) {
   controls.append(left, shutter, right);
 
   const thumbs = div('photobooth-thumbs');
+  const logoTile = div({ class: 'photobooth-thumb photobooth-card', 'aria-hidden': 'true' });
+  logoTile.append(partyLogo(pageParty(title), { size: 'sm' }));
   const note = p('photobooth-note');
   const saveBtn = labeledButton(iconId.download, STR.save, 'primary photobooth-save game-focus');
   box.append(stage, controls, thumbs, note, saveBtn);
@@ -287,7 +297,7 @@ function play(root, ctx) {
     const nodes = Array.from({ length: MAX_PHOTOS }, (_, i) => (photos[i]
       ? thumbNode(photos[i], i)
       : div({ class: 'photobooth-thumb photobooth-slot', role: 'img', 'aria-label': STR.empty(i + 1) }, String(i + 1))));
-    thumbs.replaceChildren(...nodes);
+    thumbs.replaceChildren(...nodes, logoTile);
     updateControls();
     if (!motion) return;
     const last = nodes[photos.length - 1];

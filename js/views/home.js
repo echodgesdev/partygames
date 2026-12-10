@@ -11,17 +11,17 @@ import { strings } from '../strings.js';
 const STR = {
   title: 'Party Games',
   tagline: 'Games for your party, on every phone.',
-  storageMore: 'Your parties, keys and game progress are saved in this browser, on this phone only. Nothing is uploaded anywhere. Clearing your browser data, using a private window, or switching to another browser or phone starts you fresh. Tap "Back up my parties" on My parties and keep the text somewhere safe (Notes, email); paste it into Join a party to get them all back.',
-  start: 'Start a party',
-  join: 'Join a party',
-  resume: 'Pick up where you left off',
-  continueTitle: (name) => `Continue setting up ${name}`,
-  continueEdit: (name) => `Continue editing ${name}`,
+  storageMore: 'Your parties, keys and game progress are saved in this browser, on this phone only. Nothing is uploaded anywhere. Clearing your browser data, using a private window, or switching to another browser or phone starts you fresh. Tap "Back Up My Parties" on My Parties and keep the text somewhere safe (Notes, email); paste it into Join A Party to get them all back.',
+  start: 'Start A Party',
+  join: 'Join A Party',
+  resume: 'Pick Up Where You Left Off',
+  continueTitle: (name) => `Continue Setting Up ${name}`,
+  continueEdit: (name) => `Continue Editing ${name}`,
   continueSub: 'Not finished yet',
   untitled: 'your party',
-  coming: 'Coming up',
-  noDate: 'No date',
-  more: 'More parties',
+  coming: 'Coming Up',
+  noDate: 'No Date',
+  more: 'More Parties',
 };
 
 const COMING_MAX = 3;

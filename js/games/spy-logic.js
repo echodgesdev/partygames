@@ -5,7 +5,7 @@ export const BUILT_IN_PLACES = Object.freeze([
   'Hospital', 'Movie set', 'Airplane', 'Submarine', 'School', 'Zoo',
   'Casino', 'Bakery', 'Supermarket', 'Cruise ship', 'Library', 'Farm',
   'Castle', 'Police station', 'Fairground', 'Wedding', 'Camping trip', 'Spa',
-  'Art museum', 'Cinema', 'Train station', 'Football stadium', 'Rock concert', 'Pizza restaurant',
+  'Art museum', 'Movie theater', 'Train station', 'Football stadium', 'Rock concert', 'Pizza restaurant',
 ]);
 
 export const MIN_GUESTS = 3;

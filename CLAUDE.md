@@ -145,7 +145,7 @@ Def and saved-state shapes (samples in `dev/samples.js`):
 | wordsearch | `{ w: [WORD], n?: 8|12|15, d?: 1 }` (grid size, omitted = 10; `d` = hard: diagonals and backwards); grid seeded from `gameId` | `{ f: [found word index], t?: ms played }` |
 | headbands | `{ w: [word], t?: 30|45|90|120 }` (omitted = 60) | `{ u: [used word index], s: [last 20 turn scores] }` |
 | mixer (Mixer Questions) | `{ q: [question] }`; order seeded per guest like bingo | `{ a: [[question index, name or '']], c?: current }` |
-| photobooth (Photo Booth) | `{ c?: caption }` | `{ p: [jpeg data URL], d?: 1 }` (at most 4, ≤600 px; the one game with big state; `d` = saved or shared) |
+| photobooth (Photo Booth) | `{ c?: caption }` | `{ p: [jpeg data URL], d?: 1 }` (at most 3, ≤600 px; older saves load as the newest 3; the one game with big state; `d` = saved or shared) |
 | santa (Secret Santa, `personal`) | `{ b?: budget, d?: notes, x?: [[nameA, nameB]] }` (`x` = pairs who never draw each other); `secrets[gameId]` = recipient's name | `{ s: 1 }` once revealed |
 | spy (Spy Among Us, `personal`) | `{ p?: [place], r: [place index per round], s?: 2 }` (`p` omitted = built-in places; `s` spies, omitted = 1); `secrets[gameId]` = `'0'`/`'1'` per round (1 = spy) | `{ o: open round, s?: 1 }` (`s` once a role was revealed) |
 | werewolf (`personal`) | `{ k: games dealt, n?: wolves, x?: extra role letters }` (W wolf, V villager, S seer, D doctor, H hunter, M mayor); `secrets[gameId]` = one role letter per game | guest `{ o, r?: 1 }` (`r` once a role was revealed); host also eliminated players and `n` rounds |

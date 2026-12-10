@@ -19,9 +19,9 @@ export const SAMPLES = {
   trivia: {
     q: [
       ['What year did the host move to this city?', ['2015', '2017', '2019', '2021'], 1, 10],
-      ['Which is the host\'s favourite cake?', ['Carrot', 'Chocolate', 'Lemon drizzle'], 2, 10],
+      ['Which is the host\'s favorite cake?', ['Carrot', 'Chocolate', 'Lemon drizzle'], 2, 10],
       ['How many countries has the host visited?', ['5', '12', '20', '31'], 2, 20],
-      ['Which of these long-winded, rather wordy answers describes what the host said at their own wedding speech?', ['Absolutely nothing at all, because they forgot the cue cards at home', 'A heartfelt thank you to everyone who travelled so far to be there', 'An extremely long story about a goat'], 1, 30],
+      ['Which of these long-winded, rather wordy answers describes what the host said at their own wedding speech?', ['Absolutely nothing at all, because they forgot the cue cards at home', 'A heartfelt thank you to everyone who traveled so far to be there', 'An extremely long story about a goat'], 1, 30],
     ],
   },
   // b: briefing shown to every agent; each guest's mission is a secret (guest.secrets[gameId])

@@ -15,7 +15,7 @@ The party link uses whatever address the site is opened from. **Build the party 
 ## Host a party, step by step
 
 1. Open the site and tap **Start a party**.
-2. **Name**: the party name and a colour theme. The whole app takes these colours for your guests.
+2. **Name**: the party name and a color theme. The whole app takes these colors for your guests.
 3. **Guests**: add each guest (or paste a list, one name per line). Each gets a 3-character key. Add a few spare names ("Guest 1", "Guest 2") for plus-ones.
 4. **Games**: tap **Add a game**, pick a type, give it a name and fill it in. You can add the same type more than once.
    - **Lock behind an access key**: the game stays closed until you say its key out loud. Trivia is always locked, so everyone starts together.
@@ -65,9 +65,9 @@ Contributor notes are in [CLAUDE.md](CLAUDE.md).
 
 ## Credits
 
-- Font: [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) by The Fredoka Project Authors, SIL Open Font License 1.1 (`css/fonts/`, licence in `css/fonts/OFL.txt`).
-- QR code reader (Join a party, on browsers without a built-in reader): [jsQR](https://github.com/cozmo/jsQR) by Cosmo Wolfe, Apache License 2.0 (`js/vendor/jsQR.js`, licence in `js/vendor/jsQR.LICENSE.txt`).
-- QR code generator: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT licence (`js/vendor/qrcode.js`). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+- Font: [Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) by The Fredoka Project Authors, SIL Open Font License 1.1 (`css/fonts/`, license in `css/fonts/OFL.txt`).
+- QR code reader (Join a party, on browsers without a built-in reader): [jsQR](https://github.com/cozmo/jsQR) by Cosmo Wolfe, Apache License 2.0 (`js/vendor/jsQR.js`, license in `js/vendor/jsQR.LICENSE.txt`).
+- QR code generator: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase, MIT license (`js/vendor/qrcode.js`). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 - Icons: [Font Awesome Free](https://fontawesome.com) 6.7.2 by Fonticons, Inc., CC BY 4.0. A few simple icons (chevron up, dice, copy, eye, gear, house, image, key, print, QR code, rotate, shuffle, users) were drawn as simple paths for this project with AI help. See `js/core/icons.js`. The app icon (`dev/icons.mjs`) was also drawn in code with AI help.
 - Built-in puzzle pictures (`img/puzzles/`): public-domain artworks from the [Art Institute of Chicago](https://www.artic.edu/open-access/open-access-images), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/):
   - `fireworks.jpg`: Utagawa Hiroshige, [Fireworks at Ryōgoku](https://www.artic.edu/artworks/26522), 1858

@@ -9,17 +9,17 @@ import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 
 const STR = {
-  title: 'Join a party',
+  title: 'Join A Party',
   scanLabel: 'Scan the party QR code',
-  scan: 'Scan QR code',
-  stop: 'Stop scanning',
+  scan: 'Scan QR Code',
+  stop: 'Stop Scanning',
   starting: 'Starting the camera…',
   aim: 'Point the camera at the party QR code.',
   notParty: 'That QR code is not a party code. Try the one the host showed you.',
   noScanner: 'This browser cannot use the camera here. Open your phone\'s camera app, point it at the code and tap the link it shows, or paste the link below.',
   blocked: 'The camera is blocked. Allow camera access for this site in your browser settings, or paste the link below.',
   noCamera: 'No camera was found. Paste the link below instead.',
-  pasteLabel: 'Or paste the party link (or a backup)',
+  pasteLabel: 'Or Paste The Party Link (Or A Backup)',
   restoring: 'Restoring…',
   restored: (n) => `Restored ${n} ${n === 1 ? 'party' : 'parties'}`,
   restoreNone: 'None of the parties in that backup could be opened.',

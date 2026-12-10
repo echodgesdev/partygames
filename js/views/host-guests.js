@@ -11,8 +11,8 @@ import { inviteUrl, partyUrl } from '../data/codec.js';
 import { hostHeader, mountHostScreen } from './host-common.js';
 
 const STR = {
-  title: 'Guest list',
-  hide: 'Hide keys',
+  title: 'Guest List',
+  hide: 'Hide Keys',
   masked: '•••',
   empty: 'No guests yet. Add guests in Edit party.',
   open: 'This is an open party: anyone with the link can play, no keys needed. Share the party QR code from the top bar.',
@@ -20,10 +20,10 @@ const STR = {
   showKey: (name) => `Show key for ${name}`,
   keyOf: (name, key) => `${name}, key ${key.split('').join(' ')}`,
   inviteQr: (name) => `Show ${name}'s invite QR`,
-  inviteTitle: (name) => `${name}'s invite`,
+  inviteTitle: (name) => `${name}'s Invite`,
   inviteNote: (name) => `Scanning this opens the party as ${name}, no key to type.`,
   inviteKey: 'Key',
-  copyInvite: 'Copy invite',
+  copyInvite: 'Copy Invite',
   share: 'Share',
   copied: 'Invite copied',
 };

@@ -35,9 +35,9 @@ const DRAW_GRACE_MS = 80;
 
 const STR = {
   placeholder: 'A word to hide',
-  add: 'Add word',
+  add: 'Add Word',
   hint: 'Words are hidden in a letter grid. Easy hides them left to right and top to bottom. Hard also hides them diagonally and backwards. Letters A to Z only, 3 or more letters. Everyone sees the same grid. Guests drag across a word, or tap its first and last letter. With a keyboard, use the arrow keys and press Enter on the first and last letter.',
-  sizeLabel: 'Grid size',
+  sizeLabel: 'Grid Size',
   size: (n) => `${n}×${n}`,
   sizeTitle: (n) => `${n} by ${n} grid`,
   modeLabel: 'Difficulty',
@@ -47,8 +47,8 @@ const STR = {
   hardTitle: 'Diagonals and backwards too',
   count: (n) => `${n} ${n === 1 ? 'word' : 'words'}`,
   found: (n, total) => `${n} of ${total} found`,
-  cheer: 'You found every word!',
-  statWords: 'Words found',
+  cheer: 'You Found Every Word!',
+  statWords: 'Words Found',
   statTime: 'Time',
   empty: 'This word search has no words yet.',
   gridLabel: 'Word search grid',

@@ -47,35 +47,35 @@ import { routes, wizardMode } from '../routes.js';
 import { strings } from '../strings.js';
 
 const STR = {
-  newTitle: 'Start a party',
-  editTitle: 'Edit a party',
+  newTitle: 'Start A Party',
+  editTitle: 'Edit A Party',
   back: 'Back',
   next: 'Next',
   finish: 'Finish',
   finishing: 'Saving...',
-  startOver: 'Start over',
-  startOverTitle: 'Start over?',
+  startOver: 'Start Over',
+  startOverTitle: 'Start Over?',
   startOverMessage: 'This party has not been finished. Everything you entered is deleted.',
-  startOverGo: 'Start over',
-  discard: 'Discard changes',
-  discardTitle: 'Discard your changes?',
+  startOverGo: 'Start Over',
+  discard: 'Discard Changes',
+  discardTitle: 'Discard Your Changes?',
   discardMessage: 'The party stays as it was. Nothing you changed here is kept.',
   discardGo: 'Discard',
-  editingTitle: 'You are editing a party',
+  editingTitle: 'You Are Editing A Party',
   editingMessage: (name) => `Your changes to "${name}" are not finished. Start a new party and throw those changes away?`,
-  editingGo: 'Start a new party',
-  replaceTitle: 'Replace your unfinished party?',
+  editingGo: 'Start A New Party',
+  replaceTitle: 'Replace Your Unfinished Party?',
   replaceMessage: (name) => `"${name}" is not finished. Opening this party for editing deletes it.`,
-  replaceGo: 'Open for editing',
+  replaceGo: 'Open For Editing',
   untitled: 'your unfinished party',
   pasteIntro: 'Paste the party link (or just the code) and type your host PIN.',
-  pasteLabel: 'Party link or code',
+  pasteLabel: 'Party Link Or Code',
   pastePlaceholder: 'https://.../#/p/...',
   pin: 'Host PIN',
   pinPlaceholder: 'Host PIN',
-  open: 'Open party',
+  open: 'Open Party',
   opening: 'Opening...',
-  saved: 'Parties on this phone',
+  saved: 'Parties On This Phone',
   savedHint: 'Tap one to fill in its link.',
   errEmpty: 'Paste the party link first.',
   errNotLink: 'That is not a party link. Copy the whole link (or the code after #/p/) and paste it again.',
@@ -108,6 +108,7 @@ export function mount(root, params) {
   let draft = null;
   let tried = false;
   let stepCleanup = null;
+  let barWatch = null;
   let problemsBox = null;
 
   const autosave = createAutosave({
@@ -239,6 +240,8 @@ export function mount(root, params) {
   function renderStep() {
     stepCleanup?.();
     stepCleanup = null;
+    barWatch?.disconnect();
+    barWatch = null;
     const step = draft.step;
     const reset = iconButton(draft.editing ? iconId.xmark : iconId.rotateLeft, draft.editing ? STR.discard : STR.startOver);
     reset.addEventListener(evt.click, resetDraft);
@@ -265,8 +268,11 @@ export function mount(root, params) {
     page.append(problemsBox);
     refreshProblems();
 
+    const end = div({ class: 'wizard-end', 'aria-hidden': 'true' });
+    page.append(end);
+
     const bar = footer('bar wizard-bar');
-    const back = labeledButton(iconId.chevronLeft, STR.back);
+    const back = labeledButton(iconId.chevronLeft, STR.back, 'wizard-back');
     back.disabled = step === STEPS[0];
     back.addEventListener(evt.click, onBack);
     const last = step === STEPS[STEPS.length - 1];
@@ -276,7 +282,20 @@ export function mount(root, params) {
     bar.append(back, next);
 
     root.replaceChildren(screenHeader(title, routes.home, reset), page, bar);
+    watchBar(bar, end);
     focus?.();
+  }
+
+  // The bar's frosted backdrop shows only while page content runs underneath it: the end marker
+  // (after the last content) is hidden behind or below the buttons.
+  function watchBar(bar, end) {
+    if (!globalThis.IntersectionObserver) return;
+    const top = bar.querySelector('.btn')?.getBoundingClientRect().top ?? innerHeight;
+    const cover = Math.max(0, Math.round(innerHeight - top));
+    barWatch = new IntersectionObserver(([entry]) => {
+      bar.classList.toggle(cls.covering, !entry.isIntersecting);
+    }, { rootMargin: `0px 0px -${cover}px 0px` });
+    barWatch.observe(end);
   }
 
   function showPaste(stored) {
@@ -413,6 +432,7 @@ export function mount(root, params) {
     for (const handle of [...dialogs]) handle.close(true);
     dialogs.clear();
     stepCleanup?.();
+    barWatch?.disconnect();
     if (draft && !finished) autosave.flush();
     abort.abort();
   };

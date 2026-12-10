@@ -7,13 +7,13 @@ import { textField } from './controls.js';
 import { tipLabel } from './parts.js';
 
 const STR = {
-  title: 'Your style',
-  hint: 'Pick a background, two colours, a font for the party name and up to 4 emoji. Shades shift a little where needed so text stays easy to read; the colours you picked are kept.',
-  colours: { bg: 'Background', main: 'Main colour', second: 'Second colour' },
+  title: 'Your Style',
+  hint: 'Pick a background, two colors, a font for the party name and up to 4 emoji. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
+  colours: { bg: 'Background', main: 'Main Color', second: 'Second Color' },
   font: 'Font',
   emoji: (n) => `Emoji (${n} of ${MAX_EMOJI})`,
-  chosen: 'Chosen emoji',
-  suggested: 'Suggested emoji',
+  chosen: 'Chosen Emoji',
+  suggested: 'Suggested Emoji',
   addEmoji: 'Type or paste emoji',
   remove: (e) => `Remove ${e}`,
 };

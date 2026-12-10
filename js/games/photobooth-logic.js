@@ -1,4 +1,4 @@
-export const MAX_PHOTOS = 4;
+export const MAX_PHOTOS = 3;
 export const MAX_CAPTION = 40;
 export const PHOTO_MAX_PX = 600;
 export const PHOTO_QUALITY = 0.72;
@@ -8,27 +8,43 @@ export const LAYOUTS = Object.freeze({ strip: 'strip', collage: 'collage' });
 
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,/;
 
+// Film strip: the photos, then the party card, stacked in one column of 4:3 cells on the film band.
 const STRIP = Object.freeze({
   width: 600,
-  head: 230,
-  foot: 150,
+  top: 50,
+  foot: 80,
   bandInset: 40,
-  photoW: 440,
-  photoH: 330,
-  gap: 20,
+  cellW: 440,
+  cellH: 330,
+  gap: 30,
   holeW: 16,
   holeH: 22,
   holeStep: 40,
+  radius: 10,
 });
 
+// Collage: the photos, then the party card, two 4:3 cells to a row (an odd last cell is centred).
 const COLLAGE = Object.freeze({
   width: 1200,
-  height: 1500,
-  head: 290,
-  foot: 170,
+  top: 60,
+  foot: 100,
   margin: 60,
-  gap: 30,
+  gap: 40,
+  cellH: 390,
+  radius: 20,
 });
+
+// The party card: padding around its inner box, then the sizes in that box (fractions of its height).
+const CARD = Object.freeze({
+  pad: 0.1,
+  caption: 0.11,
+  captionLead: 1.2,
+  date: 0.075,
+  dateLead: 1.5,
+  divider: 0.08,
+});
+
+export const CAPTION_LINES = 2;
 
 export function captionOf(def) {
   return typeof def?.c === 'string' ? def.c.trim() : '';
@@ -58,7 +74,7 @@ export function addPhoto(photos, url) {
   return { photos: next.slice(dropped), dropped: dropped > 0 };
 }
 
-// True only for the shot that fills the last slot (3 -> 4); replacing the oldest of 4 does not count.
+// True only for the shot that fills the last slot (2 -> 3); replacing the oldest of a full reel does not count.
 export function completesReel(before, after) {
   return before < MAX_PHOTOS && after >= MAX_PHOTOS;
 }
@@ -121,22 +137,22 @@ export function captureSize(videoW, videoH) {
 }
 
 function stripLayout(count) {
-  const n = Math.max(1, count);
   const s = STRIP;
-  const bandH = s.gap + n * (s.photoH + s.gap);
-  const height = s.head + bandH + s.foot;
-  const band = { x: s.bandInset, y: s.head, w: s.width - 2 * s.bandInset, h: bandH };
-  const photoX = (s.width - s.photoW) / 2;
-  const photos = Array.from({ length: n }, (_, i) => ({
-    x: photoX,
-    y: band.y + s.gap + i * (s.photoH + s.gap),
-    w: s.photoW,
-    h: s.photoH,
+  const cells = Math.max(1, Math.min(MAX_PHOTOS, count)) + 1;
+  const bandH = s.gap + cells * (s.cellH + s.gap);
+  const height = s.top + bandH + s.foot;
+  const band = { x: s.bandInset, y: s.top, w: s.width - 2 * s.bandInset, h: bandH };
+  const cellX = (s.width - s.cellW) / 2;
+  const boxes = Array.from({ length: cells }, (_, i) => ({
+    x: cellX,
+    y: band.y + s.gap + i * (s.cellH + s.gap),
+    w: s.cellW,
+    h: s.cellH,
   }));
   const holes = [];
   const rows = Math.floor((bandH - s.holeStep / 2) / s.holeStep);
   const top = band.y + (bandH - (rows - 1) * s.holeStep - s.holeH) / 2;
-  const sideGap = (photoX - band.x - s.holeW) / 2;
+  const sideGap = (cellX - band.x - s.holeW) / 2;
   for (let i = 0; i < rows; i++) {
     const y = top + i * s.holeStep;
     holes.push({ x: band.x + sideGap, y, w: s.holeW, h: s.holeH });
@@ -147,49 +163,80 @@ function stripLayout(count) {
     height,
     band,
     holes,
-    photos,
-    title: { x: s.width / 2, y: 118, maxW: s.width - 70, size: 72 },
-    logo: { x: 44, y: 30, w: s.width - 88, h: 126 },
-    logoSolo: { x: 44, y: 30, w: s.width - 88, h: s.head - 54 },
-    caption: { x: s.width / 2, y: 192, maxW: s.width - 60, size: 32 },
-    foot: { x: 30, y: height - s.foot / 2, w: s.width - 60, logo: 52, size: 26 },
+    photos: boxes.slice(0, -1),
+    card: boxes[cells - 1],
+    radius: s.radius,
+    foot: { x: s.width / 2, y: height - s.foot / 2, icon: 34, size: 22 },
   };
 }
 
-// 1 photo fills the grid, 2 stack in full-width rows, 3 = two on top and one wide, 4 = 2×2.
-export function gridCells(count, area, gap) {
-  const n = Math.max(1, Math.min(MAX_PHOTOS, count));
-  const halfW = (area.w - gap) / 2;
-  const halfH = (area.h - gap) / 2;
-  const top = area.y;
-  const bottom = area.y + halfH + gap;
-  const left = area.x;
-  const right = area.x + halfW + gap;
-  if (n === 1) return [{ x: left, y: top, w: area.w, h: area.h }];
-  if (n === 2) return [{ x: left, y: top, w: area.w, h: halfH }, { x: left, y: bottom, w: area.w, h: halfH }];
-  const cells = [{ x: left, y: top, w: halfW, h: halfH }, { x: right, y: top, w: halfW, h: halfH }];
-  if (n === 3) return [...cells, { x: left, y: bottom, w: area.w, h: halfH }];
-  return [...cells, { x: left, y: bottom, w: halfW, h: halfH }, { x: right, y: bottom, w: halfW, h: halfH }];
+// n cells of w×h from (x, y), two to a row with gap between; an odd last cell is centred under the pair.
+export function gridCells(n, { x, y, w, h }, gap) {
+  const count = Math.max(0, n);
+  return Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / 2);
+    const alone = i === count - 1 && count % 2 === 1;
+    const col = alone ? 0.5 : i % 2;
+    return { x: x + col * (w + gap), y: y + row * (h + gap), w, h };
+  });
 }
 
 function collageLayout(count) {
   const c = COLLAGE;
-  const area = { x: c.margin, y: c.head, w: c.width - 2 * c.margin, h: c.height - c.head - c.foot };
+  const cells = Math.max(1, Math.min(MAX_PHOTOS, count)) + 1;
+  const rows = Math.ceil(cells / 2);
+  const cellW = (c.width - 2 * c.margin - c.gap) / 2;
+  const gridH = rows * c.cellH + (rows - 1) * c.gap;
+  const height = c.top + gridH + c.foot;
+  const boxes = gridCells(cells, { x: c.margin, y: c.top, w: cellW, h: c.cellH }, c.gap);
   return {
     width: c.width,
-    height: c.height,
-    area,
-    photos: gridCells(count, area, c.gap),
-    title: { x: c.width / 2, y: 140, maxW: c.width - 120, size: 104 },
-    logo: { x: 90, y: 40, w: c.width - 180, h: 160 },
-    logoSolo: { x: 90, y: 40, w: c.width - 180, h: c.head - 76 },
-    caption: { x: c.width / 2, y: 258, maxW: c.width - 120, size: 50 },
-    foot: { x: c.margin, y: c.height - c.foot / 2, w: c.width - 2 * c.margin, logo: 76, size: 38 },
+    height,
+    area: { x: c.margin, y: c.top, w: c.width - 2 * c.margin, h: gridH },
+    photos: boxes.slice(0, -1),
+    card: boxes[cells - 1],
+    radius: c.radius,
+    foot: { x: c.width / 2, y: height - c.foot / 2, icon: 44, size: 28 },
   };
 }
 
 export function keepsakeLayout(layout, count) {
   return layout === LAYOUTS.collage ? collageLayout(count) : stripLayout(count);
+}
+
+// Inside the party card: the logo on top, a short divider, the caption lines, then the date at the bottom.
+export function cardLayout(card, captionLines) {
+  const pad = Math.round(Math.min(card.w, card.h) * CARD.pad);
+  const inner = { x: card.x + pad, y: card.y + pad, w: card.w - 2 * pad, h: card.h - 2 * pad };
+  const cx = inner.x + inner.w / 2;
+  const dateSize = Math.round(inner.h * CARD.date);
+  const captionSize = Math.round(inner.h * CARD.caption);
+  const lead = Math.round(captionSize * CARD.captionLead);
+  const lines = Math.max(0, Math.min(CAPTION_LINES, captionLines));
+  const dateY = inner.y + inner.h - dateSize / 2;
+  const textTop = inner.y + inner.h - dateSize * CARD.dateLead - lines * lead;
+  const gap = Math.round(inner.h * CARD.divider);
+  const logoH = textTop - gap - inner.y;
+  return {
+    pad,
+    inner,
+    logo: { x: inner.x, y: inner.y, w: inner.w, h: logoH },
+    divider: { x: cx - inner.w * 0.15, y: textTop - gap / 2, w: inner.w * 0.3 },
+    caption: { x: cx, maxW: inner.w, size: captionSize, ys: Array.from({ length: lines }, (_, i) => textTop + (i + 0.5) * lead) },
+    date: { x: cx, y: dateY, maxW: inner.w, size: dateSize },
+  };
+}
+
+// Greedy word wrap into at most maxLines; words past the last line stay on it (the caller shrinks or trims).
+export function wrapLines(text, measure, maxW, maxLines = CAPTION_LINES) {
+  const words = String(text ?? '').trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  for (const word of words) {
+    const last = lines.length - 1;
+    if (last >= 0 && (measure(`${lines[last]} ${word}`) <= maxW || lines.length >= maxLines)) lines[last] = `${lines[last]} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
 }
 
 // Deterministic confetti scattered over the keepsake background: [x, y, size, colour slot 0-2, shape 0-1].

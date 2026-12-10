@@ -13,11 +13,11 @@ const COUNT_MS = 350;
 
 const STR = {
   placeholder: 'Something to find',
-  add: 'Add item',
+  add: 'Add Item',
   hint: 'Things to find at the party. One per line, or paste a list.',
   none: 'Add at least one item',
-  cheer: 'You found everything!',
-  statFound: 'Items found',
+  cheer: 'You Found Everything!',
+  statFound: 'Items Found',
   found: (n, total) => `${n} of ${total} found`,
   progressLabel: 'Items found',
 };

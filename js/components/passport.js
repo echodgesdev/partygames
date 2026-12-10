@@ -15,7 +15,7 @@ import { greeting, isStamped, newStamps, passport, passportLabel } from './passp
 import { todayKey } from './parties-logic.js';
 
 const STR = {
-  title: 'Party passport',
+  title: 'Party Passport',
   complete: 'Passport complete!',
   badgeStamped: 'stamped',
   badgeOpen: 'not stamped yet',

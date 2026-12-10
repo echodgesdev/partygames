@@ -641,3 +641,64 @@
 .style-chosen-chip:disabled > .fa {
   display: none;
 }
+
+/* Back / Next: two pill buttons on the page itself. A frosted backdrop, feathered at the top and
+   sides, fades in only while content runs underneath (.covering, set by views/wizard.js). */
+.wizard-bar {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  gap: 10px;
+  max-width: none;
+  height: auto;
+  padding: 28px max(calc(env(safe-area-inset-right) + 16px), calc((100% - var(--content-w)) / 2 + 16px)) calc(env(safe-area-inset-bottom) + 12px) max(calc(env(safe-area-inset-left) + 16px), calc((100% - var(--content-w)) / 2 + 16px));
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.wizard-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--fg) 30px), linear-gradient(to right, transparent, var(--fg) 28px, var(--fg) calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, var(--fg) 30px), linear-gradient(to right, transparent, var(--fg) 28px, var(--fg) calc(100% - 28px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+
+.wizard-bar.covering::before {
+  opacity: 1;
+}
+
+.wizard-bar .btn {
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  font-size: 16px;
+  pointer-events: auto;
+}
+
+.wizard-bar .wizard-back {
+  flex: 1 1 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+  color: var(--fg);
+}
+
+.wizard-bar .btn.active {
+  flex: 2 1 0;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+

@@ -11,17 +11,17 @@ import { gameType } from '../games/index.js';
 
 const STR = {
   print: 'Print',
-  printTitle: 'Print a host pack',
+  printTitle: 'Print A Host Pack',
   include: 'Include',
-  poster: 'QR poster',
-  slips: 'Guest keys',
-  list: 'Guest list',
-  answers: 'Answer keys',
+  poster: 'QR Poster',
+  slips: 'Guest Keys',
+  list: 'Guest List',
+  answers: 'Answer Keys',
   posterNote: 'Scan to join the party',
   slipHelp: "Scan the QR code, choose I'm a guest, enter your key",
   colName: 'Name',
   colKey: 'Key',
-  accessCode: (code) => `Access code ${code}`,
+  accessCode: (code) => `Access Code ${code}`,
 };
 
 const AFTER_PRINT = 'afterprint';

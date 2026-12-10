@@ -26,7 +26,7 @@ export const GAME_TYPES = Object.freeze([wordle, crossword, wordsearch, slider, 
 // Host-only grouping for the wizard (guests never see categories). Every type is in exactly one.
 export const CATEGORIES = Object.freeze([
   { id: 'pastime', label: 'Pastimes', icon: '🧩', types: ['wordle', 'crossword', 'wordsearch', 'slider'] },
-  { id: 'party', label: 'Party games', icon: '🎉', types: ['trivia', 'charades', 'headbands', 'spy', 'werewolf', 'scatter', 'hunt'] },
+  { id: 'party', label: 'Party Games', icon: '🎉', types: ['trivia', 'charades', 'headbands', 'spy', 'werewolf', 'scatter', 'hunt'] },
   { id: 'icebreaker', label: 'Icebreakers', icon: '👋', types: ['mixer', 'wyr', 'bingo', 'agent'] },
   { id: 'extra', label: 'Extras', icon: '✨', types: ['santa', 'photobooth', 'wheel', 'elephant', 'draw', 'checklist'] },
 ]);

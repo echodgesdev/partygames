@@ -7,14 +7,14 @@ import { iconId } from '../core/icons.js';
 import { hostHeader, mountHostScreen } from './host-common.js';
 
 const STR = {
-  title: 'Answer keys & access codes',
+  title: 'Answer Keys & Access Codes',
   pin: 'Host PIN',
   pinHint: 'Opens host mode for this party on any phone. Keep it to yourself.',
-  pinLabel: 'Host mode',
-  codes: 'Access codes',
+  pinLabel: 'Host Mode',
+  codes: 'Access Codes',
   codesHint: 'Read a code out when you want a locked game to start.',
   noCodes: 'No game is locked.',
-  keys: 'Answer keys',
+  keys: 'Answer Keys',
   keysHint: 'Closed until you open one, so answers are not on show.',
   noKey: 'No answer key for this game',
   print: 'Print',
