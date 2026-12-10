@@ -1,8 +1,8 @@
-// Wizard pieces: step indicator, edit warning, size meter, and the name, guests and finish steps.
+// Wizard pieces: step indicator, edit warning, size meter, and the setup, theme, guests and finish steps.
 import { a, classes, cls, div, iconButton, input, li, p, plainButton, span, ul } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { encodeParty, partyUrl } from '../data/codec.js';
+import { FIRST_YEAR, LAST_YEAR, encodeParty, partyUrl } from '../data/codec.js';
 import { CUSTOM_THEME, THEMES, applyTheme } from '../data/theme.js';
 import { GAME_TYPES } from '../games/index.js';
 import { MAX_CAPTION, MAX_PHOTOS } from '../games/photobooth-logic.js';
@@ -35,7 +35,7 @@ import {
 } from './wizard-logic.js';
 
 const STR = {
-  steps: { name: 'Name', guests: 'Guests', games: 'Games', finish: 'Finish' },
+  steps: { setup: 'Party Setup', theme: 'Theme', guests: 'Guests', games: 'Games', finish: 'Finish' },
   stepsLabel: 'Steps',
   stepTitle: (n, total, label) => `Step ${n} of ${total}: ${label}`,
   sizeName: 'QR code space used',
@@ -85,10 +85,10 @@ const STR = {
   pin: 'Host PIN',
   pinPlaceholder: '4-6 characters',
   pinHint: 'You type this PIN to open the host screens: answer keys, missions and access keys. Do not share it.',
-  caption: 'Photo Booth Caption',
-  captionField: 'Photo Booth caption',
+  caption: 'Party Tagline',
+  captionField: 'Party tagline',
   captionPlaceholder: 'e.g. Merry Christmas!',
-  captionHint: `Every party has a Photo Booth (the camera button at the top). Guests take ${MAX_PHOTOS} photos and save them as a strip with the party name, this caption and the date. Optional.`,
+  captionHint: `Printed under the party name on the Photo Booth strip (the camera button at the top). Guests take ${MAX_PHOTOS} photos and save them with the party name, this tagline and the date. Optional.`,
   summary: 'Summary',
   sumName: 'Party',
   sumTheme: 'Theme',
@@ -198,7 +198,8 @@ export function sizeMeter(getDraft) {
   return { el, update, dispose, get fraction() { return fraction; } };
 }
 
-export function nameStep(draft, change) {
+// The setup step: party name, date and tagline.
+export function setupStep(draft, change) {
   const box = div('stack wizard-step-body');
   const name = textField(STR.partyName, 'wizard-name', { maxlength: MAX_PARTY_NAME, enterkeyhint: 'done', autocomplete: 'off' });
   name.value = draft.party.name;
@@ -206,6 +207,39 @@ export function nameStep(draft, change) {
     draft.party.name = name.value;
     change();
   });
+  const date = input({ class: 'field wizard-date', type: 'date', 'aria-label': STR.partyDate, min: `${FIRST_YEAR}-01-01`, max: `${LAST_YEAR}-12-31` });
+  date.value = draft.party.date || '';
+  const onDate = () => {
+    if (draft.party.date === date.value) return;
+    draft.party.date = date.value;
+    change();
+  };
+  date.addEventListener(evt.input, onDate);
+  date.addEventListener(evt.change, onDate);
+  const caption = textField(STR.captionPlaceholder, 'wizard-caption', { maxlength: MAX_CAPTION, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': STR.captionField });
+  caption.value = draft.party.caption ?? '';
+  caption.addEventListener(evt.input, () => {
+    draft.party.caption = caption.value;
+    change();
+  });
+  if (!draft.editing) {
+    const edit = a({ class: 'btn wizard-switch-link', href: routes.editParty });
+    edit.append(icon(iconId.penToSquare), STR.editParty);
+    const row = div('wizard-switch');
+    row.append(span('muted', STR.madeOne), edit);
+    box.append(row);
+  }
+  box.append(
+    labeledField(STR.partyNameLabel, name, STR.partyNameHint),
+    labeledField(STR.date, date, STR.dateHint),
+    labeledField(STR.caption, caption, STR.captionHint),
+  );
+  return box;
+}
+
+// The theme step: a named palette, or Custom with its style builder.
+export function themeStep(draft, change) {
+  const box = div('stack wizard-step-body');
   const picker = themePicker(draft.party.theme, (index) => {
     draft.party.theme = index;
     applyTheme(index, draft.party.style);
@@ -219,27 +253,7 @@ export function nameStep(draft, change) {
       change();
     },
   });
-  const date = input({ class: 'field wizard-date', type: 'date', 'aria-label': STR.partyDate });
-  date.value = draft.party.date || '';
-  const onDate = () => {
-    if (draft.party.date === date.value) return;
-    draft.party.date = date.value;
-    change();
-  };
-  date.addEventListener(evt.input, onDate);
-  date.addEventListener(evt.change, onDate);
-  if (!draft.editing) {
-    const edit = a({ class: 'btn wizard-switch-link', href: routes.editParty });
-    edit.append(icon(iconId.penToSquare), STR.editParty);
-    const row = div('wizard-switch');
-    row.append(span('muted', STR.madeOne), edit);
-    box.append(row);
-  }
-  box.append(
-    labeledField(STR.partyNameLabel, name, STR.partyNameHint),
-    labeledField(STR.date, date, STR.dateHint),
-    labeledField(STR.theme, picker, STR.themeHint),
-  );
+  box.append(labeledField(STR.theme, picker, STR.themeHint));
   return box;
 }
 
@@ -387,13 +401,6 @@ export function finishStep(draft, change) {
     change();
   });
 
-  const caption = textField(STR.captionPlaceholder, 'wizard-caption', { maxlength: MAX_CAPTION, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': STR.captionField });
-  caption.value = party.caption ?? '';
-  caption.addEventListener(evt.input, () => {
-    party.caption = caption.value;
-    change();
-  });
-
   const locked = party.games.filter(isLocked).map((g) => `${g.name} (${String(g.lock).toUpperCase()})`);
   const rows = [
     [STR.sumName, party.name.trim()],
@@ -410,6 +417,6 @@ export function finishStep(draft, change) {
     row.append(main);
     summary.append(row);
   }
-  box.append(labeledField(STR.pin, pin, STR.pinHint), labeledField(STR.caption, caption, STR.captionHint), div('section-label', STR.summary), summary);
+  box.append(labeledField(STR.pin, pin, STR.pinHint), div('section-label', STR.summary), summary);
   return { el: box, focus: () => (draft.pin ? null : pin.focus()) };
 }

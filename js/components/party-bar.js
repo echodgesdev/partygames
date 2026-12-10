@@ -30,7 +30,7 @@ const STR = {
   shareNoteOpen: 'Let someone at the party scan this, or send them the link. Anyone with the link can play.',
   shareSend: 'Share Link',
   inviteCopied: 'Invite copied',
-  edit: 'Edit Party Games',
+  edit: 'Edit Party',
   editSub: 'Add, change or remove games',
   guestCount: (n) => (n === 1 ? '1 guest' : `${n} guests`),
   openParty: 'Open party: no keys',
@@ -67,7 +67,7 @@ function closeOnNavigate(modal) {
 export function openPartyShare(session) {
   const url = partyUrl(session.code);
   const message = partyMessage(session.party, url);
-  const qr = div('guest-share-qr');
+  const qr = div('qr-box guest-share-qr');
   qr.append(renderQr(url));
   const copyBtn = labeledButton(iconId.copy, strings.copyLink);
   const sendBtn = labeledButton(iconId.arrowUpFromBracket, STR.shareSend, 'primary');

@@ -8,7 +8,8 @@ import {
   finishStep,
   guestsStep,
   labeledField,
-  nameStep,
+  setupStep,
+  themeStep,
   problemList,
   sizeMeter,
   stepIndicator,
@@ -250,7 +251,8 @@ export function mount(root, params) {
     if (draft.editing) page.append(editWarning());
 
     let focus = null;
-    if (step === 'name') page.append(nameStep(draft, change));
+    if (step === 'setup') page.append(setupStep(draft, change));
+    else if (step === 'theme') page.append(themeStep(draft, change));
     else if (step === 'guests') page.append(guestsStep(draft, change, { retired }));
     else if (step === 'games') {
       const games = gamesStep(draft, { change, retired, track });

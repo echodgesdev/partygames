@@ -337,7 +337,7 @@ export function createSharer({ root, signal, isDisposed }) {
       const printBtn = labeledButton(iconId.print, STR.print, 'photobooth-save game-focus');
       const coarse = globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
       const appButtons = appsFor(coarse).map((id) => {
-        const b = labeledButton(STR.appIcons[id], span('photobooth-app-name', STR.apps[id]), 'photobooth-app game-focus');
+        const b = labeledButton(STR.appIcons[id], span('tile-name', STR.apps[id]), 'tile photobooth-app game-focus');
         b.setAttribute('aria-label', STR.shareTo(STR.apps[id]));
         b.addEventListener(evt.click, () => onApp(id));
         return b;

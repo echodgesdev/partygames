@@ -76,15 +76,7 @@
 }
 
 .guest-share-qr {
-  display: flex;
-  justify-content: center;
   padding: 4px;
-  border-radius: var(--r-md);
-}
-
-.guest-share-qr svg {
-  width: min(100%, 300px);
-  height: auto;
 }
 
 .guest-share-note {

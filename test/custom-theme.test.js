@@ -147,20 +147,20 @@ test('custom theme: cleanEmoji keeps up to 4 distinct single emoji', () => {
 });
 
 test('custom theme: cleanStyle repairs, or refuses bad colours', () => {
-  eq(cleanStyle({ bg: '#AABBCC', main: '112233', second: '445566', font: 3, emoji: ['🦄'] }), { bg: 'aabbcc', main: '112233', second: '445566', font: 3, emoji: ['🦄'] });
-  eq(cleanStyle({ bg: 'aabbcc', main: '112233', second: '445566', font: 99, emoji: [] }), { bg: 'aabbcc', main: '112233', second: '445566', font: 0, emoji: [...DEFAULT_STYLE.emoji] });
+  eq(cleanStyle({ bg: '#AABBCC', main: '112233', second: '445566', font: 3, emoji: ['🦄'], burst: 6 }), { bg: 'aabbcc', main: '112233', second: '445566', font: 3, emoji: ['🦄'], burst: 6 });
+  eq(cleanStyle({ bg: 'aabbcc', main: '112233', second: '445566', font: 99, emoji: [], burst: 32 }), { bg: 'aabbcc', main: '112233', second: '445566', font: 0, emoji: [...DEFAULT_STYLE.emoji], burst: 0 }, 'unknown font and explosion fall back');
   eq(cleanStyle({ bg: 'aabbcc', main: '112233' }), null);
   eq([cleanStyle(null), cleanStyle('x'), cleanStyle([])], [null, null, null]);
 });
 
 test('custom theme: the stored form round-trips', () => {
-  const style = { bg: 'aabbcc', main: '112233', second: '445566', font: 4, emoji: ['🎉', '👩‍👩‍👧', '🇬🇧', '1️⃣'] };
+  const style = { bg: 'aabbcc', main: '112233', second: '445566', font: 4, emoji: ['🎉', '👩‍👩‍👧', '🇬🇧', '1️⃣'], burst: 9 };
   const code = styleCode(style);
-  eq(code, ['aabbcc', '112233', '445566', 4, '🎉👩‍👩‍👧🇬🇧1️⃣']);
-  eq(styleFromCode(code), style);
-  eq(styleFromCode(JSON.parse(JSON.stringify(code))), style);
+  eq(code, 'aabbcc112233445566🎉👩‍👩‍👧🇬🇧1️⃣', 'colours run together, then the emoji; font and explosion go in the settings bits');
+  eq(styleFromCode(code, 4, 9), style);
   eq(styleCode(null), styleCode(DEFAULT_STYLE));
-  for (const bad of [null, 'x', [], ['aabbcc'], ['aabbcc', '112233', '445566', 0, 5], ['zz', '112233', '445566', 0, '🎉']]) eq(styleFromCode(bad), null, JSON.stringify(bad));
+  eq(styleFromCode(['aabbcc', '112233', '445566', 4, '🎉']), { bg: 'aabbcc', main: '112233', second: '445566', font: 4, emoji: ['🎉'], burst: 0 }, 'a version 2 style');
+  for (const bad of [null, 'x', 'aabbcc11223344556', 'zzbbcc112233445566🎉', [], ['aabbcc'], ['aabbcc', '112233', '445566', 0, 5], ['zz', '112233', '445566', 0, '🎉']]) eq(styleFromCode(bad), null, JSON.stringify(bad));
 });
 
 test('custom theme: fonts have ids, names and stacks', () => {

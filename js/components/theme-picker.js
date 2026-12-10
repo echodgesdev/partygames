@@ -48,7 +48,7 @@ export function themePicker(value, onChange, getName, custom = null) {
   const panel = custom ? div('theme-custom') : null;
   let builder = null;
 
-  // A first custom style from the theme on screen: its colours, logo font and celebration emoji.
+  // A first custom style from the theme on screen: its colours, logo font, celebration emoji and explosion style.
   function seedStyle(from) {
     const theme = THEMES[from];
     const css = getComputedStyle(swatches[from]);
@@ -62,6 +62,7 @@ export function themePicker(value, onChange, getName, custom = null) {
       second: read('--accent-2', base.second),
       font: Math.max(0, font),
       emoji: emoji.length ? emoji : base.emoji,
+      burst: from === CUSTOM_THEME ? base.burst : from + 1,
     };
   }
 

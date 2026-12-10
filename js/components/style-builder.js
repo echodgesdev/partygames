@@ -1,14 +1,16 @@
-// The Custom theme builder under the theme grid: three colours, a logo font and up to 4 emoji.
+// The Custom theme builder under the theme grid: three colours, a logo font, up to 4 emoji and an explosion style.
 import { cls, div, input, label, labeledButton, plainButton, setPressed, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
+import { confetti } from '../core/confetti.js';
 import { iconId } from '../core/icons.js';
-import { FONTS, MAX_EMOJI, cleanStyle, defaultStyle, emojiIn } from '../data/custom-theme.js';
+import { FONTS, MAX_EMOJI, OWN_BURST, cleanStyle, defaultStyle, emojiIn } from '../data/custom-theme.js';
+import { BURSTS, JUICE, customJuice } from '../data/juice.js';
 import { textField } from '../ui/controls.js';
 import { tipLabel } from '../ui/parts.js';
 
 const STR = {
   title: 'Your Style',
-  hint: 'Pick a background, two colors, a font for the party name and up to 4 emoji. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
+  hint: 'Pick a background, two colors, a font for the party name, up to 4 emoji and an explosion style. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
   colours: { bg: 'Background', main: 'Main Color', second: 'Second Color' },
   font: 'Font',
   emoji: (n) => `Emoji (${n} of ${MAX_EMOJI})`,
@@ -16,7 +18,17 @@ const STR = {
   suggested: 'Suggested Emoji',
   addEmoji: 'Type or paste emoji',
   remove: (e) => `Remove ${e}`,
+  burst: 'Explosion Style',
+  burstHint: 'What bursts across the screen when someone wins. Tap one to see it.',
+  ownBurst: 'Your Emoji',
 };
+const PAPER = '🎊';
+
+// [burst number, chip glyph, name]: the party's own emoji first, then each built-in theme's celebration.
+const BURST_CHOICES = [
+  [OWN_BURST, '🎉', STR.ownBurst],
+  ...BURSTS.map(([n, theme]) => [n, JUICE[theme.id].glyphs?.find(Boolean) ?? PAPER, theme.name]),
+];
 
 export const SUGGESTED_EMOJI = Object.freeze(['🎉', '✨', '🎈', '🎂', '🥳', '💖', '🌟', '🔥', '🌈', '🍕', '🎶', '🏖️', '⚽', '🦄', '🍾', '🎁']);
 const COLOURS = ['bg', 'main', 'second'];
@@ -87,6 +99,46 @@ export function styleBuilder(getStyle, onStyle) {
       chip.setAttribute('aria-checked', String(i === style.font));
       chip.classList.toggle(cls.active, i === style.font);
       chip.tabIndex = i === style.font ? 0 : -1;
+    });
+  }
+
+  // Explosion style
+  const burstRow = div({ class: 'chips style-bursts', role: 'radiogroup', 'aria-label': STR.burst });
+  const bursts = BURST_CHOICES.map(([n, glyph, name], i) => {
+    const chip = plainButton(span({ 'aria-hidden': 'true' }, glyph), 'btn chip style-burst');
+    chip.append(name);
+    chip.setAttribute('role', 'radio');
+    chip.setAttribute('aria-label', name);
+    chip.addEventListener(evt.click, () => pickBurst(i, false));
+    return chip;
+  });
+  burstRow.append(...bursts);
+  const burstAt = () => Math.max(0, BURST_CHOICES.findIndex(([n]) => n === style.burst));
+
+  function pickBurst(i, focus) {
+    const n = BURST_CHOICES[i][0];
+    if (style.burst !== n) {
+      style = { ...style, burst: n };
+      commit();
+    }
+    renderBursts();
+    confetti(customJuice(style));
+    if (focus) bursts[i].focus();
+  }
+
+  burstRow.addEventListener(evt.keydown, (e) => {
+    const step = MOVES[e.key];
+    if (!step) return;
+    e.preventDefault();
+    pickBurst((burstAt() + step + bursts.length) % bursts.length, true);
+  });
+
+  function renderBursts() {
+    const at = burstAt();
+    bursts.forEach((chip, i) => {
+      chip.setAttribute('aria-checked', String(i === at));
+      chip.classList.toggle(cls.active, i === at);
+      chip.tabIndex = i === at ? 0 : -1;
     });
   }
 
@@ -161,13 +213,16 @@ export function styleBuilder(getStyle, onStyle) {
     });
     renderFonts();
     renderEmoji();
+    renderBursts();
   }
 
   const fontBox = div('stack tight');
   fontBox.append(div('section-label', STR.font), fontRow);
   const emojiBox = div('stack tight style-emoji-box');
   emojiBox.append(emojiLabel, chosenRow, field, suggestRow);
-  box.append(tipLabel(STR.title, STR.hint), colourRow, fontBox, emojiBox);
+  const burstBox = div('stack tight');
+  burstBox.append(tipLabel(STR.burst, STR.burstHint), burstRow);
+  box.append(tipLabel(STR.title, STR.hint), colourRow, fontBox, emojiBox, burstBox);
   sync();
   return { el: box, sync };
 }

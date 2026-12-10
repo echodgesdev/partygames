@@ -1,5 +1,6 @@
 // Pure wizard draft logic (no DOM). Draft shape: CLAUDE.md "Wizard draft". Functions that change a party mutate it in place.
 import { randomInt } from '../core/math.js';
+import { FIRST_YEAR, LAST_YEAR, isCodableDate } from '../data/codec.js';
 import { cleanStyle } from '../data/custom-theme.js';
 import { CUSTOM_THEME, THEME_COUNT, styleOf } from '../data/theme.js';
 import { boothCaption, gameType, isListed } from '../games/index.js';
@@ -10,6 +11,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const STR = {
   nameMissing: 'Give the party a name.',
   nameLong: (n) => `Keep the party name under ${n} characters: it is printed on the door sign.`,
+  dateRange: `Pick a party date from ${FIRST_YEAR} to ${LAST_YEAR}, or leave it empty.`,
   themeBad: 'Pick a theme.',
   guestEmpty: 'A guest name is empty.',
   guestLong: (n) => `Guest names must be ${n} characters or fewer.`,
@@ -34,7 +36,7 @@ const STR = {
 // No 0 O 1 I L: easy to read aloud and to type from a printed card.
 export const KEY_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const KEY_LENGTH = 3;
-export const STEPS = Object.freeze(['name', 'guests', 'games', 'finish']);
+export const STEPS = Object.freeze(['setup', 'theme', 'guests', 'games', 'finish']);
 export const MAX_PARTY_NAME = 40;
 export const MAX_GUEST_NAME = 30;
 export const MAX_GAME_NAME = 40;
@@ -311,10 +313,12 @@ export function gameProblems(party, game) {
 export function validateStep(draft, step) {
   const { party } = draft;
   const problems = [];
-  if (step === 'name') {
+  if (step === 'setup') {
     const name = String(party.name ?? '').trim();
     if (!name) problems.push(STR.nameMissing);
     else if (name.length > MAX_PARTY_NAME) problems.push(STR.nameLong(MAX_PARTY_NAME));
+    if (party.date && !isCodableDate(party.date)) problems.push(STR.dateRange);
+  } else if (step === 'theme') {
     if (!Number.isInteger(party.theme) || party.theme < 0 || party.theme >= THEME_COUNT) problems.push(STR.themeBad);
   } else if (step === 'guests' && party.open) {
     problems.push(...guestDemand(party));
@@ -341,7 +345,7 @@ export function validateStep(draft, step) {
   return [...new Set(problems)];
 }
 
-// -> { name: [...], guests: [...], games: [...], finish: [...] }
+// -> { setup: [...], theme: [...], guests: [...], games: [...], finish: [...] }
 export function validateDraft(draft) {
   return Object.fromEntries(STEPS.map((step) => [step, validateStep(draft, step)]));
 }
@@ -383,6 +387,7 @@ export function cleanParty(party) {
 // A party that encodeParty accepts even while the draft is unfinished: only for measuring size.
 export function measurableParty(party) {
   const clean = cleanParty(party);
+  if (!isCodableDate(clean.date)) clean.date = '';
   const keys = new Set();
   clean.guests = clean.guests.filter((g) => g.key && !keys.has(g.key) && keys.add(g.key));
   clean.games = clean.games.map((g) => (g.lock === '' ? { ...g, lock: 'XXX' } : g));

@@ -2,7 +2,8 @@ import { confetti } from '../core/confetti.js';
 import { haptic } from '../core/feel.js';
 import { playSound } from '../core/sound.js';
 import { readPref, writePref } from './prefs.js';
-import { activeStyle } from './theme.js';
+import { OWN_BURST } from './custom-theme.js';
+import { CUSTOM_THEME, THEMES, activeStyle } from './theme.js';
 
 const SOUND_PREF = 'sound';
 
@@ -41,8 +42,14 @@ export function feel(kind) {
   if (soundOn()) playSound(kind);
 }
 
-// A custom party's celebration: its own emoji falling, with a few paper pieces.
+// The built-in themes whose celebration a custom party can borrow, as [burst number, theme].
+export const BURSTS = Object.freeze(THEMES.map((theme, i) => [i + 1, theme]).filter(([, theme]) => JUICE[theme.id] && theme.id !== THEMES[CUSTOM_THEME].id));
+
+// A custom party's celebration: a built-in theme's when its explosion style names one,
+// else its own emoji falling with a few paper pieces.
 export function customJuice(style) {
+  const borrowed = style?.burst > OWN_BURST ? THEMES[style.burst - 1] : null;
+  if (borrowed && borrowed.id !== THEMES[CUSTOM_THEME].id && JUICE[borrowed.id]) return JUICE[borrowed.id];
   return style?.emoji?.length ? { ...JUICE.custom, glyphs: [...style.emoji, null, null] } : JUICE.custom;
 }
 

@@ -2,11 +2,10 @@ import { inviteMessage } from '../components/invite-logic.js';
 import { emptyState, infoTip } from '../ui/parts.js';
 import { openModal } from '../ui/modal.js';
 import { renderQr } from '../ui/qr.js';
-import { modalRow } from '../ui/rows.js';
 import { copyText, shareText } from '../ui/share.js';
-import { classes, div, iconButton, labeledButton, newId, p, plainButton, setPressed, span } from '../core/dom.js';
+import { classes, div, labeledButton, newId, p, plainButton, setPressed, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
-import { iconId } from '../core/icons.js';
+import { icon, iconId } from '../core/icons.js';
 import { inviteUrl, partyUrl } from '../data/codec.js';
 import { hostHeader, mountHostScreen } from './host-common.js';
 
@@ -16,47 +15,39 @@ const STR = {
   masked: '•••',
   empty: 'No guests yet. Add guests in Edit party.',
   open: 'This is an open party: anyone with the link can play, no keys needed. Share the party QR code from the top bar.',
-  tapHint: 'Tap a guest to show only their key. The QR button shows a personal invite: scanning it opens the party as that guest.',
-  showKey: (name) => `Show key for ${name}`,
-  keyOf: (name, key) => `${name}, key ${key.split('').join(' ')}`,
-  inviteQr: (name) => `Show ${name}'s invite QR`,
+  tapHint: 'Tap a guest to show their key and personal invite QR full screen. Scanning the QR opens the party as that guest, no key to type.',
+  showGuest: (name) => `Show ${name}'s key and invite QR`,
   inviteTitle: (name) => `${name}'s Invite`,
   inviteNote: (name) => `Scanning this opens the party as ${name}, no key to type.`,
-  inviteKey: 'Key',
   copyInvite: 'Copy Invite',
   share: 'Share',
   copied: 'Invite copied',
 };
 
-function showGuest(guest) {
+// One full-screen card per guest: name, invite QR, key, and Share / Copy Invite.
+function showGuest(session, guest) {
   const nameId = newId('guest');
-  const body = div('host-guest-big');
-  body.append(div({ class: 'host-guest-name', id: nameId }, guest.name), div('host-guest-key', guest.key));
-  const modal = openModal(null, body);
-  modal.classList.add('host-guest-modal');
-  modal.setAttribute('aria-labelledby', nameId);
-  return modal;
-}
-
-function showInvite(session, guest) {
   const message = inviteMessage(session.party, guest, partyUrl(session.code));
-  const qr = div('guest-share-qr host-invite-qr');
+  const qr = div('qr-box host-guest-qr');
   qr.append(renderQr(inviteUrl(session.code, guest.key)));
-  const key = div('host-invite-key');
-  key.append(span('muted', STR.inviteKey), span('host-key', guest.key));
   const shareBtn = labeledButton(iconId.arrowUpFromBracket, STR.share, 'primary');
   const copyBtn = labeledButton(iconId.copy, STR.copyInvite);
   shareBtn.addEventListener(evt.click, () => shareText(STR.inviteTitle(guest.name), message, STR.copied));
   copyBtn.addEventListener(evt.click, () => copyText(message, STR.copied));
   const actions = div('guest-share-actions');
   actions.append(shareBtn, copyBtn);
-  return openModal(
-    STR.inviteTitle(guest.name),
-    modalRow(null, qr),
-    modalRow(null, key),
-    modalRow(null, p('muted guest-share-note', STR.inviteNote(guest.name))),
-    modalRow(null, actions),
+  const body = div('host-guest-big');
+  body.append(
+    div({ class: 'host-guest-name', id: nameId }, guest.name),
+    qr,
+    div('host-guest-key', guest.key),
+    p('muted guest-share-note', STR.inviteNote(guest.name)),
+    actions,
   );
+  const modal = openModal(null, body);
+  modal.classList.add('host-guest-modal');
+  modal.setAttribute('aria-labelledby', nameId);
+  return modal;
 }
 
 export function mount(root, params) {
@@ -65,44 +56,32 @@ export function mount(root, params) {
     const guests = session.party.guests;
     const page = div(classes('stack', 'page'));
     const list = div('list host-guest-list');
-    const revealed = new Set();
     let hidden = false;
     let openDialog = null;
 
-    const hideBtn = labeledButton(iconId.eyeSlash, STR.hide);
+    const hideBtn = labeledButton(null, '', 'tile host-hide');
 
-    function guestRow(guest, i) {
-      const masked = hidden && !revealed.has(i);
-      const row = div('row host-guest-row');
-      const show = plainButton('', 'host-guest-show');
-      show.setAttribute('aria-label', masked ? STR.showKey(guest.name) : STR.keyOf(guest.name, guest.key));
+    // The whole row is one button: name, key (or dots while hidden) and a QR icon.
+    function guestRow(guest) {
+      const row = plainButton('', 'row host-guest-row');
+      row.setAttribute('aria-label', STR.showGuest(guest.name));
       const main = span('row-main');
       main.append(span('row-title', guest.name));
-      show.append(main, span(classes('host-key', masked && 'masked'), masked ? STR.masked : guest.key));
-      show.addEventListener(evt.click, () => {
-        if (masked) {
-          revealed.add(i);
-          renderList();
-          return;
-        }
-        openDialog = showGuest(guest);
+      row.append(main, span(classes('host-key', hidden && 'masked'), hidden ? STR.masked : guest.key), icon(iconId.qrcode));
+      row.addEventListener(evt.click, () => {
+        openDialog = showGuest(session, guest);
       });
-      const invite = iconButton(iconId.qrcode, STR.inviteQr(guest.name), 'host-invite-btn');
-      invite.addEventListener(evt.click, () => {
-        openDialog = showInvite(session, guest);
-      });
-      row.append(show, invite);
       return row;
     }
 
     function renderList() {
       setPressed(hideBtn, hidden);
+      hideBtn.replaceChildren(icon(hidden ? iconId.eyeSlash : iconId.eye), span('tile-name', STR.hide));
       list.replaceChildren(...guests.map(guestRow));
     }
 
     hideBtn.addEventListener(evt.click, () => {
       hidden = !hidden;
-      revealed.clear();
       renderList();
     });
     onCleanup(() => openDialog?.close());
@@ -110,8 +89,8 @@ export function mount(root, params) {
     if (session.party.open) page.append(emptyState(STR.open));
     else if (!guests.length) page.append(emptyState(STR.empty));
     else {
-      const tools = div('tip-label');
-      tools.append(hideBtn, infoTip(STR.tapHint));
+      const tools = div('host-guest-tools');
+      tools.append(infoTip(STR.tapHint), hideBtn);
       page.append(tools, list);
       renderList();
     }

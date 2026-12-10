@@ -19,7 +19,7 @@ const STR = {
   full: (pct) => `${pct}% full`,
   meterName: 'QR code space used',
   dense: 'This code is dense. Print it full-page and test a scan before the party.',
-  tooBig: 'This party is too big for one QR code. Trim it in Edit party games (fewer or shorter games, photos or guests).',
+  tooBig: 'This party is too big for one QR code. Trim it in Edit Party (fewer or shorter games, photos or guests).',
   copied: 'Invite copied',
 };
 

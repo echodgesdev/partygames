@@ -25,7 +25,6 @@ const STR = {
   hostNote: 'Read the order out loud. Tap a name when they have had their turn.',
   guestNote: 'The host will call out the order.',
   reshuffle: 'Reshuffle',
-  reveal: 'Reveal Order',
   reshuffleTitle: 'Reshuffle The Order?',
   reshuffleMessage: 'This makes a brand new order and clears who has gone.',
   next: 'Next',
@@ -83,7 +82,21 @@ function editor(def, onChange, ctx) {
   return box;
 }
 
+// Shows the names one by one (on open and after a reshuffle). Resolves when done or aborted.
+async function revealList(list, signal) {
+  const items = [...list.children];
+  items.forEach((item) => item.classList.add('elephant-wait'));
+  for (const item of items) {
+    await wait(REVEAL_STEP_MS, signal);
+    if (signal.aborted) return;
+    item.classList.remove('elephant-wait');
+    item.classList.add('elephant-in');
+    feel('tick');
+  }
+}
+
 function playGuest(root, people) {
+  const abort = new AbortController();
   const box = div('elephant-box');
   const list = ul('elephant-items');
   people.forEach((name) => {
@@ -93,6 +106,8 @@ function playGuest(root, people) {
   });
   box.append(p('muted', STR.guestNote), list);
   root.replaceChildren(box);
+  revealList(list, abort.signal);
+  return () => abort.abort();
 }
 
 function playHost(root, ctx, people) {
@@ -101,9 +116,8 @@ function playHost(root, ctx, people) {
   const box = div('elephant-box');
   const list = ol('elephant-items');
   const reshuffle = labeledButton(iconId.shuffle, STR.reshuffle);
-  const reveal = labeledButton(iconId.play, STR.reveal);
   const buttons = div('elephant-actions');
-  buttons.append(reveal, reshuffle);
+  buttons.append(reshuffle);
   let busy = false;
   let disposed = false;
   const abort = new AbortController();
@@ -143,25 +157,12 @@ function playHost(root, ctx, people) {
 
   async function revealRows() {
     busy = true;
-    reveal.disabled = true;
     reshuffle.disabled = true;
-    const items = [...list.children];
-    items.forEach((item) => item.classList.add('elephant-wait'));
-    for (const item of items) {
-      await wait(REVEAL_STEP_MS, abort.signal);
-      if (disposed) return;
-      item.classList.remove('elephant-wait');
-      item.classList.add('elephant-in');
-      feel('tick');
-    }
+    await revealList(list, abort.signal);
+    if (disposed) return;
     busy = false;
-    reveal.disabled = false;
     reshuffle.disabled = false;
   }
-
-  reveal.addEventListener(evt.click, () => {
-    if (!busy) revealRows();
-  });
 
   reshuffle.addEventListener(evt.click, async () => {
     const ok = await confirmDialog({
@@ -185,6 +186,7 @@ function playHost(root, ctx, people) {
   box.append(p('muted', STR.hostNote), list, buttons, live.el);
   root.replaceChildren(box);
   render();
+  revealRows();
   return () => {
     disposed = true;
     abort.abort();
@@ -200,7 +202,7 @@ function play(root, ctx) {
   } else if (ctx.isHost) {
     return playHost(root, ctx, people);
   } else {
-    playGuest(root, people);
+    return playGuest(root, people);
   }
   return () => {};
 }

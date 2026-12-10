@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { JUICE, customJuice } from '../js/data/juice.js';
+import { BURSTS, JUICE, customJuice } from '../js/data/juice.js';
 import { THEMES } from '../js/data/theme.js';
 
 const MOTIONS = ['fall', 'sway', 'rise', 'burst', 'pop', 'cannon'];
@@ -22,4 +22,8 @@ test('juice: a custom party celebrates with its own emoji', () => {
   eq(customJuice({ emoji: ['🦄', '🌈'] }).glyphs, ['🦄', '🌈', null, null]);
   eq(customJuice(null), JUICE.custom);
   eq(customJuice({ emoji: [] }), JUICE.custom);
+  eq(customJuice({ emoji: ['🦄'], burst: 5 }), JUICE.spooky, 'explosion 5 borrows theme 4 (Spooky)');
+  eq(customJuice({ emoji: ['🦄'], burst: 15 }).glyphs, ['🦄', null, null], 'the Custom theme itself is not borrowable');
+  eq(customJuice({ emoji: ['🦄'], burst: 31 }).glyphs, ['🦄', null, null], 'an unknown theme falls back to the emoji');
+  eq(BURSTS.length, 14, 'every built-in theme');
 });

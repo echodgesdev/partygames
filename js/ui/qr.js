@@ -118,7 +118,7 @@ export function qrSheet({ title, url, note }) {
   const sheet = div('qr-sheet stack center');
   if (title) sheet.append(h2('qr-sheet-title', title));
   if (code) {
-    const box = div({ class: 'qr-sheet-code', style: 'width:100%;max-width:24rem' });
+    const box = div('qr-box qr-sheet-code');
     box.append(code);
     sheet.append(box);
   } else {

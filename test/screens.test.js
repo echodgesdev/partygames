@@ -462,16 +462,25 @@ function register() {
 
     await app.click('Host Tools');
     await app.waitFor(() => app.query('dialog.host-menu-modal[open]'), 'the host tools menu');
-    for (const item of ['Edit Party Games', 'Guest List', 'Answer Keys & Access Codes', 'QR Code & Print', 'Print Host Pack', 'Leave Host Mode']) await app.seeButton(item);
+    for (const item of ['Edit Party', 'Guest List', 'Answer Keys & Access Codes', 'QR Code & Print', 'Print Host Pack', 'Leave Host Mode']) await app.seeButton(item);
     await app.click('Guest List');
     await app.waitText('AAA');
     await app.waitText('BBB');
     eq(app.openDialogs().length, 0, 'the menu closed');
 
+    const hideIcon = () => app.find('Hide Keys').querySelector('.fa path').getAttribute('d');
+    const eyeOpen = hideIcon();
+    eq(app.find('Hide Keys').getAttribute('aria-pressed'), 'false', 'Hide Keys starts off');
+    await app.click('Hide Keys');
+    await app.waitFor(() => app.find('Hide Keys').getAttribute('aria-pressed') === 'true', 'keys hidden');
+    eq([hideIcon() !== eyeOpen, app.query('.host-guest-list').textContent.includes('AAA')], [true, false], 'icon swaps, keys masked');
+    await app.click('Hide Keys');
+    await app.waitText('AAA');
+
     const copied = app.catchClipboard();
-    await app.click("Show Ann's invite QR");
-    await app.waitText("Ann's Invite");
-    await app.waitFor(() => app.query('dialog[open] .guest-share-qr svg'), 'the invite QR');
+    await app.click("Show Ann's key and invite QR");
+    await app.waitFor(() => app.query('dialog.host-guest-modal[open] .qr-box svg'), 'the invite QR on the guest card');
+    eq(app.query('dialog[open] .host-guest-key').textContent, 'AAA', 'the big key under the QR');
     await app.click('Copy Invite');
     await app.waitFor(() => copied().startsWith('Hi Ann! Here are the games for Small Party (Sat 19 Dec). Your key is AAA'), 'the invite message');
     eq(copied().endsWith(`AAA — enter it after you tap the link: ${partyUrl(code, new URL('../index.html', location.href).href)}`), true, 'the generic party link');
@@ -556,6 +565,9 @@ function register() {
     await app.click('Start A Party');
     await app.type('Party name', 'Wizard Party');
     await app.type('Party date', '2030-05-04');
+    await app.type('Party tagline', 'Cheers!');
+    await app.click('Next');
+
     await app.click(THEMES[2].name);
     await app.click('Next');
 
@@ -575,7 +587,6 @@ function register() {
     await app.click('Next');
 
     await app.type('Host PIN', 'wiz1');
-    await app.type('Photo Booth caption', 'Cheers!');
     await app.click('Finish');
     await app.waitText('Party saved');
     await app.waitFor(() => /\d+% full/.test(app.query('.meter')?.textContent ?? ''), 'the "% full" meter');
@@ -589,6 +600,7 @@ function register() {
     await app.open('#/');
     await app.click('Start A Party');
     await app.type('Party name', 'Dream Party');
+    await app.click('Next');
     await app.click('Custom');
     await app.waitFor(() => app.field('Background'), 'the style builder');
     const bg = await app.type('Background', '#fff3e0');
@@ -651,7 +663,7 @@ function register() {
     eq(getDraft().party.guests, []);
   });
 
-  screenTest('wizard: the name step links to Edit a party', async (app) => {
+  screenTest('wizard: the Party Setup step links to Edit a party', async (app) => {
     await app.open(routes.newParty);
     await app.waitText('Already made one?');
     await app.click('Edit A Party');

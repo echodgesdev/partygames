@@ -188,6 +188,38 @@ summary:focus-visible,
   color: var(--danger);
 }
 
+/* Compact tile button: icon over a small label (share-to-app buttons, Hide Keys) */
+.btn.tile {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 60px;
+  padding: 8px;
+}
+
+.btn.tile .fa {
+  width: 22px;
+  height: 22px;
+}
+
+.tile-name {
+  font-size: 12px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Every on-screen QR code: centered, and as large as its box allows */
+.qr-box {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.qr-box > .qr {
+  width: 100%;
+  max-width: var(--qr-max, none);
+}
+
 .seg-toggle {
   display: inline-flex;
   padding: 3px;

@@ -2,7 +2,7 @@
 
 Party games on your guests' phones, with no app to install and no server. You build a party on your phone (games, answers, a key for each guest). The whole party goes into one link, printed as one QR code. Guests scan it, type their 3-character key and play. Nothing is sent anywhere: each phone keeps its own copy.
 
-Games, grouped for the host: Pastimes (Wordle, Crossword, Word Search, Puzzle Slider), Party Games (Trivia, Charades, Headbands, Spy Among Us, Werewolf, Letter Categories, Scavenger Hunt), Icebreakers (Mixer Questions, Would You Rather, People Bingo, Secret Agent) and Extras (Secret Santa, Spin the Wheel, White Elephant, Prize Draw, Party Checklist). Every party also has a built-in Photo Booth (the camera button at the top of the lobby; set its caption on the Finish step). Each guest's party passport (the stamp button) fills as they finish games; **Reset Passport** in it clears that phone's progress for the party. Secret Santa, Spy Among Us and Werewolf are dealt in the wizard: if you add a guest later, deal again.
+Games, grouped for the host: Pastimes (Wordle, Crossword, Word Search, Puzzle Slider), Party Games (Trivia, Charades, Headbands, Spy Among Us, Werewolf, Letter Categories, Scavenger Hunt), Icebreakers (Mixer Questions, Would You Rather, People Bingo, Secret Agent) and Extras (Secret Santa, Spin the Wheel, White Elephant, Prize Draw, Party Checklist). Every party also has a built-in Photo Booth (the camera button at the top of the lobby; set its tagline on the Party Setup step). Each guest's party passport (the stamp button) fills as they finish games; **Reset Passport** in it clears that phone's progress for the party. Secret Santa, Spy Among Us and Werewolf are dealt in the wizard: if you add a guest later, deal again.
 
 ## Publish it on GitHub Pages
 
@@ -32,7 +32,7 @@ Open the party on your phone (Home → your party, or scan the sign and choose *
 
 | Screen | Use |
 |---|---|
-| Guest List | Each guest's key. **Hide Keys** masks them; tap a guest to show only their key full-screen. |
+| Guest List | Each guest's key. **Hide Keys** masks them; tap a guest to show their key and personal invite QR full-screen, with Share and Copy Invite. |
 | Answer Keys & Access Codes | The codes to read out for locked games, and the answers (Wordle words, trivia answers, every mission). |
 | Party QR Code | Show, print, copy or share the link again. |
 | Play / View The Games | The lobby, as the host. White Elephant shows your secret order here (reshuffle if you need to). |
@@ -41,7 +41,7 @@ Guests: scan → **I'm A Guest** → key → lobby. Their progress is kept if th
 
 ## Changing the party
 
-Host Tools → **Edit Party Games** (or Home → **Edit A Party** and paste the link with your PIN). Saving makes a **new QR code**: print it and ask everyone to scan again. Guest keys stay the same, progress in games you did not change is kept, and games you changed start fresh.
+Host Tools → **Edit Party** (or Home → **Edit A Party** and paste the link with your PIN). Saving makes a **new QR code**: print it and ask everyone to scan again. Guest keys stay the same, progress in games you did not change is kept, and games you changed start fresh.
 
 ## Limits
 

@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { newPartyId, encodeParty, openParty, partyUrl, extractCode, inviteKey, inviteUrl } from '../js/data/codec.js';
+import { FIRST_YEAR, LAST_YEAR, newPartyId, encodeParty, isCodableDate, openParty, partyUrl, extractCode, inviteKey, inviteUrl } from '../js/data/codec.js';
 import { fromBase41 } from '../js/core/base41.js';
 import { typicalParty, smallParty } from './fixtures/parties.js';
 import { defaultStyle } from '../js/data/custom-theme.js';
@@ -44,7 +44,7 @@ test('codec newPartyId is 6 hex chars', () => {
 test('codec round-trips as host', async () => {
   const input = party();
   const code = await encodeParty(input, PIN);
-  eq(/^[0-9A-Z\-.:+$]+2$/.test(code), true, 'alphabet and version digit');
+  eq(/^[0-9A-Z\-.:+$]+3$/.test(code), true, 'alphabet and version digit');
   const opened = await openParty(code);
   eq(await opened.asHost(PIN), input);
   eq(await opened.asHost(' 4321 '), input, 'trimmed pin');
@@ -110,7 +110,8 @@ test('codec rejects corrupt and truncated codes', async () => {
     // rejected
   }
   eq(damaged, true, 'flipped character');
-  eq(bytes[0], 2, 'version byte');
+  eq(bytes[0], 3, 'version byte');
+  eq(await rejects(openParty(code.slice(0, -1) + '2')), true, 'version digit and byte disagree');
 });
 
 test('codec two encodes differ (new salt) and both open', async () => {
@@ -229,7 +230,7 @@ test('codec invite links: extractCode ignores the /KEY suffix, inviteKey reads i
 });
 
 test('codec keeps a custom style, only for the custom theme', async () => {
-  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂', '🥳', '🏖️'] };
+  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂', '🥳', '🏖️'], burst: 5 };
   const custom = { ...party(), theme: 14, style };
   const opened = await openParty(await encodeParty(custom, PIN));
   eq([opened.party.theme, opened.party.style], [14, style], 'public view');
@@ -251,7 +252,7 @@ test('codec: a custom party with a missing or bad style opens with the default',
 });
 
 test('codec: a custom style costs little QR space', async () => {
-  const style = { bg: '1d1b2e', main: 'ff5c93', second: 'ffc857', font: 2, emoji: ['🎉', '✨', '🎈'] };
+  const style = { bg: '1d1b2e', main: 'ff5c93', second: 'ffc857', font: 2, emoji: ['🎉', '✨', '🎈'], burst: 14 };
   const plain = typicalParty();
   const custom = { ...plain, theme: 14, style };
   const size = async (p) => fromBase41((await encodeParty(p, '2468')).slice(0, -1)).length;
@@ -268,7 +269,7 @@ test('codec keeps the Photo Booth caption, costs nothing when empty, and old cod
   eq(await opened.asHost(PIN), captioned, 'host view round-trips');
   const plain = await openParty(await encodeParty(party(), PIN));
   eq([plain.party.caption, plain.party.date, 'open' in plain.party, 'style' in plain.party], ['', '', false, false], 'no caption, and the placeholders read as none');
-  const all = { ...party(), theme: 14, style: { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂'] }, date: '2026-12-19', open: true, guests: [], caption: 'Cheers' };
+  const all = { ...party(), theme: 14, style: { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂'], burst: 0 }, date: '2026-12-19', open: true, guests: [], caption: 'Cheers' };
   const full = await (await openParty(await encodeParty(all, PIN))).asHost(PIN);
   eq([full.date, full.open, full.style, full.caption], [all.date, true, all.style, 'Cheers'], 'with a date, open and a style');
   const dated = await openParty(await encodeParty({ ...party(), date: '2026-12-19', caption: 'Hi' }, PIN));
@@ -279,4 +280,36 @@ test('codec keeps the Photo Booth caption, costs nothing when empty, and old cod
   const [a, b] = [await size(base), await size({ ...base, caption: 'Merry Christmas!' })];
   console.log(`codec caption: +${b - a} bytes for a 16-character caption on the typical party (${a} -> ${b})`);
   eq(b - a < 30, true, 'a caption costs little');
+});
+
+// Made by the version 2 codec (before the settings bits); printed QR codes in the wild look like these.
+const V2_PLAIN = '0GHR972JYHJH:8+OWP52SREDAU3BNU52$-17.GRFE1.UX7AJ1TEKMNG8CAC.H.DKK3ZVPRQQKG$I+2TWCLL9WN:V9YC.NRA9L5G5059H2TV3NDPVY6899M9T0P2';
+const V2_FULL = '0GHR97GIVJL6N$G3480PSHTVGEIZ:+74-M34N:0PP2C4H7J+4A:SL.:97QWDKOU948:CYPLI1IQD+3P+B6KBR4RABTD5IBQ2OQ6JAQ47.6-UX-5UTR-0774+RXUUAP432D:0WY1PS4MKSHFHC0VD4QZGONIT.+1ZPCOXFF.P5F4TTX5P+Q8F5X2E+YAT+2';
+
+test('codec: version 2 codes still open', async () => {
+  const plain = await (await openParty(V2_PLAIN)).asHost('OLD1');
+  eq([plain.id, plain.name, plain.theme, plain.date, 'open' in plain, 'style' in plain, plain.caption], ['a1b2c3', 'Old Party', 4, '', false, false, ''], 'theme only');
+  eq([plain.games[0].def, plain.guests[0].key], [{ i: ['Sock'] }, 'AAA']);
+  const full = await (await openParty(V2_FULL)).asHost('OLD1');
+  eq([full.theme, full.date, full.open, full.caption], [14, '2026-12-19', true, 'Cheers'], 'date, open, caption');
+  eq(full.style, { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂'], burst: 0 }, 'style, with the own-emoji explosion');
+  eq(extractCode(V2_PLAIN), V2_PLAIN);
+});
+
+test('codec: theme, open, font, explosion and date ride in one settings number', async () => {
+  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 4, emoji: ['🎂'], burst: 31 };
+  for (const date of ['2020-01-01', '2026-02-28', '2028-02-29', `${LAST_YEAR}-12-31`]) {
+    const p = { ...party(), theme: 14, open: true, guests: [], date, style };
+    const back = await (await openParty(await encodeParty(p, PIN))).asHost(PIN);
+    eq([back.theme, back.open, back.date, back.style], [14, true, date, style], date);
+  }
+  for (const theme of [0, 13]) eq((await openParty(await encodeParty({ ...party(), theme }, PIN))).party.theme, theme, `theme ${theme}`);
+  eq([isCodableDate('2019-12-31'), isCodableDate(`${LAST_YEAR + 1}-12-31`), isCodableDate('2026-02-30'), isCodableDate('2026-12-19')], [false, false, false, true], 'codable dates');
+  eq(FIRST_YEAR, 2020);
+  eq(await rejects(encodeParty({ ...party(), date: '2019-06-01' }, PIN)), true, 'a date before 2020 is refused');
+  const size = async (p) => fromBase41((await encodeParty(p, '2468')).slice(0, -1)).length;
+  const base = typicalParty();
+  const [a, b] = [await size({ ...base, date: '' }), await size({ ...base, date: '2026-12-19' })];
+  console.log(`codec settings: a date adds ${b - a} bytes on the typical party (${a} -> ${b})`);
+  eq(b - a <= 3, true, 'a date costs at most 3 bytes');
 });

@@ -120,15 +120,21 @@ test('wizard: secrets snapshot restores a cancelled edit', () => {
 
 test('wizard: validation per step', () => {
   const draft = sampleDraft();
-  eq(validateDraft(draft), { name: [], guests: [], games: [], finish: [] });
+  eq(validateDraft(draft), { setup: [], theme: [], guests: [], games: [], finish: [] });
+  draft.party.date = '2019-12-31';
+  eq(validateStep(draft, 'setup').length, 1, 'a date the code cannot hold');
+  eq(measurableParty(draft.party).date, '', 'the size meter measures without it');
+  draft.party.date = '2026-12-19';
+  eq(validateStep(draft, 'setup'), []);
   draft.party.name = ' ';
   draft.pin = '12';
   draft.party.games[1].lock = null;
   const v = validateDraft(draft);
-  eq(v.name.length, 1);
+  eq(v.setup.length, 1);
+  eq(v.theme.length, 0);
   eq(v.finish.length, 1);
   eq(v.games.length, 1);
-  eq(firstInvalidStep(draft), 'name');
+  eq(firstInvalidStep(draft), 'setup');
   const empty = newDraft('abc123');
   eq(validateStep(empty, 'games').length, 1);
   empty.party.games.push({ id: '1', type: 'agent', name: 'Spies', lock: null, def: {} });
@@ -172,7 +178,8 @@ test('wizard: measurable party encodes while unfinished; revive repairs junk', a
   draft.party.games[0].lock = '';
   await encodeParty(measurableParty(draft.party), 'XXXX');
   eq(reviveDraft(null), null);
-  eq(reviveDraft({ party: { id: 'abc123' }, step: 'nope' }).step, 'name');
+  eq(reviveDraft({ party: { id: 'abc123' }, step: 'nope' }).step, 'setup');
+  eq(reviveDraft({ party: { id: 'abc123' }, step: 'name' }).step, 'setup', 'a draft saved on the old Name step opens on Party Setup');
 });
 
 test('wizard: a game with validateGuests flags guests whose secrets no longer fit', () => {
@@ -226,11 +233,11 @@ test('wizard: open party switching names what goes, removes it, and keeps open t
 });
 
 test('wizard: a custom style is kept only for the custom theme, through save, revive and edit', async () => {
-  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 3, emoji: ['🎂', '🥳'] };
+  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 3, emoji: ['🎂', '🥳'], burst: 2 };
   const draft = sampleDraft();
   draft.party.theme = 14;
   draft.party.style = style;
-  eq(validateStep(draft, 'name'), [], 'theme 14 is valid');
+  eq(validateStep(draft, 'theme'), [], 'theme 14 is valid');
   eq(cleanParty(draft.party).style, style);
   eq(reviveDraft(JSON.parse(JSON.stringify(draft))).party.style, style, 'revive keeps it');
   const host = await (await openParty(await encodeParty(cleanParty(draft.party), draft.pin))).asHost(draft.pin);
@@ -242,7 +249,8 @@ test('wizard: a custom style is kept only for the custom theme, through save, re
   eq('style' in cleanParty(draft.party), false, 'another theme drops it on save');
   eq('style' in reviveDraft(JSON.parse(JSON.stringify(draft))).party, false, 'and on revive');
   draft.party.theme = 15;
-  eq(validateStep(draft, 'name').length, 1, 'past the last theme');
+  eq(validateStep(draft, 'theme').length, 1, 'past the last theme');
+  eq(validateStep(draft, 'setup'), [], 'the theme is not a Party Setup problem');
 });
 
 test('wizard: the Photo Booth caption is cleaned on save, and an old photobooth game moves into it on edit', async () => {
