@@ -1,7 +1,7 @@
 import { button, classes, cls, div, iconButton, img, p, plainButton, setPressed, span, strong } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { celebrate, feel } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { endGame, liveRegion } from '../ui/game-kit.js';
 import { clamp } from '../core/math.js';
 import { clockTime } from '../core/time.js';
@@ -284,7 +284,7 @@ function play(root, ctx) {
       peekLayer.classList.toggle('show', on);
     }
 
-    function renderFoot() {
+    function renderFoot(win = false) {
       if (isSolved(entry.tiles)) {
         const actions = [];
         const next = nextUnsolved(index);
@@ -299,6 +299,7 @@ function play(root, ctx) {
         const sub = next === NO_VIEW && rows.length > 1 ? STR.allDone : ctx.partyName ?? '';
         const result = div('slider-result');
         result.append(endGame({
+          win,
           glyph: '🧩',
           title: STR.solvedTitle,
           sub,
@@ -365,8 +366,7 @@ function play(root, ctx) {
       persist();
       board.classList.add('solved');
       live.say(STR.done(entry.moves, entry.ms));
-      celebrate();
-      renderFoot();
+      renderFoot(true);
       paintStats();
     }
 

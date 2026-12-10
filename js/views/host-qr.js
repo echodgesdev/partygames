@@ -3,10 +3,11 @@ import { meter } from '../ui/parts.js';
 import { openPrintDialog, removePrintPack } from '../components/print-pack.js';
 import { qrSheet, qrVersion, usage } from '../ui/qr.js';
 import { copyText, shareText } from '../ui/share.js';
-import { classes, div, labeledButton, p } from '../core/dom.js';
+import { a, classes, div, labeledButton, p } from '../core/dom.js';
 import { evt } from '../core/events.js';
-import { iconId } from '../core/icons.js';
+import { icon, iconId } from '../core/icons.js';
 import { partyUrl } from '../data/codec.js';
+import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 import { hostHeader, mountHostScreen } from './host-common.js';
 
@@ -21,6 +22,7 @@ const STR = {
   dense: 'This code is dense. Print it full-page and test a scan before the party.',
   tooBig: 'This party is too big for one QR code. Trim it in Edit Party (fewer or shorter games, photos or guests).',
   copied: 'Invite copied',
+  tv: 'Show On TV',
 };
 
 const DENSE_VERSION = 25;
@@ -51,7 +53,9 @@ export function mount(root, params) {
     copyBtn.addEventListener(evt.click, () => copyText(message, STR.copied));
     shareBtn.addEventListener(evt.click, () => shareText(name, message, STR.copied));
     const actions = div('host-actions');
-    actions.append(printBtn, copyBtn, shareBtn);
+    const tvBtn = a({ class: 'btn', href: routes.tv(id) }, STR.tv);
+    tvBtn.prepend(icon(iconId.tv));
+    actions.append(printBtn, copyBtn, shareBtn, tvBtn);
     page.append(actions);
     return [hostHeader(session, STR.title), page];
   });

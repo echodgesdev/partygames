@@ -6,6 +6,7 @@ Read this first. Match what is here rather than inventing new patterns.
 |---|---|
 | This file | Day-to-day contracts: data shapes, APIs, routes, rules |
 | [docs/architecture.md](docs/architecture.md) | Structure: layers, where new code goes, what is engine vs app, the path to a shared engine |
+| [docs/game-feel.md](docs/game-feel.md) | How every game should feel: moments, timing, shapes, end screens, words; the checklist for a new game |
 | [README.md](README.md) | Host instructions, publishing, credits |
 | [docs/history/](docs/history/) | The original plan (out of date; history only) |
 
@@ -134,7 +135,7 @@ export default {
 - `dev/samples.js` `SECRETS[type]` gives the harness and screen tests one secret per sample guest for such games.
 - `play` gets `guest: null` when the host plays. `state` is whatever the game last passed to `save`; keep it JSON-safe and small. The store drops it when the def changed (`getProgress` returns null).
 - `play` renders inside the game view's own header and padding (`.guest-game`); do not render a `.hdr` or a `.page`. The game header (`.hdr-wrap.game-hdr`) is the toolbar (Back, party tools, then the sound toggle at the far right) and the title row under it (the game's name, no emoji).
-- When a game ends, show `endGame(...)` from `js/ui/game-kit.js` (wraps `resultCard`) and use `feel(kind)` for haptics and sounds (see Game feel).
+- When a game ends, show `endGame(...)` from `js/ui/game-kit.js` (wraps `resultCard`) and use `feel(kind)` for haptics and sounds (see Game feel and docs/game-feel.md).
 - `GAME_TYPES` in `js/games/index.js` is display order only. Never store an index into it; the codec maps `type` strings with its own fixed table.
 - Pure logic (scoring, shuffles, solvability) goes in `js/games/<type>-logic.js`, tested in `test/games/<type>.test.js`.
 
@@ -202,7 +203,7 @@ getDraft(), setDraft(draft), clearDraft()    // wizard draft
 | `js/components/party-bar.js` | `partyHeader(session, { title, back, actions, end, lobby, compact, booth, onLeft })`: the header of every party screen (lobby: the party logo is the h1; host screens: small logo over the title; compact: game screens, slim title row, no host tools; `end`: buttons after the party tools, the game screens' sound toggle). Party tools: party passport button (lobby and game screens), Photo Booth camera link (lobby and game screens, not the booth itself; `partyHeader(..., { booth: true })` leaves it out; `.hdr-booth`, with `cls.sparkle` and two `.hdr-booth-glint`s until `reelDone` for this phone), QR code (everyone), Guest list (host, guest-list parties) and ⋯ Host tools (host). Also `openPartyShare(session)`, `openHostMenu(session, { onLeft })`, `hostToolList(session, { onLeft })` (card options shared by the menu and `#/party/<id>/host`), `startEdit(session)` |
 | `js/components/print-pack.js` | `openPrintDialog(session)`, `removePrintPack()`, `answerKeyNode(session, game)`: the printable host pack (QR poster, guest key slips, guest list, answer keys) |
 | `js/components/invite-logic.js` | DOM-free share text: `partyLabel(party)` ('Christmas Party (Sat 19 Dec)'), `partyMessage(party, link)` (the party QR's Copy link; says to get a guest key from the host, except for open parties), `inviteMessage(party, guest, link)` (a guest's personal invite with their own `inviteUrl`, which opens the party as them, so no key in the text); tested in `test/invite.test.js` |
-| `js/ui/game-kit.js` | Shared game parts; games use these instead of their own copies. `liveRegion() -> { el, say(text) }` (polite `.sr-only` status region, `aria-atomic`; `say` clears, then speaks after 50 ms so repeats are heard; `''` clears); `endGame({ win, ...resultCard options }) -> HTMLElement` (`resultCard` + `celebrate()` when `win`; pass `win: true` only at the moment of the win, never on a re-render); `paintTension(node, secs)` (turn clock: toggles `.warn` / `.danger` / `.tense` from `tensionOf` and plays `feel(tensionTick(secs))`; call from `onTick`) |
+| `js/ui/game-kit.js` | Shared game parts; games use these instead of their own copies. `liveRegion() -> { el, say(text) }` (polite `.sr-only` status region, `aria-atomic`; `say` clears, then speaks after 50 ms so repeats are heard; `''` clears); `endGame({ win, ...resultCard options }) -> HTMLElement` (`resultCard` + `celebrate()` when `win`; pass `win: true` only at the moment of the win, never on a re-render); `paintTension(node, secs)` (turn clock: toggles `.warn` / `.danger` / `.tense` from `tensionOf` and plays `feel(tensionTick(secs))`; call from `onTick`); `holdReveal({ name, hold, holding, label, peek, cover, output, inClass, fill, clear, say, keepPad, signal }) -> { pad, peek, hide }` (the shared hold-to-reveal for secrets: hold `TIMING.charge` while a ring fills, `feel('reveal')` + `say`, hides after `TIMING.peek`; pad and ring CSS are the `hold-` classes in `app.css`; used by agent, santa, spy, werewolf); `shake(node)` (the shared wrong-answer shake: `cls.shake` / `.shake` in `app.css` for `TIMING.shake`; pair with `feel('bad')`) |
 | `js/core/turn-timer.js` | DOM-free turn countdown, tested in `test/turn-timer.test.js`. `turnTimer({ seconds, onTick(secs, msLeft), onWarn(secs), onEnd(), signal, pauseWhenHidden, warnAt = 10, tickMs = 250, now }) -> { start, pause, resume, stop, tick, msLeft, state }`: `onTick` on start and whenever the whole seconds left (rounded up) change, ending with `onTick(0)` then `onEnd()`; `onWarn` once per run when ≤ `warnAt` s are left (only for turns longer than `warnAt`); `stop`/abort never call `onEnd`; `state()` is `'idle' | 'running' | 'paused' | 'done'`. Also `WARN_SECONDS` (10), `DANGER_SECONDS` (3), `tensionOf(secs)`, `tensionTick(secs)`, `secondsLeft(ms)` |
 | `js/ui/result-card.js` | `resultCard({ glyph, title, sub, stats: [{ label, value, format?, countUp? }], share: { title, text }?, actions: [node] })`: the end-of-game card; number stats count up with soft ticks, then `feel('good')`. CSS in `css/result-card.css` |
 | `js/components/passport.js` | The party passport. `passportGames(session)` -> `[{ id, name, glyph, stamped, progress, playable, href }]` (listed games, then the built-in Photo Booth 📸 for every party); `passportButton(session)` -> the header button (stamp icon in a progress ring, aria-label "Party passport, 3 of 10 stamped", drawn from state each time) or null; `passportPage(session, { live })` (the one passport renderer: title row "Party Passport" + slim progress bar + '3/10'; a stitched cover with the party logo, booth tagline and date, like the Photo Booth card; one `.passport-stamp` per game = a donut ring filled to its `progress` with the game's emoji inside, no inner disc, the name under it, a full `--ok` ring and ✓ when stamped, dropping in staggered; `live` = lobby, stamps link to their games; not live = keepsake, nothing tappable); `openPassport(session)` (the live page in a sheet, "Passport complete!", and a **Reset Passport** button that asks first (`confirmDialog`, danger), then `clearPartyProgress` and redraws the screen); `enterLine(session)` (the greeting for the splash: "Welcome back, Zach", "It's party day, Ann!"); `lobbyTop({ partyId, games }) -> { play(btn), stop }` (no greeting: it is on the splash): `play(headerBtn)` animates the button for stamps not yet shown (ring fills ~600 ms, icon thud, `feel('stamp')`, "+N" bubble), saves them with `setStamps` and `celebrate()`s once when the passport is first completed |
@@ -263,6 +264,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `routes.hostGuests(id)` | `#/party/<id>/host/guests` | `views/host-guests.js` | `{ id }` |
 | `routes.hostKeys(id)` | `#/party/<id>/host/keys` | `views/host-keys.js` | `{ id }` |
 | `routes.hostQr(id)` | `#/party/<id>/host/qr` | `views/host-qr.js` | `{ id }` |
+| `routes.tv(id)` | `#/party/<id>/tv` | `views/tv.js` | `{ id }`: TV Mode (any role; entry points are host tools and the host QR screen's Show On TV) |
 
 `parseRoute(hash)` returns `{ view, params }`; `view` is a value of `views` or `null` (not found).
 
@@ -310,7 +312,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/core/events.js` | `evt`, `keys` |
 | `js/core/math.js` | `clamp`, `mod`, `randomInt` (crypto), `shuffle` (returns a new array) |
 | `js/core/compress.js` | `compress`, `decompress`, `toBase64Url`, `fromBase64Url` |
-| `js/core/feel.js` | `haptic(kind)` (vibration pattern from `HAPTICS`; a light tick on iOS), `HAPTICS`, `countUp(el, to, { from, ms, format, onStep, signal }) -> Promise`, `wait(ms, signal)`, `reducedMotion()` |
+| `js/core/feel.js` | `TIMING` (shared ms: flash, shake, beat, count, stagger, slide, charge, peek; see docs/game-feel.md), `haptic(kind)` (vibration pattern from `HAPTICS`; a light tick on iOS), `HAPTICS`, `countUp(el, to, { from, ms, format, onStep, signal }) -> Promise`, `wait(ms, signal)`, `reducedMotion()` |
 | `js/core/sound.js` | `playSound(kind, pack)`, `SOUND_KINDS`, `SOUND_PACKS` (permanent order: classic, sparkle, retro, marimba, spooky, jingle, bubbly, fanfare; a Custom party stores the index), `soundRecipe(pack, kind)`: tiny synthesised sounds (Web Audio, no files) in eight voices, every pack makes every kind; only after a user tap |
 | `js/core/confetti.js` | `confetti(options)`: a short full-screen celebration (motions fall, sway, rise, burst, pop, cannon; glyphs or paper shapes); skipped for reduced motion |
 | `js/core/files.js` | `saveFile`, `safeFileName` |
@@ -356,6 +358,9 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `js/views/join.js` | Join a party from home: scan the QR with the camera (`BarcodeDetector`, else jsQR) or paste the link |
 | `js/views/import.js`, `party.js`, `game.js` | Guest flow: import a code (an invite's `/KEY` enters as that guest); welcome (guest / host / plus-one; open party: first name + Let's play / host), key/PIN and lobby (Back goes home for every role; party logo header with the passport button, stamped cards get `cls.done`; the greeting is the splash line, `enterLine`); game screen (compact header: toolbar with passport, Photo Booth camera, party QR, then the sound toggle; the title row under it is just the game's name, Back goes to the lobby; also serves the built-in booth at `#/party/<id>/photos`) |
 | `js/views/host.js`, `host-guests.js`, `host-keys.js`, `host-qr.js`, `host-common.js` | Host tools screen (same list as the ⋯ menu) and host screens. The guest list: each row is one button (name, key or dots under Hide Keys, QR icon) that opens a full-screen guest card (name, invite QR, key, Share / Copy Invite). Every on-screen QR sits in a `.qr-box` (centered, full width, `--qr-max` caps it); `.btn.tile` + `.tile-name` is the compact icon-over-label button (Hide Keys, share-to-app) |
+| `js/views/tv.js`, `css/tv.css` | TV Mode: a landscape big-screen sign (party QR with Scan To Join, the party logo, the date line, a tile per game plus the Photo Booth), no header; Fullscreen and Exit controls fade after 3 s idle; wake lock; tiles pop in staggered and nudge again every 45 s (none for reduced motion); portrait stacks the QR on top |
+| `js/components/tv-logic.js` | DOM-free `tvTiles(party)` (listed games then the booth: `{ id, glyph, name, locked }`), `tvDateLine(date, today)` (Tonight!, Tomorrow, else the date); tested in `test/tv.test.js` |
+| `js/ui/install.js`, `install-logic.js` | The one-time install nudge: `watchInstall()` (app.js calls it at startup; keeps `beforeinstallprompt`, notes `appinstalled`), `installTip({ onClose }) -> HTMLElement | null` ("Keep Your Passport" card: Add To Home Screen via the saved prompt, or iOS Share steps; Not Now; either answer sets pref `installTip` for good). The lobby shows it ~3.6 s after render once this phone has a stamp. Logic: `isIos(ua, maxTouchPoints, platform)`, `installKind({ standalone, dismissed, hasPrompt, ios })`; tested in `test/install.test.js` |
 | `dev/serve.mjs` | Static dev server |
 | `dev/game.html`, `dev/game.js`, `dev/samples.js` | Game harness + sample defs |
 | `dev/contrast.mjs` | Theme contrast check (pairs from `js/data/custom-theme.js`) |
@@ -364,7 +369,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 | `test/harness.js` | `test`, `eq`, `fixture`, `skipped`, `run`, `report` |
 | `test/run.js`, `test/index.html` | Browser runner |
 | `test/run-node.mjs` | Node runner |
-| `test/*.test.js`, `test/games/<type>.test.js` | Tests. `games.test.js` checks every game module against the contract, `sw.test.js` checks `ASSETS`, `runner.test.js` checks `test/run.js`, `layers.test.js` checks the layer rule (Node only) |
+| `test/*.test.js`, `test/games/<type>.test.js` | Tests. `games.test.js` checks every game module against the contract, `sw.test.js` checks `ASSETS`, `runner.test.js` checks `test/run.js`, `layers.test.js` checks the layer rule (Node only), `game-feel.test.js` checks the game-feel rules (source checks Node only) |
 
 ## Views
 
@@ -424,7 +429,7 @@ draft = { party /* full host-view party model, see above */, pin /* host PIN or 
 
 ## Game feel
 
-Quiet, tactile, well timed; not more confetti.
+Quiet, tactile, well timed; not more confetti. **The full guide is [docs/game-feel.md](docs/game-feel.md)** (read it before building or changing a game; `test/game-feel.test.js` checks its machine-checkable rules). In short:
 
 - `feel(kind)` from `js/data/juice.js` for every feedback moment: kinds `tap`, `tick`, `good`, `bad`, `win`, `warn`, `stamp`, `reveal` (haptic always where supported, sound only when the player turned it on). Never call `haptic`/`playSound` directly from games.
 - `countUp(el, to, ...)` for scores; `endGame(...)` (game kit) for end screens.
@@ -441,7 +446,7 @@ Quiet, tactile, well timed; not more confetti.
 
 ## Icons
 
-- Font Awesome Free 6.7.2 solid paths in `js/core/icons.js` as `[iconId.name]: [viewBox, path, fillRule?]`, plus a few hand-drawn 24×24 ones (`calendar`, `camera`, `chevronUp`, `circleInfo`, `dice`, `copy`, `eye`, `eyeSlash`, `gear`, `house`, `image`, `key`, `print`, `qrcode`, `rotateLeft`, `shuffle`, `stamp`, `users`).
+- Font Awesome Free 6.7.2 solid paths in `js/core/icons.js` as `[iconId.name]: [viewBox, path, fillRule?]`, plus a few hand-drawn 24×24 ones (`calendar`, `camera`, `tv`, `chevronUp`, `circleInfo`, `dice`, `copy`, `eye`, `eyeSlash`, `gear`, `house`, `image`, `key`, `print`, `qrcode`, `rotateLeft`, `shuffle`, `stamp`, `users`).
 - Font Awesome Free 6.7.2 brand paths for share buttons only: `facebook`, `instagram`, `whatsapp` (plus solid `comment` for Messages).
 - Use only through `iconId`. Need another icon? Hand-draw a simple 24×24 path; never download one without asking.
 

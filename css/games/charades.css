@@ -139,9 +139,6 @@
 }
 .charades-timer.warn { color: var(--warn); }
 .charades-timer.danger { color: var(--danger); }
-.charades-timer.shake {
-  animation: charades-shake 0.45s var(--ease);
-}
 .charades-score {
   font-variant-numeric: tabular-nums;
 }
@@ -157,13 +154,6 @@
   0% { transform: scale(1); }
   15% { transform: scale(1.12); }
   100% { transform: scale(1); }
-}
-@keyframes charades-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(5px); }
 }
 @keyframes charades-swap {
   from { opacity: 0; transform: translateY(8px); }

@@ -1,7 +1,7 @@
 import { cls, div, li, plainButton, span, ul } from '../core/dom.js';
-import { celebrate, feel } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { endGame, liveRegion } from '../ui/game-kit.js';
-import { countUp } from '../core/feel.js';
+import { TIMING, countUp } from '../core/feel.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../ui/list-editor.js';
@@ -9,7 +9,6 @@ import { meter } from '../ui/parts.js';
 import { allChecked, checkedFrom, progress as progressOf, progressText, toggleChecked } from './hunt-logic.js';
 
 const DRAW_CLASS = 'hunt-draw';
-const COUNT_MS = 350;
 
 const STR = {
   placeholder: 'Something to find',
@@ -66,17 +65,16 @@ function play(root, ctx) {
     row.addEventListener(evt.click, () => {
       checked = toggleChecked(checked, index);
       ctx.save({ c: checked });
-      refresh();
       const on = checked.includes(index);
+      const finished = allChecked({ c: checked }, items.length);
+      refresh(finished);
       row.classList.remove(DRAW_CLASS);
       if (on) {
         void row.offsetWidth;
         row.classList.add(DRAW_CLASS);
       }
-      const finished = allChecked({ c: checked }, items.length);
       live.say(finished ? `${STR.found(checked.length, items.length)}. ${STR.cheer}` : STR.found(checked.length, items.length));
-      if (finished) celebrate();
-      else feel(on ? 'good' : 'tap');
+      if (!finished) feel(on ? 'good' : 'tap');
     });
     const item = li();
     item.append(row);
@@ -84,7 +82,7 @@ function play(root, ctx) {
     return row;
   });
 
-  function refresh() {
+  function refresh(win = false) {
     rows.forEach((row, i) => {
       const on = checked.includes(i);
       row.classList.toggle(cls.done, on);
@@ -93,12 +91,12 @@ function play(root, ctx) {
     bar.set(items.length ? checked.length / items.length : 0, STR.found(checked.length, items.length));
     bar.el.setAttribute('aria-valuetext', STR.found(checked.length, items.length));
     if (shown !== checked.length) {
-      countUp(meterText, checked.length, { from: shown, ms: COUNT_MS, format: (n) => STR.found(n, items.length) });
+      countUp(meterText, checked.length, { from: shown, ms: TIMING.count, format: (n) => STR.found(n, items.length) });
       shown = checked.length;
     }
     const finished = allChecked({ c: checked }, items.length);
     if (finished && !card) {
-      card = endGame({ glyph: '🔍', title: STR.cheer, sub: ctx.partyName ?? '', stats: [{ label: STR.statFound, value: checked.length }] });
+      card = endGame({ win, glyph: '🔍', title: STR.cheer, sub: ctx.partyName ?? '', stats: [{ label: STR.statFound, value: checked.length }] });
       list.after(card);
     } else if (!finished && card) {
       card.remove();

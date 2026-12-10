@@ -1,10 +1,9 @@
-import { button, cls, div, h3, iconButton, labeledButton, option, p, plainButton, select, span, setPressed, textarea } from '../core/dom.js';
+import { div, h3, iconButton, labeledButton, option, p, select, span, setPressed, textarea } from '../core/dom.js';
 import { iconId } from '../core/icons.js';
-import { evt, keys } from '../core/events.js';
+import { evt } from '../core/events.js';
 import { tipLabel } from '../ui/parts.js';
-import { reducedMotion } from '../core/feel.js';
-import { svg } from '../core/svg.js';
 import { feel } from '../data/juice.js';
+import { holdReveal, liveRegion, shake } from '../ui/game-kit.js';
 import { MIN_GUESTS, checkAssignment, drawNames, validateGuests } from './santa-logic.js';
 
 const STR = {
@@ -58,9 +57,6 @@ const STR = {
 };
 
 const MAX_TEXT = 200;
-const PEEK_MS = 5000;
-const CHARGE_MS = 350;
-const FADE_MS = 220;
 
 function blank() {
   return {};
@@ -159,6 +155,8 @@ function editor(def, onChange, ctx) {
         msg.setAttribute('role', 'alert');
         msg.textContent = problem;
         msg.hidden = false;
+        feel('bad');
+        shake(adder);
         return;
       }
       current = { ...current, x: [...(current.x ?? []), [a, b]] };
@@ -262,96 +260,27 @@ function hiddenName(text) {
 function playPerson(root, ctx, person) {
   let state = ctx.state ?? {};
   const abort = new AbortController();
-  const { signal } = abort;
-  let peekTimer = 0;
-  let chargeTimer = 0;
-  let fadeTimer = 0;
-  let shown = false;
-
+  const live = liveRegion();
   const name = p('santa-name');
-  name.setAttribute('aria-live', 'polite');
-  name.setAttribute('role', 'status');
-  const label = span('santa-pad-label', STR.hold);
-  const ring = svg('svg', { viewBox: '0 0 44 44', class: 'santa-ring', 'aria-hidden': 'true' });
-  ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'santa-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'santa-ring-fg' }));
-  ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
-  const pad = plainButton(ring, 'santa-pad game-focus');
-  pad.append(label);
-  pad.setAttribute('aria-label', STR.hold);
-  const peek = button(STR.showFive, STR.showFive, 'santa-peek game-focus');
 
-  const show = () => {
-    if (shown) return;
-    shown = true;
-    clearTimeout(chargeTimer);
-    clearTimeout(fadeTimer);
-    pad.classList.remove('charging');
-    name.textContent = person;
-    void name.offsetWidth;
-    name.classList.add('santa-in');
-    pad.classList.add(cls.revealed);
-    label.textContent = STR.holding;
-    feel('reveal');
-    if (!state.s) {
-      state = { ...state, s: 1 };
-      ctx.save(state);
-    }
-  };
-  const charge = () => {
-    if (shown || chargeTimer) return;
-    pad.classList.add('charging');
-    chargeTimer = setTimeout(() => {
-      chargeTimer = 0;
-      show();
-    }, reducedMotion() ? 0 : CHARGE_MS);
-  };
-  const hide = () => {
-    clearTimeout(peekTimer);
-    clearTimeout(chargeTimer);
-    peekTimer = 0;
-    chargeTimer = 0;
-    pad.classList.remove('charging');
-    pad.classList.remove(cls.revealed);
-    label.textContent = STR.hold;
-    peek.disabled = false;
-    if (!shown) return;
-    shown = false;
-    name.classList.remove('santa-in');
-    clearTimeout(fadeTimer);
-    fadeTimer = setTimeout(() => {
-      name.textContent = '';
-    }, reducedMotion() ? 0 : FADE_MS);
-  };
-
-  pad.addEventListener(evt.pointerdown, (e) => {
-    if (e.button) return;
-    try {
-      pad.setPointerCapture(e.pointerId);
-    } catch {
-      // capture is best effort
-    }
-    charge();
+  const { pad, peek } = holdReveal({
+    name: 'santa',
+    hold: STR.hold,
+    holding: STR.holding,
+    peek: STR.showFive,
+    output: name,
+    inClass: 'santa-in',
+    fill: () => {
+      name.textContent = person;
+      if (!state.s) {
+        state = { ...state, s: 1 };
+        ctx.save(state);
+      }
+      return person;
+    },
+    say: live.say,
+    signal: abort.signal,
   });
-  for (const type of [evt.pointerup, evt.pointercancel, evt.lostpointercapture, evt.pointerleave]) pad.addEventListener(type, hide);
-  pad.addEventListener(evt.contextmenu, (e) => e.preventDefault());
-  pad.addEventListener(evt.keydown, (e) => {
-    if (e.key === keys.space || e.key === keys.enter) {
-      e.preventDefault();
-      if (!e.repeat) charge();
-    }
-  });
-  pad.addEventListener(evt.keyup, hide);
-  pad.addEventListener(evt.blur, hide);
-  peek.addEventListener(evt.click, () => {
-    show();
-    peek.disabled = true;
-    peekTimer = setTimeout(hide, PEEK_MS);
-  });
-  window.addEventListener(evt.scroll, hide, { signal, capture: true, passive: true });
-  document.addEventListener(evt.visibilitychange, () => {
-    if (document.hidden) hide();
-  }, { signal });
-  window.addEventListener(evt.pagehide, hide, { signal });
 
   const card = div('santa-card');
   card.append(pad, name);
@@ -363,14 +292,10 @@ function playPerson(root, ctx, person) {
     peek,
     p('muted santa-secret', STR.secret),
     infoBlock(ctx.def) ?? '',
+    live.el,
   );
   root.replaceChildren(box);
-  return () => {
-    clearTimeout(peekTimer);
-    clearTimeout(chargeTimer);
-    clearTimeout(fadeTimer);
-    abort.abort();
-  };
+  return () => abort.abort();
 }
 
 function pairsList(ctx) {

@@ -1,5 +1,5 @@
 import { button, cls, div, labeledButton, li, p, plainButton, span, ul } from '../core/dom.js';
-import { celebrate, feel } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { endGame, liveRegion } from '../ui/game-kit.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
@@ -166,6 +166,7 @@ function play(root, ctx) {
   const order = orderFor(count, wyrSeed(ctx.gameId, ctx.guest));
   let picks = picksFrom(ctx.state, count);
   let pos = positionFrom(ctx.state, count);
+  let splitTimer = 0;
 
   const bar = meter();
   const lead = span('wyr-lead', STR.lead);
@@ -201,7 +202,7 @@ function play(root, ctx) {
   finish.append(cheer, cardSlot, summaryHead, list, again);
   const LEAN = { a: STR.leanA, b: STR.leanB, '': STR.leanNone };
 
-  function renderCard() {
+  function renderCard(win) {
     const [a, b] = sideCounts(picks);
     const sum = a + b;
     split.setAttribute('aria-label', STR.splitLabel(a, b));
@@ -209,6 +210,7 @@ function play(root, ctx) {
     splitB.style.flexGrow = '1';
     cardSlot.replaceChildren(
       endGame({
+        win,
         glyph: '🤷',
         title: STR.resultsTitle,
         sub: LEAN[leaning(picks)],
@@ -221,7 +223,8 @@ function play(root, ctx) {
         actions: [split],
       }),
     );
-    setTimeout(() => {
+    clearTimeout(splitTimer);
+    splitTimer = setTimeout(() => {
       splitA.style.flexGrow = String(sum ? a : 1);
       splitB.style.flexGrow = String(sum ? b : 1);
     }, SPLIT_DELAY_MS);
@@ -242,14 +245,14 @@ function play(root, ctx) {
     }
   }
 
-  function render(fresh) {
+  function render(fresh, win = false) {
     const finished = pos >= count;
     card.hidden = finished;
     finish.hidden = !finished;
     bar.set(Math.min(pos + 1, count) / count, finished ? STR.progress(count, count) : STR.progress(pos + 1, count));
     if (finished) {
       renderSummary();
-      if (fresh) renderCard();
+      if (fresh) renderCard(win);
       return;
     }
     const q = order[pos];
@@ -278,9 +281,8 @@ function play(root, ctx) {
     picks = nextPicks;
     pos = nextPos;
     ctx.save(stateFor(picks, pos));
-    render(moved);
+    render(moved, moved && pos >= count);
     if (moved) live.say(pos >= count ? STR.allDone : STR.progress(pos + 1, count));
-    if (moved && pos >= count) celebrate();
   }
 
   function onPick(s) {
@@ -295,7 +297,10 @@ function play(root, ctx) {
     feel('tap');
     if (pos < count) commit(picks, nextPosition(pos, count));
   };
-  const onBack = () => commit(picks, prevPosition(pos));
+  const onBack = () => {
+    feel('tap');
+    commit(picks, prevPosition(pos));
+  };
   const onAgain = async () => {
     const ok = await confirmDialog({ title: STR.againTitle, message: STR.againMessage, confirmLabel: STR.againConfirm, danger: true });
     if (ok) commit([], 0);
@@ -308,7 +313,7 @@ function play(root, ctx) {
   box.append(live.el, bar.el, card, finish);
   root.replaceChildren(box);
   render(true);
-  return () => {};
+  return () => clearTimeout(splitTimer);
 }
 
 function answerKey() {

@@ -1,6 +1,6 @@
 import { cls, div, labeledButton, li, ol, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
-import { wait } from '../core/feel.js';
+import { TIMING, wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { feel } from '../data/juice.js';
@@ -22,7 +22,6 @@ import {
 const ROLL_MS = 1500;
 const FIRST_DELAY = 60;
 const SLOW_FACTOR = 1.1;
-const SILENCE_MS = 400;
 const TROPHY = '🏆';
 
 const STR = {
@@ -198,7 +197,7 @@ function playHost(root, ctx, prizes, people) {
     stageName.classList.remove('draw-in');
     void stageName.offsetWidth;
     stageName.classList.add('draw-in');
-    feel('good');
+    feel('reveal');
   }
 
   async function startRoll() {
@@ -222,7 +221,7 @@ function playHost(root, ctx, prizes, people) {
       shown = flick();
       stageName.textContent = shown.name;
     }
-    await wait(SILENCE_MS, abort.signal);
+    await wait(TIMING.beat, abort.signal);
     if (!disposed) land(pick);
   }
 

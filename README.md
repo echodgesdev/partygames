@@ -35,6 +35,7 @@ Open the party on your phone (Home → your party, or scan the sign and choose *
 | Guest List | Each guest's key. **Hide Keys** masks them; tap a guest to show their key and personal invite QR full-screen, with Share and Copy Invite. |
 | Answer Keys & Access Codes | The codes to read out for locked games, and the answers (Wordle words, trivia answers, every mission). |
 | Party QR Code | Show, print, copy or share the link again. |
+| TV Mode | A big-screen sign for a TV or laptop: the party QR, logo, date and every game, so guests can scan in from across the room. Tap **Fullscreen**; the screen stays awake. Also on the Party QR Code screen as **Show On TV**. |
 | Play / View The Games | The lobby, as the host. White Elephant shows your secret order here (reshuffle if you need to). |
 
 Guests: scan → **I'm A Guest** → key → lobby. Their progress is kept if they reload or come back later.

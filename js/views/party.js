@@ -7,6 +7,7 @@ import { partyHeader } from '../components/party-bar.js';
 import { enterLine, lobbyTop, passportGames } from '../components/passport.js';
 import { isStamped } from '../components/passport-logic.js';
 import { showSplash } from '../components/splash.js';
+import { installTip } from '../ui/install.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
 import { modalRow } from '../ui/rows.js';
 import {
@@ -32,6 +33,7 @@ const PIN_MIN = 4;
 const PIN_MAX = 6;
 const CODE_MIN = 3;
 const CODE_MAX = 6;
+const TIP_DELAY_MS = 3600; // after the stamp animation (ring ~600 ms after its start) and the splash
 
 const STR = {
   welcome: 'Welcome to',
@@ -78,6 +80,7 @@ export function mount(root, params) {
   let session = null;
   let step = 'choice';
   let top = null;
+  let tipTimer = 0;
 
   async function submitKey(field, out) {
     const value = field.value.trim();
@@ -151,6 +154,7 @@ export function mount(root, params) {
 
   function renderWelcome() {
     top?.stop();
+    clearTimeout(tipTimer);
     const box = div(classes('page', 'stack', 'center', 'guest-welcome'));
     const wrap = div('stack');
     box.append(p('muted', STR.welcome), h1('guest-party-name', session.party.name));
@@ -270,11 +274,20 @@ export function mount(root, params) {
     const listed = session.party.games.filter(isListed);
     const games = plus ? listed.filter(plusOnePlays) : listed;
     top?.stop();
-    top = lobbyTop({ partyId: id, games: passportGames(session) });
+    clearTimeout(tipTimer);
+    const stamps = passportGames(session);
+    top = lobbyTop({ partyId: id, games: stamps });
     if (games.length) body.append(...games.map(gameCard));
     else body.append(emptyState(STR.noGames));
     if (plus && games.length < listed.length) body.append(p('muted guest-plus-note', STR.plusOneNote));
     body.append(leaveFooter());
+    if (stamps.some((g) => g.stamped)) {
+      tipTimer = setTimeout(() => {
+        if (disposed) return;
+        const tip = installTip({ onClose: () => tip.remove() });
+        if (tip) body.prepend(tip);
+      }, TIP_DELAY_MS);
+    }
     const onLeft = () => {
       step = 'choice';
       renderWelcome();
@@ -319,6 +332,7 @@ export function mount(root, params) {
   open();
   return () => {
     disposed = true;
+    clearTimeout(tipTimer);
     top?.stop();
   };
 }

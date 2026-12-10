@@ -1,8 +1,8 @@
 import { button, classes, div, h2, iconButton, input, labeledButton, ol, li, p, plainButton, setPressed, span, strong, textarea } from '../core/dom.js';
 import { feel } from '../data/juice.js';
 import { evt } from '../core/events.js';
-import { countUp, wait } from '../core/feel.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { countUp, TIMING, wait } from '../core/feel.js';
+import { endGame, liveRegion, shake } from '../ui/game-kit.js';
 import { iconId } from '../core/icons.js';
 import { clamp } from '../core/math.js';
 import { textField } from '../ui/controls.js';
@@ -27,6 +27,7 @@ import {
 } from './trivia-logic.js';
 
 const STR = {
+  hint: 'Add questions with 2 to 6 choices, one of them correct, and the points each is worth. Guests lock in one answer per question. Trivia needs an access code so guests cannot peek at the answers.',
   showAnswers: 'Show Answers After Each Question',
   next: 'Next Question',
   seeResults: 'See Results',
@@ -77,8 +78,7 @@ const STR = {
 
 const LETTERS = 'ABCDEF';
 const TICK_EVERY = 3;
-const BEAT_MS = 900;
-const COUNT_MS = 600;
+const ADDING_MS = 900; // the "adding up" pause before the final card: longer than TIMING.beat on purpose
 const TROPHY = '🏆';
 const SPARKS = 6;
 const SPARK = '✦';
@@ -256,7 +256,7 @@ function play(root, ctx) {
     let steps = 0;
     countUp(el, to, {
       from,
-      ms: COUNT_MS,
+      ms: TIMING.count,
       format: STR.scoreLabel,
       onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
       signal: life.signal,
@@ -299,8 +299,8 @@ function play(root, ctx) {
       return;
     }
     done.append(title, div({ class: 'trivia-adding', 'aria-hidden': 'true' }, STR.adding, span('trivia-dots', '')));
-    wait(BEAT_MS, life.signal).then(() => {
-      showCard(true);
+    wait(ADDING_MS, life.signal).then(() => {
+      showCard(points > 0);
       feel('reveal');
     });
   }
@@ -379,6 +379,7 @@ function play(root, ctx) {
         tile.disabled = true;
         if (status === 'reveal') tile.append(span({ class: 'trivia-right', 'aria-hidden': 'true' }, STR.rightAnswer));
         if (status === 'ok') tile.append(sparkles());
+        if (status === 'bad') shake(tile);
         list.append(tile);
         return;
       }
@@ -458,6 +459,7 @@ function done(def, state) {
 export default {
   type: 'trivia',
   label: 'Trivia',
+  help: STR.hint,
   icon: '❓',
   requiresLock: true,
   blank,

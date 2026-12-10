@@ -1,6 +1,6 @@
 import { button, cls, div, input, li, p, plainButton, span, ul } from '../core/dom.js';
 import { feel } from '../data/juice.js';
-import { wait } from '../core/feel.js';
+import { TIMING, wait } from '../core/feel.js';
 import { endGame, liveRegion } from '../ui/game-kit.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
@@ -29,8 +29,6 @@ import {
   validateDef,
   progress,
 } from './mixer-logic.js';
-
-const SLIDE_MS = 220;
 
 const STARTERS = [
   'What is the best thing that happened to you this week?',
@@ -237,7 +235,7 @@ function play(root, ctx) {
     if (busy) return;
     busy = true;
     card.classList.add('mixer-out');
-    await wait(SLIDE_MS, life.signal);
+    await wait(TIMING.slide, life.signal);
     busy = false;
     if (life.signal.aborted) return;
     commit(nextAsked, nextCurrent);
@@ -247,7 +245,7 @@ function play(root, ctx) {
 
   const onAsked = () => {
     if (current === null || busy) return;
-    feel('good');
+    feel('stamp');
     const next = markAsked(asked, current, who.value);
     who.value = '';
     advance(next, nextQuestion(order, next, current));

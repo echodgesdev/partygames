@@ -32,6 +32,7 @@ const STR = {
   wentLive: (name, next) => (next ? `${name} has gone. Next up: ${next}` : `${name} has gone`),
   undoneLive: (name) => `${name} has not gone`,
   allWent: 'Everyone has gone',
+  orderLive: (list) => `New order: ${list}`,
 };
 
 const NEXT = 'next';
@@ -180,7 +181,11 @@ function playHost(root, ctx, people) {
     busy = true;
     await wait(SHUFFLE_MS, abort.signal);
     list.classList.remove('elephant-shuffle');
-    if (!disposed) revealRows();
+    if (disposed) return;
+    await revealRows();
+    if (disposed) return;
+    feel('reveal');
+    live.say(STR.orderLive(state.o.map((person) => people[person]).join(', ')));
   });
 
   box.append(p('muted', STR.hostNote), list, buttons, live.el);

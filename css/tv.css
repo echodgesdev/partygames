@@ -1,0 +1,200 @@
+/* TV Mode (js/views/tv.js): a big-screen party sign. Designed for 1280x720, scales with vw/vh up to 4K. */
+.tv {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 80px);
+  background-color: var(--bg);
+  background-image: var(--texture, none);
+  color: var(--fg);
+}
+
+.tv.tv-idle {
+  cursor: none;
+}
+
+.tv-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 120px);
+  width: 100%;
+  max-width: 2400px;
+}
+
+.tv-qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.4vh, 24px);
+  padding: clamp(16px, 2.4vw, 64px);
+  border: 2px solid var(--line);
+  border-radius: clamp(20px, 2.4vw, 64px);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.tv-qr {
+  --qr-max: min(34vw, 62vh);
+  border-radius: clamp(10px, 1.2vw, 32px);
+  overflow: hidden;
+}
+
+.tv-scan {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 96px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tv-key {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.7vw, 52px);
+}
+
+.tv-qr-fail {
+  margin: 0;
+  color: var(--danger);
+  font-size: clamp(16px, 1.7vw, 52px);
+}
+
+.tv-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2.4vh, 48px);
+  min-width: 0;
+  text-align: center;
+}
+
+.tv-date {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(22px, 2.8vw, 84px);
+  font-weight: 700;
+}
+
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 15vw, 440px), 1fr));
+  gap: clamp(8px, 1.4vh, 32px);
+  width: 100%;
+}
+
+.tv-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vh, 28px);
+  min-width: 0;
+  padding: clamp(8px, 1.4vh, 32px) clamp(10px, 1vw, 28px);
+  text-align: start;
+  border: 1px solid var(--line);
+  border-radius: clamp(14px, 1.6vw, 44px);
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
+.tv-glyph {
+  flex: none;
+  font-size: clamp(22px, 4.4vh, 110px);
+  line-height: 1;
+}
+
+.tv-name {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(13px, 2.3vh, 56px);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.tv-lock {
+  flex: none;
+  color: var(--muted);
+}
+
+.tv-lock .fa {
+  width: clamp(14px, 1.3vw, 38px);
+  height: clamp(14px, 1.3vw, 38px);
+  fill: currentColor;
+}
+
+.tv-grid.entering .tv-tile {
+  animation: pop-in 0.45s var(--spring) both;
+  animation-delay: var(--tv-delay, 0ms);
+}
+
+.tv-grid.gentle .tv-tile {
+  animation: tv-nudge 0.7s ease-out both;
+  animation-delay: var(--tv-delay, 0ms);
+}
+
+@keyframes tv-nudge {
+  from {
+    opacity: 0.55;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+.tv-controls {
+  position: fixed;
+  top: clamp(10px, 1.6vw, 40px);
+  right: clamp(10px, 1.6vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.4s ease;
+}
+
+.tv.tv-idle .tv-controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tv-controls .btn {
+  min-height: 44px;
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+
+/* Portrait or narrow: the QR stacks above the rest. */
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .tv {
+    place-items: start center;
+  }
+
+  .tv-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(20px, 3vh, 64px);
+    padding-top: 48px;
+  }
+
+  .tv-qr {
+    --qr-max: min(70vw, 38vh);
+  }
+
+  .tv-grid {
+    grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 28vw, 440px), 1fr));
+  }
+
+  .tv-glyph {
+    font-size: clamp(22px, 4.4vw, 110px);
+  }
+
+  .tv-name {
+    font-size: clamp(13px, 2.3vw, 56px);
+  }
+}

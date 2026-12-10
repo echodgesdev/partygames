@@ -1,11 +1,11 @@
 import { button, cls, details, div, h3, iconButton, li, p, plainButton, setPressed, span, summary as summaryEl, ul } from '../core/dom.js';
-import { evt, keys } from '../core/events.js';
+import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { clamp } from '../core/math.js';
-import { reducedMotion } from '../core/feel.js';
-import { svg } from '../core/svg.js';
 import { clockTime } from '../core/time.js';
+import { turnTimer } from '../core/turn-timer.js';
 import { feel } from '../data/juice.js';
+import { holdReveal, liveRegion, paintTension } from '../ui/game-kit.js';
 import { infoTip, tipLabel } from '../ui/parts.js';
 import { listEditor } from '../ui/list-editor.js';
 import { segToggle, stepper } from '../ui/controls.js';
@@ -62,15 +62,13 @@ const STR = {
   pause: 'Pause',
   reset: 'Reset',
   timeUp: "Time's up! Vote out loud.",
+  roleSay: (main, sub) => `${main}. ${sub}`,
   summary: (n) => `Round ${n}`,
 };
 
-const TIMER_MS = 8 * 60 * 1000;
-const TICK_MS = 250;
+const TIMER_SECONDS = 8 * 60;
+const SECOND_MS = 1000;
 const MAX_PLACE_LEN = 30;
-const PEEK_MS = 5000;
-const CHARGE_MS = 350;
-const FADE_MS = 220;
 
 function blank() {
   return { r: [] };
@@ -257,135 +255,59 @@ function playGuest(root, ctx) {
   }
 
   let open = openIndex(ctx, rounds.length);
-  let peekTimer = 0;
-  let chargeTimer = 0;
-  let fadeTimer = 0;
-  let shown = false;
   let seen = Boolean(ctx.state?.s);
   const abort = new AbortController();
-  const { signal } = abort;
+  const live = liveRegion();
+  const reveal = div('spy-reveal');
 
+  const { pad, hide } = holdReveal({
+    name: 'spy',
+    hold: STR.hold,
+    holding: STR.holding,
+    label: STR.holdLabel,
+    output: reveal,
+    inClass: 'spy-in',
+    fill: () => {
+      const spy = isSpy(secret, open);
+      const what = spy ? STR.spy : places[rounds[open]];
+      const sub = spy ? STR.spySub : STR.findSpy;
+      const main = span('spy-reveal-main');
+      main.append(emoji(spy ? '🕵️ ' : '📍 '), what);
+      reveal.replaceChildren(main, span('spy-reveal-sub', sub));
+      reveal.classList.toggle('spy-is-spy', spy);
+      if (!seen) {
+        seen = true;
+        ctx.save({ o: open, s: 1 });
+      }
+      return STR.roleSay(what, sub);
+    },
+    clear: () => reveal.classList.remove('spy-is-spy'),
+    say: live.say,
+    signal: abort.signal,
+  });
   const picker = roundPicker(rounds.length, (i) => {
     open = i;
     ctx.save(seen ? { o: open, s: 1 } : { o: open });
     hide();
     picker.set(open);
-    fill();
   });
-  const ring = svg('svg', { viewBox: '0 0 44 44', class: 'spy-ring', 'aria-hidden': 'true' });
-  ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'spy-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'spy-ring-fg' }));
-  ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
-  const pad = plainButton(ring, 'spy-pad game-focus');
-  pad.append(span('spy-pad-label', STR.hold));
-  pad.setAttribute('aria-label', STR.holdLabel);
-  const reveal = div('spy-reveal');
-  reveal.setAttribute('aria-live', 'polite');
 
-  function fill() {
-    pad.querySelector('.spy-pad-label').textContent = STR.hold;
-  }
-  function show() {
-    if (shown) return;
-    shown = true;
-    clearTimeout(chargeTimer);
-    clearTimeout(fadeTimer);
-    pad.classList.remove('charging');
-    const spy = isSpy(secret, open);
-    const main = span('spy-reveal-main');
-    main.append(emoji(spy ? '🕵️ ' : '📍 '), spy ? STR.spy : places[rounds[open]]);
-    reveal.replaceChildren(
-      main,
-      span('spy-reveal-sub', spy ? STR.spySub : STR.findSpy),
-    );
-    reveal.classList.toggle('spy-is-spy', spy);
-    void reveal.offsetWidth;
-    reveal.classList.add('spy-in');
-    pad.classList.add(cls.revealed);
-    pad.querySelector('.spy-pad-label').textContent = STR.holding;
-    feel('reveal');
-    if (!seen) {
-      seen = true;
-      ctx.save({ o: open, s: 1 });
-    }
-  }
-  function charge() {
-    if (shown || chargeTimer) return;
-    pad.classList.add('charging');
-    chargeTimer = setTimeout(() => {
-      chargeTimer = 0;
-      show();
-    }, reducedMotion() ? 0 : CHARGE_MS);
-  }
-  function hide() {
-    clearTimeout(peekTimer);
-    clearTimeout(chargeTimer);
-    peekTimer = 0;
-    chargeTimer = 0;
-    pad.classList.remove('charging');
-    pad.classList.remove(cls.revealed);
-    fill();
-    if (!shown) return;
-    shown = false;
-    reveal.classList.remove('spy-in');
-    clearTimeout(fadeTimer);
-    fadeTimer = setTimeout(() => {
-      reveal.replaceChildren();
-      reveal.classList.remove('spy-is-spy');
-    }, reducedMotion() ? 0 : FADE_MS);
-  }
-
-  pad.addEventListener(evt.pointerdown, (e) => {
-    if (e.button) return;
-    try {
-      pad.setPointerCapture(e.pointerId);
-    } catch {
-      // capture is best effort
-    }
-    charge();
-  });
-  for (const name of [evt.pointerup, evt.pointercancel, evt.lostpointercapture, evt.pointerleave]) pad.addEventListener(name, hide);
-  pad.addEventListener(evt.contextmenu, (e) => e.preventDefault());
-  pad.addEventListener(evt.keydown, (e) => {
-    if (e.key === keys.space || e.key === keys.enter) {
-      e.preventDefault();
-      if (!e.repeat) charge();
-    }
-  });
-  pad.addEventListener(evt.keyup, (e) => {
-    if (e.key === keys.space || e.key === keys.enter) e.preventDefault();
-    hide();
-  });
-  pad.addEventListener(evt.click, (e) => {
-    if (e.detail) return;
-    show();
-    peekTimer = setTimeout(hide, PEEK_MS);
-  });
-  pad.addEventListener(evt.blur, hide);
-  window.addEventListener(evt.scroll, hide, { signal, capture: true, passive: true });
-  document.addEventListener(evt.visibilitychange, () => {
-    if (document.hidden) hide();
-  }, { signal });
-  window.addEventListener(evt.pagehide, hide, { signal });
-
+  const card = div('spy-card');
+  card.append(pad, reveal);
   const box = div('stack center spy-screen');
   box.append(
     badge(),
     div('section-label', STR.round),
     picker.el,
-    div('spy-card', ''),
+    card,
     p('muted spy-secret', STR.secret),
     howTo(),
     placesList(def),
+    live.el,
   );
-  box.querySelector('.spy-card').append(pad, reveal);
   root.replaceChildren(box);
   picker.set(open);
-  return () => {
-    clearTimeout(peekTimer);
-    clearTimeout(chargeTimer);
-    clearTimeout(fadeTimer);
-    abort.abort();
-  };
+  return () => abort.abort();
 }
 
 function playHost(root, ctx) {
@@ -402,61 +324,60 @@ function playHost(root, ctx) {
 
   let open = openIndex(ctx, rounds.length);
   let shown = false;
-  let left = TIMER_MS;
-  let endAt = 0;
-  let timer = 0;
-
-  const picker = roundPicker(rounds.length, (i) => {
-    open = i;
-    shown = false;
-    stopTimer();
-    left = TIMER_MS;
-    ctx.save({ o: open });
-    render();
-  });
-  const info = div('spy-host-info');
-  const clock = div('spy-clock', clockTime(left));
+  const abort = new AbortController();
+  const live = liveRegion();
+  const clock = div('spy-clock', clockTime(TIMER_SECONDS * SECOND_MS));
   clock.setAttribute('role', 'timer');
   const toggle = button(STR.start, STR.start, 'primary');
   const reset = iconButton(iconId.rotateLeft, STR.reset);
   const done = p('text-warn spy-timeup', STR.timeUp);
   done.hidden = true;
-  done.setAttribute('role', 'alert');
+  const timer = turnTimer({
+    seconds: TIMER_SECONDS,
+    signal: abort.signal,
+    onTick: (secs) => {
+      clock.textContent = clockTime(secs * SECOND_MS);
+      paintTension(clock, secs);
+    },
+    onEnd: () => {
+      feel('warn');
+      live.say(STR.timeUp);
+      paintTimer();
+    },
+  });
 
-  function stopTimer() {
-    clearInterval(timer);
-    timer = 0;
-    endAt = 0;
+  const picker = roundPicker(rounds.length, (i) => {
+    open = i;
+    shown = false;
+    resetTimer();
+    ctx.save({ o: open });
+    render();
+  });
+  const info = div('spy-host-info');
+
+  function resetTimer() {
+    timer.stop();
+    clock.textContent = clockTime(TIMER_SECONDS * SECOND_MS);
+    paintTension(clock, TIMER_SECONDS);
   }
   function paintTimer() {
-    clock.textContent = clockTime(left);
-    toggle.textContent = timer ? STR.pause : STR.start;
+    const state = timer.state();
+    const over = state === 'done';
+    toggle.textContent = state === 'running' ? STR.pause : STR.start;
     toggle.title = toggle.textContent;
     toggle.setAttribute('aria-label', toggle.textContent);
-    done.hidden = left > 0;
-    toggle.disabled = left <= 0;
-  }
-  function tick() {
-    left = Math.max(0, endAt - Date.now());
-    if (left <= 0) {
-      stopTimer();
-      feel('warn');
-    }
-    paintTimer();
+    done.hidden = !over;
+    toggle.disabled = over;
   }
   toggle.addEventListener(evt.click, () => {
-    if (timer) {
-      left = Math.max(0, endAt - Date.now());
-      stopTimer();
-    } else {
-      endAt = Date.now() + left;
-      timer = setInterval(tick, TICK_MS);
-    }
+    const state = timer.state();
+    if (state === 'running') timer.pause();
+    else if (state === 'paused') timer.resume();
+    else if (state === 'idle') timer.start();
     paintTimer();
   });
   reset.addEventListener(evt.click, () => {
-    stopTimer();
-    left = TIMER_MS;
+    resetTimer();
     paintTimer();
   });
 
@@ -489,10 +410,10 @@ function playHost(root, ctx) {
   timerBox.append(div('section-label', STR.timer), clock, controls, done);
 
   const box = div('stack spy-screen spy-host');
-  box.append(div('section-label', STR.round), picker.el, info, timerBox, howTo(), placesList(def));
+  box.append(div('section-label', STR.round), picker.el, info, timerBox, howTo(), placesList(def), live.el);
   root.replaceChildren(box);
   render();
-  return () => stopTimer();
+  return () => abort.abort();
 }
 
 function play(root, ctx) {

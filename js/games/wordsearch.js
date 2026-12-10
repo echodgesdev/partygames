@@ -1,6 +1,7 @@
 import { classes, cls, div, li, p, span, ul } from '../core/dom.js';
-import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { feel } from '../data/juice.js';
+import { TIMING } from '../core/feel.js';
+import { endGame, liveRegion, shake } from '../ui/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { listEditor } from '../ui/list-editor.js';
@@ -31,7 +32,6 @@ import {
 const COLORS = 5;
 const NO_CELL = -1;
 const DRAW_CLASS = 'wordsearch-draw';
-const DRAW_STEP_MS = 55;
 const DRAW_GRACE_MS = 80;
 
 const STR = {
@@ -188,6 +188,7 @@ function play(root, ctx) {
   let spent = timeFrom(ctx.state);
   let since = 0;
   let resultEl = null;
+  let winning = false; // true only while the finding move draws the card, so a re-render never celebrates
   let drawIndex = -1;
   let drawUntil = 0;
 
@@ -208,7 +209,7 @@ function play(root, ctx) {
     const count = STR.found(found.length, total);
     if (status.textContent !== count) status.textContent = count;
     if (found.length >= total && !resultEl) {
-      resultEl = resultsPanel();
+      resultEl = resultsPanel(winning);
       board.after(resultEl);
     }
   }
@@ -217,10 +218,11 @@ function play(root, ctx) {
     return spent + (since ? Date.now() - since : 0);
   }
 
-  function resultsPanel() {
+  function resultsPanel(win) {
     const stats = [{ label: STR.statWords, value: total }];
     if (spent > 0) stats.push({ label: STR.statTime, value: clockTime(spent) });
     return endGame({
+      win,
       glyph: '🔍',
       title: STR.cheer,
       sub: ctx.partyName ?? '',
@@ -233,7 +235,7 @@ function play(root, ctx) {
     if (Date.now() > drawUntil) return;
     const entry = grid.placed.find((x) => x.index === drawIndex);
     entry.cells.forEach((c, at) => {
-      cells[c].style.setProperty('--draw-delay', `${at * DRAW_STEP_MS}ms`);
+      cells[c].style.setProperty('--draw-delay', `${at * TIMING.stagger}ms`);
       cells[c].classList.add(DRAW_CLASS);
     });
   }
@@ -257,7 +259,15 @@ function play(root, ctx) {
 
   function attempt(a, b) {
     const index = matchSelection(grid.placed, a, b);
-    if (index < 0 || found.includes(index)) return false;
+    if (index < 0) {
+      if (a !== b) {
+        feel('bad');
+        shake(board);
+        live.say(STR.noWord);
+      }
+      return false;
+    }
+    if (found.includes(index)) return false;
     found = addFound(found, index);
     if (found.length >= total) {
       spent = Math.round(elapsed());
@@ -270,8 +280,9 @@ function play(root, ctx) {
     selection = [];
     drawIndex = index;
     drawUntil = Date.now() + DRAW_GRACE_MS;
+    winning = found.length >= total;
     render();
-    if (found.length >= total) celebrate();
+    winning = false;
     return true;
   }
 

@@ -1,4 +1,4 @@
-const CACHE = 'party-v47';
+const CACHE = 'party-v48';
 
 const ASSETS = [
   './',
@@ -33,6 +33,7 @@ const ASSETS = [
   './css/passport.css',
   './css/print.css',
   './css/result-card.css',
+  './css/tv.css',
   './css/themes.css',
   './css/views-guest.css',
   './css/views-host.css',
@@ -59,6 +60,7 @@ const ASSETS = [
   './js/components/splash.js',
   './js/components/style-builder.js',
   './js/components/theme-picker.js',
+  './js/components/tv-logic.js',
   './js/components/wizard-logic.js',
   './js/components/wizard.js',
   './js/core/autosave.js',
@@ -134,6 +136,8 @@ const ASSETS = [
   './js/strings.js',
   './js/ui/controls.js',
   './js/ui/game-kit.js',
+  './js/ui/install.js',
+  './js/ui/install-logic.js',
   './js/ui/list-editor.js',
   './js/ui/modal.js',
   './js/ui/parts.js',
@@ -157,6 +161,7 @@ const ASSETS = [
   './js/views/parties.js',
   './js/views/passports.js',
   './js/views/party.js',
+  './js/views/tv.js',
   './js/views/wizard.js',
 ];
 

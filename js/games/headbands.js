@@ -3,7 +3,7 @@ import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { holdWakeLock } from '../core/wakelock.js';
-import { countUp } from '../core/feel.js';
+import { countUp, TIMING } from '../core/feel.js';
 import { feel } from '../data/juice.js';
 import { turnTimer } from '../core/turn-timer.js';
 import { endGame, liveRegion, paintTension } from '../ui/game-kit.js';
@@ -74,7 +74,6 @@ const STARTERS = [
 const ORIENTATION_EVENT = 'deviceorientation';
 const COUNTDOWN_FROM = 3;
 const MS = 1000;
-const FLASH_MS = 450;
 const SCORE_MS = 300;
 const RESULT_GLYPH = '🤔';
 const PHASE = Object.freeze({ ready: 'ready', count: 'count', turn: 'turn', shake: 'shake', end: 'end' });
@@ -241,7 +240,7 @@ function play(root, ctx) {
     clearTimeout(flashTimer);
     stage.classList.remove('headbands-flash-ok', 'headbands-flash-pass');
     stage.classList.add(ok ? 'headbands-flash-ok' : 'headbands-flash-pass');
-    flashTimer = setTimeout(() => stage.classList.remove('headbands-flash-ok', 'headbands-flash-pass'), FLASH_MS);
+    flashTimer = setTimeout(() => stage.classList.remove('headbands-flash-ok', 'headbands-flash-pass'), TIMING.flash);
   }
 
   function answer(ok) {

@@ -179,7 +179,6 @@
 .trivia-choice.trivia-bad {
   border-color: var(--danger);
   background: var(--surface-2);
-  animation: trivia-shake 0.4s var(--ease);
 }
 .trivia-choice.trivia-bad .trivia-letter {
   background: var(--danger);
@@ -224,13 +223,6 @@
   0% { transform: scale(1); }
   40% { transform: scale(1.05); }
   100% { transform: scale(1); }
-}
-@keyframes trivia-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(7px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(3px); }
 }
 @keyframes trivia-spark {
   0% { opacity: 1; transform: translate(0, 0) scale(0.4); }

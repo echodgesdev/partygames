@@ -2,6 +2,18 @@
 import { input, label } from './dom.js';
 
 // Vibration patterns (ms on, off, on...). Android only; iPhones get a light tick via the iOS switch trick for tap-like kinds.
+// Shared timings (ms) so every game moves at the same pace (docs/game-feel.md). CSS keeps its own matching values.
+export const TIMING = Object.freeze({
+  flash: 450, // a right/wrong colour flash
+  shake: 400, // a wrong-answer shake (.shake in app.css)
+  beat: 600, // the pause before a reveal or a score lands
+  count: 600, // a score counting up
+  stagger: 60, // between items that drop in one after another
+  slide: 220, // a card or panel moving
+  charge: 350, // hold this long to reveal a secret
+  peek: 5000, // a revealed secret stays this long, then hides
+});
+
 export const HAPTICS = Object.freeze({
   tap: [8],
   tick: [5],

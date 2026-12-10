@@ -98,7 +98,6 @@
   border-color: var(--danger);
   background: var(--danger);
   color: var(--on-status);
-  animation: crossword-shake 0.35s linear;
 }
 
 .crossword-cell.crossword-wrong .crossword-num {
@@ -140,12 +139,6 @@
 @keyframes crossword-flash {
   0%, 100% { opacity: 0; }
   35% { opacity: 0.5; }
-}
-
-@keyframes crossword-shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-3px); }
-  75% { transform: translateX(3px); }
 }
 
 .crossword-lists {

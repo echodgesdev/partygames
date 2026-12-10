@@ -1,5 +1,5 @@
 import { button, classes, div, iconButton, input, ol, li, p, span, strong } from '../core/dom.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { endGame, liveRegion, shake } from '../ui/game-kit.js';
 import { wait } from '../core/feel.js';
 import { celebrate, feel } from '../data/juice.js';
 import { evt, keys } from '../core/events.js';
@@ -42,7 +42,6 @@ const STR = {
 
 const KEYBOARD = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 const CLASS = { [MARK.correct]: 'wordle-c', [MARK.present]: 'wordle-p', [MARK.absent]: 'wordle-a' };
-const SHAKE_CLASS = 'wordle-shake';
 const FLIP_CLASS = 'wordle-flip';
 const POP_CLASS = 'wordle-pop';
 const WAVE_CLASS = 'wordle-wave';
@@ -348,11 +347,7 @@ function play(root, ctx) {
       live.say(STR.tooShort);
       feel('bad');
       const row = currentRowEl();
-      if (row) {
-        row.classList.remove(SHAKE_CLASS);
-        void row.offsetWidth;
-        row.classList.add(SHAKE_CLASS);
-      }
+      if (row) shake(row);
       return;
     }
     state = next;

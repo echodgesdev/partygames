@@ -1,10 +1,11 @@
 import { cls, div, labeledButton, li, ol, p, setPressed, span } from '../core/dom.js';
-import { evt } from '../core/events.js';
-import { reducedMotion, wait } from '../core/feel.js';
+import { evt, keys } from '../core/events.js';
+import { TIMING, reducedMotion, wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { annularSector, polar, svg } from '../core/svg.js';
 import { feel } from '../data/juice.js';
+import { liveRegion } from '../ui/game-kit.js';
 import { listEditor } from '../ui/list-editor.js';
 import { confirmDialog } from '../ui/modal.js';
 import {
@@ -25,7 +26,6 @@ import {
 
 const SPIN_MS = 3500;
 const SPIN_MS_REDUCED = 900;
-const LAND_PAUSE_MS = 350;
 const TICK_GAP_MS = 70;
 const RADIUS = 100;
 const HUB = 14;
@@ -55,6 +55,7 @@ const STR = {
   allPicked: 'Every option has been picked. Reset the wheel to go again.',
   empty: 'No options yet.',
   chip: (n, text) => `${n}. ${text}`,
+  landed: (n, text) => `${n}. ${text}.`,
 };
 
 function blank() {
@@ -166,7 +167,8 @@ function play(root, ctx) {
   const pointer = div({ class: 'wheel-pointer', 'aria-hidden': 'true' });
   stage.append(disc, pointer);
 
-  const resultBox = div({ class: 'wheel-result', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+  const live = liveRegion();
+  const resultBox = div('wheel-result');
   const resultNum = span('wheel-result-num');
   const resultText = div('wheel-result-text');
   resultBox.append(resultNum, resultText);
@@ -235,7 +237,9 @@ function play(root, ctx) {
     resultBox.classList.remove('wheel-pop');
     void resultBox.offsetWidth;
     resultBox.classList.add('wheel-pop');
-    feel('good');
+    feel('reveal');
+    const landed = STR.landed(index + 1, options[index]);
+    live.say(remaining(count, gone).length ? landed : `${landed} ${STR.allPicked}`);
   }
 
   function animate(from, to, ms, quiet) {
@@ -276,14 +280,14 @@ function play(root, ctx) {
     rotation = finalRotation(rotation, count, pick, turns, randomInt(1000) / 1000);
     const quiet = reducedMotion();
     await animate(from, rotation, quiet ? SPIN_MS_REDUCED : SPIN_MS, quiet);
-    await wait(LAND_PAUSE_MS, abort.signal);
+    await wait(TIMING.beat, abort.signal);
     if (!disposed) land(pick);
   }
 
   spinBtn.addEventListener(evt.click, spin);
   disc.addEventListener(evt.click, spin);
   disc.addEventListener(evt.keydown, (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+    if (e.key === keys.enter || e.key === keys.space) {
       e.preventDefault();
       spin();
     }
@@ -296,7 +300,7 @@ function play(root, ctx) {
   });
 
   const box = div('wheel-box');
-  box.append(stage, resultBox, spinBtn, done, resetBtn, chips, div('section-label', STR.legend), legend);
+  box.append(stage, resultBox, spinBtn, done, resetBtn, chips, div('section-label', STR.legend), legend, live.el);
   root.replaceChildren(box);
   setRotation(0);
   render();

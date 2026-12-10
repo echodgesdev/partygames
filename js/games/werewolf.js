@@ -1,15 +1,13 @@
 import { button, classes, cls, div, h3, labeledButton, li, p, plainButton, setPressed, span, ul } from '../core/dom.js';
-import { evt, keys } from '../core/events.js';
+import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { reducedMotion } from '../core/feel.js';
 import { clamp } from '../core/math.js';
-import { svg } from '../core/svg.js';
 import { stepper } from '../ui/controls.js';
 import { choiceToggle } from '../ui/rows.js';
 import { tipLabel } from '../ui/parts.js';
 import { confirmDialog } from '../ui/modal.js';
-import { feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { celebrate, feel } from '../data/juice.js';
+import { endGame, holdReveal, liveRegion } from '../ui/game-kit.js';
 import {
   EXTRAS, GOOD_PLAYERS, MAX_GAMES, MAX_WOLVES, MIN_PLAYERS, ROLES, WOLF,
   autoWolves, checkDeal, checkWin, cleanExtras, dealProblem, dealRoles, gameRoles, isNight, narratorSteps, roleCounts, wolvesFor,
@@ -117,9 +115,6 @@ const STR = {
   noRoleKey: 'no role',
 };
 
-const PEEK_MS = 5000;
-const CHARGE_MS = 350;
-const FADE_MS = 220;
 const DEFAULT_GAMES = 3;
 const DEFAULT_EXTRAS = 'SD';
 
@@ -346,108 +341,36 @@ function playGuest(root, ctx) {
   let state = ctx.state ?? {};
   let open = clamp(Number.isInteger(state.o) ? state.o : 0, 0, k - 1);
   const abort = new AbortController();
-  const { signal } = abort;
-  let peekTimer = 0;
-  let chargeTimer = 0;
-  let fadeTimer = 0;
-  let shown = false;
 
-  const padLabel = span('werewolf-pad-label', STR.hold);
   const cover = span('werewolf-pad-cover');
-  const ring = svg('svg', { viewBox: '0 0 44 44', class: 'werewolf-ring', 'aria-hidden': 'true' });
-  ring.append(svg('circle', { cx: 22, cy: 22, r: 18, class: 'werewolf-ring-bg' }), svg('circle', { cx: 22, cy: 22, r: 18, class: 'werewolf-ring-fg' }));
-  ring.style.setProperty('--charge', `${reducedMotion() ? 0 : CHARGE_MS}ms`);
-  cover.append(span({ class: 'werewolf-pad-moon', 'aria-hidden': 'true' }, '🌙'), ring, padLabel);
+  cover.append(span({ class: 'werewolf-pad-moon', 'aria-hidden': 'true' }, '🌙'));
   const reveal = span({ class: 'werewolf-reveal', 'aria-hidden': 'true' });
   const live = liveRegion();
-  const pad = plainButton(cover, 'werewolf-pad game-focus');
-  pad.append(reveal);
-  pad.setAttribute('aria-label', STR.holdLabel);
-  const peek = button(STR.showFive, STR.showFive, 'werewolf-peek');
 
   const keep = (o, seen = false) => {
     if (state.o === o && (state.r || !seen)) return;
     state = seen ? { ...state, o, r: 1 } : { ...state, o };
     ctx.save(state);
   };
-  const show = () => {
-    if (shown) return;
-    shown = true;
-    clearTimeout(chargeTimer);
-    clearTimeout(fadeTimer);
-    pad.classList.remove('charging');
-    const role = ROLES[roles[open]];
-    reveal.replaceChildren(roleCard(roles[open]), span('werewolf-pad-release', STR.holding));
-    live.say(STR.yourRole(role.name, STR.team(role.team), role.power));
-    pad.classList.add(cls.revealed);
-    void reveal.offsetWidth;
-    reveal.classList.add('werewolf-in');
-    feel('reveal');
-    keep(open, true);
-  };
-  const charge = () => {
-    if (shown || chargeTimer) return;
-    pad.classList.add('charging');
-    chargeTimer = setTimeout(() => {
-      chargeTimer = 0;
-      show();
-    }, reducedMotion() ? 0 : CHARGE_MS);
-  };
-  const hide = () => {
-    clearTimeout(peekTimer);
-    clearTimeout(chargeTimer);
-    peekTimer = 0;
-    chargeTimer = 0;
-    pad.classList.remove('charging');
-    peek.disabled = false;
-    if (!shown) return;
-    shown = false;
-    live.say('');
-    reveal.classList.remove('werewolf-in');
-    clearTimeout(fadeTimer);
-    fadeTimer = setTimeout(() => {
-      reveal.replaceChildren();
-      pad.classList.remove(cls.revealed);
-    }, reducedMotion() ? 0 : FADE_MS);
-  };
-
-  pad.addEventListener(evt.pointerdown, (e) => {
-    if (e.button) return;
-    try {
-      pad.setPointerCapture(e.pointerId);
-    } catch {
-      // capture is best effort
-    }
-    charge();
+  const { pad, peek, hide } = holdReveal({
+    name: 'werewolf',
+    hold: STR.hold,
+    label: STR.holdLabel,
+    peek: STR.showFive,
+    cover,
+    output: reveal,
+    inClass: 'werewolf-in',
+    keepPad: true,
+    fill: () => {
+      const role = ROLES[roles[open]];
+      reveal.replaceChildren(roleCard(roles[open]), span('werewolf-pad-release', STR.holding));
+      keep(open, true);
+      return STR.yourRole(role.name, STR.team(role.team), role.power);
+    },
+    say: live.say,
+    signal: abort.signal,
   });
-  for (const name of [evt.pointerup, evt.pointercancel, evt.lostpointercapture, evt.pointerleave]) pad.addEventListener(name, hide);
-  pad.addEventListener(evt.contextmenu, (e) => e.preventDefault());
-  pad.addEventListener(evt.keydown, (e) => {
-    if (e.key === keys.space || e.key === keys.enter) {
-      e.preventDefault();
-      if (!e.repeat) charge();
-    }
-  });
-  pad.addEventListener(evt.keyup, (e) => {
-    if (e.key === keys.space || e.key === keys.enter) e.preventDefault();
-    hide();
-  });
-  pad.addEventListener(evt.click, (e) => {
-    if (e.detail) return;
-    show();
-    peekTimer = setTimeout(hide, PEEK_MS);
-  });
-  pad.addEventListener(evt.blur, hide);
-  peek.addEventListener(evt.click, () => {
-    show();
-    peek.disabled = true;
-    peekTimer = setTimeout(hide, PEEK_MS);
-  });
-  window.addEventListener(evt.scroll, hide, { signal, capture: true, passive: true });
-  document.addEventListener(evt.visibilitychange, () => {
-    if (document.hidden) hide();
-  }, { signal });
-  window.addEventListener(evt.pagehide, hide, { signal });
+  pad.append(reveal);
 
   const box = div('stack center werewolf-screen');
   box.append(badge());
@@ -460,12 +383,7 @@ function playGuest(root, ctx) {
   }
   box.append(pad, live.el, peek, p('muted werewolf-secret', STR.secret), howToPlay());
   root.replaceChildren(box);
-  return () => {
-    clearTimeout(peekTimer);
-    clearTimeout(chargeTimer);
-    clearTimeout(fadeTimer);
-    abort.abort();
-  };
+  return () => abort.abort();
 }
 
 function playHost(root, ctx) {
@@ -561,8 +479,8 @@ function playHost(root, ctx) {
         list.children[i]?.focus();
         const after = winner();
         if (after && after !== before) {
-          live.say((after === WOLF ? `${STR.winWolves} ${STR.winWolvesSub}` : `${STR.winVillage} ${STR.winVillageSub}`).replace(/^S+s/u, ''));
-          feel('win');
+          live.say((after === WOLF ? `${STR.winWolves} ${STR.winWolvesSub}` : `${STR.winVillage} ${STR.winVillageSub}`).replace(/^\S+\s/u, ''));
+          celebrate();
           winBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       });

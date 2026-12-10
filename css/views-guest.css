@@ -129,3 +129,91 @@
   font-size: 17px;
   text-align: center;
 }
+
+/* Install nudge (js/ui/install.js): shown once in the lobby */
+.install-tip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  align-items: start;
+  padding: 14px 16px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+  animation: install-in 0.4s var(--ease) both;
+}
+
+.install-glyph {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.install-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.install-title {
+  margin: 0;
+  font-size: 17px;
+}
+
+.install-text,
+.install-ios {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.install-ios {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.install-share {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin: 0 2px;
+}
+
+.install-share .icon,
+.install-share svg {
+  width: 18px;
+  height: 18px;
+}
+
+.install-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.install-later {
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+@keyframes install-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .install-tip {
+    animation: none;
+  }
+}

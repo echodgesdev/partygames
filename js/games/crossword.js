@@ -1,6 +1,7 @@
 import { button, classes, cls, div, h3, iconButton, input, labeledButton, li, ol, p, plainButton, span, strong } from '../core/dom.js';
-import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { feel } from '../data/juice.js';
+import { TIMING } from '../core/feel.js';
+import { endGame, liveRegion, shake } from '../ui/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
@@ -52,7 +53,6 @@ const WRONG_MS = 2200;
 const START_ROWS = 3;
 const POP_CLASS = 'crossword-pop';
 const FLASH_CLASS = 'crossword-flash';
-const FLASH_STEP_MS = 60;
 const ARROWS = {
   [keys.arrowLeft]: ['across', -1],
   [keys.arrowRight]: ['across', 1],
@@ -288,17 +288,19 @@ function play(root, ctx) {
   dock.append(bar, keyboard());
 
   let donePanel = null;
+  let winning = false; // true only while the solving keystroke draws the card, so a re-render never celebrates
 
   function elapsed() {
     return spent + (since ? Date.now() - since : 0);
   }
 
-  function resultsPanel() {
+  function resultsPanel(win) {
     const stats = [];
     if (spent > 0) stats.push({ label: STR.statTime, value: clockTime(spent) });
     stats.push({ label: STR.statWords, value: lay.entries.length });
     if (checks) stats.push({ label: STR.statChecks, value: checks });
     return endGame({
+      win,
       glyph: '✏️',
       title: STR.done,
       sub: STR.doneSub,
@@ -359,7 +361,7 @@ function play(root, ctx) {
     if (done) {
       dock.remove();
       if (!donePanel) {
-        donePanel = resultsPanel();
+        donePanel = resultsPanel(winning);
         grid.after(donePanel);
       }
     } else if (!dock.isConnected) {
@@ -422,9 +424,10 @@ function play(root, ctx) {
       since = 0;
       done = true;
       save();
+      winning = true;
       paint();
+      winning = false;
       live.say(STR.solvedLive);
-      celebrate();
       return;
     }
     save();
@@ -439,7 +442,7 @@ function play(root, ctx) {
         const cell = cellEls[i];
         cell.classList.remove(FLASH_CLASS);
         void cell.offsetWidth;
-        cell.style.setProperty('--flash-delay', `${at * FLASH_STEP_MS}ms`);
+        cell.style.setProperty('--flash-delay', `${at * TIMING.stagger}ms`);
         cell.classList.add(FLASH_CLASS);
       });
     }
@@ -486,6 +489,7 @@ function play(root, ctx) {
     clearTimeout(wrongTimer);
     cellEls.forEach((cell) => cell?.classList.remove('crossword-wrong'));
     for (const i of wrong) cellEls[i].classList.add('crossword-wrong');
+    if (wrong.length) shake(grid);
     wrongTimer = setTimeout(() => cellEls.forEach((cell) => cell?.classList.remove('crossword-wrong')), WRONG_MS);
     toast(wrong.length ? STR.wrong(wrong.length) : STR.allGood);
   };

@@ -1260,6 +1260,86 @@ h3 {
   transform: scale(1.15);
 }
 
+/* A wrong-answer shake: add cls.shake with shake() from the game kit (TIMING.shake). */
+.shake {
+  animation: shake 0.4s var(--ease);
+}
+
+@keyframes shake {
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+
+/* Hold-to-reveal pad for secrets (holdReveal in the game kit): a ring fills while held (--charge), then the pad turns solid. */
+.hold-pad {
+  min-height: 120px;
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed var(--accent);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.hold-pad.revealed {
+  background: var(--accent-grad);
+  border-style: solid;
+  color: var(--on-accent);
+}
+
+.hold-ring {
+  width: 40px;
+  height: 40px;
+  transform: rotate(-90deg);
+}
+
+.hold-ring circle {
+  fill: none;
+  stroke-width: 4;
+}
+
+.hold-ring-bg {
+  stroke: var(--line);
+}
+
+.hold-ring-fg {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 113.1;
+  stroke-dashoffset: 113.1;
+}
+
+.hold-pad.charging .hold-ring-fg {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--charge, 350ms) linear;
+}
+
+.hold-pad.revealed .hold-ring-fg {
+  stroke: var(--on-accent);
+  stroke-dashoffset: 0;
+}
+
+.hold-pad.revealed .hold-ring-bg {
+  stroke: var(--on-accent);
+  opacity: 0.3;
+}
+
 @keyframes pop-in {
   from {
     opacity: 0;

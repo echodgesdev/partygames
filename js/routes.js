@@ -12,6 +12,7 @@ export const views = Object.freeze({
   hostGuests: 'host-guests',
   hostKeys: 'host-keys',
   hostQr: 'host-qr',
+  tv: 'tv',
 });
 
 export const wizardMode = Object.freeze({
@@ -43,6 +44,7 @@ export const routes = Object.freeze({
   hostGuests: (id) => `#/party/${id}/host/guests`,
   hostKeys: (id) => `#/party/${id}/host/keys`,
   hostQr: (id) => `#/party/${id}/host/qr`,
+  tv: (id) => `#/party/${id}/tv`,
 });
 
 const HOME = Object.freeze({ view: views.home, params: {} });
@@ -67,6 +69,7 @@ export function parseRoute(hash) {
   if (!section) return { view: views.party, params: { id } };
   if (section === 'game') return sub && parts.length === 4 ? { view: views.game, params: { id, gameId: sub } } : NOT_FOUND;
   if (section === views.photos) return parts.length === 3 ? { view: views.photos, params: { id } } : NOT_FOUND;
+  if (section === views.tv) return parts.length === 3 ? { view: views.tv, params: { id } } : NOT_FOUND;
   if (section !== 'host') return NOT_FOUND;
   if (!sub) return parts.length === 3 ? { view: views.host, params: { id } } : NOT_FOUND;
   return HOST_PAGES[sub] ? { view: HOST_PAGES[sub], params: { id } } : NOT_FOUND;

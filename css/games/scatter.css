@@ -174,9 +174,6 @@
 }
 .scatter-clock.warn { color: var(--warn); }
 .scatter-clock.danger { color: var(--danger); }
-.scatter-clock.shake {
-  animation: scatter-shake 0.45s var(--ease);
-}
 .scatter-result,
 .scatter-scoreline,
 .scatter-total {
@@ -188,11 +185,4 @@
   0% { transform: scale(1); }
   15% { transform: scale(1.1); }
   100% { transform: scale(1); }
-}
-@keyframes scatter-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(5px); }
 }

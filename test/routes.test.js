@@ -16,6 +16,7 @@ test('route builders', () => {
   eq(routes.hostGuests('a1b2c3'), '#/party/a1b2c3/host/guests');
   eq(routes.hostKeys('a1b2c3'), '#/party/a1b2c3/host/keys');
   eq(routes.hostQr('a1b2c3'), '#/party/a1b2c3/host/qr');
+  eq(routes.tv('a1b2c3'), '#/party/a1b2c3/tv');
 });
 
 test('parseRoute round-trips the builders', () => {
@@ -35,6 +36,8 @@ test('parseRoute round-trips the builders', () => {
   eq(parseRoute(routes.hostGuests('a1')), { view: views.hostGuests, params: { id: 'a1' } });
   eq(parseRoute(routes.hostKeys('a1')), { view: views.hostKeys, params: { id: 'a1' } });
   eq(parseRoute(routes.hostQr('a1')), { view: views.hostQr, params: { id: 'a1' } });
+  eq(parseRoute(routes.tv('a1')), { view: views.tv, params: { id: 'a1' } });
+  eq(parseRoute('#/party/a1/tv/x'), { view: null, params: {} });
 });
 
 test('the import code is everything after #/p/, base-41 symbols included', () => {

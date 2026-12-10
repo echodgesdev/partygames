@@ -1,8 +1,8 @@
 import { button, classes, div, input, li, ol, p, plainButton, span, strong } from '../core/dom.js';
 import { feel } from '../data/juice.js';
-import { countUp, wait } from '../core/feel.js';
+import { countUp, TIMING, wait } from '../core/feel.js';
 import { turnTimer } from '../core/turn-timer.js';
-import { endGame, liveRegion, paintTension } from '../ui/game-kit.js';
+import { endGame, liveRegion, paintTension, shake } from '../ui/game-kit.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
@@ -87,8 +87,6 @@ const FLICK_MS = 70;
 const ROLL_MS = 600;
 const SECOND_MS = 1000;
 const TICK_EVERY = 3;
-const SHAKE_MS = 500;
-const COUNT_MS = 700;
 const RESULT_GLYPH = '🗂️';
 const PHASE = Object.freeze({ start: 'start', round: 'round', score: 'score', saved: 'saved' });
 
@@ -261,11 +259,12 @@ function play(root, ctx) {
   function renderRound() {
     const face = div({ class: 'scatter-clock', role: 'timer' });
     const timeUp = async () => {
-      face.classList.remove('warn');
-      face.classList.add('danger', 'shake');
+      face.classList.remove('warn', 'tense'); // .tense's pulse would override the shake
+      face.classList.add('danger');
+      shake(face);
       live.say(STR.timeUp);
-      feel('bad');
-      await wait(SHAKE_MS, life.signal);
+      feel('warn');
+      await wait(TIMING.shake, life.signal);
       if (!disposed) finishRound();
     };
     clock = turnTimer({
@@ -369,7 +368,7 @@ function play(root, ctx) {
     const to = lastScore;
     let steps = 0;
     await countUp(result, to, {
-      ms: COUNT_MS,
+      ms: TIMING.count,
       format: (n) => STR.saved(n, total),
       onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
       signal: life.signal,

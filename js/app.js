@@ -10,7 +10,9 @@ import { mount as mountHost } from './views/host.js';
 import { mount as mountHostGuests } from './views/host-guests.js';
 import { mount as mountHostKeys } from './views/host-keys.js';
 import { mount as mountHostQr } from './views/host-qr.js';
+import { mount as mountTv } from './views/tv.js';
 import { mountNotFound } from './ui/parts.js';
+import { watchInstall } from './ui/install.js';
 import { evt } from './core/events.js';
 import { reducedMotion } from './core/feel.js';
 import { views, parseRoute } from './routes.js';
@@ -36,6 +38,7 @@ const MOUNTS = {
   [views.hostGuests]: mountHostGuests,
   [views.hostKeys]: mountHostKeys,
   [views.hostQr]: mountHostQr,
+  [views.tv]: mountTv,
 };
 
 const app = document.getElementById('app');
@@ -147,4 +150,5 @@ function registerWorker() {
 
 window.addEventListener(evt.hashchange, render);
 registerWorker();
+watchInstall();
 render();

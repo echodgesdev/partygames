@@ -16,25 +16,7 @@
 }
 .spy-round.active { background: var(--accent-grad); border-color: transparent; color: var(--on-accent); }
 .spy-card { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-.spy-pad {
-  min-height: 140px;
-  width: 100%;
-  padding: 16px;
-  border: 2px dashed var(--accent);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  color: var(--fg);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
-}
-.spy-pad.revealed { background: var(--accent-grad); border-style: solid; color: var(--on-accent); }
+.spy-pad { min-height: 140px; }
 .spy-reveal {
   min-height: 72px;
   display: flex;
@@ -74,18 +56,17 @@
 .spy-host-value { font-family: var(--display); font-size: 22px; letter-spacing: var(--tracking); }
 .spy-host-value.muted { font-size: 16px; }
 .spy-timer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
-.spy-clock { font-family: var(--mono); font-size: 48px; line-height: 1.1; }
+.spy-clock { font-family: var(--mono); font-size: 48px; line-height: 1.1; transition: color 0.3s var(--ease); }
+.spy-clock.tense { animation: spy-pulse 1s var(--ease) infinite; }
+.spy-clock.warn { color: var(--warn); }
+.spy-clock.danger { color: var(--danger); }
 .spy-timer-controls { display: flex; gap: 8px; align-items: center; }
 .spy-timeup { margin: 0; font-weight: 600; }
 .spy-timeup[hidden] { display: none; }
 .spy-stepper-value { min-width: 96px; text-align: center; font-weight: 600; }
 .spy-status { margin: 0; }
 .spy-builtin[hidden] { display: none; }
-.spy-pad { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-.spy-ring { width: 40px; height: 40px; transform: rotate(-90deg); }
-.spy-ring circle { fill: none; stroke-width: 4; }
-.spy-ring-bg { stroke: var(--line); }
-.spy-ring-fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; }
-.spy-pad.charging .spy-ring-fg { stroke-dashoffset: 0; transition: stroke-dashoffset var(--charge, 350ms) linear; }
-.spy-pad.revealed .spy-ring-fg { stroke: var(--on-accent); stroke-dashoffset: 0; }
-.spy-pad.revealed .spy-ring-bg { stroke: var(--on-accent); opacity: 0.3; }
+
+@keyframes spy-pulse {
+  50% { transform: scale(1.06); }
+}

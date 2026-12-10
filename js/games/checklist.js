@@ -1,7 +1,7 @@
 import { cls, div, li, plainButton, span, ul } from '../core/dom.js';
-import { celebrate, feel } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { endGame, liveRegion } from '../ui/game-kit.js';
-import { countUp } from '../core/feel.js';
+import { TIMING, countUp } from '../core/feel.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../ui/list-editor.js';
@@ -23,7 +23,6 @@ const STR = {
 
 const TIME_MAX = 8;
 const DRAW_CLASS = 'checklist-draw';
-const COUNT_MS = 350;
 
 function blank() {
   return { i: [] };
@@ -83,16 +82,16 @@ function play(root, ctx) {
     row.addEventListener(evt.click, () => {
       checked = toggleChecked(checked, index);
       ctx.save({ c: checked });
-      refresh();
       const on = checked.includes(index);
+      const finished = allChecked({ c: checked }, all.length);
+      refresh(finished);
       row.classList.remove(DRAW_CLASS);
       if (on) {
         void row.offsetWidth;
         row.classList.add(DRAW_CLASS);
       }
-      live.say(STR.done(checked.length, all.length));
-      if (allChecked({ c: checked }, all.length)) celebrate();
-      else feel(on ? 'good' : 'tap');
+      live.say(finished ? `${STR.done(checked.length, all.length)}. ${STR.allDone}` : STR.done(checked.length, all.length));
+      if (!finished) feel(on ? 'good' : 'tap');
     });
     const item = li();
     item.append(row);
@@ -100,7 +99,7 @@ function play(root, ctx) {
     return row;
   });
 
-  function refresh() {
+  function refresh(win = false) {
     rows.forEach((row, i) => {
       const on = checked.includes(i);
       row.classList.toggle(cls.done, on);
@@ -109,12 +108,12 @@ function play(root, ctx) {
     bar.set(all.length ? checked.length / all.length : 0, STR.done(checked.length, all.length));
     bar.el.setAttribute('aria-valuetext', STR.done(checked.length, all.length));
     if (shown !== checked.length) {
-      countUp(meterText, checked.length, { from: shown, ms: COUNT_MS, format: (n) => STR.done(n, all.length) });
+      countUp(meterText, checked.length, { from: shown, ms: TIMING.count, format: (n) => STR.done(n, all.length) });
       shown = checked.length;
     }
     const finished = allChecked({ c: checked }, all.length);
     if (finished && !card) {
-      card = endGame({ glyph: '📋', title: STR.allDone, sub: ctx.partyName ?? '', stats: [{ label: STR.statDone, value: checked.length }] });
+      card = endGame({ win, glyph: '📋', title: STR.allDone, sub: ctx.partyName ?? '', stats: [{ label: STR.statDone, value: checked.length }] });
       list.after(card);
     } else if (!finished && card) {
       card.remove();

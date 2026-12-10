@@ -1,6 +1,7 @@
 import { button, classes, cls, div, input, p, plainButton, span } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
 import { endGame, liveRegion } from '../ui/game-kit.js';
+import { TIMING } from '../core/feel.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../ui/list-editor.js';
@@ -32,7 +33,6 @@ import {
 
 const STAMP_CLASS = 'bingo-stamp';
 const GLOW_CLASS = 'bingo-glow';
-const GLOW_STEP_MS = 90;
 
 const STR = {
   statSquares: 'Squares',
@@ -208,7 +208,7 @@ function play(root, ctx) {
         const cell = cells[c];
         cell.classList.remove(GLOW_CLASS);
         void cell.offsetWidth;
-        cell.style.setProperty('--glow-delay', `${at * GLOW_STEP_MS}ms`);
+        cell.style.setProperty('--glow-delay', `${at * TIMING.stagger}ms`);
         cell.classList.add(GLOW_CLASS);
       });
     }

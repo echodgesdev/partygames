@@ -369,6 +369,7 @@ function play(root, ctx) {
 
   const onFlip = () => {
     if (busy) return;
+    feel('tap');
     facing = facing === FACING.user ? FACING.environment : FACING.user;
     stopCamera();
     startCamera();
