@@ -45,12 +45,26 @@ export function feel(kind) {
 // The built-in themes whose celebration a custom party can borrow, as [burst number, theme].
 export const BURSTS = Object.freeze(THEMES.map((theme, i) => [i + 1, theme]).filter(([, theme]) => JUICE[theme.id] && theme.id !== THEMES[CUSTOM_THEME].id));
 
-// A custom party's celebration: a built-in theme's when its explosion style names one,
-// else its own emoji falling with a few paper pieces.
+// A custom party's celebration, always with its own emoji: the motion, count, sizes and timing of
+// the built-in theme its explosion style names (each of that theme's emoji swapped for the party's,
+// its paper pieces kept), else its own emoji falling with a few paper pieces.
 export function customJuice(style) {
+  const emoji = style?.emoji?.length ? style.emoji : null;
   const borrowed = style?.burst > OWN_BURST ? THEMES[style.burst - 1] : null;
-  if (borrowed && borrowed.id !== THEMES[CUSTOM_THEME].id && JUICE[borrowed.id]) return JUICE[borrowed.id];
-  return style?.emoji?.length ? { ...JUICE.custom, glyphs: [...style.emoji, null, null] } : JUICE.custom;
+  const base = borrowed && borrowed.id !== THEMES[CUSTOM_THEME].id ? JUICE[borrowed.id] : null;
+  if (!base) return emoji ? { ...JUICE.custom, glyphs: [...emoji, null, null] } : JUICE.custom;
+  if (!emoji) return base;
+  const { look, ...rest } = base;
+  return { ...rest, glyphs: ownGlyphs(base.glyphs, emoji) };
+}
+
+// A theme's glyph list with each emoji replaced by the party's, in turn. A theme of paper only gets the
+// party's emoji mixed in half and half, so every explosion style shows them.
+function ownGlyphs(glyphs, emoji) {
+  const papers = (glyphs ?? []).filter((g) => g === null).length;
+  if (!glyphs?.some((g) => g !== null)) return [...emoji, ...Array(Math.max(1, emoji.length)).fill(null)];
+  const own = glyphs.filter((g) => g !== null).map((_, i) => emoji[i % emoji.length]);
+  return [...own, ...emoji.filter((e) => !own.includes(e)), ...Array(papers).fill(null)];
 }
 
 // Plays the celebration for the theme now on screen (data-theme on <html>, set by applyTheme),

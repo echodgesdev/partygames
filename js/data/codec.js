@@ -7,8 +7,8 @@
 // Container: [version 3][party id x3][salt x2] then the scrambled payload. Version 2 codes still open.
 // Payload: [check x2][settings, v3 only: 1-5 byte varint][flag 0 = raw UTF-8 JSON | 1 = deflate-raw of it][bytes], smaller wins.
 //   check = 16-bit FNV-1a of everything after it; a damaged code fails it.
-//   settings = bit fields (SETTINGS below): theme, open, font, explosion style, date. Unsigned LEB128, so
-//   a party with only a theme spends 1 byte and one with a date 4.
+//   settings = bit fields (SETTINGS below): theme, open, font, explosion style, date, texture. Unsigned LEB128, so
+//   a party with only a theme spends 1 byte, one with a date 4, a Custom one with a texture 5.
 //   scramble = XOR with an xorshift32 stream seeded from the party id and salt.
 // JSON (v3): [partyName, hostPin, [game...], [guest...], style?, caption?]
 //   style = 'rrggbbrrggbbrrggbb' + the emoji (custom theme only, see styleCode), 0 when only a caption follows
@@ -31,7 +31,7 @@ const VERSIONS = new Set([String(OLD_VERSION), String(VERSION)]);
 
 // The settings bits: [name, lowest bit, width]. The date is highest so a party without one stays short. All fit in 29 bits, so plain bit operators are safe.
 // day = days since 2020-01-01 plus 1, 0 = no date (15 bits: through 2109). Never move a field; only add above bit 28.
-const SETTINGS = [['theme', 0, 5], ['open', 5, 1], ['font', 6, 3], ['burst', 9, 5], ['day', 14, 15]];
+const SETTINGS = [['theme', 0, 5], ['open', 5, 1], ['font', 6, 3], ['burst', 9, 5], ['day', 14, 15], ['texture', 29, 5]];
 const DAY_MS = 86400000;
 const EPOCH = Date.UTC(2020, 0, 1);
 const LAST_DAY = 2 ** 15 - 1;
@@ -80,23 +80,24 @@ export function isCodableDate(text) {
 export const FIRST_YEAR = 2020;
 export const LAST_YEAR = Number(dateOf(LAST_DAY).slice(0, 4)) - 1;
 
+// Plain arithmetic, not bitwise operators: the fields run past bit 31.
 function packSettings(values) {
   let n = 0;
-  for (const [name, at, width] of SETTINGS) n |= (values[name] & ((1 << width) - 1)) << at;
-  return n >>> 0;
+  for (const [name, at, width] of SETTINGS) n += ((values[name] ?? 0) % 2 ** width) * 2 ** at;
+  return n;
 }
 
 function readSettings(n) {
-  return Object.fromEntries(SETTINGS.map(([name, at, width]) => [name, (n >>> at) & ((1 << width) - 1)]));
+  return Object.fromEntries(SETTINGS.map(([name, at, width]) => [name, Math.floor(n / 2 ** at) % 2 ** width]));
 }
 
 // Unsigned LEB128: 7 bits a byte, low first, the top bit set on every byte but the last.
 function varint(n) {
   const out = [];
   do {
-    const low = n & 0x7f;
-    n >>>= 7;
-    out.push(n ? low | 0x80 : low);
+    const low = n % 128;
+    n = Math.floor(n / 128);
+    out.push(n ? low + 0x80 : low);
   } while (n);
   return out;
 }
@@ -107,7 +108,7 @@ function readVarint(bytes, at) {
   for (let shift = 0; shift < 35; shift += 7) {
     if (at >= bytes.length) break;
     const b = bytes[at++];
-    n = (n | ((b & 0x7f) << shift)) >>> 0;
+    n += (b & 0x7f) * 2 ** shift;
     if (!(b & 0x80)) return [n, at];
   }
   throw corrupt('bad settings');
@@ -258,6 +259,7 @@ export async function encodeParty(party, hostPin) {
     font: custom?.font ?? 0,
     burst: custom?.burst ?? 0,
     day: dayOf(party.date),
+    texture: custom?.texture ?? 0,
   });
   const value = [
     party.name ?? '',
@@ -315,7 +317,7 @@ async function readCode(code) {
 
 function readV3(value) {
   const s = readSettings(value[1]);
-  return { theme: s.theme, date: dateOf(s.day), open: s.open === 1, font: s.font, burst: s.burst, rawStyle: value[5], rawCaption: value[6] };
+  return { theme: s.theme, date: dateOf(s.day), open: s.open === 1, font: s.font, burst: s.burst, texture: s.texture, rawStyle: value[5], rawCaption: value[6] };
 }
 
 function readV2(value) {
@@ -327,14 +329,14 @@ function readV2(value) {
 export async function openParty(code) {
   const { id, version, value } = await readCode(code);
   const [name, , pin, gameList, guestList] = value;
-  const { theme, date, open, rawStyle, rawCaption, font, burst } = version === OLD_VERSION ? readV2(value) : readV3(value);
+  const { theme, date, open, rawStyle, rawCaption, font, burst, texture } = version === OLD_VERSION ? readV2(value) : readV3(value);
   const caption = typeof rawCaption === 'string' ? rawCaption.trim() : '';
   const games = gameList.map(([gid, t, gname, lock, def]) => ({ id: gid, type: TYPES[t], name: gname, lock: lock || null, def: def ?? null }));
   const guests = guestList.map(([gname, key, secrets]) => ({ name: gname, key, secrets: secrets ?? {} }));
   const clone = (v) => JSON.parse(JSON.stringify(v));
 
   const themeIndex = Number.isInteger(theme) ? theme : 0;
-  const style = themeIndex === CUSTOM_THEME ? styleOf(themeIndex, styleFromCode(rawStyle, font, burst)) : null;
+  const style = themeIndex === CUSTOM_THEME ? styleOf(themeIndex, styleFromCode(rawStyle, font, burst, texture)) : null;
   const party = {
     id,
     name,

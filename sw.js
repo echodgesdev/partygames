@@ -1,4 +1,4 @@
-const CACHE = 'party-v36';
+const CACHE = 'party-v38';
 
 const ASSETS = [
   './',
@@ -85,6 +85,7 @@ const ASSETS = [
   './js/data/prefs.js',
   './js/data/session.js',
   './js/data/theme.js',
+  './js/data/textures.js',
   './js/games/agent.js',
   './js/games/bingo-logic.js',
   './js/games/bingo.js',

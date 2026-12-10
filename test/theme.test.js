@@ -1,5 +1,6 @@
 import { test, eq } from './harness.js';
-import { CUSTOM_THEME, THEMES, THEME_COUNT, activeStyle, applyTheme, paintTheme, styleOf } from '../js/data/theme.js';
+import { CUSTOM_THEME, TEXTURE_THEMES, THEMES, THEME_COUNT, activeStyle, applyTheme, customTexture, paintTheme, styleOf } from '../js/data/theme.js';
+import { TEXTURES, textureFor } from '../js/data/textures.js';
 import { DEFAULT_STYLE } from '../js/data/custom-theme.js';
 
 async function readCss() {
@@ -87,11 +88,14 @@ test('applyTheme falls back to 0 for a bad index', () => {
 
 test('applyTheme paints a custom style inline and removes it for other themes', () => {
   withDocument((bar, scheme, root) => {
-    const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 2, emoji: ['🎂'], burst: 0 };
+    const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 2, emoji: ['🎂'], burst: 0, texture: 0 };
     applyTheme(CUSTOM_THEME, style);
     eq(root.dataset.theme, 'custom');
     eq(root.style.getPropertyValue('--bg'), '#fff3e0', 'the picked background');
     eq(root.style.getPropertyValue('--texture'), 'var(--texture-light)');
+    applyTheme(CUSTOM_THEME, { ...style, texture: 4 });
+    eq(root.style.getPropertyValue('--texture'), textureFor('lodge', 'light'), 'a borrowed texture, drawn for the light background');
+    applyTheme(CUSTOM_THEME, style);
     eq(activeStyle(), style);
     if (bar() !== undefined) eq(/^#[0-9a-f]{6}$/.test(bar()), true, 'theme-color is the nav colour');
     if (scheme() !== undefined) eq(scheme(), 'light');
@@ -116,4 +120,14 @@ test('paintTheme: custom tokens on any element; null clears', () => {
 test('styleOf: only the custom theme has a style', () => {
   eq(styleOf(3, DEFAULT_STYLE), null);
   eq(styleOf(CUSTOM_THEME, { bg: 'nope' }).bg, DEFAULT_STYLE.bg);
+});
+
+test('textures: every theme has one, and a custom style can borrow each built-in one', async () => {
+  eq(THEMES.every((t) => TEXTURES[t.id]), true, 'a texture per theme');
+  eq(TEXTURE_THEMES.map(([n]) => n), THEMES.map((_, i) => i + 1).filter((n) => n - 1 !== CUSTOM_THEME), 'numbers are theme index + 1, Custom left out');
+  eq([customTexture({ texture: 0 }, 'dark'), customTexture({ texture: CUSTOM_THEME + 1 }, 'dark'), customTexture({ texture: 31 }, 'dark')], ['', '', ''], 'own grain for 0, Custom or unknown');
+  eq(customTexture({ texture: 3 }, 'dark'), textureFor('tiki', 'dark'));
+  const css = await readCss();
+  const tiki = css.match(/\[data-theme="tiki"\] \{[\s\S]*?\n  --texture: ([^\n]*);/)[1];
+  eq(tiki, textureFor('tiki', 'dark'), 'themes.css matches textures.js (run node dev/textures.mjs after changing one)');
 });

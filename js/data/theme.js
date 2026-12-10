@@ -1,4 +1,5 @@
-import { DEFAULT_STYLE, cleanStyle, customTokens } from './custom-theme.js';
+import { DEFAULT_STYLE, OWN_TEXTURE, cleanStyle, customTokens } from './custom-theme.js';
+import { textureFor } from './textures.js';
 
 // The order of THEMES is permanent: the index is stored in the party QR code. Only append.
 export const THEMES = Object.freeze([
@@ -35,6 +36,15 @@ function themeIndex(index) {
   return Number.isInteger(index) && index >= 0 && index < THEME_COUNT ? index : 0;
 }
 
+// The built-in themes whose texture a custom party can borrow, as [texture number, theme].
+export const TEXTURE_THEMES = Object.freeze(THEMES.map((theme, i) => [i + 1, theme]).filter(([n]) => n - 1 !== CUSTOM_THEME));
+
+// A custom style's page texture in a scheme: the borrowed theme's texture, or '' for its own paper grain.
+export function customTexture(style, scheme) {
+  const n = style?.texture ?? OWN_TEXTURE;
+  return n > OWN_TEXTURE && n - 1 !== CUSTOM_THEME && THEMES[n - 1] ? textureFor(THEMES[n - 1].id, scheme) : '';
+}
+
 // The style a party shows: for the Custom theme its own style when valid, else the default; null for other themes.
 export function styleOf(index, style) {
   return index === CUSTOM_THEME ? cleanStyle(style) ?? cleanStyle(DEFAULT_STYLE) : null;
@@ -48,6 +58,8 @@ export function paintTheme(el, index, style) {
   else el.dataset.theme = THEMES[themeIndex(index)].id;
   const custom = index === null ? null : styleOf(themeIndex(index), style);
   const tokens = custom ? customTokens(custom) : null;
+  const texture = tokens && customTexture(custom, tokens['color-scheme']);
+  if (texture) tokens['--texture'] = texture;
   for (const name of propNames()) {
     if (tokens) el.style.setProperty(name, tokens[name]);
     else el.style.removeProperty(name);

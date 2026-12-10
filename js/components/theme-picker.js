@@ -63,6 +63,7 @@ export function themePicker(value, onChange, getName, custom = null) {
       font: Math.max(0, font),
       emoji: emoji.length ? emoji : base.emoji,
       burst: from === CUSTOM_THEME ? base.burst : from + 1,
+      texture: from === CUSTOM_THEME ? base.texture : from + 1,
     };
   }
 

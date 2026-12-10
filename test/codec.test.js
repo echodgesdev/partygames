@@ -230,7 +230,7 @@ test('codec invite links: extractCode ignores the /KEY suffix, inviteKey reads i
 });
 
 test('codec keeps a custom style, only for the custom theme', async () => {
-  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂', '🥳', '🏖️'], burst: 5 };
+  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂', '🥳', '🏖️'], burst: 5, texture: 3 };
   const custom = { ...party(), theme: 14, style };
   const opened = await openParty(await encodeParty(custom, PIN));
   eq([opened.party.theme, opened.party.style], [14, style], 'public view');
@@ -252,7 +252,7 @@ test('codec: a custom party with a missing or bad style opens with the default',
 });
 
 test('codec: a custom style costs little QR space', async () => {
-  const style = { bg: '1d1b2e', main: 'ff5c93', second: 'ffc857', font: 2, emoji: ['🎉', '✨', '🎈'], burst: 14 };
+  const style = { bg: '1d1b2e', main: 'ff5c93', second: 'ffc857', font: 2, emoji: ['🎉', '✨', '🎈'], burst: 14, texture: 0 };
   const plain = typicalParty();
   const custom = { ...plain, theme: 14, style };
   const size = async (p) => fromBase41((await encodeParty(p, '2468')).slice(0, -1)).length;
@@ -269,7 +269,7 @@ test('codec keeps the Photo Booth caption, costs nothing when empty, and old cod
   eq(await opened.asHost(PIN), captioned, 'host view round-trips');
   const plain = await openParty(await encodeParty(party(), PIN));
   eq([plain.party.caption, plain.party.date, 'open' in plain.party, 'style' in plain.party], ['', '', false, false], 'no caption, and the placeholders read as none');
-  const all = { ...party(), theme: 14, style: { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂'], burst: 0 }, date: '2026-12-19', open: true, guests: [], caption: 'Cheers' };
+  const all = { ...party(), theme: 14, style: { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂'], burst: 0, texture: 9 }, date: '2026-12-19', open: true, guests: [], caption: 'Cheers' };
   const full = await (await openParty(await encodeParty(all, PIN))).asHost(PIN);
   eq([full.date, full.open, full.style, full.caption], [all.date, true, all.style, 'Cheers'], 'with a date, open and a style');
   const dated = await openParty(await encodeParty({ ...party(), date: '2026-12-19', caption: 'Hi' }, PIN));
@@ -292,12 +292,12 @@ test('codec: version 2 codes still open', async () => {
   eq([plain.games[0].def, plain.guests[0].key], [{ i: ['Sock'] }, 'AAA']);
   const full = await (await openParty(V2_FULL)).asHost('OLD1');
   eq([full.theme, full.date, full.open, full.caption], [14, '2026-12-19', true, 'Cheers'], 'date, open, caption');
-  eq(full.style, { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂'], burst: 0 }, 'style, with the own-emoji explosion');
+  eq(full.style, { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 1, emoji: ['🎂'], burst: 0, texture: 0 }, 'style, with the own-emoji explosion');
   eq(extractCode(V2_PLAIN), V2_PLAIN);
 });
 
-test('codec: theme, open, font, explosion and date ride in one settings number', async () => {
-  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 4, emoji: ['🎂'], burst: 31 };
+test('codec: theme, open, font, explosion, date and texture ride in one settings number', async () => {
+  const style = { bg: 'fff3e0', main: 'e65100', second: '6a1b9a', font: 4, emoji: ['🎂'], burst: 31, texture: 31 };
   for (const date of ['2020-01-01', '2026-02-28', '2028-02-29', `${LAST_YEAR}-12-31`]) {
     const p = { ...party(), theme: 14, open: true, guests: [], date, style };
     const back = await (await openParty(await encodeParty(p, PIN))).asHost(PIN);

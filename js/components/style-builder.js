@@ -1,16 +1,18 @@
-// The Custom theme builder under the theme grid: three colours, a logo font, up to 4 emoji and an explosion style.
+// The Custom theme builder under the theme grid: three colours, a logo font, up to 4 emoji, an explosion style and a texture.
 import { cls, div, input, label, labeledButton, plainButton, setPressed, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { confetti } from '../core/confetti.js';
 import { iconId } from '../core/icons.js';
-import { FONTS, MAX_EMOJI, OWN_BURST, cleanStyle, defaultStyle, emojiIn } from '../data/custom-theme.js';
+import { FONTS, MAX_EMOJI, OWN_BURST, OWN_TEXTURE, cleanStyle, customTokens, defaultStyle, emojiIn } from '../data/custom-theme.js';
 import { BURSTS, JUICE, customJuice } from '../data/juice.js';
+import { TEXTURE_THEMES, customTexture } from '../data/theme.js';
+import { textureFor } from '../data/textures.js';
 import { textField } from '../ui/controls.js';
 import { tipLabel } from '../ui/parts.js';
 
 const STR = {
   title: 'Your Style',
-  hint: 'Pick a background, two colors, a font for the party name, up to 4 emoji and an explosion style. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
+  hint: 'Pick a background, two colors, a font for the party name, up to 4 emoji, an explosion style and a texture. Shades shift a little where needed so text stays easy to read; the colors you picked are kept.',
   colours: { bg: 'Background', main: 'Main Color', second: 'Second Color' },
   font: 'Font',
   emoji: (n) => `Emoji (${n} of ${MAX_EMOJI})`,
@@ -19,8 +21,11 @@ const STR = {
   addEmoji: 'Type or paste emoji',
   remove: (e) => `Remove ${e}`,
   burst: 'Explosion Style',
-  burstHint: 'What bursts across the screen when someone wins. Tap one to see it.',
-  ownBurst: 'Your Emoji',
+  burstHint: 'How your emoji burst across the screen when someone wins. Tap one to see it.',
+  ownBurst: 'Default',
+  texture: 'Texture',
+  textureHint: 'The pattern behind every screen, in your colors.',
+  ownTexture: 'Default',
 };
 const PAPER = '🎊';
 
@@ -29,8 +34,14 @@ const BURST_CHOICES = [
   [OWN_BURST, '🎉', STR.ownBurst],
   ...BURSTS.map(([n, theme]) => [n, JUICE[theme.id].glyphs?.find(Boolean) ?? PAPER, theme.name]),
 ];
+// [texture number, theme id, name]: plain paper grain first, then each built-in theme's texture.
+const TEXTURE_CHOICES = [
+  [OWN_TEXTURE, 'custom', STR.ownTexture],
+  ...TEXTURE_THEMES.map(([n, theme]) => [n, theme.id, theme.name]),
+];
 
-export const SUGGESTED_EMOJI = Object.freeze(['🎉', '✨', '🎈', '🎂', '🥳', '💖', '🌟', '🔥', '🌈', '🍕', '🎶', '🏖️', '⚽', '🦄', '🍾', '🎁']);
+// 11: a row of 6 over a row of 5.
+export const SUGGESTED_EMOJI = Object.freeze(['🎉', '🥳', '🎈', '🎂', '🎁', '✨', '💖', '🌈', '🎶', '🦄', '🍾']);
 const COLOURS = ['bg', 'main', 'second'];
 const MOVES = { [keys.arrowLeft]: -1, [keys.arrowUp]: -1, [keys.arrowRight]: 1, [keys.arrowDown]: 1 };
 
@@ -42,8 +53,51 @@ export function styleBuilder(getStyle, onStyle) {
 
   function commit(now = true) {
     cancelAnimationFrame(frame);
-    if (now) onStyle({ ...style, emoji: [...style.emoji] });
-    else frame = requestAnimationFrame(() => commit(true));
+    if (!now) {
+      frame = requestAnimationFrame(() => commit(true));
+      return;
+    }
+    onStyle({ ...style, emoji: [...style.emoji] });
+    paintSwatches();
+  }
+
+  // A radio grid of two-line pills (top over name). choices: [[value, top node, name]]; get() -> the current
+  // value; pick(value) changes it. Arrow keys move and pick.
+  function pillGrid(name, choices, get, pick) {
+    const row = div({ class: 'chips style-pills', role: 'radiogroup', 'aria-label': name });
+    const pills = choices.map(([value, top, title], i) => {
+      const pill = plainButton(top, 'btn chip style-pill');
+      pill.append(span('style-pill-name', title));
+      pill.setAttribute('role', 'radio');
+      pill.setAttribute('aria-label', title);
+      pill.addEventListener(evt.click, () => choose(i, false));
+      return pill;
+    });
+    row.append(...pills);
+    const at = () => Math.max(0, choices.findIndex(([value]) => value === get()));
+
+    function choose(i, focus) {
+      pick(choices[i][0]);
+      render();
+      if (focus) pills[i].focus();
+    }
+
+    function render() {
+      const on = at();
+      pills.forEach((pill, i) => {
+        pill.setAttribute('aria-checked', String(i === on));
+        pill.classList.toggle(cls.active, i === on);
+        pill.tabIndex = i === on ? 0 : -1;
+      });
+    }
+
+    row.addEventListener(evt.keydown, (e) => {
+      const step = MOVES[e.key];
+      if (!step) return;
+      e.preventDefault();
+      choose((at() + step + pills.length) % pills.length, true);
+    });
+    return { row, render };
   }
 
   // Colours
@@ -102,43 +156,40 @@ export function styleBuilder(getStyle, onStyle) {
     });
   }
 
-  // Explosion style
-  const burstRow = div({ class: 'chips style-bursts', role: 'radiogroup', 'aria-label': STR.burst });
-  const bursts = BURST_CHOICES.map(([n, glyph, name], i) => {
-    const chip = plainButton(span({ 'aria-hidden': 'true' }, glyph), 'btn chip style-burst');
-    chip.append(name);
-    chip.setAttribute('role', 'radio');
-    chip.setAttribute('aria-label', name);
-    chip.addEventListener(evt.click, () => pickBurst(i, false));
-    return chip;
-  });
-  burstRow.append(...bursts);
-  const burstAt = () => Math.max(0, BURST_CHOICES.findIndex(([n]) => n === style.burst));
+  // Explosion style (tapping one plays it with the party's emoji)
+  const bursts = pillGrid(
+    STR.burst,
+    BURST_CHOICES.map(([n, glyph, name]) => [n, span({ class: 'style-pill-glyph', 'aria-hidden': 'true' }, glyph), name]),
+    () => style.burst,
+    (n) => {
+      if (style.burst !== n) {
+        style = { ...style, burst: n };
+        commit();
+      }
+      confetti(customJuice(style));
+    },
+  );
 
-  function pickBurst(i, focus) {
-    const n = BURST_CHOICES[i][0];
-    if (style.burst !== n) {
-      style = { ...style, burst: n };
+  // Texture (each swatch shows it on the party's background)
+  const swatches = TEXTURE_CHOICES.map(() => span({ class: 'style-pill-swatch', 'aria-hidden': 'true' }));
+  const textures = pillGrid(
+    STR.texture,
+    TEXTURE_CHOICES.map(([n, , name], i) => [n, swatches[i], name]),
+    () => style.texture,
+    (n) => {
+      if (style.texture === n) return;
+      style = { ...style, texture: n };
       commit();
-    }
-    renderBursts();
-    confetti(customJuice(style));
-    if (focus) bursts[i].focus();
-  }
+    },
+  );
 
-  burstRow.addEventListener(evt.keydown, (e) => {
-    const step = MOVES[e.key];
-    if (!step) return;
-    e.preventDefault();
-    pickBurst((burstAt() + step + bursts.length) % bursts.length, true);
-  });
-
-  function renderBursts() {
-    const at = burstAt();
-    bursts.forEach((chip, i) => {
-      chip.setAttribute('aria-checked', String(i === at));
-      chip.classList.toggle(cls.active, i === at);
-      chip.tabIndex = i === at ? 0 : -1;
+  function paintSwatches() {
+    const tokens = customTokens(style);
+    const scheme = tokens['color-scheme'];
+    swatches.forEach((swatch, i) => {
+      const [n, id] = TEXTURE_CHOICES[i];
+      swatch.style.backgroundColor = tokens['--bg'];
+      swatch.style.backgroundImage = customTexture({ texture: n }, scheme) || textureFor(id, scheme);
     });
   }
 
@@ -213,7 +264,9 @@ export function styleBuilder(getStyle, onStyle) {
     });
     renderFonts();
     renderEmoji();
-    renderBursts();
+    bursts.render();
+    textures.render();
+    paintSwatches();
   }
 
   const fontBox = div('stack tight');
@@ -221,8 +274,10 @@ export function styleBuilder(getStyle, onStyle) {
   const emojiBox = div('stack tight style-emoji-box');
   emojiBox.append(emojiLabel, chosenRow, field, suggestRow);
   const burstBox = div('stack tight');
-  burstBox.append(tipLabel(STR.burst, STR.burstHint), burstRow);
-  box.append(tipLabel(STR.title, STR.hint), colourRow, fontBox, emojiBox, burstBox);
+  burstBox.append(tipLabel(STR.burst, STR.burstHint), bursts.row);
+  const textureBox = div('stack tight');
+  textureBox.append(tipLabel(STR.texture, STR.textureHint), textures.row);
+  box.append(tipLabel(STR.title, STR.hint), colourRow, fontBox, emojiBox, burstBox, textureBox);
   sync();
   return { el: box, sync };
 }

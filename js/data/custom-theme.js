@@ -38,7 +38,9 @@ const MAX_GRAPHEME = 20; // UTF-16 units: long enough for flags and family seque
 // Explosion style: 0 = the party's own emoji falling; n = the celebration of built-in theme n - 1 (JUICE in data/juice.js).
 export const OWN_BURST = 0;
 export const MAX_BURST = 31; // 5 bits in the party code
-export const DEFAULT_STYLE = Object.freeze({ bg: '1d1b2e', main: 'ff5c93', second: 'ffc857', font: 0, emoji: Object.freeze(['🎉', '✨']), burst: OWN_BURST });
+export const OWN_TEXTURE = 0;
+export const MAX_TEXTURE = 31; // 5 bits in the party code
+export const DEFAULT_STYLE = Object.freeze({ bg: '1d1b2e', main: 'ff5c93', second: 'ffc857', font: 0, emoji: Object.freeze(['🎉', '✨']), burst: OWN_BURST, texture: OWN_TEXTURE });
 
 const WHITE = '#ffffff';
 const BLACK = '#000000';
@@ -337,7 +339,8 @@ export function cleanEmoji(list) {
 // --- Style ----------------------------------------------------------------------
 
 // A party style repaired: colours 'rrggbb', a known font index (unknown -> 0), 1-4 emoji
-// (none -> the default ones), an explosion style 0..MAX_BURST (else 0). null when the colours are missing or bad.
+// (none -> the default ones), an explosion style 0..MAX_BURST and a texture 0..MAX_TEXTURE (else 0).
+// null when the colours are missing or bad.
 export function cleanStyle(value) {
   if (!value || typeof value !== 'object') return null;
   const [bg, main, second] = [value.bg, value.main, value.second].map(hex6);
@@ -345,7 +348,8 @@ export function cleanStyle(value) {
   const font = Number.isInteger(value.font) && FONTS[value.font] ? value.font : 0;
   const emoji = cleanEmoji(value.emoji);
   const burst = Number.isInteger(value.burst) && value.burst >= 0 && value.burst <= MAX_BURST ? value.burst : OWN_BURST;
-  return { bg, main, second, font, emoji: emoji.length ? emoji : [...DEFAULT_STYLE.emoji], burst };
+  const texture = Number.isInteger(value.texture) && value.texture >= 0 && value.texture <= MAX_TEXTURE ? value.texture : OWN_TEXTURE;
+  return { bg, main, second, font, emoji: emoji.length ? emoji : [...DEFAULT_STYLE.emoji], burst, texture };
 }
 
 export function defaultStyle() {
@@ -355,20 +359,20 @@ export function defaultStyle() {
 const COLOUR_CHARS = 18;
 
 // The style's text in the party code: the three colours run together, then the emoji
-// ('1d1b2eff5c93ffc857🎉✨'). The font and explosion style ride in the code's settings bits.
+// ('1d1b2eff5c93ffc857🎉✨'). The font, explosion style and texture ride in the code's settings bits.
 export function styleCode(style) {
   const s = cleanStyle(style) ?? defaultStyle();
   return `${s.bg}${s.main}${s.second}${s.emoji.join('')}`;
 }
 
-// The stored form back to a style; null when it is not one. Takes the text above with the font
-// and explosion style from the settings bits, or a version-2 code's [bg, main, second, font, emoji].
-export function styleFromCode(value, font = 0, burst = OWN_BURST) {
+// The stored form back to a style; null when it is not one. Takes the text above with the font,
+// explosion style and texture from the settings bits, or a version-2 code's [bg, main, second, font, emoji].
+export function styleFromCode(value, font = 0, burst = OWN_BURST, texture = OWN_TEXTURE) {
   if (typeof value === 'string') {
     const colours = value.slice(0, COLOUR_CHARS);
     if (!/^[0-9a-f]{18}$/.test(colours)) return null;
     const [bg, main, second] = colours.match(/.{6}/g);
-    return cleanStyle({ bg, main, second, font, burst, emoji: emojiIn(value.slice(COLOUR_CHARS)) });
+    return cleanStyle({ bg, main, second, font, burst, texture, emoji: emojiIn(value.slice(COLOUR_CHARS)) });
   }
   if (!Array.isArray(value) || typeof value[4] !== 'string') return null;
   const [bg, main, second, oldFont, emoji] = value;

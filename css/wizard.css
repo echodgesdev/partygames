@@ -216,10 +216,16 @@
   margin-top: 2px;
 }
 
+.wizard {
+  --wizard-steps-h: 72px; /* fixed, so the theme step's logo preview can stick right under it */
+}
+
 .wizard-steps {
   position: sticky;
   top: calc(env(safe-area-inset-top) + var(--hdr-h));
   z-index: 9;
+  box-sizing: border-box;
+  height: var(--wizard-steps-h);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
@@ -612,6 +618,61 @@
   min-height: 44px;
 }
 
+/* Font, suggested emoji and explosion style read like a keyboard: centered rows. */
+.style-fonts,
+.style-suggest {
+  justify-content: center;
+}
+
+/* Suggested emoji: 6 on the top row, 5 under it. */
+.style-suggest {
+  max-width: calc(6 * 44px + 5 * 6px);
+  margin-inline: auto;
+}
+
+.style-suggest .style-emoji {
+  width: 44px;
+}
+
+/* Explosion style and texture: the theme grid's columns and spacing, each a two-line pill (emoji or swatch over name). */
+.style-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.style-pill {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 60px;
+  padding: 8px 10px;
+  border-radius: var(--r-pill);
+}
+
+.style-pill-glyph {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.style-pill-swatch {
+  align-self: stretch;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+}
+
+/* The texture pill is the swatch: it fills the pill's top, so the pattern shows at a readable size. */
+.style-pill:has(> .style-pill-swatch) {
+  padding: 6px 6px 8px;
+  border-radius: var(--r-lg);
+}
+
+.style-pill-name {
+  font-size: 12px;
+  line-height: 1.1;
+  text-align: center;
+}
+
 .style-font {
   padding: 0 16px;
   font-size: 17px;
@@ -703,3 +764,11 @@
   box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+
+/* Theme step: the logo preview stays in view under the step bar while the themes and Your Style scroll. */
+.wizard .theme-logo-preview {
+  position: sticky;
+  top: calc(env(safe-area-inset-top) + var(--hdr-h) + var(--wizard-steps-h));
+  z-index: 8;
+  box-shadow: var(--shadow);
+}
