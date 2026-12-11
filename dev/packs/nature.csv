@@ -1,0 +1,501 @@
+word,category,games,clue
+Rain,Weather,chwsx,Drops falling from clouds
+Spring,Seasons,hwsx,Season of new buds
+Mountain,Landforms,hsx,Very tall hill
+Ocean,Water,hwsx,Huge salty body of water
+Oak,Trees & Plants,chsx,Tree that grows acorns
+Rose,Flowers,chwsx,Thorny red bloom
+Rock,Rocks & Minerals,hwsx,Hard natural mass
+Sun,Sky & Light,chsx,Our star
+Earthquake,Disasters,chsx,Ground shaking
+Tent,Camping & Outdoors,chwsx,Canvas shelter
+Snow,Weather,chwsx,White flakes of winter
+Summer,Seasons,hwsx,Season of vacations
+Volcano,Landforms,chwsx,Mountain that erupts
+Sea,Water,hsx,Smaller salty body of water
+Maple,Trees & Plants,hwsx,Syrup tree
+Tulip,Flowers,hwsx,Dutch spring flower
+Stone,Rocks & Minerals,hwsx,Small piece of rock
+Moon,Sky & Light,chwsx,Earth's satellite
+Flood,Disasters,hwsx,Overflowing water
+Campfire,Camping & Outdoors,chsx,Place for roasting marshmallows
+Thunderstorm,Weather,chsx,Storm with booms and flashes
+Autumn,Seasons,hwsx,Season of falling leaves
+Valley,Landforms,hwsx,Low area between hills
+River,Water,hwsx,Flowing water
+Pine,Trees & Plants,hwsx,Needle-leaved evergreen
+Daisy,Flowers,hwsx,"White petals, yellow center"
+Pebble,Rocks & Minerals,hwsx,Small smooth stone
+Star,Sky & Light,chwsx,Twinkling night light
+Avalanche,Disasters,chsx,Snow sliding down a mountain
+Sleeping bag,Camping & Outdoors,h,
+Lightning,Weather,chsx,Flash before the boom
+Fall,Seasons,hwsx,"Autumn, to Americans"
+Canyon,Landforms,hwsx,Deep gorge cut by a river
+Lake,Water,hwsx,Large inland water
+Palm,Trees & Plants,chwsx,Beach tree
+Sunflower,Flowers,chsx,Tall yellow bloom
+Boulder,Rocks & Minerals,hwsx,Huge rock
+Cloud,Sky & Light,chwsx,Fluffy sky shape
+Landslide,Disasters,hs,
+Backpack,Camping & Outdoors,chsx,Hiker's carrier
+Thunder,Weather,chwsx,Rumble after a flash
+Winter,Seasons,hwsx,Coldest season
+Desert,Landforms,hwsx,"Dry, sandy region"
+Pond,Water,hwsx,Small still water
+Birch,Trees & Plants,hwsx,White-barked tree
+Lily,Flowers,hwsx,Easter flower
+Gravel,Rocks & Minerals,hwsx,Loose small stones
+Rainbow,Sky & Light,chwsx,Colorful arc after rain
+Wildfire,Disasters,hsx,Out-of-control forest blaze
+Flashlight,Camping & Outdoors,chsx,Battery-powered beam
+Wind,Weather,chwsx,Moving air
+Equinox,Seasons,hwsx,Day and night equal
+Island,Landforms,hwsx,Land surrounded by water
+Stream,Water,hwsx,Small flowing water
+Willow,Trees & Plants,chwsx,Weeping tree
+Daffodil,Flowers,hsx,Yellow spring trumpet
+Clay,Rocks & Minerals,hwsx,Moldable earth
+Sunrise,Sky & Light,chwsx,Morning sun appears
+Drought,Disasters,hwsx,Long dry spell
+Lantern,Camping & Outdoors,chwsx,Portable light
+Fog,Weather,hsx,Low cloud that blurs the view
+Solstice,Seasons,hsx,Longest or shortest day
+Hill,Landforms,hwsx,Small mountain
+Creek,Water,hwsx,Small stream
+Cedar,Trees & Plants,hwsx,Fragrant wood
+Orchid,Flowers,hwsx,Exotic indoor bloom
+Mud,Rocks & Minerals,hsx,Wet soil
+Sunset,Sky & Light,chwsx,Evening sun disappears
+Eruption,Disasters,hsx,Volcano blowing its top
+Compass,Camping & Outdoors,chwsx,Points north
+Hail,Weather,chwsx,Icy pellets from the sky
+Harvest,Seasons,hwsx,Gathering the crops
+Cliff,Landforms,hwsx,Steep rock face
+Waterfall,Water,chsx,Water dropping over a ledge
+Redwood,Trees & Plants,hwsx,California giant
+Violet,Flowers,hwsx,Purple flower
+Dirt,Rocks & Minerals,hwsx,Soil
+Dawn,Sky & Light,hwsx,First light
+Sinkhole,Disasters,hsx,Ground suddenly caving in
+Map,Camping & Outdoors,hsx,Guide for finding your way
+Sleet,Weather,hws,
+Bloom,Seasons,hwsx,Flower opening up
+Cave,Landforms,hwsx,Hollow in a mountainside
+Wave,Water,chwsx,Ocean swell
+Elm,Trees & Plants,hs,
+Poppy,Flowers,hwsx,Red field flower
+Soil,Rocks & Minerals,hwsx,Earth for planting
+Dusk,Sky & Light,hwsx,Evening twilight
+Forest fire,Disasters,h,
+Hiking,Camping & Outdoors,chws,
+Drizzle,Weather,hwsx,Very light rain
+Thaw,Seasons,hwsx,Melt after a freeze
+Plain,Landforms,hwsx,Flat open land
+Tide,Water,chwsx,Rising and falling sea
+Evergreen,Trees & Plants,hs,
+Lavender,Flowers,hsx,Purple fragrant herb
+Granite,Rocks & Minerals,hwsx,Hard speckled rock
+Twilight,Sky & Light,hs,
+Mudslide,Disasters,hs,
+Fishing,Camping & Outdoors,chws,
+Blizzard,Weather,hsx,Heavy snowstorm with strong wind
+Snowman,Seasons,chws,
+Plateau,Landforms,hwsx,Flat-topped highland
+Current,Water,hwsx,Flow of water
+Bush,Trees & Plants,hws,
+Marigold,Flowers,hs,
+Marble,Rocks & Minerals,hwsx,Statue stone
+Midnight,Sky & Light,hs,
+Aftershock,Disasters,hs,
+Canoe,Camping & Outdoors,chwsx,Paddled boat
+Hurricane,Weather,chsx,Big named tropical storm
+Snowball fight,Seasons,ch,
+Peninsula,Landforms,hsx,Land almost surrounded by water
+Rapids,Water,hwsx,"Fast, rough river"
+Shrub,Trees & Plants,hws,
+Carnation,Flowers,hs,
+Limestone,Rocks & Minerals,hs,
+Daylight,Sky & Light,hs,
+Tremor,Disasters,hws,
+Kayak,Camping & Outdoors,chwsx,Small paddled boat
+Tornado,Weather,chwsx,Spinning funnel of wind
+Raking leaves,Seasons,ch,
+Glacier,Landforms,hwsx,Slow river of ice
+Geyser,Water,chwsx,Spout of hot water
+Grass,Trees & Plants,hwsx,Lawn cover
+Dandelion,Flowers,hsx,Yellow weed that turns to wishes
+Sandstone,Rocks & Minerals,hs,
+Moonlight,Sky & Light,hs,
+Fault line,Disasters,h,
+Marshmallow,Camping & Outdoors,chsx,Fluffy toasted treat
+Cloudy,Weather,hwsx,Full of clouds
+Sledding,Seasons,chs,
+Dune,Landforms,hwsx,Hill of sand
+Brook,Water,hwsx,Babbling stream
+Moss,Trees & Plants,hwsx,Green carpet on rocks
+Iris,Flowers,hws,
+Slate,Rocks & Minerals,hwsx,Roof stone
+Starlight,Sky & Light,hs,
+Lightning strike,Disasters,h,
+S'mores,Camping & Outdoors,h,
+Sunny,Weather,hwsx,Bright and clear
+Ice skating,Seasons,ch,
+Prairie,Landforms,hwsx,Grassy plain
+Reservoir,Water,hsx,Stored water supply
+Fern,Trees & Plants,hwsx,Frilly shade plant
+Peony,Flowers,hws,
+Quartz,Rocks & Minerals,hws,
+Sunshine,Sky & Light,hs,
+Dust storm,Disasters,h,
+Hammock,Camping & Outdoors,chwsx,Hanging bed
+Rainy,Weather,hwsx,"Wet, as a day"
+Sunbathing,Seasons,chs,
+Tundra,Landforms,hwsx,Frozen treeless plain
+Whirlpool,Water,chsx,Spinning water
+Vine,Trees & Plants,hwsx,Climbing plant
+Pansy,Flowers,hws,
+Diamond,Rocks & Minerals,hwsx,Hardest gem
+Sunbeam,Sky & Light,hws,
+Sandstorm,Disasters,hs,
+Binoculars,Camping & Outdoors,chs,
+Windy,Weather,chwsx,Blowing hard
+Building a sandcastle,Seasons,ch,
+Jungle,Landforms,hwsx,Dense tropical forest
+Tsunami,Water,hwsx,Giant ocean wave
+Ivy,Trees & Plants,hsx,Wall climber
+Petunia,Flowers,hws,
+Ruby,Rocks & Minerals,hwsx,Red gem
+Shadow,Sky & Light,chwsx,Dark shape on the ground
+Ice storm,Disasters,h,
+Trail,Camping & Outdoors,hwsx,Path in the woods
+Foggy,Weather,chws,
+Making a snow angel,Seasons,ch,
+Rainforest,Landforms,hsx,Wet tropical woodland
+Iceberg,Water,hwsx,Floating ice mass
+Cactus,Trees & Plants,chwsx,Prickly desert plant
+Lilac,Flowers,hws,
+Emerald,Rocks & Minerals,hwsx,Green gem
+Eclipse,Sky & Light,chwsx,Sun or moon blocked
+Storm surge,Disasters,h,
+Campsite,Camping & Outdoors,hs,
+Snowy,Weather,chws,
+Picnic,Seasons,hwsx,Meal on a blanket outdoors
+Forest,Landforms,hwsx,Land full of trees
+Ice,Water,hsx,Frozen water
+Bamboo,Trees & Plants,hwsx,Panda's snack
+Jasmine,Flowers,hws,
+Sapphire,Rocks & Minerals,hsx,Blue gem
+Comet,Sky & Light,chwsx,Icy space traveler with a tail
+Flash flood,Disasters,h,
+Campground,Camping & Outdoors,hs,
+Stormy,Weather,hwsx,Like a rough sky
+Beach day,Seasons,h,
+Swamp,Landforms,hwsx,Soggy wetland
+Hot spring,Water,h,
+Mushroom,Trees & Plants,chsx,Fungus with a cap
+Hibiscus,Flowers,hs,
+Opal,Rocks & Minerals,hws,
+Meteor,Sky & Light,hwsx,Streak of light in the night
+Twister,Disasters,hws,
+Bonfire,Camping & Outdoors,hws,
+Breeze,Weather,hwsx,Gentle wind
+Pumpkin patch,Seasons,h,
+Marsh,Landforms,hwsx,Wet grassy land
+Bog,Water,hsx,Spongy wet ground
+Acorn,Trees & Plants,hwsx,Oak's nut
+Lotus,Flowers,hwsx,Water lily
+Pearl,Rocks & Minerals,hwsx,Oyster's gem
+Shooting star,Sky & Light,h,
+Waterspout,Disasters,hs,
+Firewood,Camping & Outdoors,hs,
+Gust,Weather,hwsx,Sudden burst of wind
+Falling leaves,Seasons,h,
+Meadow,Landforms,hwsx,Grassy field
+Fountain,Water,chsx,Water jet in a park
+Pinecone,Trees & Plants,hs,
+Magnolia,Flowers,hs,
+Amber,Rocks & Minerals,hwsx,Fossilized tree resin
+Galaxy,Sky & Light,hwsx,Star collection
+Dust devil,Disasters,h,
+Kindling,Camping & Outdoors,hs,
+Humidity,Weather,hsx,Moisture in the air
+First snow,Seasons,h,
+Savanna,Landforms,hwsx,African grassland
+Riverbank,Water,hs,
+Leaf,Trees & Plants,hwsx,Green part of a tree
+Buttercup,Flowers,hs,
+Jade,Rocks & Minerals,hws,
+Milky Way,Sky & Light,h,
+Volcanic ash,Disasters,h,
+Matches,Camping & Outdoors,hws,
+Heat wave,Weather,h,
+Spring cleaning,Seasons,h,
+Reef,Landforms,hwsx,Ridge of coral
+Shoreline,Water,hs,
+Branch,Trees & Plants,hwsx,Limb of a tree
+Bluebell,Flowers,hs,
+Gold,Rocks & Minerals,hwsx,Yellow metal
+Constellation,Sky & Light,h,
+Power outage,Disasters,h,
+Pocketknife,Camping & Outdoors,hs,
+Cold front,Weather,h,
+Melting snow,Seasons,h,
+Cape,Landforms,hwsx,Point of land in the sea
+Seashore,Water,hs,
+Twig,Trees & Plants,hwsx,Tiny branch
+Snapdragon,Flowers,hs,
+Silver,Rocks & Minerals,hwsx,Shiny metal
+Big Dipper,Sky & Light,h,
+Storm cloud,Disasters,h,
+Canteen,Camping & Outdoors,hws,
+Snowfall,Weather,hs,
+Blossom,Seasons,hwsx,Spring flower or bud
+Bay,Landforms,hsx,Curved inlet of the sea
+Seashell,Water,chs,
+Bark,Trees & Plants,hwsx,Tree's outer layer
+Geranium,Flowers,hs,
+Copper,Rocks & Minerals,hwsx,Penny metal
+North Star,Sky & Light,h,
+Storm shelter,Disasters,h,
+Cooler,Camping & Outdoors,hws,
+Snowstorm,Weather,hs,
+Daylight saving,Seasons,h,
+Beach,Landforms,hwsx,Sandy shore
+Seaweed,Water,hwsx,Ocean plant
+Root,Trees & Plants,hwsx,Underground plant part
+Zinnia,Flowers,hws,
+Iron,Rocks & Minerals,hwsx,Metal that rusts
+Planet,Sky & Light,hwsx,Orbiting world
+Storm cellar,Disasters,h,
+Trail mix,Camping & Outdoors,h,
+Frost,Weather,hwsx,Icy coating on a cold morning
+Hibernation,Seasons,hs,
+Coast,Landforms,hwsx,Where land meets the sea
+Coral,Water,hwsx,Reef builder
+Trunk,Trees & Plants,hwsx,Tree's main stem
+Azalea,Flowers,hws,
+Coal,Rocks & Minerals,hwsx,Black fuel
+Aurora,Sky & Light,hwsx,Polar light show
+Tornado warning,Disasters,h,
+Hiking boots,Camping & Outdoors,h,
+Dew,Weather,hsx,Morning drops on grass
+Migration,Seasons,hs,
+Shore,Landforms,hwsx,Edge of a lake or sea
+Sand,Water,hwsx,Beach grains
+Seed,Trees & Plants,hwsx,Starts a plant
+Camellia,Flowers,hs,
+Salt,Rocks & Minerals,hwsx,Shaker contents
+Northern lights,Sky & Light,h,
+Hurricane season,Disasters,h,
+Bug spray,Camping & Outdoors,h,
+Mist,Weather,hwsx,Light fog
+Snow day,Seasons,h,
+Delta,Landforms,hwsx,River mouth fan
+Surfing,Water,chws,
+Sprout,Trees & Plants,hwsx,Young shoot
+Chrysanthemum,Flowers,h,
+Flint,Rocks & Minerals,hws,
+Full moon,Sky & Light,h,
+Evacuation,Disasters,hs,
+Mosquito,Camping & Outdoors,chsx,Biting buzzer
+Downpour,Weather,hsx,Heavy rain
+Sandcastle,Seasons,hs,
+Crater,Landforms,hwsx,Bowl-shaped dip
+Undertow,Water,hs,
+Stem,Trees & Plants,hwsx,Flower's stalk
+Hydrangea,Flowers,hs,
+Obsidian,Rocks & Minerals,hs,
+Crescent,Sky & Light,hs,
+Sandbag,Disasters,hws,
+Rowboat,Camping & Outdoors,chws,
+Shower,Weather,hwsx,Brief rain
+Sunburn,Seasons,hwsx,Red result of too much sun
+Ridge,Landforms,hwsx,Long narrow hilltop
+High tide,Water,h,
+Weed,Trees & Plants,hwsx,Unwanted garden plant
+Forget-me-not,Flowers,h,
+Lava,Rocks & Minerals,hwsx,Molten rock
+New moon,Sky & Light,h,
+Lifeboat,Disasters,hs,
+Paddle,Camping & Outdoors,chwsx,Oar for a canoe
+Forecast,Weather,hsx,Weather prediction
+Sunscreen,Seasons,hsx,Lotion that blocks UV
+Summit,Landforms,hwsx,Top of a mountain
+Low tide,Water,h,
+Clover,Trees & Plants,hwsx,Three-leaved plant
+Wildflower,Flowers,hs,
+Magma,Rocks & Minerals,hws,
+Horizon,Sky & Light,hwsx,Where sky meets earth
+Lava flow,Disasters,h,
+Life jacket,Camping & Outdoors,h,
+Temperature,Weather,hs,
+Sunglasses,Seasons,hs,
+Peak,Landforms,hwsx,Pointed top
+Whitewater,Water,hs,
+Four-leaf clover,Trees & Plants,h,
+Bouquet,Flowers,hwsx,Bunch of flowers
+Fossil,Rocks & Minerals,hwsx,Ancient remains in rock
+Sky,Sky & Light,hsx,Blue above
+Magnitude,Disasters,hs,
+Fishing rod,Camping & Outdoors,h,
+Thermometer,Weather,hsx,Device that reads the heat
+Heat advisory,Seasons,h,
+Slope,Landforms,hwsx,Slanted ground
+Tide pool,Water,h,
+Poison ivy,Trees & Plants,h,
+Petal,Flowers,hwsx,Colorful part of a flower
+Geode,Rocks & Minerals,hwsx,Hollow rock with crystals
+Atmosphere,Sky & Light,hs,
+Epicenter,Disasters,hs,
+Bait,Camping & Outdoors,hwsx,Worm on a hook
+Umbrella,Weather,chsx,Rain shield
+Swimsuit,Seasons,hs,
+Gorge,Landforms,hwsx,Narrow rocky valley
+Watershed,Water,hs,
+Venus flytrap,Trees & Plants,h,
+Bud,Flowers,hsx,Not yet bloomed
+Crystal,Rocks & Minerals,hwsx,Clear mineral shape
+Cirrus,Sky & Light,hws,
+Richter scale,Disasters,h,
+Tackle box,Camping & Outdoors,h,
+Raincoat,Weather,hs,
+Mittens,Seasons,hwsx,Gloves without finger slots
+Ravine,Landforms,hwsx,Small steep valley
+Estuary,Water,hws,
+Sequoia,Trees & Plants,hws,
+Pollen,Flowers,hwsx,Yellow dust that causes sneezing
+Gem,Rocks & Minerals,hsx,Precious stone
+Cumulus,Sky & Light,hws,
+Rockslide,Disasters,hs,
+Camp stove,Camping & Outdoors,h,
+Puddle,Weather,hwsx,Splash spot after rain
+Scarf,Seasons,hws,
+Mesa,Landforms,hwsx,Flat-topped hill of the Southwest
+Dam,Water,hsx,Wall that holds back a river
+Spruce,Trees & Plants,hws,
+Nectar,Flowers,hwsx,Sweet flower juice
+Gemstone,Rocks & Minerals,hs,
+Stratus,Sky & Light,hws,
+Brush fire,Disasters,h,
+Cabin,Camping & Outdoors,chwsx,Small woodland house
+Overcast,Weather,hsx,Covered with gray clouds
+Earmuffs,Seasons,hs,
+Butte,Landforms,hws,
+Rainwater,Water,hs,
+Fir,Trees & Plants,hs,
+Honeysuckle,Flowers,hs,
+Topaz,Rocks & Minerals,hws,
+Cumulonimbus,Sky & Light,hs,
+Hailstorm,Disasters,hs,
+Lodge,Camping & Outdoors,hws,
+Humid,Weather,hwsx,Sticky and damp
+Parka,Seasons,hws,
+Archipelago,Landforms,hs,
+Raft,Water,chwsx,Flat floating boat
+Aspen,Trees & Plants,hws,
+Primrose,Flowers,hs,
+Amethyst,Rocks & Minerals,hsx,Purple quartz
+Glow,Sky & Light,hwsx,Soft light
+Thunderclap,Disasters,hsx,Sudden loud boom
+National park,Camping & Outdoors,h,
+Chilly,Weather,hwsx,Uncomfortably cool
+Snow boots,Seasons,h,
+Isthmus,Landforms,hws,
+Water,Water,hwsx,H2O
+Beech,Trees & Plants,hws,
+Foxglove,Flowers,hs,
+Garnet,Rocks & Minerals,hws,
+Sparkle,Sky & Light,hws,
+Tidal wave,Disasters,h,
+Ranger,Camping & Outdoors,hwsx,Park official
+Freezing,Weather,chsx,Below 32 degrees
+Leaf pile,Seasons,h,
+Lagoon,Landforms,hwsx,Shallow water by the sea
+Splash,Water,hwsx,Sound of a belly flop
+Poplar,Trees & Plants,hws,
+Crocus,Flowers,hws,
+Turquoise,Rocks & Minerals,hs,
+Twinkle,Sky & Light,hws,
+Whirlwind,Disasters,hs,
+Scout,Camping & Outdoors,hws,
+Scorching,Weather,chsx,Extremely hot
+Autumn leaves,Seasons,h,
+Oasis,Landforms,hwsx,Desert watering spot
+Ripple,Water,hwsx,Small wave
+Cypress,Trees & Plants,hws,
+Hyacinth,Flowers,hs,
+Onyx,Rocks & Minerals,hws,
+Halo,Sky & Light,hws,
+Windstorm,Disasters,hs,
+Rope,Camping & Outdoors,chws,
+Muggy,Weather,hws,
+Roasting marshmallows,Camping & Outdoors,ch,
+Pitching a tent,Camping & Outdoors,ch,
+Sleeping outside,Camping & Outdoors,ch,
+Shivering,Seasons,chs,
+Stargazing at camp,Camping & Outdoors,ch,
+Sweating,Seasons,chs,
+Earthquake shaking,Disasters,ch,
+Paddling a canoe,Camping & Outdoors,ch,
+Jumping in leaves,Seasons,ch,
+Running from a tornado,Disasters,ch,
+Starting a fire,Camping & Outdoors,ch,
+Flying a kite,Seasons,ch,
+Hiding from thunder,Disasters,ch,
+Setting up camp,Camping & Outdoors,ch,
+Catching snowflakes,Seasons,ch,
+Bailing out water,Disasters,ch,
+Rowing a boat,Camping & Outdoors,ch,
+Icicle,Weather,chwsx,Frozen spike hanging from a roof
+Telescope,Sky & Light,chsx,Stargazing tool
+Boarding up windows,Disasters,ch,
+Casting a fishing line,Camping & Outdoors,ch,
+Picking flowers,Flowers,ch,
+Digging out of snow,Disasters,ch,
+Swatting mosquitoes,Camping & Outdoors,ch,
+Smelling a flower,Flowers,ch,
+Shoveling snow,Disasters,ch,
+Hiking uphill,Camping & Outdoors,ch,
+Pulling petals,Flowers,ch,
+Ducking for cover,Disasters,ch,
+Swimming in a lake,Camping & Outdoors,ch,
+Sitting by the fire,Camping & Outdoors,ch,
+Climbing a tree,Trees & Plants,ch,
+Telling ghost stories,Camping & Outdoors,ch,
+Planting a seed,Trees & Plants,ch,
+Bee,Flowers,chsx,Pollinating insect
+Skipping a stone,Rocks & Minerals,ch,
+Whittling,Camping & Outdoors,chs,
+Hugging a tree,Trees & Plants,ch,
+Butterfly,Flowers,chs,
+Digging for gold,Rocks & Minerals,ch,
+Chopping wood,Trees & Plants,ch,
+Mining,Rocks & Minerals,chws,
+Mowing the lawn,Trees & Plants,ch,
+Climbing a rock wall,Rocks & Minerals,ch,
+Watering plants,Trees & Plants,ch,
+Cricket,Camping & Outdoors,chwsx,Chirping insect
+Owl,Camping & Outdoors,chsx,Hooting night bird
+Bear,Camping & Outdoors,chwsx,Campsite raider
+Raccoon,Camping & Outdoors,chws,
+Astronaut,Sky & Light,chs,
+Squirrel,Camping & Outdoors,chs,
+Rocket,Sky & Light,chws,
+Deer,Camping & Outdoors,chws,
+Stargazing,Sky & Light,chs,
+Moose,Camping & Outdoors,chws,
+Making a wish on a star,Sky & Light,ch,
+Eagle,Camping & Outdoors,chws,
+Howling at the moon,Sky & Light,ch,
+Wolf,Camping & Outdoors,chws,
+Shielding your eyes from the sun,Sky & Light,ch,
+Fox,Camping & Outdoors,chs,
+Rabbit,Camping & Outdoors,chws,
+Frog,Camping & Outdoors,chws,
+Toad,Camping & Outdoors,chws,
+Beaver,Camping & Outdoors,chws,
+Skunk,Camping & Outdoors,chws,
+Porcupine,Camping & Outdoors,chs,
+Coyote,Camping & Outdoors,chws,
+Bat,Camping & Outdoors,chsx,Night flyer

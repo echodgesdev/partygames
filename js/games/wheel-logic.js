@@ -6,6 +6,10 @@ export const MIN_TURNS = 4;
 export const MAX_TURNS = 6;
 const FULL = 360;
 const EDGE = 0.12;
+const LABEL_MIN = 5.5;
+const LABEL_MAX = 12;
+const CHAR_EM = 0.56;
+export const LINE_EM = 1.1;
 
 export function cleanOptions(list) {
   return (Array.isArray(list) ? list : []).map((t) => String(t).trim()).filter(Boolean).slice(0, MAX_OPTIONS);
@@ -69,6 +73,46 @@ export function pushHistory(history, index) {
 
 export function shortText(text, max = 12) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
+// An upright label must stay inside its slice however the wheel turns, so it gets the slice's
+// largest inner circle: its centre (r from the middle), a font size, characters per line and lines.
+export function labelLayout(count, radius) {
+  const s = Math.sin(Math.PI / Math.max(MIN_OPTIONS, count));
+  const r = radius / (1 + s);
+  const room = 2 * r * s;
+  const size = Math.min(LABEL_MAX, Math.max(LABEL_MIN, room / 6));
+  const chars = Math.max(3, Math.floor((room * 0.86) / (size * CHAR_EM)));
+  const lines = Math.min(3, Math.max(1, Math.floor((room * 0.5) / (size * LINE_EM))));
+  return { r, size, chars, lines };
+}
+
+// Word-wraps text into at most `lines` lines of `chars` characters; a cut ends in '…'.
+export function wrapLabel(text, chars, lines) {
+  const out = [];
+  let line = '';
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    let rest = word;
+    while (rest.length > chars) {
+      if (line) out.push(line);
+      line = '';
+      out.push(rest.slice(0, chars));
+      rest = rest.slice(chars);
+    }
+    if (!rest) continue;
+    if (!line) line = rest;
+    else if (line.length + 1 + rest.length <= chars) line = `${line} ${rest}`;
+    else {
+      out.push(line);
+      line = rest;
+    }
+  }
+  if (line) out.push(line);
+  if (out.length <= lines) return out;
+  const kept = out.slice(0, lines);
+  const last = kept[lines - 1];
+  kept[lines - 1] = last.length >= chars ? `${last.slice(0, chars - 1)}…` : `${last}…`;
+  return kept;
 }
 
 export function summaryText(def, state) {

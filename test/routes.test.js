@@ -25,7 +25,10 @@ test('parseRoute round-trips the builders', () => {
   eq(parseRoute(routes.newParty), { view: views.wizard, params: { mode: wizardMode.new } });
   eq(parseRoute(routes.editParty), { view: views.wizard, params: { mode: wizardMode.edit } });
   eq(parseRoute(routes.demo), { view: views.demo, params: {} });
-  eq(parseRoute('#/demo/x'), { view: null, params: {} });
+  eq(parseRoute(routes.demoSeed('K7QM')), { view: views.demo, params: { seed: 'K7QM' } });
+  eq(parseRoute('#/demo/k7qm'), { view: views.demo, params: { seed: 'K7QM' } });
+  eq([parseRoute('#/demo/k7-q'), parseRoute('#/demo/K7QM/x'), parseRoute('#/demo/')].map((r) => r.view), [null, null, null]);
+  eq(parseRoute('#/demo/x/'), { view: null, params: {} });
   eq(parseRoute(routes.join), { view: views.join, params: {} });
   eq(parseRoute('#/join/x'), { view: null, params: {} });
   eq(parseRoute(routes.parties), { view: views.parties, params: {} });

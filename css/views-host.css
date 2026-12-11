@@ -24,6 +24,45 @@
   gap: 8px;
 }
 
+/* The QR screen (also the first screen after the wizard): everything fits above the host bar */
+.host-qr {
+  --qr-max: min(280px, 36dvh);
+  gap: 10px;
+}
+
+.host-qr-saved {
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media screen {
+  .host-qr .qr-sheet-title,
+  .host-qr .qr-sheet-note:not(.text-danger) {
+    display: none;
+  }
+}
+
+.host-qr-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.host-qr-actions .btn.tile {
+  min-width: 0;
+  padding-inline: 4px;
+}
+
+.host-qr-go {
+  min-height: 52px;
+  font-size: 17px;
+}
+
+.host-qr-go .fa {
+  order: 1;
+}
+
 .host-accordions {
   overflow: hidden;
   border-radius: var(--r-md);

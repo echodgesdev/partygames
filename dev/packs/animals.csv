@@ -1,0 +1,501 @@
+word,category,games,clue
+Dog,Pets,hcsx,Man's best friend
+Cat,Pets,hcsx,Purring pet that chases mice
+Elephant,Wild Africa,hcsx,Large animal with a trunk
+Lion,Wild Africa,hcws,
+Monkey,Rainforest,hcws,
+Penguin,Arctic & Polar,hcwsx,Flightless bird in a tuxedo
+Giraffe,Wild Africa,hcwsx,Tallest land animal
+Kangaroo,Wild Asia & Australia,hcsx,Hopper with a pouch
+Tiger,Wild Asia & Australia,hcws,
+Bear,Woodland,hcws,
+Horse,Farm,hcwsx,Animal you can ride
+Cow,Farm,hcsx,Milk provider
+Pig,Farm,hcsx,Oinking farm animal
+Duck,Birds,hcws,
+Frog,Reptiles & Amphibians,hcws,
+Snake,Reptiles & Amphibians,hcwsx,Slithering reptile
+Rabbit,Pets,hcwsx,Long-eared hopper
+Shark,Ocean,hcwsx,Fin that circles in the water
+Dolphin,Ocean,hcws,
+Whale,Ocean,hcws,
+Zebra,Wild Africa,hcwsx,Striped horse relative
+Gorilla,Rainforest,hcwsx,Chest-beating ape
+Chicken,Farm,hcwsx,Egg layer
+Sheep,Farm,hcws,
+Goat,Farm,hcws,
+Owl,Birds,hcsx,Night bird that hoots
+Eagle,Birds,hcwsx,Soaring bird of prey
+Butterfly,Insects & Bugs,hcsx,Colorful winged insect
+Spider,Insects & Bugs,hcws,
+Octopus,Ocean,hcws,
+Crab,Ocean,hcwsx,Sideways walker with claws
+Turtle,Reptiles & Amphibians,hcwsx,Shelled reptile
+Hippopotamus,Wild Africa,hcsx,Big river horse
+Rhinoceros,Wild Africa,hcs,
+Cheetah,Wild Africa,hcws,
+Leopard,Wild Africa,hcwsx,Spotted big cat
+Panda,Wild Asia & Australia,hcwsx,Bamboo-eating bear
+Koala,Wild Asia & Australia,hcwsx,Eucalyptus muncher
+Camel,Wild Africa,hcws,
+Polar bear,Arctic & Polar,hc,
+Fox,Woodland,hcsx,Sly orange canine
+Wolf,Woodland,hcwsx,Howling pack hunter
+Deer,Woodland,hcwsx,Antlered forest grazer
+Squirrel,Woodland,hcs,
+Bat,Woodland,hcs,
+Crocodile,Reptiles & Amphibians,hcsx,Snapping river reptile
+Alligator,Reptiles & Amphibians,hcsx,Swamp reptile with a wide snout
+Flamingo,Birds,hcsx,Pink bird that stands on one leg
+Peacock,Birds,hcws,
+Parrot,Birds,hcws,
+Ostrich,Birds,hcwsx,"Biggest bird, can't fly"
+Seal,Arctic & Polar,hcwsx,Flippered marine mammal
+Walrus,Arctic & Polar,hcwsx,Tusked Arctic swimmer
+Jellyfish,Ocean,hcs,
+Starfish,Ocean,hcs,
+Seahorse,Ocean,hcsx,Tiny upright swimmer
+Lobster,Ocean,hcwsx,Red-when-cooked sea crustacean
+Goldfish,Pets,hcsx,Bowl-dwelling pet
+Hamster,Pets,hcws,
+Guinea pig,Pets,hc,
+Budgie,Pets,hwsx,Small pet parakeet
+Mouse,Pets,hcwsx,Small squeaker that loves cheese
+Rat,Pets,hcsx,Long-tailed rodent
+Donkey,Farm,hcws,
+Turkey,Farm,hcws,
+Llama,Farm,hcwsx,Woolly Andes animal that spits
+Alpaca,Farm,hcwsx,Fluffy llama cousin
+Bee,Insects & Bugs,hcsx,Honey maker
+Ant,Insects & Bugs,hcs,
+Ladybug,Insects & Bugs,hcws,
+Caterpillar,Insects & Bugs,hcsx,Leaf-munching larva
+Grasshopper,Insects & Bugs,hcsx,Leaping green insect
+Dragonfly,Insects & Bugs,hcsx,Pond insect with long wings
+Firefly,Insects & Bugs,hcws,
+Cricket,Insects & Bugs,hcws,
+Snail,Insects & Bugs,hcwsx,Slow shell carrier
+Worm,Insects & Bugs,hcwsx,Wriggler in the soil
+Tyrannosaurus rex,Dinosaurs & Extinct,hc,Tiny-armed dino king
+Triceratops,Dinosaurs & Extinct,hcs,
+Stegosaurus,Dinosaurs & Extinct,hcs,
+Velociraptor,Dinosaurs & Extinct,hcsx,Speedy clawed dinosaur
+Brontosaurus,Dinosaurs & Extinct,hcsx,Long-necked dinosaur
+Woolly mammoth,Dinosaurs & Extinct,hc,Ice Age giant with tusks
+Sabertooth tiger,Dinosaurs & Extinct,hc,
+Pterodactyl,Dinosaurs & Extinct,hcs,
+Dodo,Dinosaurs & Extinct,hwsx,Extinct flightless bird
+Kitten,Baby Animals,hcwsx,Young cat
+Puppy,Baby Animals,hcwsx,Young dog
+Calf,Baby Animals,hcws,
+Lamb,Baby Animals,hcws,
+Foal,Baby Animals,hcwsx,Young horse
+Piglet,Baby Animals,hcwsx,Young pig
+Chick,Baby Animals,hcws,
+Duckling,Baby Animals,hcsx,Young quacker
+Cub,Baby Animals,hcs,
+Fawn,Baby Animals,hcws,
+Tadpole,Baby Animals,hcwsx,Young frog
+Kid,Baby Animals,hcsx,Young goat
+Joey,Baby Animals,hcwsx,Young kangaroo
+Cygnet,Baby Animals,hws,
+Gosling,Baby Animals,hcws,
+Hedgehog,Woodland,hcsx,Spiky garden visitor
+Raccoon,Woodland,hcwsx,Masked trash-can raider
+Skunk,Woodland,hcwsx,Stinky black-and-white critter
+Beaver,Woodland,hcws,
+Moose,Woodland,hcws,
+Porcupine,Woodland,hcsx,Quill-covered rodent
+Chipmunk,Woodland,hcsx,Striped cheek-stuffer
+Badger,Woodland,hcwsx,Burrowing striped-face animal
+Otter,Woodland,hcws,
+Gerbil,Pets,hwsx,Desert-born pet rodent
+Salmon,Ocean,hcwsx,Fish that swims upstream
+Tree frog,Reptiles & Amphibians,h,
+Mole,Woodland,hcwsx,Underground tunnel digger
+Cardinal,Birds,hsx,Bright red songbird
+Viper,Reptiles & Amphibians,hwsx,Fanged venomous snake
+Terrier,Pets,hwsx,Feisty small dog
+Shrimp,Ocean,hcwsx,Small pink crustacean
+Great white shark,Ocean,hc,Jaws star
+Megalodon,Dinosaurs & Extinct,hs,
+Grizzly bear,Woodland,hc,
+Whale shark,Ocean,hc,
+Clydesdale,Farm,hsx,Big feathered-hoofed draft horse
+Snow goose,Arctic & Polar,h,
+Tortoise,Reptiles & Amphibians,hcs,
+Red fox,Woodland,h,Clever orange hunter
+Tabby,Pets,hws,
+Tree python,Rainforest,h,Green coiled snake
+Leaf insect,Insects & Bugs,h,
+Sheepdog,Farm,hcs,
+Pika,Woodland,hwsx,Tiny mountain hay-gatherer
+Cuttlefish,Ocean,hsx,Camouflaging sea creature
+Fruit bat,Rainforest,h,Flying fox
+Snowy owl,Arctic & Polar,hc,White Arctic owl
+Gnu,Wild Africa,hs,
+Cassowary,Birds,hs,
+Leafcutter ant,Rainforest,h,
+Hyena,Wild Africa,hcwsx,Laughing scavenger
+Rhea,Birds,hws,
+Sandpiper,Birds,hsx,Beach-probing bird
+Pheasant,Birds,hsx,Showy game bird
+Crow,Birds,hcws,
+Grouper,Ocean,hwsx,Large reef fish
+Opossum,Woodland,hwsx,Marsupial that plays dead
+Rock hopper penguin,Arctic & Polar,hc,
+Sand dollar,Ocean,h,Flat beach treasure
+Manta ray,Ocean,h,Huge gliding ocean flyer
+Stingray,Ocean,hcsx,Flat fish with a barbed tail
+Barn owl,Farm,h,Heart-faced night hunter
+Echidna,Wild Asia & Australia,hws,
+Spinosaurus,Dinosaurs & Extinct,hsx,Sail-backed predator
+Leopard seal,Arctic & Polar,h,
+Basking shark,Ocean,h,
+Gila monster,Reptiles & Amphibians,h,
+Cicada,Insects & Bugs,hwsx,Loud summer buzzer
+Salamander,Reptiles & Amphibians,hcs,
+Trout,Ocean,hwsx,Freshwater game fish
+Stag beetle,Insects & Bugs,h,
+Spider monkey,Rainforest,hc,Long-limbed tree swinger
+Scallop,Ocean,hwsx,Fan-shaped shellfish
+Squid,Ocean,hcws,
+Tiger shark,Ocean,h,
+Proboscis monkey,Wild Asia & Australia,h,Big-nosed Borneo primate
+Ram,Farm,hcsx,Horned male sheep
+Vole,Woodland,hwsx,Meadow mouse
+Basset hound,Pets,h,
+Jaguar,Rainforest,hcwsx,Spotted South American cat
+Clownfish,Ocean,hs,
+Black bear,Woodland,hc,
+Prawn,Ocean,hwsx,Big shrimp
+Vampire bat,Rainforest,h,Blood-drinking bat
+Coral,Ocean,hws,
+Dalmatian,Pets,hcsx,Spotted firehouse dog
+Ankylosaurus,Dinosaurs & Extinct,hcs,
+Quetzal,Rainforest,hws,
+Eland,Wild Africa,hwsx,Largest antelope
+Oriole,Birds,hwsx,Orange baseball bird
+Great horned owl,Birds,hc,
+Diplodocus,Dinosaurs & Extinct,hs,
+Labrador,Pets,hsx,Friendly retriever
+Lion cub,Baby Animals,hc,Young Simba
+Humpback whale,Ocean,hc,
+Python,Reptiles & Amphibians,hcwsx,Constrictor snake
+Loon,Birds,hwsx,Haunting lake call bird
+Spaniel,Pets,hws,
+Saber-toothed cat,Dinosaurs & Extinct,h,Fanged Ice Age hunter
+Armadillo,Woodland,hcsx,Armored digger
+Impala,Wild Africa,hws,
+Hippo calf,Baby Animals,hc,
+Tuna,Ocean,hwsx,Fish in a sandwich can
+Mackerel,Ocean,hsx,Striped oily fish
+Axolotl,Reptiles & Amphibians,hws,
+Puffin,Arctic & Polar,hws,
+Black panther,Rainforest,hc,
+Wolverine,Woodland,hsx,Fierce member of the weasel family
+Bengal tiger,Wild Asia & Australia,hc,Striped Indian cat
+Swordfish,Ocean,hsx,Fish with a pointed bill
+Bull,Farm,hcwsx,Male cow
+Arctic fox,Arctic & Polar,h,White-coated tundra fox
+Blue jay,Birds,hc,Crested blue bird
+Basilisk,Rainforest,hsx,Water-running lizard
+Pug,Pets,hcs,
+Kookaburra,Birds,hsx,Laughing Australian bird
+Boa constrictor,Reptiles & Amphibians,hc,Squeezing snake
+Starling,Birds,hsx,Flocking glossy bird
+Snapping turtle,Reptiles & Amphibians,hc,Bitey freshwater turtle
+Lemur,Wild Africa,hcws,
+Pink flamingo,Birds,hc,
+Bluebird,Birds,hsx,Symbol of happiness
+Schnauzer,Pets,hs,
+Sea slug,Ocean,h,
+Brachiosaurus,Dinosaurs & Extinct,hcx,Tall long-necked giant
+Gecko,Reptiles & Amphibians,hcwsx,Wall-climbing lizard
+Baby elephant,Baby Animals,hc,
+Morpho butterfly,Rainforest,h,
+Moray eel,Ocean,h,
+Poodle,Pets,hcwsx,Curly-coated dog
+Prairie dog,Woodland,hc,Yipping burrow dweller
+Akita,Pets,hwsx,Japanese dog breed
+Wildebeest,Wild Africa,hcs,
+Platypus,Wild Asia & Australia,hcs,
+Termite,Insects & Bugs,hwsx,Wood-eating insect
+Asian elephant,Wild Asia & Australia,hc,
+Arctic tern,Arctic & Polar,h,Bird with the longest migration
+Giant sloth,Dinosaurs & Extinct,h,Huge ground-dwelling sloth
+Macaw,Rainforest,hws,
+Mussel,Ocean,hws,
+Reindeer,Arctic & Polar,hcsx,Santa's sleigh puller
+Seagull,Birds,hcwsx,Beach bird that steals fries
+Elephant seal,Arctic & Polar,h,Huge sea mammal with a trunk-like nose
+Sea urchin,Ocean,h,Spiny reef dweller
+Dung beetle,Insects & Bugs,hc,
+Corgi,Pets,hcwsx,Short-legged royal dog
+Hen,Farm,hcs,
+Coyote,Woodland,hcwsx,Howling prairie canine
+Spotted hyena,Wild Africa,hc,
+Tamarin,Rainforest,hws,
+Dove,Birds,hwsx,Symbol of peace
+Great Dane,Pets,h,
+Warthog,Wild Africa,hcwsx,Tusked African pig
+Bison,Woodland,hcws,
+Howler monkey,Rainforest,hc,Loud jungle primate
+Hornet,Insects & Bugs,hcws,
+Scorpion,Insects & Bugs,hcs,
+Cougar,Woodland,hwsx,Big cat of the Rockies
+Yak,Wild Asia & Australia,hsx,Shaggy Himalayan ox
+Serval,Wild Africa,hwsx,Long-legged spotted cat
+Tarantula,Insects & Bugs,hcsx,Big hairy spider
+Bulldog,Pets,hcwsx,"Wrinkly, stubborn breed"
+Dingo,Wild Asia & Australia,hwsx,Australian wild dog
+Mongoose,Wild Africa,hsx,Snake-fighting critter
+Mastodon,Dinosaurs & Extinct,hsx,Ancient elephant cousin
+Caracal,Wild Africa,hwsx,Tufted-ear African cat
+Mynah,Birds,hwsx,Talking Asian bird
+Hornbill,Birds,hsx,Big-beaked tropical bird
+Saint Bernard,Pets,h,Alpine rescue dog
+Baboon,Wild Africa,hcws,
+Chimpanzee,Rainforest,hcs,
+Falcon,Birds,hcws,
+Stick insect,Insects & Bugs,h,
+Tasmanian devil,Wild Asia & Australia,hc,Spinning Aussie marsupial
+Angora rabbit,Pets,h,
+Bald eagle,Birds,hc,
+Buffalo,Wild Africa,hcwsx,Horned African grazer
+Pufferfish,Ocean,hcs,
+Ibis,Birds,hws,
+Hammerhead shark,Ocean,h,
+Bonobo,Rainforest,hwsx,Peaceful ape
+Saltwater crocodile,Wild Asia & Australia,hc,
+Heifer,Baby Animals,hws,
+Dik-dik,Wild Africa,h,Tiny antelope
+Beluga,Arctic & Polar,hws,
+Cockatoo,Birds,hcsx,Crested white parrot
+Coati,Rainforest,hws,
+Millipede,Insects & Bugs,hs,
+Penguin chick,Baby Animals,hc,Fluffy young penguin
+Giant panda,Wild Asia & Australia,hc,Black-and-white bamboo lover
+African elephant,Wild Africa,hc,
+Dormouse,Woodland,hsx,Sleepy hibernator
+Cormorant,Birds,hs,
+Herring,Ocean,hws,
+Archaeopteryx,Dinosaurs & Extinct,h,
+Sun bear,Wild Asia & Australia,h,
+Leveret,Baby Animals,hws,
+Ichthyosaur,Dinosaurs & Extinct,hs,
+Hermit crab,Ocean,hc,
+Pangolin,Wild Asia & Australia,hs,
+Orca,Arctic & Polar,hcws,
+Sea cucumber,Ocean,h,Squishy ocean floor dweller
+Anaconda,Rainforest,hcsx,Giant squeezing snake
+Wren,Birds,hws,
+Siamese cat,Pets,h,Blue-eyed pointed cat
+Elk,Woodland,hcs,
+Centipede,Insects & Bugs,hs,
+Roadrunner,Birds,hcs,
+Persian cat,Pets,h,
+Parakeet,Pets,hs,
+Oyster,Ocean,hwsx,Pearl maker
+Sphynx,Pets,hws,
+Trilobite,Dinosaurs & Extinct,hsx,Ancient sea fossil
+Krill,Ocean,hwsx,Tiny whale food
+Owlet,Baby Animals,hwsx,Young owl
+Monarch butterfly,Insects & Bugs,hc,
+Collie,Pets,hws,
+Catfish,Ocean,hws,
+Mare,Farm,hws,
+Mosquito,Insects & Bugs,hcsx,Itchy bite maker
+Cobra,Reptiles & Amphibians,hcwsx,Hooded snake
+Blue whale,Ocean,hc,Biggest animal ever
+Shih tzu,Pets,h,Long-haired lap dog
+Gazelle,Wild Africa,hcws,
+Bloodhound,Pets,hsx,Droopy-faced scent tracker
+Canary,Birds,hwsx,Yellow songbird
+Possum,Woodland,hcwsx,Plays dead
+Fly,Insects & Bugs,hcsx,Buzzing pest
+Beagle,Pets,hcwsx,Snoopy's breed
+Bearded dragon,Reptiles & Amphibians,h,Spiky-chinned pet lizard
+Emperor penguin,Arctic & Polar,hc,Tallest penguin
+Sea lion,Ocean,hc,
+Orangutan,Rainforest,hcs,
+Mantis shrimp,Ocean,h,
+Dilophosaurus,Dinosaurs & Extinct,h,
+Rattlesnake,Reptiles & Amphibians,hcsx,Snake with a noisy tail
+Mockingbird,Birds,hsx,Copycat singer
+Shetland pony,Farm,hc,
+Meerkat,Wild Africa,hcwsx,Lookout standing on hind legs
+Dwarf hamster,Pets,h,
+Pronghorn,Woodland,hs,
+Gray whale,Ocean,h,
+Bumblebee,Insects & Bugs,hcsx,Fuzzy buzzer
+Water buffalo,Wild Asia & Australia,h,
+Silverback gorilla,Wild Africa,hc,
+Sea turtle,Ocean,hc,Ocean-going shelled swimmer
+Woodchuck,Woodland,hs,
+Chickadee,Birds,hsx,Black-capped feeder visitor
+Sloth,Rainforest,hcwsx,Super-slow tree hanger
+Magpie,Birds,hwsx,Shiny-object-loving bird
+Aardvark,Wild Africa,hsx,Ant-eating African digger
+Arctic hare,Arctic & Polar,h,White tundra hopper
+Flea,Insects & Bugs,hwsx,Jumping pet pest
+Pony,Farm,hcws,
+Gray squirrel,Woodland,hc,
+Nightingale,Birds,hs,
+Condor,Birds,hws,
+Anteater,Rainforest,hcsx,Long-snouted ant slurper
+Banana slug,Woodland,h,
+Bantam,Farm,hws,
+Water strider,Insects & Bugs,h,
+Mako,Ocean,hws,
+Bongo,Rainforest,hwsx,Striped forest antelope
+Bighorn sheep,Woodland,h,
+Wallaby,Wild Asia & Australia,hcws,
+Albatross,Birds,hsx,Huge ocean wanderer
+Chinchilla,Pets,hsx,Super-soft pet rodent
+Cockatiel,Pets,hs,
+Grey seal,Arctic & Polar,hc,
+Newt,Reptiles & Amphibians,hwsx,Small water salamander
+Tree kangaroo,Wild Asia & Australia,hc,
+Swan,Birds,hcwsx,Graceful white water bird
+Mountain lion,Woodland,hc,Cougar
+Ocelot,Rainforest,hws,
+Boxer,Pets,hcws,
+Snow leopard,Wild Asia & Australia,hc,Mountain cat of Asia
+Toad,Reptiles & Amphibians,hcws,
+Holstein cow,Farm,h,
+Guinea fowl,Birds,h,Spotted farmyard bird
+Hummingbird,Birds,hcsx,Tiny hovering bird
+Eel,Ocean,hcsx,Slippery snakelike fish
+Betta,Pets,hwsx,Colorful fighting fish
+Greyhound,Pets,hcsx,Racing dog
+Dire wolf,Dinosaurs & Extinct,h,
+King crab,Ocean,h,
+Cockroach,Insects & Bugs,hcsx,Kitchen pest
+Grouse,Birds,hws,
+King cobra,Reptiles & Amphibians,hc,
+Mandrill,Wild Africa,hsx,Colorful-faced monkey
+Panda cub,Baby Animals,hc,
+Ptarmigan,Arctic & Polar,hsx,Color-changing Arctic bird
+Dachshund,Pets,hcs,
+Sardine,Ocean,hws,
+Lynx,Woodland,hwsx,Tufted-ear wild cat
+German shepherd,Pets,h,Police dog breed
+Ox,Farm,hx,Plow-pulling animal
+Weasel,Woodland,hcws,
+Pelican,Birds,hcwsx,Bird with a big pouched bill
+Raven,Birds,hws,
+Plankton,Ocean,hs,
+Eaglet,Baby Animals,hws,
+Sea otter,Ocean,hc,
+Red panda,Wild Asia & Australia,h,Bamboo-eating raccoon lookalike
+Wombat,Wild Asia & Australia,hcwsx,Burrowing Aussie marsupial
+Marmoset,Rainforest,hsx,Pocket-sized monkey
+Kingfisher,Birds,hs,
+Komodo dragon,Reptiles & Amphibians,hc,
+Moth,Insects & Bugs,hcws,
+Sloth bear,Rainforest,h,Shaggy Indian bear
+Vervet monkey,Wild Africa,h,
+Ferret,Pets,hcwsx,"Long, sneaky pet"
+Cuckoo,Birds,hcwsx,Clock bird
+Woodpecker,Birds,hcs,
+Stork,Birds,hcwsx,Baby-delivering bird
+Muskrat,Woodland,hws,
+Barracuda,Ocean,hsx,Toothy tropical fish
+Egret,Birds,hws,
+Larva,Baby Animals,hwsx,Wriggly young insect
+Jackal,Wild Africa,hws,
+Toucan,Rainforest,hcwsx,Big-beaked tropical bird
+Tarsier,Wild Asia & Australia,hwsx,Big-eyed little primate
+Heron,Birds,hws,
+Anchovy,Ocean,hwsx,Pizza topping fish
+Antelope,Wild Africa,hcsx,Graceful grazing runner
+Pigeon,Birds,hcwsx,City park bird
+Garter snake,Reptiles & Amphibians,h,
+Stallion,Farm,hsx,Male horse
+Locust,Insects & Bugs,hwsx,Swarming plague insect
+Maine coon,Pets,h,
+Pomeranian,Pets,hsx,Fluffy toy dog
+Quail,Birds,hwsx,Small plump game bird
+Bobcat,Woodland,hcws,
+Gopher,Woodland,hwsx,Lawn tunneler
+Cod,Ocean,hs,
+Goose,Birds,hcwsx,Honking V-flyer
+Golden retriever,Pets,hc,Fetching fluffy family dog
+Hatchling,Baby Animals,hsx,Newly emerged baby
+Praying mantis,Insects & Bugs,hc,Insect with folded front legs
+Poison dart frog,Rainforest,h,"Tiny, bright and toxic"
+Mountain goat,Woodland,h,Steep cliff climber
+Tern,Birds,hwsx,Slim seabird
+Pup,Baby Animals,hcsx,Young seal or dog
+Compsognathus,Dinosaurs & Extinct,hx,Tiny chicken-sized dino
+Lemming,Arctic & Polar,hwsx,Tundra rodent
+Manatee,Ocean,hwsx,Gentle sea cow
+Robin,Birds,hcws,
+Dugong,Ocean,hws,
+Bush baby,Wild Africa,h,
+Hare,Woodland,hcwsx,Speedy long-eared hopper
+Okapi,Wild Africa,hwsx,Zebra-striped giraffe relative
+Bullfrog,Reptiles & Amphibians,hcs,
+Gibbon,Wild Asia & Australia,hcwsx,Swinging small ape
+Moa,Dinosaurs & Extinct,hs,
+Springbok,Wild Africa,hsx,South African leaper
+Kiwi,Birds,hwsx,Flightless bird of New Zealand
+Parasaurolophus,Dinosaurs & Extinct,hx,Dino with a long head crest
+Earwig,Insects & Bugs,hwsx,Pincered garden bug
+Honey bee,Insects & Bugs,hc,
+Whippet,Pets,hwsx,Small speedy dog
+Jersey cow,Farm,h,
+Oryx,Wild Africa,hws,
+Finch,Birds,hws,
+Lioness,Wild Africa,hcwsx,Female hunter of the pride
+Gray wolf,Woodland,h,Timber wolf
+Bunny,Baby Animals,hcwsx,Baby rabbit
+Sea snake,Reptiles & Amphibians,h,Venomous ocean swimmer
+Sparrow,Birds,hwsx,Common little brown bird
+Gallimimus,Dinosaurs & Extinct,hsx,Ostrich-like dinosaur
+Lorikeet,Birds,hsx,Rainbow-colored parrot
+Mule,Farm,hwsx,Donkey-horse cross
+Blue crab,Ocean,hc,
+Rooster,Farm,hcws,
+Slug,Insects & Bugs,hws,
+Rottweiler,Pets,hsx,Strong guard dog
+Frilled lizard,Wild Asia & Australia,hc,
+Beetle,Insects & Bugs,hws,
+Husky,Arctic & Polar,hcwsx,Sled dog
+Barnacle,Ocean,hsx,Rock-clinging crustacean
+Plover,Birds,hwsx,Shoreline runner
+Flying squirrel,Woodland,hc,
+Capybara,Rainforest,hcs,
+Clam,Ocean,hcws,
+Marlin,Ocean,hwsx,Big-game fishing prize
+Narwhal,Arctic & Polar,hcws,
+Angelfish,Ocean,hsx,Graceful reef fish
+Osprey,Birds,hwsx,Fish-catching hawk
+Chameleon,Rainforest,hcs,
+Harpy eagle,Rainforest,h,
+Hawk,Birds,hcws,
+Allosaurus,Dinosaurs & Extinct,hsx,Jurassic meat-eater
+Guppy,Pets,hwsx,Tiny aquarium fish
+Tapir,Rainforest,hwsx,Snouted jungle grazer
+Caribou,Arctic & Polar,hcws,
+Spoonbill,Birds,hs,
+Brown bear,Woodland,hc,
+Nautilus,Ocean,hsx,Shelled cephalopod
+Iguana,Reptiles & Amphibians,hcwsx,Spiky-backed lizard
+Musk ox,Arctic & Polar,h,Shaggy tundra grazer
+Groundhog,Woodland,hcs,
+Piranha,Rainforest,hwsx,Toothy river fish
+Sperm whale,Ocean,hc,
+Vulture,Birds,hcwsx,Carrion-eating bird
+Emu,Birds,hcs,
+Bull shark,Ocean,h,
+Lizard,Reptiles & Amphibians,hcwsx,Scaly sun lover
+Black rhino,Wild Africa,h,
+Shrew,Woodland,hws,
+Colt,Baby Animals,hcwsx,Young male horse
+Lionfish,Ocean,hs,
+Kudu,Wild Africa,hwsx,Spiral-horned antelope
+Chihuahua,Pets,hcs,
+Wasp,Insects & Bugs,hcwsx,Yellow-and-black stinger
+Mastiff,Pets,hwsx,Massive guard dog

@@ -6,6 +6,7 @@ import { celebrate, feel } from '../data/juice.js';
 import { shake } from '../ui/game-kit.js';
 import { choiceToggle } from '../ui/rows.js';
 import { listEditor } from '../ui/list-editor.js';
+import { packPicker } from './pack-picker.js';
 import {
   DEFAULT_SECONDS,
   MAX_WORD,
@@ -19,10 +20,11 @@ import {
 const TICK_EVERY = 3;
 
 // The problems for a def, as the game's STR texts (tooFew, tooLong, badSeconds).
-export function validateWords(def, STR) {
-  const problems = validateDef(def);
+export function validateWords(def, STR, type) {
+  const problems = validateDef(def, type);
   const out = [];
   if (problems.words) out.push(STR.tooFew);
+  if (problems.many) out.push(STR.tooMany ?? `Use at most ${MAX_WORDS} words`);
   if (problems.long) out.push(STR.tooLong);
   if (problems.seconds) out.push(STR.badSeconds);
   return out;
@@ -32,11 +34,15 @@ export function validateWords(def, STR) {
 export function wordsEditor({ type, def, onChange, STR, starters }) {
   let words = def?.w ?? [];
   let seconds = turnSeconds(def);
+  let pack = Array.isArray(def?.k) ? def.k : null;
+  const ownCount = () => words.filter((w) => String(w ?? '').trim()).length;
   const emit = () => {
     const next = { w: words };
+    if (pack) next.k = pack;
     if (seconds !== DEFAULT_SECONDS) next.t = seconds;
     onChange(next);
   };
+  let picker = null;
   const box = div(`stack tight ${type}-editor`);
   const slot = div(`${type}-list`);
   const options = SECONDS.map((n) => ({ id: n, label: STR.seconds(n) }));
@@ -55,6 +61,7 @@ export function wordsEditor({ type, def, onChange, STR, starters }) {
       maxItems: MAX_WORDS,
       onChange: (items) => {
         words = items;
+        picker?.setMax(MAX_WORDS - ownCount());
         emit();
       },
     }));
@@ -64,10 +71,22 @@ export function wordsEditor({ type, def, onChange, STR, starters }) {
   starter.addEventListener(evt.click, () => {
     words = mergeStarters(words, starters).items.slice(0, MAX_WORDS);
     renderList();
+    picker.setMax(MAX_WORDS - ownCount());
     emit();
   });
   renderList();
-  box.append(span('section-label', STR.secondsLabel), toggle, slot, starter);
+  picker = packPicker({
+    type,
+    value: pack,
+    max: MAX_WORDS - ownCount(),
+    step: 10,
+    start: 40,
+    onChange: (k) => {
+      pack = k;
+      emit();
+    },
+  });
+  box.append(picker.el, span('section-label', STR.secondsLabel), toggle, slot, starter);
   return box;
 }
 

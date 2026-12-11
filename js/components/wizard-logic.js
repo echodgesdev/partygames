@@ -126,6 +126,7 @@ export function draftFromParty(party, pin, step = 'games') {
       date: DATE_RE.test(copy.date ?? '') ? copy.date : '',
       caption: boothCaption(copy),
       ...(copy.open ? { open: true } : {}),
+      ...(copy.wait ? { wait: true } : {}),
       games: (copy.games ?? []).filter(isListed).map((g) => ({ id: g.id, type: g.type, name: g.name ?? '', lock: g.lock || null, def: g.def ?? null })),
       guests: (copy.guests ?? []).map((g) => ({ name: g.name ?? '', key: normalizeCode(g.key), secrets: { ...(g.secrets ?? {}) } })),
     },
@@ -148,6 +149,7 @@ export function reviveDraft(value) {
       date: DATE_RE.test(party.date ?? '') ? party.date : '',
       caption: typeof party.caption === 'string' ? party.caption : '',
       ...(party.open === true ? { open: true } : {}),
+      ...(party.wait === true ? { wait: true } : {}),
       games: Array.isArray(party.games) ? party.games.filter((g) => g && typeof g.id === 'string' && isListed(g)) : [],
       guests: Array.isArray(party.guests)
         ? party.guests.filter((g) => g && typeof g.key === 'string').map((g) => ({ ...g, secrets: g.secrets ?? {} }))
@@ -367,6 +369,7 @@ export function cleanParty(party) {
     date: DATE_RE.test(party.date ?? '') ? party.date : '',
     caption: cleanCaption(party.caption),
     ...(party.open ? { open: true } : {}),
+    ...(party.wait && DATE_RE.test(party.date ?? '') ? { wait: true } : {}),
     games: party.games.map((g) => ({
       id: g.id,
       type: g.type,

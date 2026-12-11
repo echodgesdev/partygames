@@ -1,0 +1,501 @@
+word,category,games,clue
+Brushing teeth,Everyday,ch,
+Doing laundry,Chores,ch,
+Throwing a ball,Sports,ch,
+Doing the robot,Dance,ch,
+Being happy,Emotions,ch,
+Being a doctor,Jobs,ch,
+Walking a dog,Silly,ch,
+Pitching a tent,Outdoors & Play,ch,
+Sneezing,Everyday,chs,
+Folding clothes,Chores,ch,
+Catching a ball,Sports,ch,
+Doing the twist,Dance,ch,
+Being sad,Emotions,ch,
+Being a nurse,Jobs,ch,
+Juggling,Silly,chs,
+Roasting marshmallows,Outdoors & Play,ch,
+Yawning,Everyday,chws,
+Ironing a shirt,Chores,ch,
+Kicking a soccer ball,Sports,ch,
+Doing the moonwalk,Dance,ch,
+Being angry,Emotions,ch,
+Being a dentist,Jobs,ch,
+Chasing your tail,Silly,ch,
+Paddling a canoe,Outdoors & Play,ch,
+Swim,Everyday,chwsx,Move through a pool
+Washing dishes,Chores,ch,
+Shooting a basketball,Sports,ch,
+Doing the macarena,Dance,ch,
+Being scared,Emotions,ch,
+Being a teacher,Jobs,ch,
+Walking like a penguin,Silly,ch,
+Casting a fishing line,Outdoors & Play,ch,
+Laugh,Everyday,chwsx,Ha ha ha
+Drying dishes,Chores,ch,
+Dribbling a basketball,Sports,ch,
+Doing the floss,Dance,ch,
+Being surprised,Emotions,ch,
+Being a firefighter,Jobs,ch,
+Walking like a crab,Silly,ch,
+Reeling in a fish,Outdoors & Play,ch,
+Washing hands,Everyday,ch,
+Loading the dishwasher,Chores,ch,
+Slam dunk,Sports,ch,
+Doing the worm,Dance,ch,
+Being bored,Emotions,ch,
+Being a police officer,Jobs,ch,
+Walking like a duck,Silly,ch,
+Picking apples,Outdoors & Play,ch,
+Taking a shower,Everyday,ch,
+Sweeping the floor,Chores,ch,
+Swinging a baseball bat,Sports,ch,
+Doing the sprinkler,Dance,ch,
+Being tired,Emotions,ch,
+Being a chef,Jobs,ch,
+Walking like a robot,Silly,ch,
+Picking flowers,Outdoors & Play,ch,
+Getting dressed,Everyday,ch,
+Mopping the floor,Chores,ch,
+Pitching a baseball,Sports,ch,
+Doing the chicken dance,Dance,ch,
+Being nervous,Emotions,ch,
+Being a farmer,Jobs,ch,
+Hopping like a bunny,Silly,ch,
+Climbing a tree,Outdoors & Play,ch,
+Tying shoes,Everyday,ch,
+Vacuuming,Chores,chs,
+Hitting a home run,Sports,ch,
+Doing the hokey pokey,Dance,ch,
+Being excited,Emotions,ch,
+Being a pilot,Jobs,ch,
+Waddling like a duck,Silly,ch,
+Jumping in puddles,Outdoors & Play,ch,
+Waking up,Everyday,ch,
+Dusting furniture,Chores,ch,
+Throwing a football,Sports,ch,
+Doing the limbo,Dance,ch,
+Being embarrassed,Emotions,ch,
+Being a mail carrier,Jobs,ch,
+Flapping like a chicken,Silly,ch,
+Splashing in a puddle,Outdoors & Play,ch,
+Stretching,Everyday,chs,
+Making the bed,Chores,ch,
+Scoring a touchdown,Sports,ch,
+Doing the electric slide,Dance,ch,
+Being proud,Emotions,ch,
+Being a janitor,Jobs,ch,
+Swinging like a monkey,Silly,ch,
+Jumping in leaves,Outdoors & Play,ch,
+Snoring,Everyday,chws,
+Taking out the trash,Chores,ch,
+Serving a tennis ball,Sports,ch,
+Doing the cha-cha,Dance,ch,
+Being jealous,Emotions,ch,
+Being a plumber,Jobs,ch,
+Roaring like a lion,Silly,ch,
+Making a snow angel,Outdoors & Play,ch,
+Combing hair,Everyday,ch,
+Mowing the lawn,Chores,ch,
+Swinging a golf club,Sports,ch,
+Doing the tango,Dance,ch,
+Being confused,Emotions,ch,
+Being a carpenter,Jobs,ch,
+Slithering like a snake,Silly,ch,
+Throwing a snowball,Outdoors & Play,ch,
+Putting on makeup,Everyday,ch,
+Raking leaves,Chores,ch,
+Putting a golf ball,Sports,ch,
+Doing the waltz,Dance,ch,
+Being shy,Emotions,ch,
+Being a barber,Jobs,ch,
+Stomping like an elephant,Silly,ch,
+Catching snowflakes,Outdoors & Play,ch,
+Shaving,Everyday,chws,
+Shoveling snow,Chores,ch,
+Bowling a strike,Sports,ch,
+Doing the conga line,Dance,ch,
+Being grumpy,Emotions,ch,
+Being a clown,Jobs,ch,
+Flying like a bird,Silly,ch,
+Sledding downhill,Outdoors & Play,ch,
+Reading a book,Everyday,ch,
+Watering plants,Chores,ch,
+Spiking a volleyball,Sports,ch,
+Dancing ballet,Dance,ch,
+Being silly,Emotions,ch,
+Being a magician,Jobs,ch,
+Swimming like a fish,Silly,ch,
+Skipping a stone,Outdoors & Play,ch,
+Texting,Everyday,chws,
+Washing the car,Chores,ch,
+Swinging a tennis racket,Sports,ch,
+Tap dancing,Dance,ch,
+Being sleepy,Emotions,ch,
+Being a mechanic,Jobs,ch,
+Buzzing like a bee,Silly,ch,
+Collecting seashells,Outdoors & Play,ch,
+Talking on the phone,Everyday,ch,
+Cleaning windows,Chores,ch,
+Playing ping pong,Sports,ch,
+Breakdancing,Dance,chs,
+Being lonely,Emotions,ch,
+Being a painter,Jobs,ch,
+Galloping like a horse,Silly,ch,
+Building a campfire,Outdoors & Play,ch,
+Taking a selfie,Everyday,ch,
+Scrubbing the tub,Chores,ch,
+Swimming laps,Sports,ch,
+Square dancing,Dance,ch,
+Being dizzy,Emotions,ch,
+Being a photographer,Jobs,ch,
+Howling like a wolf,Silly,ch,
+Chopping wood,Outdoors & Play,ch,
+Typing,Everyday,chws,
+Cleaning the bathroom,Chores,ch,
+Diving off a board,Sports,ch,
+Line dancing,Dance,ch,
+Being disgusted,Emotions,ch,
+Being a waiter,Jobs,ch,
+Meowing like a cat,Silly,ch,
+Swatting a fly,Outdoors & Play,ch,
+Knocking on a door,Everyday,ch,
+Setting the table,Chores,ch,
+Doing a cannonball,Sports,ch,
+Salsa dancing,Dance,ch,
+Being hungry,Emotions,ch,
+Being a cashier,Jobs,ch,
+Barking like a dog,Silly,ch,
+Swatting mosquitoes,Outdoors & Play,ch,
+Ringing a doorbell,Everyday,ch,
+Clearing the table,Chores,ch,
+Surfing a wave,Sports,ch,
+Disco dancing,Dance,ch,
+Being thirsty,Emotions,ch,
+Being a librarian,Jobs,ch,
+Mooing like a cow,Silly,ch,
+Shooing a bee,Outdoors & Play,ch,
+Waving,Everyday,chws,
+Cooking dinner,Chores,ch,
+Water skiing,Sports,ch,
+Hula dancing,Dance,ch,
+Being cold,Emotions,ch,
+Being a lifeguard,Jobs,ch,
+Oinking like a pig,Silly,ch,
+Feeding the ducks,Outdoors & Play,ch,
+Clapping,Everyday,chs,
+Grocery shopping,Chores,ch,
+Snowboarding,Sports,chs,
+Belly dancing,Dance,ch,
+Being hot,Emotions,ch,
+Being an astronaut,Jobs,ch,
+Quacking like a duck,Silly,ch,
+Petting a dog,Outdoors & Play,ch,
+Pointing,Everyday,chs,
+Pushing a shopping cart,Chores,ch,
+Skiing downhill,Sports,ch,
+Swing dancing,Dance,ch,
+Being sick,Emotions,ch,
+Being a construction worker,Jobs,ch,
+Climbing a ladder,Silly,ch,
+Petting a cat,Outdoors & Play,ch,
+Whistling,Everyday,chs,
+Packing a suitcase,Chores,ch,
+Ice skating,Sports,ch,
+Spinning in circles,Dance,ch,
+Feeling dizzy,Emotions,ch,
+Being a bus driver,Jobs,ch,
+Sliding down a slide,Silly,ch,
+Brushing a horse,Outdoors & Play,ch,
+Snapping fingers,Everyday,ch,
+Hanging a picture,Chores,ch,
+Playing hockey,Sports,ch,
+Twirling,Dance,chs,
+Feeling lucky,Emotions,ch,
+Being a train conductor,Jobs,ch,
+Swinging on a swing,Silly,ch,
+Walking on the beach,Outdoors & Play,ch,
+Blowing a kiss,Everyday,ch,
+Hammering a nail,Chores,ch,
+Figure skating,Sports,ch,
+Pirouette,Dance,chs,
+Feeling brave,Emotions,ch,
+Being a referee,Jobs,ch,
+Riding a seesaw,Silly,ch,
+Digging in the sand,Outdoors & Play,ch,
+Hugging,Everyday,chws,
+Painting a wall,Chores,ch,
+Riding a bike,Sports,ch,
+Head banging,Dance,ch,
+Feeling sneaky,Emotions,ch,
+Being a pirate,Jobs,ch,
+Riding a horse,Silly,ch,
+Floating on your back,Outdoors & Play,ch,
+Shaking hands,Everyday,ch,
+Fixing a sink,Chores,ch,
+Skateboarding,Sports,ch,
+Air guitar,Dance,ch,
+Laughing out loud,Emotions,ch,
+Giggling,Emotions,chs,
+Winking,Everyday,chws,
+Chuckling,Emotions,chs,
+Snorkeling,Outdoors & Play,chs,
+Blinking,Everyday,chs,
+Shimmying,Dance,chs,
+Crying,Emotions,chws,
+Nodding,Everyday,chws,
+Grooving,Dance,chs,
+Sobbing,Emotions,chws,
+Shrugging,Everyday,chs,
+Sighing,Emotions,chws,
+Tiptoeing,Everyday,chs,
+Sprinting,Sports,chs,
+Frowning,Emotions,chs,
+Crawling,Everyday,chs,
+Pouting,Emotions,chws,
+Walking,Everyday,chws,
+Glaring,Emotions,chws,
+Running,Everyday,chws,
+Gasping,Emotions,chws,
+Jogging,Everyday,chws,
+Screaming,Emotions,chs,
+Skipping,Everyday,chs,
+Shouting,Emotions,chs,
+Hopping,Everyday,chws,
+Knitting,Chores,chs,
+Whispering,Emotions,chs,
+Jumping,Everyday,chws,
+Cheering,Emotions,chs,
+Marching,Everyday,chs,
+Booing,Emotions,chws,
+Stumbling,Everyday,chs,
+Shivering,Emotions,chs,
+Tripping,Everyday,chs,
+Dance,Dance,chwsx,Move to music
+Trembling,Emotions,chs,
+Twirl,Dance,chwsx,Spin around gracefully
+Blushing,Emotions,chs,
+Kneeling,Everyday,chs,
+Sweep,Chores,chwsx,Use a broom
+Boxing,Sports,chws,
+Spin,Dance,chwsx,Turn round and round
+Cringing,Emotions,chs,
+Bowing,Everyday,chws,
+Mop,Chores,chsx,Clean a floor with a wet head
+Wrestling,Sports,chs,
+Twist,Dance,chwsx,Wring and turn
+Smirking,Emotions,chs,
+Coughing,Everyday,chs,
+Dust,Chores,chwsx,Wipe away the tiny particles
+Shake,Dance,chwsx,Wiggle all over
+Grinning,Emotions,chs,
+Hiccuping,Everyday,chs,
+Scrub,Chores,chwsx,Rub hard to clean
+Fencing,Sports,chws,
+Wiggle,Dance,chwsx,Move back and forth
+Sleepwalking,Everyday,chs,
+Vacuum,Chores,chwsx,Use a suction cleaner
+Shimmy,Dance,chwsx,Shake your shoulders
+Sleep,Everyday,chwsx,What you do at night
+Wash,Chores,chwsx,Clean with water
+Groove,Dance,chws,
+Eat,Everyday,chsx,Chew and swallow
+Iron,Chores,chwsx,Press wrinkles out
+Waltz,Dance,chws,
+Drink,Everyday,chwsx,Sip from a glass
+Rake,Chores,chwsx,Gather leaves
+Tango,Dance,chws,
+Walk,Everyday,chwsx,Go on foot
+Dig,Chores,chsx,Make a hole in the ground
+Boogie,Dance,chws,
+Run,Everyday,chsx,Move fast on foot
+Mow,Chores,chsx,Cut the grass
+Fainting,Emotions,chs,
+Jump,Everyday,chwsx,Leap into the air
+Fold,Chores,chwsx,Make a crease and lay flat
+Bop,Dance,chs,
+Giggle,Emotions,chwsx,Laugh softly
+Wave,Everyday,chwsx,Greet with a hand
+Sew,Chores,chsx,Stitch with a needle
+Prance,Dance,chwsx,Move with high steps
+Chuckle,Emotions,chwsx,Quiet laugh
+Wink,Everyday,chwsx,Close one eye
+Knit,Chores,chwsx,Make a scarf with yarn
+Strut,Dance,chwsx,Walk proudly
+Cry,Emotions,chsx,Shed tears
+Smile,Everyday,chwsx,Show your teeth happily
+Hammer,Chores,chwsx,Pound a nail
+Sway,Dance,chwsx,Move gently side to side
+Sob,Emotions,chsx,Cry loudly
+Stretch,Everyday,chwsx,Reach out long
+Paint,Chores,chwsx,Cover with color
+Bounce,Dance,chwsx,Spring up and down
+Sigh,Emotions,chwsx,Breathe out sadly
+Hug,Everyday,chsx,Squeeze with affection
+Polish,Chores,chwsx,Make shiny
+Flail,Dance,chws,
+Frown,Emotions,chwsx,Turn the corners of your mouth down
+Cough,Everyday,chwsx,Clear your throat loudly
+Wipe,Chores,chwsx,Clean with a cloth
+Refereeing,Sports,chs,
+Stomp,Dance,chwsx,Step heavily
+Pout,Emotions,chwsx,Stick out your lower lip
+Sneeze,Everyday,chwsx,Achoo!
+Tackle,Sports,chwsx,Take down a ball carrier
+Glare,Emotions,chwsx,Stare angrily
+Yawn,Everyday,chwsx,Sleepy mouth opening
+Dribble,Sports,chwsx,Bounce a basketball
+Gasp,Emotions,chwsx,Sharp breath of surprise
+Snore,Everyday,chwsx,Noisy sleep
+Pitch,Sports,chwsx,Throw to the batter
+Scream,Emotions,chwsx,Shriek loudly
+Whistle,Everyday,chwsx,Make a tune through pursed lips
+Swing,Sports,chwsx,Hit with a bat
+Shout,Emotions,chwsx,Yell
+Shrug,Everyday,chwsx,Raise your shoulders
+Serve,Sports,chwsx,Start a tennis point
+Whisper,Emotions,chwsx,Speak very softly
+Nod,Everyday,chsx,Move your head up and down
+Kick,Sports,chwsx,Strike with a foot
+Cheer,Emotions,chwsx,Root for the team
+Blink,Everyday,chwsx,Close and open your eyes
+Throw,Sports,chwsx,Toss through the air
+Shiver,Emotions,chwsx,Shake from the cold
+Point,Everyday,chwsx,Show with a finger
+Catch,Sports,chwsx,Grab a toss
+Tremble,Emotions,chwsx,Shake with fear
+Fishing,Jobs,chwsx,Catching fish with a rod
+Kneel,Everyday,chwsx,Get down on your knees
+Dive,Sports,chwsx,Plunge headfirst
+Blush,Emotions,chwsx,Turn red with embarrassment
+Cook,Jobs,chwsx,Make dinner
+Crawl,Everyday,chwsx,Move on hands and knees
+Surf,Sports,chwsx,Ride the waves
+Cringe,Emotions,chwsx,Wince
+Teach,Jobs,chwsx,Educate a class
+Hop,Everyday,chsx,Jump on one foot
+Ski,Sports,chsx,Glide on snow
+Smirk,Emotions,chwsx,Smug smile
+Drive,Jobs,chwsx,Steer a car
+Skip,Everyday,chwsx,Bounce along happily
+Skate,Sports,chwsx,Glide on blades
+Grin,Emotions,chwsx,Big smile
+Fly,Jobs,chsx,Soar through the air
+March,Everyday,chwsx,Walk in step
+Box,Sports,chsx,Throw punches
+Faint,Emotions,chwsx,Pass out
+Sail,Jobs,chwsx,Travel by wind and canvas
+Stumble,Everyday,chwsx,Trip over your feet
+Wrestle,Sports,chwsx,Grapple on a mat
+Sulk,Emotions,chws,
+Farm,Jobs,chws,
+Tiptoe,Everyday,chwsx,Walk on your toes
+Bowl,Sports,chwsx,Roll at ten pins
+Worry,Emotions,chws,
+Build,Jobs,chws,
+Row,Sports,chsx,Pull the oars
+Panic,Emotions,chws,
+Bake,Jobs,chwsx,Cook in an oven
+Sprint,Sports,chwsx,Run at top speed
+Snicker,Emotions,chwsx,Sly laugh
+Chop,Jobs,chwsx,Cut with a cleaver
+Lunge,Sports,chwsx,Step forward and bend
+Gloat,Emotions,chws,
+Stir,Jobs,chwsx,Mix with a spoon
+Squat,Sports,chwsx,Bend your knees low
+Beam,Emotions,chwsx,Smile brightly
+Whisk,Jobs,chwsx,Beat eggs
+Tumble,Sports,chwsx,Roll head over heels
+Pour,Jobs,chwsx,Tip a pitcher
+Climb,Sports,chwsx,Go up a mountain
+Race,Sports,chwsx,Compete for speed
+Sing,Jobs,chwsx,Perform a song
+Fence,Sports,chwsx,Duel with foils
+Conduct,Jobs,chws,
+Punch,Sports,chwsx,Strike with a fist
+Direct,Jobs,chws,
+Saluting,Outdoors & Play,chs,
+Tickling,Silly,chs,
+Tickle,Silly,chwsx,Make someone giggle
+Juggle,Silly,chwsx,Keep several balls in the air
+Pretend,Silly,chws,
+Waddle,Silly,chwsx,Walk like a penguin
+Slither,Silly,chws,
+Gallop,Silly,chws,
+Dreaming,Outdoors & Play,chs,
+Peek,Silly,chwsx,Take a quick look
+Daydreaming,Outdoors & Play,chs,
+Sneak,Silly,chwsx,Move quietly
+Wobble,Silly,chwsx,Sway unsteadily
+Slide,Silly,chwsx,Glide down a playground ramp
+Balance,Silly,chws,
+Spit,Silly,chws,
+Pounce,Silly,chwsx,Leap on prey
+Prowl,Silly,chwsx,Move stealthily like a cat
+Snuggle,Silly,chwsx,Cuddle up
+Giggles,Silly,chws,
+Honking,Outdoors & Play,chws,
+Pedaling,Outdoors & Play,chs,
+Steering,Outdoors & Play,chs,
+Tossing,Outdoors & Play,chws,
+Grab,Outdoors & Play,chws,
+Reach,Outdoors & Play,chws,
+Lift,Outdoors & Play,chws,
+Push,Outdoors & Play,chws,
+Pull,Outdoors & Play,chws,
+Carry,Outdoors & Play,chwsx,Hold and move something
+Toss,Outdoors & Play,chwsx,Throw lightly
+Drop,Outdoors & Play,chwsx,Let fall
+Squeeze,Outdoors & Play,chwsx,Press tightly
+Pinch,Outdoors & Play,chwsx,Nip between finger and thumb
+Poke,Outdoors & Play,chwsx,Prod with a finger
+Slap,Outdoors & Play,chws,
+Tap,Outdoors & Play,chsx,Touch lightly
+Rub,Outdoors & Play,chs,
+Scratch,Outdoors & Play,chwsx,Relieve an itch
+Pat,Outdoors & Play,chsx,Touch gently
+Clap,Outdoors & Play,chwsx,Applaud
+Kiss,Outdoors & Play,chwsx,Peck on the cheek
+Salute,Outdoors & Play,chwsx,Soldier's greeting
+Bow,Outdoors & Play,chsx,Bend at the waist
+Curtsy,Outdoors & Play,chws,
+Peel,Outdoors & Play,chwsx,Remove the skin
+Slice,Outdoors & Play,chwsx,Cut thinly
+Spread,Outdoors & Play,chwsx,Put butter on bread
+Squirt,Outdoors & Play,chws,
+Sip,Outdoors & Play,chs,
+Gulp,Outdoors & Play,chwsx,Swallow quickly
+Chew,Outdoors & Play,chwsx,Grind with your teeth
+Munch,Outdoors & Play,chwsx,Eat noisily
+Lick,Outdoors & Play,chwsx,Use your tongue
+Bite,Outdoors & Play,chwsx,Use your teeth
+Taste,Outdoors & Play,chwsx,Sample the flavor
+Sniff,Outdoors & Play,chwsx,Smell with short breaths
+Stare,Outdoors & Play,chwsx,Look without blinking
+Peer,Outdoors & Play,chws,
+Squint,Outdoors & Play,chwsx,Narrow your eyes
+Glance,Outdoors & Play,chwsx,Quick look
+Gaze,Outdoors & Play,chws,
+Crouch,Outdoors & Play,chwsx,Squat low
+Lean,Outdoors & Play,chws,
+Slump,Outdoors & Play,chws,
+Tilt,Outdoors & Play,chws,
+Flip,Outdoors & Play,chwsx,Turn over
+Roll,Outdoors & Play,chwsx,Turn over and over
+Swerve,Outdoors & Play,chws,
+Dodge,Outdoors & Play,chwsx,Avoid a ball
+Duck,Outdoors & Play,chwsx,Get low quickly
+Leap,Outdoors & Play,chwsx,Big jump
+Rock,Outdoors & Play,chws,
+Float,Outdoors & Play,chwsx,Stay on top of water
+Drift,Outdoors & Play,chws,
+Paddle,Outdoors & Play,chwsx,Stroke with an oar
+Splash,Outdoors & Play,chwsx,Spray water about
+Wade,Outdoors & Play,chwsx,Walk through water
+Soak,Outdoors & Play,chws,
+Shower,Outdoors & Play,chws,
+Bathe,Outdoors & Play,chws,
+Brush,Outdoors & Play,chwsx,Use bristles
+Comb,Outdoors & Play,chws,
+Braid,Outdoors & Play,chws,
+Style,Outdoors & Play,chws,

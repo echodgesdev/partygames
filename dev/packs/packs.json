@@ -1,0 +1,22 @@
+[
+  { "id": 1, "slug": "animals", "name": "Animals", "glyph": "🐘" },
+  { "id": 2, "slug": "food", "name": "Food & Drink", "glyph": "🍕" },
+  { "id": 3, "slug": "house", "name": "Around The House", "glyph": "🏠" },
+  { "id": 4, "slug": "jobs", "name": "Jobs", "glyph": "💼" },
+  { "id": 5, "slug": "sports", "name": "Sports", "glyph": "⚽" },
+  { "id": 6, "slug": "movies", "name": "Movies & TV", "glyph": "🎬" },
+  { "id": 7, "slug": "people", "name": "Famous People", "glyph": "🌟" },
+  { "id": 8, "slug": "places", "name": "Places & Landmarks", "glyph": "🗽" },
+  { "id": 9, "slug": "nature", "name": "Nature & Weather", "glyph": "🌦️" },
+  { "id": 10, "slug": "actions", "name": "Actions", "glyph": "🏃" },
+  { "id": 11, "slug": "music", "name": "Music", "glyph": "🎵" },
+  { "id": 12, "slug": "science", "name": "Science & Space", "glyph": "🔬" },
+  { "id": 13, "slug": "transport", "name": "Transportation", "glyph": "🚂" },
+  { "id": 14, "slug": "clothing", "name": "Clothing", "glyph": "👗" },
+  { "id": 15, "slug": "body", "name": "Body & Health", "glyph": "💪" },
+  { "id": 16, "slug": "holidays", "name": "Holidays", "glyph": "🎄" },
+  { "id": 17, "slug": "halloween", "name": "Halloween", "glyph": "🎃" },
+  { "id": 18, "slug": "love", "name": "Weddings & Love", "glyph": "💕" },
+  { "id": 19, "slug": "kids", "name": "Baby & Kids", "glyph": "🧸" },
+  { "id": 20, "slug": "party", "name": "Party Time", "glyph": "🎉" }
+]

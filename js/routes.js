@@ -37,6 +37,7 @@ export const routes = Object.freeze({
   parties: '#/parties',
   passports: '#/passports',
   demo: '#/demo',
+  demoSeed: (seed) => `#/demo/${seed}`,
   importCode: (code) => `${IMPORT_PREFIX}${code}`,
   invite: (code, key) => `${IMPORT_PREFIX}${code}/${key}`,
   party: (id) => `#/party/${id}`,
@@ -64,7 +65,10 @@ export function parseRoute(hash) {
   if (first === views.join) return id ? NOT_FOUND : { view: views.join, params: {} };
   if (first === views.parties) return id ? NOT_FOUND : { view: views.parties, params: {} };
   if (first === views.passports) return id ? NOT_FOUND : { view: views.passports, params: {} };
-  if (first === views.demo) return id ? NOT_FOUND : { view: views.demo, params: {} };
+  if (first === views.demo) {
+    if (!id) return parts.length === 1 ? { view: views.demo, params: {} } : NOT_FOUND;
+    return parts.length === 2 && /^[A-Za-z0-9]{1,8}$/.test(id) ? { view: views.demo, params: { seed: id.toUpperCase() } } : NOT_FOUND;
+  }
   if (first === wizardMode.new || first === wizardMode.edit) {
     return id ? NOT_FOUND : { view: views.wizard, params: { mode: first } };
   }

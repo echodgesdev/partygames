@@ -10,7 +10,7 @@ import { boothGame } from '../games/index.js';
 import { reelDone } from '../games/photobooth-logic.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
-import { demoBanner, isDemo } from './demo.js';
+import { demoBanner, demoShare, isDemo } from './demo.js';
 import { partyMessage } from './invite-logic.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
 import { card, headerBar } from '../ui/parts.js';
@@ -71,8 +71,9 @@ function closeOnNavigate(modal) {
 
 // The party QR and link, with "Copy link" copying a friendly invite message.
 export function openPartyShare(session) {
-  const url = partyUrl(session.code);
-  const message = partyMessage(session.party, url);
+  const demo = isDemo(session) ? demoShare() : null;
+  const url = demo?.url ?? partyUrl(session.code);
+  const message = demo?.message ?? partyMessage(session.party, url);
   const qr = div('qr-box guest-share-qr');
   qr.append(renderQr(url));
   const copyBtn = labeledButton(iconId.copy, strings.copyLink);
@@ -81,8 +82,9 @@ export function openPartyShare(session) {
   sendBtn.addEventListener(evt.click, () => shareText(session.party.name, message, STR.inviteCopied));
   const actions = div('guest-share-actions');
   actions.append(sendBtn, copyBtn);
-  const note = session.party.open ? STR.shareNoteOpen : STR.shareNote;
-  return closeOnNavigate(openModal(STR.shareTitle, modalRow(null, qr), modalRow(null, p('muted guest-share-note', note)), modalRow(null, actions)));
+  if (demo) actions.append(demo.fresh);
+  const note = demo?.note ?? (session.party.open ? STR.shareNoteOpen : STR.shareNote);
+  return closeOnNavigate(openModal(demo?.title ?? STR.shareTitle, modalRow(null, qr), modalRow(null, p('muted guest-share-note', note)), modalRow(null, actions)));
 }
 
 function isEditOf(draft, id) {

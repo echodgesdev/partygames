@@ -1,0 +1,501 @@
+word,category,games,clue
+Bicycle,Cars and Trucks,chwsx,Two wheels and pedals
+Boat,Boats and Ships,chwsx,Floats on water
+Airplane,Aircraft and Space,chsx,Flies from airport to airport
+Wheel,Vehicle Parts,hwsx,Round and turns
+Road,Roads and Traffic,hwsx,Cars drive on it
+Airport,Travel and Airports,chwsx,Where flights take off
+Train,Trains and Stations,chwsx,Chugs along tracks
+Ambulance,Emergency and Service,chsx,Rushes to the hospital
+Skateboard,Getting Around,chsx,Rides under your feet
+Road trip,Famous Trips,ch,
+Motorcycle,Cars and Trucks,chsx,"Harley or Ducati, say"
+Ship,Boats and Ships,hwsx,Large seagoing vessel
+Jet,Aircraft and Space,chsx,Fast flier with engines
+Tire,Vehicle Parts,hwsx,Rubber on a rim
+Street,Roads and Traffic,hwsx,City road
+Passport,Travel and Airports,chsx,Travel ID booklet
+Railroad,Trains and Stations,hsx,Tracks and trains
+Fire truck,Emergency and Service,ch,
+Roller skates,Getting Around,ch,
+Field trip,Famous Trips,ch,
+Scooter,Cars and Trucks,chwsx,Kid's push ride
+Canoe,Boats and Ships,chwsx,Paddled narrow craft
+Helicopter,Aircraft and Space,chsx,Has spinning rotor blades
+Engine,Vehicle Parts,hwsx,Makes it go
+Highway,Roads and Traffic,hwsx,Fast long road
+Suitcase,Travel and Airports,chsx,Packed for a trip
+Locomotive,Trains and Stations,chsx,Train engine
+Police car,Emergency and Service,ch,
+Rollerblades,Getting Around,chs,
+Voyage,Famous Trips,hwsx,Long sea journey
+Car,Cars and Trucks,chsx,Family ride with four wheels
+Kayak,Boats and Ships,chwsx,Paddled with a double blade
+Rocket,Aircraft and Space,chwsx,Launched to space
+Steering wheel,Vehicle Parts,ch,
+Traffic light,Roads and Traffic,ch,
+Luggage,Travel and Airports,chwsx,Bags for a trip
+Caboose,Trains and Stations,chwsx,Last car on a freight train
+Helicopter rescue,Emergency and Service,h,
+Walking,Getting Around,chws,
+Journey,Famous Trips,hwsx,A long trip
+Truck,Cars and Trucks,chwsx,Pickup or dump type
+Sailboat,Boats and Ships,chs,
+Balloon,Aircraft and Space,hwsx,Hot air craft
+Brake,Vehicle Parts,chwsx,Makes it stop
+Stop sign,Roads and Traffic,ch,
+Ticket,Travel and Airports,hwsx,Needed to board
+Subway,Trains and Stations,chwsx,Underground rail
+Siren,Emergency and Service,chwsx,Wailing alarm
+Running,Getting Around,chws,
+Adventure,Famous Trips,hsx,Exciting trip
+Bus,Cars and Trucks,chsx,Big yellow school ride
+Yacht,Boats and Ships,hwsx,Rich person's boat
+Glider,Aircraft and Space,chwsx,Engineless flier
+Horn,Vehicle Parts,chwsx,Honk maker
+Crosswalk,Roads and Traffic,chsx,Where pedestrians cross
+Boarding pass,Travel and Airports,ch,
+Monorail,Trains and Stations,chsx,One-track train
+Paramedic,Emergency and Service,chsx,Emergency medic
+Jogging,Getting Around,chws,
+Expedition,Famous Trips,hsx,Organized exploration
+Van,Cars and Trucks,hsx,Boxy family hauler
+Ferry,Boats and Ships,chwsx,Carries cars across water
+Blimp,Aircraft and Space,chwsx,Floating airship
+Seat belt,Vehicle Parts,ch,
+Bridge,Roads and Traffic,hwsx,Spans a river
+Baggage claim,Travel and Airports,h,
+Bullet train,Trains and Stations,ch,
+Firefighter,Emergency and Service,chsx,Battles blazes
+Hiking,Getting Around,chws,
+Safari,Famous Trips,chwsx,African wildlife trip
+Taxi,Cars and Trucks,chwsx,Cab you hail
+Submarine,Boats and Ships,chsx,Travels underwater
+Parachute,Aircraft and Space,chsx,Slows a skydiver
+Windshield,Vehicle Parts,hsx,Front glass
+Tunnel,Roads and Traffic,hwsx,Passage under a mountain
+Security line,Travel and Airports,ch,
+Steam engine,Trains and Stations,ch,
+Police officer,Emergency and Service,ch,
+Biking,Getting Around,chws,
+Cruise,Famous Trips,chwsx,Vacation at sea
+Jeep,Cars and Trucks,chwsx,Rugged off-road vehicle
+Cruise ship,Boats and Ships,ch,
+Spaceship,Aircraft and Space,chsx,Sci-fi star traveler
+Bumper,Vehicle Parts,hwsx,Front or rear guard
+Intersection,Roads and Traffic,hs,
+Customs,Travel and Airports,hwsx,Border checkpoint
+Freight train,Trains and Stations,ch,
+Fire engine,Emergency and Service,h,
+Horseback,Getting Around,chs,
+Pilgrimage,Famous Trips,chsx,Holy trip
+Limousine,Cars and Trucks,chsx,Stretch ride for prom night
+Speedboat,Boats and Ships,chsx,Fast motorboat
+Space shuttle,Aircraft and Space,ch,
+Trunk,Vehicle Parts,hwsx,Car storage at the back
+Roundabout,Roads and Traffic,chsx,Circular junction
+Gate,Travel and Airports,hwsx,Where you board a flight
+Passenger train,Trains and Stations,h,
+Squad car,Emergency and Service,h,
+Piggyback,Getting Around,chs,
+Trek,Famous Trips,chwsx,Long hard walk
+Tractor,Cars and Trucks,chwsx,Farm machine with huge back tires
+Raft,Boats and Ships,hwsx,Floating logs tied together
+Satellite,Aircraft and Space,hsx,Orbits the Earth
+Hood,Vehicle Parts,hwsx,Covers the engine
+Speed limit,Roads and Traffic,h,
+Terminal,Travel and Airports,hsx,Airport building
+Train station,Trains and Stations,h,
+Paddy wagon,Emergency and Service,h,
+Swimming,Getting Around,chs,
+Excursion,Famous Trips,hsx,Short outing
+Bulldozer,Cars and Trucks,chsx,Pushes dirt at a building site
+Rowboat,Boats and Ships,chws,
+Airship,Aircraft and Space,hwsx,Lighter-than-air craft
+Headlight,Vehicle Parts,hsx,Lights the road ahead
+Traffic jam,Roads and Traffic,ch,
+Departure,Travel and Airports,hsx,Leaving
+Platform,Trains and Stations,hsx,Where you wait for the train
+Rescue boat,Emergency and Service,h,
+Skiing,Getting Around,chws,
+Getaway,Famous Trips,hwsx,Quick escape
+Minivan,Cars and Trucks,hwsx,Soccer parent's ride
+Pontoon,Boats and Ships,hwsx,Floating party deck
+Seaplane,Aircraft and Space,chsx,Plane that lands on water
+Taillight,Vehicle Parts,hs,
+Detour,Roads and Traffic,chwsx,Alternate route
+Arrival,Travel and Airports,hwsx,Reaching your stop
+Conductor,Trains and Stations,chsx,Checks tickets on the train
+Coast guard,Emergency and Service,h,
+Snowboarding,Getting Around,chs,
+Honeymoon,Famous Trips,chsx,Newlyweds' trip
+Convertible,Cars and Trucks,chsx,Car with a folding top
+Tugboat,Boats and Ships,chwsx,Pulls bigger ships
+Biplane,Aircraft and Space,chwsx,Plane with two sets of wings
+Door handle,Vehicle Parts,ch,
+Toll booth,Roads and Traffic,ch,
+Layover,Travel and Airports,hwsx,Wait between flights
+Engineer,Trains and Stations,chsx,Drives the locomotive
+Hazmat truck,Emergency and Service,h,
+Sledding,Getting Around,chs,
+Staycation,Famous Trips,hsx,Vacation at home
+Sports car,Cars and Trucks,ch,
+Lifeboat,Boats and Ships,hsx,Rescue craft on a ship
+Drone,Aircraft and Space,chwsx,Flying camera gadget
+Mirror,Vehicle Parts,hwsx,Reflects traffic behind
+Parking lot,Roads and Traffic,h,
+Jet lag,Travel and Airports,ch,Tired after crossing time zones
+Railway,Trains and Stations,hwsx,British rail line
+Tow truck driver,Emergency and Service,h,
+Ice skating,Getting Around,ch,
+Camping trip,Famous Trips,ch,
+Race car,Cars and Trucks,ch,
+Steamboat,Boats and Ships,hsx,Paddle wheeler
+Jumbo jet,Aircraft and Space,ch,
+Radio,Vehicle Parts,hwsx,Plays music in the car
+Parking meter,Roads and Traffic,ch,
+First class,Travel and Airports,h,
+Track,Trains and Stations,hwsx,Rails for a train
+Street sweeper,Emergency and Service,ch,
+Hitchhiking,Getting Around,chs,
+Cross-country,Famous Trips,h,
+Pickup truck,Cars and Trucks,ch,
+Gondola,Boats and Ships,chwsx,Venice boat
+Fighter jet,Aircraft and Space,ch,
+Gas tank,Vehicle Parts,h,
+Garage,Roads and Traffic,hwsx,Home for a car
+Economy,Travel and Airports,hwsx,Cheapest cabin
+Boxcar,Trains and Stations,hwsx,Enclosed freight car
+Mail truck,Emergency and Service,ch,
+Crawling,Getting Around,chs,
+Round trip,Famous Trips,h,
+Dump truck,Cars and Trucks,ch,
+Barge,Boats and Ships,hwsx,Flat cargo boat on a river
+Hang glider,Aircraft and Space,ch,
+Gas pedal,Vehicle Parts,ch,
+Gas station,Roads and Traffic,h,
+Carry-on,Travel and Airports,h,
+Sleeper car,Trains and Stations,h,
+Armored car,Emergency and Service,h,
+Skipping,Getting Around,chs,
+One way trip,Famous Trips,h,
+Garbage truck,Cars and Trucks,h,
+Dinghy,Boats and Ships,hwsx,Small tender
+Hot air balloon,Aircraft and Space,ch,
+Clutch,Vehicle Parts,hwsx,Manual-shift pedal
+Sidewalk,Roads and Traffic,hsx,Pedestrians walk here
+Passenger,Travel and Airports,hsx,Rides along
+Dining car,Trains and Stations,h,
+Garbage collector,Emergency and Service,ch,
+Hopping,Getting Around,chws,
+Mayflower,Famous Trips,hsx,Pilgrims' ship
+Tow truck,Cars and Trucks,ch,
+Catamaran,Boats and Ships,hsx,Twin-hulled boat
+Rover,Aircraft and Space,hwsx,Mars explorer
+Dashboard,Vehicle Parts,hs,
+Curb,Roads and Traffic,hwsx,Edge of the sidewalk
+Flight attendant,Travel and Airports,ch,
+Tender,Trains and Stations,hws,
+Snow blower,Emergency and Service,h,
+Tiptoeing,Getting Around,chs,
+Titanic,Famous Trips,hwsx,Famous sunk liner
+Cement mixer,Cars and Trucks,h,
+Houseboat,Boats and Ships,hsx,Floating home
+Space station,Aircraft and Space,h,
+Glove box,Vehicle Parts,h,
+Pothole,Roads and Traffic,chwsx,Road hole that bumps cars
+Seat belt sign,Travel and Airports,h,
+Whistle,Trains and Stations,chwsx,Toot toot
+Road crew,Emergency and Service,h,
+Marching,Getting Around,chs,
+Oregon Trail,Famous Trips,h,
+Forklift,Cars and Trucks,chsx,Warehouse lifter
+Fishing boat,Boats and Ships,h,
+Capsule,Aircraft and Space,hwsx,Astronaut's return craft
+Speedometer,Vehicle Parts,hsx,Shows how fast you go
+Speed bump,Roads and Traffic,ch,
+Tray table,Travel and Airports,h,
+Ticket window,Trains and Stations,h,
+Ladder truck,Emergency and Service,h,
+Strolling,Getting Around,chs,
+Lewis and Clark,Famous Trips,h,
+Snowplow,Cars and Trucks,chsx,Clears winter streets
+Pirate ship,Boats and Ships,ch,
+UFO,Aircraft and Space,chsx,Flying saucer
+Odometer,Vehicle Parts,hsx,Counts miles driven
+Yield sign,Roads and Traffic,h,
+Window seat,Travel and Airports,ch,
+Turnstile,Trains and Stations,chsx,Spinning gate at the subway
+Fire hydrant,Emergency and Service,h,Where firefighters get water
+Wheelchair,Getting Around,chs,
+Santa Maria,Famous Trips,h,
+Ice cream truck,Cars and Trucks,ch,
+Battleship,Boats and Ships,hsx,Big navy warship
+Flying saucer,Aircraft and Space,h,
+Wiper,Vehicle Parts,chws,
+One way,Roads and Traffic,h,
+Aisle seat,Travel and Airports,h,
+Metro,Trains and Stations,hwsx,City rail system
+Emergency lights,Emergency and Service,h,
+Pogo stick,Getting Around,ch,
+Columbus,Famous Trips,hsx,1492 explorer
+School bus,Cars and Trucks,ch,
+Aircraft carrier,Boats and Ships,h,
+Lunar module,Aircraft and Space,h,
+Airbag,Vehicle Parts,hwsx,Inflates in a crash
+Dead end,Roads and Traffic,h,
+Turbulence,Travel and Airports,chsx,Bumpy air
+Commuter,Trains and Stations,chsx,Daily traveler
+Flashing lights,Emergency and Service,h,
+Stilts,Getting Around,chws,
+Apollo 11,Famous Trips,h,
+Tour bus,Cars and Trucks,h,
+Icebreaker,Boats and Ships,hsx,Ship that cuts through frozen seas
+Jetpack,Aircraft and Space,chwsx,Rocket backpack
+Axle,Vehicle Parts,hwsx,Rod that wheels turn on
+Rush hour,Roads and Traffic,ch,
+Takeoff,Travel and Airports,hws,
+Light rail,Trains and Stations,h,
+Patrol car,Emergency and Service,ch,
+Camel ride,Getting Around,ch,
+Moon landing,Famous Trips,h,
+Semi truck,Cars and Trucks,h,
+Freighter,Boats and Ships,hsx,Cargo ship
+Stunt plane,Aircraft and Space,h,
+Battery,Vehicle Parts,hwsx,Starts the engine
+Overpass,Roads and Traffic,hsx,Bridge crossing over a road
+Landing,Travel and Airports,hws,
+Streetcar,Trains and Stations,hsx,Tram on city streets
+Motorcycle cop,Emergency and Service,h,
+Elephant ride,Getting Around,ch,
+Marco Polo,Famous Trips,h,
+Monster truck,Cars and Trucks,ch,
+Tanker,Boats and Ships,hwsx,Oil carrier
+Crop duster,Aircraft and Space,h,
+Muffler,Vehicle Parts,hwsx,Quiets the exhaust
+Freeway,Roads and Traffic,hwsx,Multi-lane fast road
+Duty free,Travel and Airports,h,
+Cable car,Trains and Stations,h,
+Police boat,Emergency and Service,h,
+Pony ride,Getting Around,ch,
+Magellan,Famous Trips,hsx,First to circle the globe
+Sedan,Cars and Trucks,hwsx,Four-door car
+Hovercraft,Boats and Ships,hsx,Rides on a cushion of air
+Air Force One,Aircraft and Space,h,
+Exhaust pipe,Vehicle Parts,h,
+Interstate,Roads and Traffic,hsx,Highway between states
+Visa,Travel and Airports,hwsx,Entry permit
+Funicular,Trains and Stations,hsx,Cable railway up a slope
+Rescue helicopter,Emergency and Service,h,
+Donkey,Getting Around,chwsx,Mule's cousin
+Silk Road,Famous Trips,h,
+Hatchback,Cars and Trucks,hsx,Car with a rear lift door
+Jet ski,Boats and Ships,ch,
+Spacesuit,Aircraft and Space,hsx,Worn on a moonwalk
+License plate,Vehicle Parts,h,
+Exit ramp,Roads and Traffic,h,
+Itinerary,Travel and Airports,hsx,Trip schedule
+Orient Express,Trains and Stations,h,
+Air ambulance,Emergency and Service,h,
+Horse,Getting Around,chwsx,Ridden by a cowboy
+Route 66,Famous Trips,h,
+Station wagon,Cars and Trucks,h,
+Paddleboat,Boats and Ships,chs,
+Astronaut,Aircraft and Space,chsx,Moon walker
+Sunroof,Vehicle Parts,hws,
+On-ramp,Roads and Traffic,h,
+Hotel,Travel and Airports,hwsx,Place to stay overnight
+Toy train,Trains and Stations,h,
+Medic,Emergency and Service,hwsx,Battlefield healer
+Camel,Getting Around,hwsx,Desert ride
+Panama Canal,Famous Trips,h,
+Coupe,Cars and Trucks,hwsx,Two-door car
+Schooner,Boats and Ships,hsx,Two-masted sailing ship
+Pilot,Aircraft and Space,chwsx,Flies the plane
+Spare tire,Vehicle Parts,h,
+Lane,Roads and Traffic,hwsx,Strip for one line of cars
+Motel,Travel and Airports,hwsx,Roadside lodging
+Model train,Trains and Stations,h,
+Stretcher,Emergency and Service,chsx,Carries the injured
+Elephant,Getting Around,hsx,Big ride in India
+Suez Canal,Famous Trips,h,
+Hot rod,Cars and Trucks,h,
+Galleon,Boats and Ships,hwsx,Old Spanish sailing ship
+Cockpit,Aircraft and Space,hwsx,Where the pilot sits
+Hubcap,Vehicle Parts,hwsx,Covers the wheel center
+Median,Roads and Traffic,hwsx,Strip between traffic directions
+Hostel,Travel and Airports,hwsx,Budget traveler's bunk
+Train set,Trains and Stations,h,
+Fire station,Emergency and Service,h,
+Dog sled,Getting Around,h,
+Underground Railroad,Famous Trips,h,
+Dune buggy,Cars and Trucks,h,
+Longship,Boats and Ships,hsx,Viking vessel
+Runway,Aircraft and Space,hwsx,Where planes land
+Gearshift,Vehicle Parts,chsx,Stick that changes gears
+Shoulder,Roads and Traffic,hsx,Side of the highway
+Resort,Travel and Airports,hwsx,Fancy vacation spot
+Tracks,Trains and Stations,hws,
+Police station,Emergency and Service,h,
+Skis,Getting Around,hwsx,Worn on a slope
+Pony Express,Famous Trips,h,
+Golf cart,Cars and Trucks,ch,
+Trawler,Boats and Ships,hwsx,Fishing boat that drags nets
+Propeller,Aircraft and Space,chsx,Spinning plane blades
+Ignition,Vehicle Parts,hsx,Where the key goes
+Guardrail,Roads and Traffic,hsx,Barrier on the roadside
+Vacation,Travel and Airports,hsx,Time off to travel
+Railcar,Trains and Stations,hws,
+Bomb squad,Emergency and Service,h,
+Snowshoes,Getting Around,hsx,Wide shoes for deep snow
+Gold rush,Famous Trips,h,
+Hearse,Cars and Trucks,chwsx,Funeral car
+Sailing ship,Boats and Ships,h,
+Wing,Aircraft and Space,hws,
+Antenna,Vehicle Parts,hwsx,Picks up radio signals
+Traffic cone,Roads and Traffic,h,
+Souvenir,Travel and Airports,chsx,Keepsake from a trip
+Coach,Trains and Stations,hwsx,Passenger car
+SWAT van,Emergency and Service,h,
+Walker,Getting Around,hwsx,Support for walking
+Wagon train,Famous Trips,ch,
+Camper,Cars and Trucks,chwsx,Home on wheels
+Windsurfer,Boats and Ships,chsx,Sailboard rider
+Fuselage,Aircraft and Space,hsx,Main body of a plane
+Cup holder,Vehicle Parts,h,
+Postcard,Travel and Airports,hsx,Mailed from afar
+Handcar,Trains and Stations,chws,
+Dispatch,Emergency and Service,hsx,Sends help
+Stroller,Getting Around,hsx,Baby carriage
+Space race,Famous Trips,h,
+RV,Cars and Trucks,h,
+Surfboard,Boats and Ships,chsx,Ridden on waves
+Tail fin,Aircraft and Space,h,
+Fender,Vehicle Parts,hwsx,Wheel cover
+Carpool,Roads and Traffic,chws,
+Map,Travel and Airports,hsx,Shows the way
+Rail pass,Trains and Stations,h,
+Roadside help,Emergency and Service,h,
+Pram,Getting Around,hwsx,Baby buggy
+Around the world,Famous Trips,h,
+Trailer,Cars and Trucks,hwsx,Hauled behind a car
+Paddleboard,Boats and Ships,chs,
+Landing gear,Aircraft and Space,h,
+Radiator,Vehicle Parts,hsx,Keeps the engine cool
+Drive-through,Roads and Traffic,ch,
+Compass,Travel and Airports,hwsx,Points north
+Switchyard,Trains and Stations,hs,
+Jumper cables,Emergency and Service,ch,
+Wagon ride,Getting Around,h,
+Land Ho,Famous Trips,h,
+Minibus,Cars and Trucks,hwsx,Small shuttle bus
+Inflatable raft,Boats and Ships,h,
+Jet engine,Aircraft and Space,h,
+Spoiler,Vehicle Parts,hwsx,Wing on a sports car
+Rest stop,Roads and Traffic,h,
+GPS,Travel and Airports,hsx,Satnav system
+Depot,Trains and Stations,hwsx,Small train station
+Flare,Emergency and Service,hwsx,Roadside warning light
+Scooter ride,Getting Around,h,
+All aboard,Famous Trips,h,
+Steamroller,Cars and Trucks,chsx,Flattens fresh asphalt
+Water taxi,Boats and Ships,h,
+Control tower,Aircraft and Space,h,
+Rearview mirror,Vehicle Parts,h,
+Truck stop,Roads and Traffic,h,
+Backpack,Travel and Airports,chsx,Hiker's bag
+Roundhouse,Trains and Stations,hsx,Locomotive turntable shed
+Flat tire,Emergency and Service,ch,
+Hoverboard,Getting Around,hsx,Self-balancing scooter
+Bon voyage,Famous Trips,ch,Farewell to a traveler
+Crane,Cars and Trucks,chwsx,Lifts heavy loads
+Fireboat,Boats and Ships,hsx,Water-spraying rescue vessel
+Launch pad,Aircraft and Space,h,
+Turn signal,Vehicle Parts,ch,
+Billboard,Roads and Traffic,hsx,Giant roadside ad
+Duffel bag,Travel and Airports,ch,
+Signal,Trains and Stations,hwsx,Light along the railway
+Breakdown,Emergency and Service,hs,
+Zip line,Getting Around,h,
+Are we there yet,Famous Trips,h,
+Excavator,Cars and Trucks,chsx,Digger with a big arm
+Coast guard cutter,Boats and Ships,h,
+Countdown,Aircraft and Space,chsx,"Ten, nine, eight..."
+Car seat,Vehicle Parts,h,
+Mile marker,Roads and Traffic,h,
+Tourist,Travel and Airports,chwsx,Sightseer
+Railroad crossing sign,Trains and Stations,h,
+Fuel truck,Emergency and Service,h,
+Ski lift,Getting Around,h,
+Pack your bags,Famous Trips,h,
+Backhoe,Cars and Trucks,hws,
+Ark,Boats and Ships,hsx,Noah's vessel
+Orbit,Aircraft and Space,hwsx,Path around a planet
+Handlebars,Vehicle Parts,chsx,Bicycle steering
+Street sign,Roads and Traffic,h,
+Passport stamp,Travel and Airports,h,
+Choo choo,Trains and Stations,ch,
+Delivery van,Emergency and Service,h,
+Escalator,Getting Around,chsx,Moving stairs
+Wanderlust,Famous Trips,chsx,Urge to travel
+Wheelbarrow,Cars and Trucks,chsx,One-wheeled garden cart
+Clipper,Boats and Ships,hwsx,Fast old sailing ship
+Pedal,Vehicle Parts,chwsx,Pushed by a foot
+Cul-de-sac,Roads and Traffic,h,
+Currency exchange,Travel and Airports,h,
+Express,Trains and Stations,hwsx,Skips stops
+Postal truck,Emergency and Service,h,
+Elevator,Getting Around,chsx,Lift between floors
+Globe-trotter,Famous Trips,ch,
+Delivery truck,Cars and Trucks,h,
+Skiff,Boats and Ships,hwsx,Light small boat
+Warp drive,Aircraft and Space,h,
+Chain,Vehicle Parts,hwsx,Links on a bike
+Alley,Roads and Traffic,hwsx,Narrow lane behind buildings
+Shuttle,Travel and Airports,hwsx,Short-hop bus
+Local train,Trains and Stations,h,
+School crossing guard,Emergency and Service,h,
+Moving walkway,Getting Around,h,
+Nomad,Famous Trips,chwsx,Constant wanderer
+Pickup,Cars and Trucks,hwsx,Truck with an open bed
+Sloop,Boats and Ships,hwsx,Single-masted sailboat
+Mothership,Aircraft and Space,hsx,Large alien craft
+Kickstand,Vehicle Parts,hsx,Props up a bike
+Boulevard,Roads and Traffic,hsx,Wide city street
+Rental car,Travel and Airports,h,
+Bypass,Trains and Stations,hws,
+Crossing guard,Emergency and Service,ch,
+Rope swing,Getting Around,h,
+Explorer,Famous Trips,chsx,Charts the unknown
+Roadster,Cars and Trucks,hsx,Two-seat open car
+Motorboat,Boats and Ships,hsx,Powered small craft
+Zeppelin,Aircraft and Space,chsx,Old rigid airship
+Saddle,Vehicle Parts,hwsx,Bike seat
+Avenue,Roads and Traffic,hwsx,"Street, often tree-lined"
+Concierge,Travel and Airports,hsx,Hotel helper
+Tram,Trains and Stations,hws,
+Meter maid,Emergency and Service,h,
+Tightrope,Getting Around,hs,
+Pioneer,Famous Trips,chwsx,Settled the frontier
+Hybrid,Cars and Trucks,hwsx,Gas and electric car
+Showboat,Boats and Ships,hsx,Floating theater
+Kite,Aircraft and Space,chwsx,Flown on a string
+Spokes,Vehicle Parts,hwsx,Wheel rods
+Dirt road,Roads and Traffic,h,
+Bellhop,Travel and Airports,hwsx,Carries your bags at a hotel
+Trolley,Trains and Stations,hwsx,Rolling on rails downtown
+Highway patrol,Emergency and Service,h,
+Zip car,Getting Around,h,
+Voyager,Famous Trips,hwsx,Space probe or traveler
+Antique car,Cars and Trucks,h,
+Riverboat,Boats and Ships,hsx,Mark Twain's ride
+Paraglider,Aircraft and Space,chsx,Soars under a fabric canopy
+Training wheels,Vehicle Parts,ch,
+Gravel road,Roads and Traffic,h,
+Luggage cart,Travel and Airports,h,
+Maglev,Trains and Stations,hwsx,Floats on magnets
+Sheriff,Emergency and Service,hwsx,County lawman
+Carpool lane,Getting Around,h,
+Navigator,Famous Trips,chsx,Reads the map
+Limo,Cars and Trucks,chws,
+Flatboat,Boats and Ships,hs,

@@ -1,6 +1,9 @@
 // DOM-free Try A Demo Party data: a built-in sample party a visitor can play as a guest (or peek at as the host).
+import { hashSeed, mulberry32, randomInt, seededShuffle } from '../core/math.js';
 import { encodeParty, openParty } from '../data/codec.js';
+import { PACKS, packCount } from '../data/packs.js';
 import { DEMO_ID, getPartyCode, putParty } from '../data/party-store.js';
+import { readPref, writePref } from '../data/prefs.js';
 import { partyGlyph } from '../data/theme.js';
 import { todayKey } from './parties-logic.js';
 
@@ -16,7 +19,10 @@ const STR = {
   caption: 'Having a blast at the demo!',
   you: 'You',
   guests: ['Maya', 'Leo', 'Priya'],
-  wordle: 'Word Of The Day',
+  wordle: (pack) => `${pack} Wordle`,
+  crossword: (pack) => `${pack} Crossword`,
+  wordsearch: (pack) => `${pack} Word Search`,
+  charades: (pack) => `${pack} Charades`,
   trivia: 'Party Trivia',
   wyr: 'Would You Rather',
   bingo: 'People Bingo',
@@ -24,7 +30,48 @@ const STR = {
 
 const GUEST_KEYS = ['M4Y', 'L3B', 'P7Q'];
 
-const WORDLE = { w: ['PARTY'] };
+// A demo seed: 4 characters with no look-alikes (no 0/O, 1/I/L), so it can be read out or typed.
+export const SEED_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export const SEED_LENGTH = 4;
+const SEED_RE = /^[A-Z0-9]{1,8}$/;
+const SEED_PREF = 'demoSeed';
+
+// The word-pack games and how many words each draws from its pack.
+const PACK_GAMES = [
+  ['wordle', 'w', 3],
+  ['crossword', 'x', 8],
+  ['wordsearch', 's', 10],
+  ['charades', 'c', 30],
+];
+
+export function newDemoSeed(pick = randomInt) {
+  return Array.from({ length: SEED_LENGTH }, () => SEED_CHARS[pick(SEED_CHARS.length)]).join('');
+}
+
+// A seed from a link or the store, uppercased; null when it is not one.
+export function cleanSeed(text) {
+  const seed = String(text ?? '').trim().toUpperCase();
+  return SEED_RE.test(seed) ? seed : null;
+}
+
+// The seed of the demo on this phone (null before the first demo).
+export function demoSeed() {
+  return cleanSeed(readPref(SEED_PREF, null));
+}
+
+// The pack games for a seed: each draws from a pack picked by the seed (different packs where there are enough), and
+// its id carries the seed, so the words drawn (seeded by the game id) change with it.
+export function demoPackGames(seed) {
+  const rand = mulberry32(hashSeed(`demo:${seed}`));
+  const order = seededShuffle(PACKS, rand);
+  const used = new Set();
+  return PACK_GAMES.map(([type, letter, count]) => {
+    const fits = order.filter((pack) => packCount(pack.id, type) >= count);
+    const pack = fits.find((p) => !used.has(p.id)) ?? fits[0];
+    used.add(pack.id);
+    return { id: `${letter}${seed.toLowerCase()}`, type, name: STR[type](pack.name), lock: null, def: { w: [], k: [pack.id, count, pack.size] } };
+  });
+}
 
 const TRIVIA = {
   q: [
@@ -59,8 +106,10 @@ const BINGO = {
   n: 3,
 };
 
-// The demo party (full host view). today: the local 'YYYY-MM-DD' it takes place on (so the greeting says it is party day).
-export function demoParty(today = todayKey()) {
+// The demo party (full host view). today: the local 'YYYY-MM-DD' it takes place on (so the greeting says it is party day);
+// seed: picks the word packs and their words (the same seed gives the same demo on every phone).
+export function demoParty(today = todayKey(), seed = 'DEMO') {
+  const [wordle, crossword, wordsearch, charades] = demoPackGames(seed);
   return {
     id: DEMO_ID,
     name: STR.name,
@@ -68,8 +117,11 @@ export function demoParty(today = todayKey()) {
     date: today,
     caption: STR.caption,
     games: [
-      { id: 'g1', type: 'wordle', name: STR.wordle, lock: null, def: WORDLE },
+      wordle,
       { id: 'g2', type: 'trivia', name: STR.trivia, lock: DEMO_LOCK, def: TRIVIA },
+      crossword,
+      wordsearch,
+      charades,
       { id: 'g3', type: 'wyr', name: STR.wyr, lock: null, def: WYR },
       { id: 'g4', type: 'bingo', name: STR.bingo, lock: null, def: BINGO },
     ].map((game) => ({ ...game, def: structuredClone(game.def) })),
@@ -96,10 +148,12 @@ export function sameDemo(stored, wanted) {
   return shape(stored) === shape(wanted);
 }
 
-// Puts the demo's code on this phone under DEMO_ID (encoding it again only when the stored one is missing, out of date
-// or from another day) and resolves the code. Progress is kept by game id and def, so a new code keeps it.
-export async function storeDemo(today = todayKey()) {
-  const wanted = demoParty(today);
+// Puts the demo's code for a seed on this phone under DEMO_ID (encoding it again only when the stored one is missing,
+// out of date, from another day or another seed), remembers the seed and resolves the code. Progress is kept by game id
+// and def, so a new code keeps it; a new seed gives the pack games new ids, so they start fresh.
+export async function storeDemo(today = todayKey(), seed = demoSeed() ?? newDemoSeed()) {
+  writePref(SEED_PREF, seed);
+  const wanted = demoParty(today, seed);
   const stored = getPartyCode(DEMO_ID);
   if (stored) {
     try {

@@ -219,3 +219,15 @@ test('crossword: progress is 0 with no state, partial mid-game, 1 exactly when d
   const wrong = { g: lay.cells.map((x) => (x ? (x === 'A' ? 'B' : 'A') : ' ')).join('') };
   eq(game.progress(def, wrong) < 1, true);
 });
+
+test('crossword: validate counts pack words', () => {
+  eq(game.validate({ w: [], k: [1, 12, 500] }), []);
+  eq(game.validate({ w: [] }), ['Add at least 3 words (0 so far).']);
+  eq(game.validate({ w: [['CAT', 'c']], k: [1, 2, 500] }), []);
+  eq(game.validate({ w: [['CAT', 'c']], k: [1, 1, 500] }), ['Add at least 3 words (2 so far).']);
+  eq(game.validate({ w: [], k: [1, 31, 500] }), ['Use at most 30 words.']);
+  eq(game.validate({ w: [['CAT', 'c'], ['TOP', 't'], ['PAT', '']], k: [1, 12, 500] }), ['Add a clue for PAT.']);
+  eq(game.validate({ w: [['CAT', 'c'], ['A', 'a']], k: [1, 12, 500] }), ['A must be 2 to 15 letters.']);
+  eq(game.validate({ w: [['CAT', 'c'], ['TOP', 't'], ['ZZZ', 'z']], k: [1, 12, 500] }), []);
+  eq(game.validate({ w: [['CAT', 'c'], ['TOP', 't'], ['ZZZ', 'z']] }).length, 1);
+});

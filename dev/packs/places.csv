@@ -1,0 +1,501 @@
+word,category,games,clue
+France,Countries,hwsx,Eiffel Tower's homeland
+Texas,US States,hwsx,Lone Star State
+Paris,World Cities,hwsx,City of Light
+Chicago,US Cities,hwsx,Windy City
+Eiffel Tower,Famous Landmarks,ch,
+Grand Canyon,Natural Wonders,h,
+Beach,Types of Places,chwsx,Sandy shore
+Africa,Continents & Oceans,hwsx,Continent with the Sahara
+Italy,Countries,hwsx,Boot-shaped European nation
+Florida,US States,hwsx,Sunshine State
+London,World Cities,hwsx,Capital on the Thames
+Boston,US Cities,hwsx,Beantown
+Statue of Liberty,Famous Landmarks,ch,
+Niagara Falls,Natural Wonders,ch,
+Library,Types of Places,chwsx,Place to borrow books
+Asia,Continents & Oceans,hwsx,Largest continent
+Japan,Countries,hwsx,Land of the rising sun
+California,US States,hsx,Golden State
+Rome,World Cities,hwsx,Eternal City
+Seattle,US Cities,hwsx,Emerald City of the Northwest
+Great Wall of China,Famous Landmarks,h,
+Mount Everest,Natural Wonders,h,
+Airport,Types of Places,chwsx,Where planes take off
+Europe,Continents & Oceans,hwsx,Continent of France and Italy
+Canada,Countries,hwsx,Maple leaf nation
+Alaska,US States,hwsx,Largest U.S. state
+Tokyo,World Cities,hwsx,Japan's capital
+Houston,US Cities,hwsx,Space City
+Taj Mahal,Famous Landmarks,h,
+Yellowstone,Natural Wonders,hsx,First U.S. national park
+School,Types of Places,chwsx,Place to learn
+Antarctica,Continents & Oceans,hsx,Frozen southern continent
+Mexico,Countries,hwsx,Nation south of the U.S.
+Hawaii,US States,hwsx,Aloha State
+Venice,World Cities,hwsx,City of canals
+Dallas,US Cities,hwsx,Texas city with Cowboys
+Big Ben,Famous Landmarks,h,
+Yosemite,Natural Wonders,hsx,California park with El Capitan
+Hospital,Types of Places,chsx,Where doctors work
+Oceania,Continents & Oceans,hwsx,Region of the Pacific islands
+Brazil,Countries,hwsx,Samba and Carnival nation
+Nevada,US States,hwsx,Home of Las Vegas
+Cairo,World Cities,hwsx,Egypt's capital
+Atlanta,US Cities,hwsx,Georgia's capital
+Leaning Tower of Pisa,Famous Landmarks,ch,
+Old Faithful,Natural Wonders,h,
+Zoo,Types of Places,chsx,Home to caged animals
+North America,Continents & Oceans,h,
+Egypt,Countries,hwsx,Land of the pyramids
+Arizona,US States,hwsx,Grand Canyon State
+Berlin,World Cities,hwsx,Once-divided German capital
+Miami,US Cities,hwsx,South Beach city
+Colosseum,Famous Landmarks,hsx,Ancient Roman arena
+Great Barrier Reef,Natural Wonders,h,
+Museum,Types of Places,chwsx,Place for exhibits
+South America,Continents & Oceans,h,
+China,Countries,hwsx,Home of the Great Wall
+Colorado,US States,hsx,Rocky Mountain state
+Madrid,World Cities,hwsx,Spain's capital
+Orlando,US Cities,hwsx,Theme park capital
+Pyramids,Famous Landmarks,hsx,Giza monuments
+Amazon,Natural Wonders,hwsx,Rainforest and river in South America
+Park,Types of Places,chwsx,Green public space
+Atlantic Ocean,Continents & Oceans,h,
+India,Countries,hwsx,Home of the Taj Mahal
+Montana,US States,hwsx,Big Sky Country
+Moscow,World Cities,hwsx,Russia's capital
+Denver,US Cities,hwsx,Mile High City
+Stonehenge,Famous Landmarks,hsx,Ring of standing stones
+Sahara,Natural Wonders,hwsx,World's largest hot desert
+Farm,Types of Places,chwsx,Where crops and cows live
+Pacific Ocean,Continents & Oceans,h,
+Spain,Countries,hwsx,Iberian nation known for flamenco
+Wyoming,US States,hwsx,Home of Yellowstone
+Sydney,World Cities,hwsx,Opera House city
+Detroit,US Cities,hwsx,Motor City
+Golden Gate Bridge,Famous Landmarks,h,
+Nile,Natural Wonders,hwsx,Longest river in Africa
+Castle,Types of Places,chwsx,Royal fortress
+Indian Ocean,Continents & Oceans,h,
+Germany,Countries,hwsx,Berlin is its capital
+Idaho,US States,hwsx,Famous for potatoes
+Dubai,World Cities,hwsx,Home of the Burj Khalifa
+Memphis,US Cities,hwsx,Home of Graceland
+Mount Rushmore,Famous Landmarks,h,
+Mississippi,Natural Wonders,hsx,Mighty U.S. river
+Church,Types of Places,chwsx,House of worship
+Arctic Ocean,Continents & Oceans,h,
+Russia,Countries,hwsx,Largest country on Earth
+Utah,US States,hwsx,Beehive State
+Athens,World Cities,hwsx,Greece's capital
+Nashville,US Cities,hsx,Music City
+White House,Famous Landmarks,h,
+Rocky Mountains,Natural Wonders,h,
+Bakery,Types of Places,chwsx,Where bread is baked
+Southern Ocean,Continents & Oceans,h,
+Australia,Countries,hsx,Land Down Under
+Oregon,US States,hwsx,Beaver State
+Vienna,World Cities,hwsx,Austria's capital
+Phoenix,US Cities,hwsx,Arizona's capital
+Empire State Building,Famous Landmarks,h,
+Alps,Natural Wonders,hwsx,European mountain range
+Barn,Types of Places,chwsx,Farm building for hay
+Atlantic,Continents & Oceans,hsx,Ocean between Americas and Europe
+England,Countries,hwsx,Home of Big Ben
+Washington,US States,hsx,Evergreen State
+Prague,World Cities,hwsx,City of a hundred spires
+Portland,US Cities,hsx,Rose City of Oregon
+Sydney Opera House,Famous Landmarks,h,
+Himalayas,Natural Wonders,hsx,Range with Everest
+Bank,Types of Places,chwsx,Where money is kept
+Pacific,Continents & Oceans,hwsx,Largest ocean
+Ireland,Countries,hwsx,Emerald Isle
+Kansas,US States,hwsx,Wizard of Oz home state
+Dublin,World Cities,hwsx,Ireland's capital
+Honolulu,US Cities,hsx,Hawaii's capital
+Machu Picchu,Famous Landmarks,h,
+Kilimanjaro,Natural Wonders,hsx,Africa's tallest peak
+Cinema,Types of Places,chwsx,Place to watch films
+Arctic,Continents & Oceans,hwsx,Icy northern region
+Greece,Countries,hwsx,Birthplace of the Olympics
+Nebraska,US States,hsx,Cornhusker State
+Lisbon,World Cities,hwsx,Portugal's capital
+Anchorage,US Cities,hsx,Alaska's largest city
+Buckingham Palace,Famous Landmarks,h,
+Victoria Falls,Natural Wonders,h,
+Gym,Types of Places,chsx,Workout spot
+Equator,Continents & Oceans,hwsx,Imaginary line around the middle of Earth
+Peru,Countries,hwsx,Machu Picchu's country
+Iowa,US States,hwsx,Hawkeye State
+Amsterdam,World Cities,hsx,Dutch capital with canals
+Austin,US Cities,hwsx,Texas capital
+Tower Bridge,Famous Landmarks,h,
+Dead Sea,Natural Wonders,h,
+Playground,Types of Places,chsx,Swings and slides
+Caribbean,Continents & Oceans,hsx,Sea with many tropical islands
+Cuba,Countries,hwsx,Largest Caribbean island nation
+Missouri,US States,hsx,Show-Me State
+Barcelona,World Cities,hsx,Gaudi's Spanish city
+Baltimore,US Cities,hsx,Charm City
+Brooklyn Bridge,Famous Landmarks,h,
+Mount Fuji,Natural Wonders,h,
+Circus,Types of Places,chwsx,Big top
+Mediterranean,Continents & Oceans,hx,Sea between Europe and Africa
+Kenya,Countries,hwsx,East African safari country
+Arkansas,US States,hsx,Natural State
+Istanbul,World Cities,hsx,City on two continents
+Charleston,US Cities,hsx,Historic South Carolina port
+Space Needle,Famous Landmarks,h,
+Death Valley,Natural Wonders,h,
+Aquarium,Types of Places,chsx,Fish on display
+Antarctic,Continents & Oceans,hsx,Region around the South Pole
+Norway,Countries,hwsx,Fjord-filled Nordic nation
+Oklahoma,US States,hsx,Sooner State
+Beijing,World Cities,hwsx,China's capital
+Savannah,US Cities,hsx,Georgia's oldest city
+Lincoln Memorial,Famous Landmarks,h,
+Everglades,Natural Wonders,hsx,Florida wetland
+Stadium,Types of Places,chwsx,Sports arena
+Sweden,Countries,hwsx,Stockholm's country
+Louisiana,US States,hsx,Pelican State
+Shanghai,World Cities,hsx,Big Chinese port city
+Hollywood,US Cities,hsx,Home of the movie industry
+Washington Monument,Famous Landmarks,h,
+Great Lakes,Natural Wonders,h,
+Restaurant,Types of Places,chsx,Place to dine
+Denmark,Countries,hwsx,Copenhagen's country
+Mumbai,World Cities,hwsx,Bollywood's home
+Brooklyn,US Cities,hsx,New York borough with a famous bridge
+Hoover Dam,Famous Landmarks,h,
+Lake Superior,Natural Wonders,h,
+Supermarket,Types of Places,chsx,Big grocery store
+Finland,Countries,hwsx,Land of a thousand lakes
+Alabama,US States,hwsx,Heart of Dixie
+Bangkok,World Cities,hwsx,Thailand's capital
+Manhattan,US Cities,hsx,Island borough of New York
+Alcatraz,Famous Landmarks,hsx,Island prison near San Francisco
+Matterhorn,Natural Wonders,hsx,Famed Swiss peak
+Pharmacy,Types of Places,chsx,Where medicine is filled
+Iceland,Countries,hwsx,Island of fire and ice
+Georgia,US States,hwsx,Peach State
+Seoul,World Cities,hwsx,South Korea's capital
+Albuquerque,US Cities,hsx,New Mexico's largest city
+Disneyland,Famous Landmarks,hsx,Anaheim's magic kingdom
+Denali,Natural Wonders,hwsx,Alaska's highest peak
+Barber Shop,Types of Places,ch,
+Poland,Countries,hwsx,Warsaw's country
+Tennessee,US States,hsx,Volunteer State
+Havana,World Cities,hwsx,Cuba's capital
+Las Vegas,US Cities,h,
+Disney World,Famous Landmarks,h,
+Vesuvius,Natural Wonders,hsx,Volcano near Pompeii
+Salon,Types of Places,chwsx,Hair styling spot
+Turkey,Countries,hwsx,Country spanning Europe and Asia
+Kentucky,US States,hsx,Bluegrass State
+Lima,World Cities,hwsx,Peru's capital
+New York City,US Cities,h,
+Times Square,Famous Landmarks,h,
+Serengeti,Natural Wonders,hsx,Plain famed for migrating wildebeest
+Lighthouse,Types of Places,chsx,Coastal beacon tower
+Israel,Countries,hwsx,Jerusalem sits here
+Virginia,US States,hsx,Old Dominion
+Toronto,World Cities,hwsx,Canada's largest city
+Los Angeles,US Cities,h,
+Central Park,Famous Landmarks,h,
+Galapagos,Natural Wonders,hsx,Darwin's finch islands
+Campground,Types of Places,chsx,Tent-pitching spot
+Jordan,Countries,hwsx,Petra's country
+Maryland,US States,hsx,Old Line State
+Vancouver,World Cities,hsx,Pacific Canadian port
+San Francisco,US Cities,h,
+Hollywood Sign,Famous Landmarks,h,
+Bermuda Triangle,Natural Wonders,h,
+Kitchen,Types of Places,chwsx,Cooking room
+Chile,Countries,hwsx,"Long, thin South American nation"
+Delaware,US States,hsx,First State
+Montreal,World Cities,hsx,French-speaking Canadian city
+San Diego,US Cities,h,
+Arc de Triomphe,Famous Landmarks,h,
+Loch Ness,Natural Wonders,h,
+Bathroom,Types of Places,chsx,Room with a tub
+Argentina,Countries,hsx,Tango's homeland
+Pennsylvania,US States,hsx,Keystone State
+Florence,World Cities,hsx,Renaissance Italian city
+New Orleans,US Cities,h,
+Louvre,Famous Landmarks,hwsx,Paris museum with the Mona Lisa
+Volcano,Natural Wonders,chwsx,Mountain that erupts
+Bedroom,Types of Places,chwsx,Where you sleep
+Colombia,Countries,hsx,Coffee-growing South American nation
+Ohio,US States,hwsx,Buckeye State
+Milan,World Cities,hwsx,Italian fashion capital
+Washington D.C.,US Cities,h,
+Notre Dame,Famous Landmarks,h,
+Waterfall,Natural Wonders,chsx,Cascade over a cliff
+Attic,Types of Places,chwsx,Room under the roof
+Jamaica,Countries,hwsx,Reggae's homeland
+Michigan,US States,hsx,Great Lakes Wolverine State
+Naples,World Cities,hwsx,Birthplace of pizza
+Philadelphia,US Cities,hsx,City of Brotherly Love
+Versailles,Famous Landmarks,hsx,French palace with a Hall of Mirrors
+Glacier,Natural Wonders,hwsx,Slow-moving river of ice
+Basement,Types of Places,chsx,Room below ground floor
+Portugal,Countries,hsx,Lisbon's country
+Indiana,US States,hwsx,Hoosier State
+Budapest,World Cities,hsx,Danube capital
+Pittsburgh,US Cities,hsx,Steel City
+Acropolis,Famous Landmarks,hsx,Ancient hilltop citadel in Athens
+Geyser,Natural Wonders,hwsx,Hot spring that shoots steam
+Garage,Types of Places,chwsx,Car's home
+Switzerland,Countries,hsx,Land of Alps and chocolate
+Illinois,US States,hsx,Prairie State
+Warsaw,World Cities,hwsx,Poland's capital
+Cleveland,US Cities,hsx,Lake Erie city in Ohio
+Parthenon,Famous Landmarks,hsx,Temple atop the Acropolis
+Canyon,Natural Wonders,hwsx,Deep gorge
+Backyard,Types of Places,chsx,Grassy space behind a house
+Austria,Countries,hwsx,Vienna's country
+Wisconsin,US States,hsx,Dairy State
+Oslo,World Cities,hwsx,Norway's capital
+Cincinnati,US Cities,hsx,Ohio city on the river
+Pantheon,Famous Landmarks,hsx,Domed Roman temple
+Mountain,Natural Wonders,chsx,Very high landform
+Laundromat,Types of Places,chsx,Coin-operated washing spot
+Belgium,Countries,hwsx,Waffles and chocolate nation
+Minnesota,US States,hsx,"Land of 10,000 Lakes"
+Stockholm,World Cities,hsx,Sweden's capital
+Milwaukee,US Cities,hsx,Wisconsin's beer city
+Sphinx,Famous Landmarks,hwsx,Giza's riddling statue
+Cave,Natural Wonders,chwsx,Hollow in a hillside
+Post Office,Types of Places,ch,
+Netherlands,Countries,hsx,Tulips and windmills
+Vermont,US States,hwsx,Green Mountain State
+Copenhagen,World Cities,hsx,Denmark's capital
+Minneapolis,US Cities,hsx,Twin City in Minnesota
+Petra,Famous Landmarks,hwsx,Rose-red city carved in rock
+Desert,Natural Wonders,chwsx,"Dry, sandy region"
+Fire Station,Types of Places,ch,
+Scotland,Countries,hsx,Kilts and bagpipes land
+Maine,US States,hwsx,Lobster State
+Helsinki,World Cities,hsx,Finland's capital
+St. Louis,US Cities,h,
+Angkor Wat,Famous Landmarks,h,
+Jungle,Natural Wonders,chwsx,Dense tropical forest
+Police Station,Types of Places,ch,
+Wales,Countries,hwsx,Part of Britain with a dragon flag
+Connecticut,US States,hsx,Constitution State
+Edinburgh,World Cities,hsx,Scotland's capital
+Kansas City,US Cities,h,
+Christ the Redeemer,Famous Landmarks,h,
+Rainforest,Natural Wonders,hs,
+Courthouse,Types of Places,chsx,Where trials are held
+Korea,Countries,hwsx,Peninsula split in two
+New York,US States,h,Empire State
+Brussels,World Cities,hsx,Belgium's capital
+Salt Lake City,US Cities,h,
+Kremlin,Famous Landmarks,hwsx,Moscow's fortress
+Island,Natural Wonders,chwsx,Land surrounded by water
+Theater,Types of Places,chwsx,Stage venue
+Vietnam,Countries,hwsx,Hanoi's country
+New Jersey,US States,h,Garden State
+Geneva,World Cities,hwsx,Swiss city on a lake
+San Antonio,US Cities,h,
+Red Square,Famous Landmarks,h,
+Swamp,Natural Wonders,hwsx,Soggy wetland
+Casino,Types of Places,chwsx,Gambling hall
+Thailand,Countries,hsx,Bangkok's country
+New Mexico,US States,h,Land of Enchantment
+Zurich,World Cities,hwsx,Swiss banking city
+Key West,US Cities,h,
+Burj Khalifa,Famous Landmarks,h,
+Prairie,Natural Wonders,hwsx,Grassy plain
+Amusement Park,Types of Places,ch,
+Nepal,Countries,hwsx,Everest's home country
+New Hampshire,US States,h,Granite State
+Munich,World Cities,hwsx,Oktoberfest city
+Santa Fe,US Cities,h,
+CN Tower,Famous Landmarks,h,
+Tundra,Natural Wonders,hwsx,Frozen treeless plain
+Roller Rink,Types of Places,ch,
+Morocco,Countries,hwsx,Casablanca's country
+North Carolina,US States,h,Tar Heel State
+Nairobi,World Cities,hwsx,Kenya's capital
+Gateway Arch,Famous Landmarks,h,
+Valley,Natural Wonders,hwsx,Low land between hills
+Ice Rink,Types of Places,ch,
+Ghana,Countries,hwsx,West African nation
+South Carolina,US States,h,Palmetto State
+Marrakech,World Cities,hsx,Red city in Morocco
+Liberty Bell,Famous Landmarks,h,
+River,Natural Wonders,chwsx,Flowing waterway
+Bowling Alley,Types of Places,ch,
+Nigeria,Countries,hwsx,Africa's most populous nation
+North Dakota,US States,h,Peace Garden State
+Jerusalem,World Cities,hsx,Ancient holy city
+Graceland,Famous Landmarks,hsx,Elvis's Memphis home
+Lake,Natural Wonders,hwsx,Large inland body of water
+Arcade,Types of Places,chwsx,Place with video games
+Ethiopia,Countries,hsx,Addis Ababa's country
+South Dakota,US States,h,Home of Mount Rushmore
+Delhi,World Cities,hwsx,India's capital region
+Ellis Island,Famous Landmarks,h,
+Ocean,Natural Wonders,hwsx,Vast salty expanse
+Mall,Types of Places,chwsx,Big indoor shopping center
+Panama,Countries,hwsx,Canal country
+West Virginia,US States,h,Mountain State
+Kyoto,World Cities,hwsx,Old capital of Japan
+Mount Vernon,Famous Landmarks,h,
+Forest,Natural Wonders,hwsx,Woodland
+Hotel,Types of Places,chwsx,Place to book a room
+Haiti,Countries,hwsx,Western part of Hispaniola
+Rhode Island,US States,h,Smallest U.S. state
+Hanoi,World Cities,hwsx,Vietnam's capital
+Monticello,Famous Landmarks,hsx,Jefferson's Virginia home
+Meadow,Natural Wonders,hwsx,Grassy field
+Motel,Types of Places,chwsx,Roadside lodging
+Fiji,Countries,hwsx,South Pacific island nation
+Massachusetts,US States,hx,Bay State
+Manila,World Cities,hwsx,Philippines' capital
+Wall Street,Famous Landmarks,h,
+Cliff,Natural Wonders,chwsx,Steep rock face
+Cabin,Types of Places,chwsx,Log home in the woods
+Samoa,Countries,hwsx,Pacific island nation
+Auckland,World Cities,hsx,Biggest city in New Zealand
+Broadway,Famous Landmarks,hsx,New York theater district
+Reef,Natural Wonders,hwsx,Underwater coral ridge
+Igloo,Types of Places,chwsx,Ice house
+Croatia,Countries,hwsx,Adriatic coast nation
+Cancun,World Cities,hwsx,Mexican resort city
+Route 66,Famous Landmarks,h,
+Lagoon,Natural Wonders,hwsx,"Shallow, sheltered waters"
+Treehouse,Types of Places,chsx,Kid's hideout in a branch
+Hungary,Countries,hwsx,Budapest's country
+Bogota,World Cities,hwsx,Colombia's capital
+Panama Canal,Famous Landmarks,h,
+Oasis,Natural Wonders,hwsx,Desert watering hole
+Tent,Types of Places,chwsx,Camper's canvas shelter
+Ukraine,Countries,hwsx,Kyiv's country
+Santiago,World Cities,hsx,Chile's capital
+Forbidden City,Famous Landmarks,h,
+Dune,Natural Wonders,hwsx,Sand hill
+Windmill,Types of Places,chsx,Wind-powered mill
+Romania,Countries,hwsx,Transylvania's country
+Nassau,World Cities,hwsx,Bahamas' capital
+Neuschwanstein,Famous Landmarks,h,
+Savanna,Natural Wonders,hwsx,African grassland
+Subway,Types of Places,chwsx,Underground train
+Bolivia,Countries,hwsx,La Paz's country
+Cusco,World Cities,hwsx,Gateway to Machu Picchu
+Alhambra,Famous Landmarks,hsx,Moorish palace in Granada
+Fjord,Natural Wonders,hwsx,Narrow sea inlet between cliffs
+Train Station,Types of Places,ch,
+Ecuador,Countries,hwsx,Nation on the equator
+Rio de Janeiro,World Cities,h,
+Sagrada Familia,Famous Landmarks,h,
+Delta,Natural Wonders,hwsx,River mouth landform
+Bus Stop,Types of Places,ch,
+Uruguay,Countries,hwsx,Montevideo's country
+Buenos Aires,World Cities,h,
+Trevi Fountain,Famous Landmarks,h,
+Plateau,Natural Wonders,hwsx,Flat highland
+Harbor,Types of Places,chwsx,Sheltered port
+Venezuela,Countries,hsx,Caracas's country
+Mexico City,World Cities,h,
+Vatican,Famous Landmarks,hwsx,Papal city-state
+Marsh,Natural Wonders,hwsx,Wet grassy lowland
+Dock,Types of Places,chwsx,Place to tie up boats
+Singapore,Countries,hsx,Island city-state
+Cape Town,World Cities,h,
+Windsor Castle,Famous Landmarks,h,
+Iceberg,Natural Wonders,hwsx,Floating chunk of ice
+Marina,Types of Places,chwsx,Boat parking spot
+Indonesia,Countries,hsx,Bali's country
+Hong Kong,World Cities,h,
+London Eye,Famous Landmarks,h,
+Rapids,Natural Wonders,hwsx,"Fast, rough river stretch"
+Ranch,Types of Places,chwsx,Cattle spread
+Philippines,Countries,hsx,Manila's country
+Monte Carlo,World Cities,h,
+Tower of London,Famous Landmarks,h,
+Peninsula,Natural Wonders,hsx,Land almost surrounded by water
+Orchard,Types of Places,chwsx,Apple tree grove
+Malaysia,Countries,hsx,Kuala Lumpur's country
+Tel Aviv,World Cities,h,
+Westminster Abbey,Famous Landmarks,h,
+Archipelago,Natural Wonders,hsx,Chain of islands
+Vineyard,Types of Places,chsx,Grape-growing farm
+Pakistan,Countries,hsx,Islamabad's country
+Capitol,Famous Landmarks,hwsx,Congress meets here
+Bayou,Natural Wonders,hwsx,Slow Southern swamp stream
+Stable,Types of Places,chwsx,Horse's home
+Libya,Countries,hwsx,North African nation
+Fort Knox,Famous Landmarks,h,
+Hot Spring,Natural Wonders,h,
+Diner,Types of Places,chwsx,Casual restaurant with booths
+Tunisia,Countries,hwsx,Carthage was here
+Pentagon,Famous Landmarks,hsx,Five-sided U.S. building
+Sierra Nevada,Natural Wonders,h,
+Cafe,Types of Places,chwsx,Coffee spot
+Algeria,Countries,hwsx,Largest country in Africa
+Colosseum Rome,Famous Landmarks,h,
+Pizzeria,Types of Places,chsx,Slice shop
+Somalia,Countries,hwsx,Horn of Africa nation
+Ice Cream Shop,Types of Places,ch,
+Zambia,Countries,hwsx,Victoria Falls shared nation
+Candy Store,Types of Places,ch,
+Uganda,Countries,hwsx,Kampala's country
+Toy Store,Types of Places,ch,
+Tanzania,Countries,hsx,Kilimanjaro's country
+Pet Store,Types of Places,ch,
+Madagascar,Countries,hsx,Lemur island nation
+Bookstore,Types of Places,chsx,Shop with novels
+Cambodia,Countries,hsx,Angkor Wat's country
+Flower Shop,Types of Places,ch,
+Mongolia,Countries,hsx,Landlocked nation between Russia and China
+Grocery Store,Types of Places,ch,
+Bhutan,Countries,hwsx,Himalayan kingdom
+Hardware Store,Types of Places,ch,
+Luxembourg,Countries,hsx,Tiny European grand duchy
+Garden,Types of Places,chwsx,Plot of flowers and veggies
+Monaco,Countries,hwsx,Tiny Riviera principality
+Pumpkin Patch,Types of Places,ch,
+Malta,Countries,hwsx,Mediterranean island nation
+Campsite,Types of Places,chsx,Outdoor overnight spot
+Cyprus,Countries,hwsx,Island nation in the Mediterranean
+Resort,Types of Places,chwsx,Fancy vacation spot
+Estonia,Countries,hwsx,Tallinn's country
+Cruise Ship,Types of Places,ch,
+Latvia,Countries,hwsx,Riga's country
+Submarine,Types of Places,chsx,Underwater vessel
+Lithuania,Countries,hsx,Vilnius's country
+Spaceship,Types of Places,chsx,Rocket craft
+Serbia,Countries,hwsx,Belgrade's country
+Space Station,Types of Places,ch,
+Bulgaria,Countries,hsx,Sofia's country
+Spa,Types of Places,chsx,Massage place
+Slovakia,Countries,hsx,Bratislava's country
+Sauna,Types of Places,chwsx,Hot steamy room
+Slovenia,Countries,hsx,Ljubljana's country
+Gas Station,Types of Places,ch,
+Bangladesh,Countries,hsx,Dhaka's country
+Car Wash,Types of Places,ch,
+Senegal,Countries,hwsx,Dakar's country
+Parking Lot,Types of Places,ch,
+Namibia,Countries,hwsx,Southwest African nation
+Food Truck,Types of Places,ch,
+Botswana,Countries,hsx,Gaborone's country
+Classroom,Types of Places,chsx,Where students sit
+Zimbabwe,Countries,hsx,Harare's country
+Cafeteria,Types of Places,chsx,School lunchroom
+Rwanda,Countries,hwsx,Kigali's country
+Auditorium,Types of Places,chsx,Large hall for assemblies
+Cameroon,Countries,hsx,Central African nation
+Office,Types of Places,chwsx,Workplace with desks
+Honduras,Countries,hsx,Central American nation
+Elevator,Types of Places,chsx,Moving box between floors
+Guatemala,Countries,hsx,Mayan homeland in Central America
+Laboratory,Types of Places,chsx,Scientist's workplace
+Belize,Countries,hwsx,Central American nation on the Caribbean
+Observatory,Types of Places,chsx,Place to view the stars
+Nicaragua,Countries,hsx,Managua's country

@@ -1,12 +1,14 @@
-import { a, classes, cls, div, h1, labeledButton, p, plainButton, span } from '../core/dom.js';
+import { a, classes, cls, div, h1, h2, labeledButton, p, plainButton, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { textField } from '../ui/controls.js';
 import { card, codeField, emptyState, fieldError, infoTip, mountNotFound } from '../ui/parts.js';
 import { partyHeader } from '../components/party-bar.js';
 import { DEMO_ID, demoLockedCard, openDemo } from '../components/demo.js';
+import { demoSeed } from '../components/demo-logic.js';
 import { enterLine, lobbyTop, passportGames } from '../components/passport.js';
-import { isStamped } from '../components/passport-logic.js';
+import { daysToGo, isStamped } from '../components/passport-logic.js';
+import { formatPartyDate, todayKey, waitingForDay } from '../components/parties-logic.js';
 import { showSplash } from '../components/splash.js';
 import { installTip } from '../ui/install.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
@@ -20,6 +22,7 @@ import {
   isPlayable,
   leave,
   loadSession,
+  playDefOf,
   role,
   savedName,
   unlock,
@@ -68,6 +71,9 @@ const STR = {
   switchConfirm: 'Switch',
   leaveConfirm: 'Leave',
   noGames: 'This party has no games yet.',
+  waitTitle: (date) => `The Games Open ${date}`,
+  waitSub: (days) => (days === 1 ? '1 day to go' : `${days} days to go`),
+  waitHost: (date) => `Guests see the games from ${date}. You can play them now.`,
   unlockTitle: (name) => `Unlock ${name}`,
   codePrompt: 'Access code',
   codeWrong: 'That code is not right.',
@@ -79,12 +85,12 @@ const STR = {
 };
 
 // #/demo: puts the built-in demo party on this phone, enters it as its guest and lands in its lobby with the splash.
-export function mountDemo(root) {
+export function mountDemo(root, params = {}) {
   let disposed = false;
   root.replaceChildren(div('status', STR.openingDemo));
 
   async function start() {
-    const session = await openDemo();
+    const session = await openDemo(params.seed);
     if (disposed) return;
     if (!session) {
       const box = div('status');
@@ -290,7 +296,7 @@ export function mount(root, params) {
       return demo ? demoLockedCard(lockedCard) : lockedCard;
     }
     const state = gameState(session, game);
-    const badge = type.summary(game.def, state);
+    const badge = type.summary(playDefOf(game), state);
     const node = card({ ...base, badge, href: routes.game(id, game.id) });
     if (stampedGame(game)) {
       node.classList.add(cls.done);
@@ -298,6 +304,13 @@ export function mount(root, params) {
       node.setAttribute('aria-label', `${node.getAttribute('aria-label')}, ${STR.stamped}`);
     }
     return node;
+  }
+
+  // Before the party day of a party that waits for it: a countdown instead of the games.
+  function waitCard(opens, days) {
+    const box = div({ class: 'guest-wait', role: 'status' });
+    box.append(span({ class: 'guest-wait-glyph', 'aria-hidden': 'true' }, '⏳'), h2('guest-wait-title', STR.waitTitle(opens)), p('muted', STR.waitSub(days)));
+    return box;
   }
 
   function renderLobby() {
@@ -309,9 +322,15 @@ export function mount(root, params) {
     clearTimeout(tipTimer);
     const stamps = passportGames(session);
     top = lobbyTop({ partyId: id, games: stamps });
-    if (games.length) body.append(...games.map(gameCard));
-    else body.append(emptyState(STR.noGames));
-    if (plus && games.length < listed.length) body.append(p('muted guest-plus-note', STR.plusOneNote));
+    const today = todayKey();
+    const waiting = waitingForDay(session.party, today);
+    const opens = formatPartyDate(session.party.date);
+    if (waiting && !session.isHost) body.append(waitCard(opens, daysToGo(session.party.date, today)));
+    else if (games.length) {
+      if (waiting) body.append(p({ class: 'guest-wait-note', role: 'note' }, STR.waitHost(opens)));
+      body.append(...games.map(gameCard));
+    } else body.append(emptyState(STR.noGames));
+    if (plus && !waiting && games.length < listed.length) body.append(p('muted guest-plus-note', STR.plusOneNote));
     if (!demo) body.append(leaveFooter());
     if (!demo && stamps.some((g) => g.stamped)) {
       tipTimer = setTimeout(() => {
@@ -354,7 +373,8 @@ export function mount(root, params) {
     session = await loadSession(id);
     if (disposed) return;
     if (demo && !session?.role) {
-      location.replace(routes.demo);
+      const seed = demoSeed();
+      location.replace(seed ? routes.demoSeed(seed) : routes.demo);
       return;
     }
     if (!session) {

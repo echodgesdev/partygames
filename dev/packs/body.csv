@@ -1,0 +1,501 @@
+word,category,games,clue
+Hand,Body Parts,chwsx,You wave it hello
+Nose,Body Parts,chwsx,Used for smelling
+Eye,Body Parts,chsx,You see with it
+Ear,Body Parts,chsx,Listening organ on the side of your head
+Mouth,Body Parts,chwsx,Where food goes in
+Foot,Body Parts,chwsx,Wears a shoe
+Heart,Body Parts,hwsx,Beats in your chest
+Brain,Body Parts,hwsx,Thinks inside your head
+Finger,Body Parts,chwsx,Five on each hand
+Knee,Body Parts,chwsx,Bends in the middle of your leg
+Smell,Senses,chwsx,What your nose does
+Taste,Senses,chwsx,What your tongue does
+Touch,Senses,chwsx,Feel with your skin
+Hearing,Senses,hwsx,Sense for sounds
+Sight,Senses,hwsx,Sense for seeing
+Happy,Feelings & Faces,chwsx,Smiling and glad
+Sad,Feelings & Faces,chsx,Feeling blue
+Angry,Feelings & Faces,chwsx,Mad and red in the face
+Scared,Feelings & Faces,chwsx,Afraid
+Smile,Feelings & Faces,chwsx,Happy curve on your face
+Laugh,Feelings & Faces,chwsx,Ha ha ha
+Cry,Feelings & Faces,chsx,Tears roll down
+Surprised,Feelings & Faces,chsx,Wide-eyed shock
+Jump,Exercise & Fitness,chwsx,Leap off the ground
+Run,Exercise & Fitness,chsx,Faster than a walk
+Stretch,Exercise & Fitness,chwsx,Reach and lengthen your muscles
+Yoga,Exercise & Fitness,chwsx,Poses and deep breaths
+Swim,Exercise & Fitness,chwsx,Move through a pool
+Sleep,Sleep & Bedtime,chwsx,Nightly rest
+Pillow,Sleep & Bedtime,chwsx,Soft head support
+Blanket,Sleep & Bedtime,hwsx,Cozy bed cover
+Yawn,Sleep & Bedtime,chwsx,Open wide when tired
+Bed,Sleep & Bedtime,chsx,Where you sleep
+Soap,Hygiene,hwsx,Bubbly cleaner for hands
+Toothbrush,Hygiene,chsx,Cleans your teeth
+Shower,Hygiene,chwsx,Wash under falling water
+Shampoo,Hygiene,hwsx,Hair wash
+Towel,Hygiene,hwsx,Dries you off
+Apple,Healthy Food,hwsx,"Keeps the doctor away, they say"
+Carrot,Healthy Food,hwsx,Orange crunchy veggie
+Broccoli,Healthy Food,chsx,Tiny green trees
+Banana,Healthy Food,hwsx,Yellow peel fruit
+Water,Healthy Food,hwsx,Drink it when thirsty
+Bandage,First Aid,chwsx,Wraps a cut
+Band-Aid,First Aid,ch,
+Ice pack,First Aid,h,Cold relief for a bump
+Crutches,First Aid,chsx,Walk with these when your leg is hurt
+Sling,First Aid,chwsx,Holds an injured arm
+Doctor,Doctor Visits,chwsx,Gives checkups
+Nurse,Doctor Visits,chwsx,Helps the doctor
+Stethoscope,Doctor Visits,chsx,Doctor listens to your heart with it
+Thermometer,Doctor Visits,chsx,Measures a fever
+Shot,Doctor Visits,chwsx,Quick pinch at the doctor
+Checkup,Doctor Visits,hwsx,Routine doctor visit
+Arm,Body Parts,chsx,Between shoulder and hand
+Leg,Body Parts,chsx,Walk on it
+Head,Body Parts,chwsx,Wears a hat
+Hair,Body Parts,chwsx,Brushed and combed
+Teeth,Body Parts,chwsx,Chew with them
+Tongue,Body Parts,chwsx,Sticks out in a silly face
+Elbow,Body Parts,chwsx,Arm bend
+Shoulder,Body Parts,chsx,Shrug it
+Neck,Body Parts,chwsx,Holds up your head
+Back,Body Parts,chwsx,Behind your chest
+Stomach,Body Parts,chwsx,Rumbles when hungry
+Toe,Body Parts,chsx,Ten at the end of your feet
+Thumb,Body Parts,chwsx,Short stubby digit that hitchhikers stick out
+Wrist,Body Parts,chwsx,Where a watch sits
+Ankle,Body Parts,chwsx,Joint above your foot
+Chin,Body Parts,chwsx,Below your mouth
+Cheek,Body Parts,chwsx,Blushes pink
+Forehead,Body Parts,chsx,Above your eyebrows
+Eyebrow,Body Parts,chwsx,Hair above your eye
+Eyelash,Body Parts,hwsx,Hair on your eyelid
+Lip,Body Parts,chsx,Pucker up
+Hip,Body Parts,chsx,Hula hoop around it
+Belly,Body Parts,chwsx,Tummy
+Skin,Body Parts,hwsx,Your body's largest organ
+Bone,Body Parts,hwsx,Skeleton piece
+Muscle,Body Parts,chwsx,Flex it
+Nail,Body Parts,hwsx,Grows on your finger
+Palm,Body Parts,hwsx,Inside of your hand
+Heel,Body Parts,hwsx,Back of your foot
+Waist,Body Parts,chwsx,Belt goes here
+Chest,Body Parts,chwsx,Beat it like a gorilla
+Lung,Body Parts,hwsx,Breathes air
+Spine,Body Parts,hwsx,Backbone
+Rib,Body Parts,hsx,Bone in your chest cage
+Skull,Body Parts,hwsx,Bone around your brain
+Jaw,Body Parts,chsx,Hinged chewing bone
+Nostril,Body Parts,hwsx,Hole in your nose
+Eyeball,Body Parts,hwsx,Round part of your eye
+Knuckle,Body Parts,chwsx,Bend of a finger joint
+Fist,Body Parts,chwsx,Closed hand
+Calf,Body Parts,hwsx,Back of your lower leg
+Thigh,Body Parts,hwsx,Above your knee
+Shin,Body Parts,hwsx,Front of your lower leg
+Toenail,Body Parts,hwsx,Grows on a toe
+Fingertip,Body Parts,hsx,End of a finger
+Earlobe,Body Parts,hwsx,Soft bottom of the ear
+Throat,Body Parts,hwsx,Where a sore feeling occurs
+Tooth,Body Parts,chwsx,Tiny white chewer
+Hairline,Body Parts,hsx,Where your forehead meets your hair
+Armpit,Body Parts,chwsx,Under the arm
+Bellybutton,Body Parts,chsx,Mark where you were once connected
+Nape,Body Parts,hwsx,Back of the neck
+Pinky,Body Parts,chwsx,Smallest finger
+Index finger,Body Parts,ch,Pointer
+Ring finger,Body Parts,h,Where a wedding band goes
+Middle finger,Body Parts,h,Longest finger
+Big toe,Body Parts,h,Largest foot digit
+Eyelid,Body Parts,chwsx,Closes over your eye
+Temple,Body Parts,hwsx,Side of your forehead
+Gum,Body Parts,hsx,Holds your teeth in place
+Tonsils,Body Parts,hwsx,Glands at the back of your throat
+Kneecap,Body Parts,hwsx,Round bone at the knee
+Collarbone,Body Parts,hsx,Bone near your shoulder
+Listen,Senses,chwsx,Pay attention with your ears
+Look,Senses,chwsx,Use your eyes
+Feel,Senses,chwsx,Use your fingers to sense
+Sniff,Senses,chwsx,Short smell breath
+Whisper,Senses,chwsx,Talk very softly
+Hear,Senses,chwsx,Use your ears
+See,Senses,chsx,Use your eyes
+Sour,Senses,hwsx,Lemon flavor
+Sweet,Senses,hwsx,Sugar flavor
+Salty,Senses,hwsx,Pretzel flavor
+Bitter,Senses,hwsx,Black coffee flavor
+Spicy,Senses,chwsx,Hot pepper flavor
+Crunchy,Senses,hwsx,Sound of chips
+Smooth,Senses,hwsx,Not bumpy
+Rough,Senses,hwsx,Not smooth
+Soft,Senses,hwsx,Like a pillow
+Hard,Senses,hwsx,Like a rock
+Loud,Senses,hwsx,Very noisy
+Quiet,Senses,hwsx,Without much sound
+Bright,Senses,hwsx,Full of light
+Dark,Senses,hwsx,No light
+Blurry,Senses,hwsx,Not clear to see
+Echo,Senses,hwsx,Sound that bounces back
+Squint,Senses,chwsx,Narrow your eyes to see
+Wink,Senses,chwsx,Quickly close one eye
+Blink,Senses,chwsx,Close and open your eyes fast
+Stare,Senses,chwsx,Look without stopping
+Peek,Senses,chwsx,Quick sneaky look
+Glance,Senses,chwsx,Quick look
+Taste buds,Senses,h,Sensors on your tongue
+Aroma,Senses,hwsx,Pleasant smell
+Stink,Senses,chwsx,Bad smell
+Texture,Senses,hwsx,How something feels
+Scent,Senses,hwsx,Smell
+Flavor,Senses,hwsx,Taste of food
+Grumpy,Feelings & Faces,chwsx,In a bad mood
+Excited,Feelings & Faces,chwsx,Can't wait
+Nervous,Feelings & Faces,chwsx,Butterflies in the stomach
+Shy,Feelings & Faces,chsx,Quiet around new people
+Proud,Feelings & Faces,chwsx,Pleased with an achievement
+Silly,Feelings & Faces,chwsx,Goofy
+Bored,Feelings & Faces,chwsx,Nothing to do
+Tired,Feelings & Faces,chwsx,Ready for bed
+Sleepy,Feelings & Faces,chwsx,Eyelids drooping
+Hungry,Feelings & Faces,chwsx,Stomach grumbling
+Thirsty,Feelings & Faces,chwsx,Need a drink
+Lonely,Feelings & Faces,hwsx,Missing company
+Jealous,Feelings & Faces,hwsx,Wishing for what another has
+Brave,Feelings & Faces,chwsx,Not afraid
+Curious,Feelings & Faces,chwsx,Wanting to know
+Confused,Feelings & Faces,chsx,Head scratch moment
+Embarrassed,Feelings & Faces,chsx,Cheeks turn red
+Worried,Feelings & Faces,chwsx,Biting your nails
+Cheerful,Feelings & Faces,hsx,Bright and upbeat
+Calm,Feelings & Faces,chwsx,Relaxed
+Joyful,Feelings & Faces,hwsx,Full of joy
+Giggle,Feelings & Faces,chwsx,Little laugh
+Chuckle,Feelings & Faces,chwsx,Soft laugh
+Grin,Feelings & Faces,chwsx,Big smile
+Frown,Feelings & Faces,chwsx,Mouth turns down
+Pout,Feelings & Faces,chwsx,Stick out your lower lip
+Scowl,Feelings & Faces,chwsx,Angry face
+Sob,Feelings & Faces,chsx,Cry hard
+Sigh,Feelings & Faces,chwsx,Long breath out
+Gasp,Feelings & Faces,chwsx,Sudden breath in
+Shiver,Feelings & Faces,chwsx,Shake from the cold
+Tremble,Feelings & Faces,chwsx,Shake with fear
+Blush,Feelings & Faces,chwsx,Cheeks turn pink
+Sneeze,Feelings & Faces,chwsx,Achoo
+Hiccup,Feelings & Faces,chwsx,Hic
+Cough,Feelings & Faces,chwsx,Clear your throat
+Snore,Feelings & Faces,chwsx,Loud sleeping noise
+Burp,Feelings & Faces,chwsx,Gas from your tummy
+Groan,Feelings & Faces,chwsx,Unhappy moan
+Shrug,Feelings & Faces,chwsx,"Shoulders up, I don't know"
+Nod,Feelings & Faces,chsx,Head moves up and down to say yes
+Frowny face,Feelings & Faces,ch,
+Poker face,Feelings & Faces,ch,
+Thumbs up,Feelings & Faces,ch,
+Silly face,Feelings & Faces,ch,
+Puppy eyes,Feelings & Faces,ch,
+Eye roll,Feelings & Faces,ch,
+Raised eyebrow,Feelings & Faces,ch,
+Happy tears,Feelings & Faces,ch,
+Big smile,Feelings & Faces,ch,
+Excited jump,Feelings & Faces,ch,
+Feeling blue,Feelings & Faces,h,
+Tickled pink,Feelings & Faces,h,
+Goosebumps,Feelings & Faces,chsx,Bumps on your skin from cold
+Butterflies,Feelings & Faces,hsx,Nervous stomach feeling
+Dimple,Feelings & Faces,hwsx,Little dent in your cheek
+Freckle,Feelings & Faces,hwsx,Small spot on your face
+Giggles,Feelings & Faces,hwsx,Little laughs
+Hug,Feelings & Faces,chsx,Arms around someone
+Kiss,Feelings & Faces,chwsx,Peck on the cheek
+High five,Feelings & Faces,ch,Slap hands in celebration
+Wave,Feelings & Faces,chwsx,Say hello with your hand
+Clap,Feelings & Faces,chwsx,Applaud
+Snap,Feelings & Faces,chwsx,Click your fingers
+Point,Feelings & Faces,chwsx,Use your index finger
+Tickle,Feelings & Faces,chwsx,Make someone laugh with a light touch
+Walk,Exercise & Fitness,chwsx,Step by step
+Hop,Exercise & Fitness,chsx,Jump on one foot
+Skip,Exercise & Fitness,chwsx,Bouncy step
+Dance,Exercise & Fitness,chwsx,Move to music
+Gym,Exercise & Fitness,hsx,Place with weights
+Treadmill,Exercise & Fitness,chsx,Run in place indoors
+Push-up,Exercise & Fitness,ch,Floor exercise using your arms
+Sit-up,Exercise & Fitness,ch,Core exercise
+Squat,Exercise & Fitness,chwsx,Bend your knees low
+Lunge,Exercise & Fitness,chwsx,Step forward and bend
+Plank,Exercise & Fitness,chwsx,Hold a straight line on your elbows
+Jumping jack,Exercise & Fitness,ch,
+Jump rope,Exercise & Fitness,ch,
+Burpee,Exercise & Fitness,chws,
+Cartwheel,Exercise & Fitness,chsx,Sideways flip with hands
+Somersault,Exercise & Fitness,chsx,Roll head over heels
+Handstand,Exercise & Fitness,chsx,Upside down on your hands
+Stretching,Exercise & Fitness,chs,
+Warm up,Exercise & Fitness,ch,
+Cool down,Exercise & Fitness,ch,
+Weights,Exercise & Fitness,chwsx,Lift these at the gym
+Dumbbell,Exercise & Fitness,chsx,Hand weight
+Barbell,Exercise & Fitness,hwsx,Long bar with weights
+Kettlebell,Exercise & Fitness,chsx,Round weight with a handle
+Yoga mat,Exercise & Fitness,h,Where you stretch
+Hula hoop,Exercise & Fitness,ch,
+Bicycle,Exercise & Fitness,chwsx,Pedal power
+Spin class,Exercise & Fitness,ch,
+Pilates,Exercise & Fitness,hwsx,Core strengthening workout
+Aerobics,Exercise & Fitness,chsx,Dance workout
+Jog,Exercise & Fitness,chsx,Slow run
+Sprint,Exercise & Fitness,chwsx,Run super fast
+Marathon,Exercise & Fitness,hsx,Long race of 26 miles
+Race,Exercise & Fitness,chwsx,Go fastest to the finish
+Laps,Exercise & Fitness,hwsx,Rounds around a track
+Heartbeat,Exercise & Fitness,hsx,Thump thump
+Pulse,Exercise & Fitness,hwsx,Felt at your wrist
+Sweat,Exercise & Fitness,chwsx,Body's cooling drops
+Exercise,Exercise & Fitness,chsx,Move to stay fit
+Workout,Exercise & Fitness,chwsx,Fitness session
+Fitness,Exercise & Fitness,hwsx,Being in good shape
+Strong,Exercise & Fitness,chwsx,Not weak
+Flex,Exercise & Fitness,chwsx,Show off your biceps
+Biceps,Exercise & Fitness,hwsx,Arm muscle
+Abs,Exercise & Fitness,hsx,Stomach muscles
+Hike,Exercise & Fitness,chwsx,Walk on a trail
+Climb,Exercise & Fitness,chwsx,Go up a wall or mountain
+Rock climbing,Exercise & Fitness,ch,
+Stairs,Exercise & Fitness,hwsx,Steps you climb
+Bike ride,Exercise & Fitness,ch,
+Swimming,Exercise & Fitness,chs,
+Tennis,Exercise & Fitness,chwsx,Racket sport
+Soccer,Exercise & Fitness,chws,
+Basketball,Exercise & Fitness,chs,
+Baseball,Exercise & Fitness,chs,
+Football,Exercise & Fitness,chs,
+Volleyball,Exercise & Fitness,chs,
+Gymnastics,Exercise & Fitness,chs,
+Karate,Exercise & Fitness,chwsx,Martial art with a chop
+Boxing,Exercise & Fitness,chws,
+Skating,Exercise & Fitness,chws,
+Rowing,Exercise & Fitness,chws,
+Water bottle,Exercise & Fitness,h,Sip during a workout
+Sneakers,Exercise & Fitness,hsx,Running shoes
+Sweatband,Exercise & Fitness,hsx,Wipes forehead sweat
+Pedometer,Exercise & Fitness,hsx,Counts your steps
+Step count,Exercise & Fitness,h,
+Stopwatch,Exercise & Fitness,hsx,Times a race
+Whistle,Exercise & Fitness,chwsx,Coach blows it
+Coach,Exercise & Fitness,hwsx,Trains the team
+Referee,Exercise & Fitness,chws,
+Stamina,Exercise & Fitness,hwsx,Staying power
+Energy,Exercise & Fitness,hwsx,Pep in your step
+Athlete,Exercise & Fitness,hwsx,Sports competitor
+Medal,Exercise & Fitness,chwsx,Awarded for winning
+Trophy,Exercise & Fitness,chws,
+Champion,Exercise & Fitness,chsx,Winner
+Vegetable,Healthy Food,hsx,"Good for you, like peas"
+Fruit,Healthy Food,hwsx,Apple or orange
+Salad,Healthy Food,hwsx,Leafy bowl
+Spinach,Healthy Food,hwsx,Popeye's favorite
+Orange,Healthy Food,hwsx,Citrus fruit
+Strawberry,Healthy Food,hsx,Red berry
+Blueberry,Healthy Food,hsx,Small blue fruit
+Grapes,Healthy Food,hwsx,Grow on a vine
+Watermelon,Healthy Food,hsx,Big juicy summer fruit
+Celery,Healthy Food,hwsx,Crunchy green stick
+Cucumber,Healthy Food,hsx,Cool green veggie
+Tomato,Healthy Food,hwsx,Red salad fruit
+Corn,Healthy Food,hwsx,Grows on a cob
+Peas,Healthy Food,hwsx,Little green pod balls
+Yogurt,Healthy Food,hwsx,Creamy cultured dairy
+Milk,Healthy Food,hwsx,Dairy drink
+Oatmeal,Healthy Food,hwsx,Warm breakfast cereal
+Eggs,Healthy Food,hwsx,Scrambled or poached
+Beans,Healthy Food,hwsx,Magical fruit
+Nuts,Healthy Food,hwsx,Almonds and pecans
+Almonds,Healthy Food,hwsx,Crunchy snack nuts
+Fish,Healthy Food,hwsx,Swims and has omega-3s
+Chicken,Healthy Food,hwsx,Lean white meat
+Brown rice,Healthy Food,h,
+Whole wheat,Healthy Food,h,
+Smoothie,Healthy Food,chsx,Blended fruit drink
+Juice,Healthy Food,hwsx,Squeezed fruit drink
+Green tea,Healthy Food,h,
+Honey,Healthy Food,hwsx,Made by bees
+Avocado,Healthy Food,hwsx,Green fruit for guacamole
+Kale,Healthy Food,hwsx,Leafy superfood
+Lettuce,Healthy Food,hwsx,Salad base
+Pear,Healthy Food,hwsx,Fruit shaped like a bell
+Peach,Healthy Food,hwsx,Fuzzy fruit
+Pineapple,Healthy Food,hsx,Spiky tropical fruit
+Mango,Healthy Food,hwsx,Sweet tropical fruit
+Kiwi,Healthy Food,hwsx,Fuzzy green fruit
+Raisin,Healthy Food,hwsx,Dried grape
+Granola,Healthy Food,hwsx,Crunchy oat mix
+Hummus,Healthy Food,hwsx,Chickpea dip
+Vitamin,Healthy Food,hwsx,Nutrient in a pill or food
+Protein,Healthy Food,hwsx,Builds muscle
+Fiber,Healthy Food,hwsx,Helps digestion
+Calcium,Healthy Food,hwsx,Mineral for strong bones
+Iron,Healthy Food,hwsx,Mineral in spinach
+Nutrition,Healthy Food,hsx,Eating well
+Healthy,Healthy Food,hwsx,Good for your body
+Balanced diet,Healthy Food,h,
+Five a day,Healthy Food,h,
+Snack,Healthy Food,hwsx,Between meals bite
+Portion,Healthy Food,hwsx,Serving size
+Breakfast,Healthy Food,hsx,First meal of the day
+Lunch,Healthy Food,hwsx,Midday meal
+Dinner,Healthy Food,hwsx,Evening meal
+Sugar,Healthy Food,hwsx,Sweet stuff to limit
+Drink water,Healthy Food,h,
+Eat your veggies,Healthy Food,h,
+Sweet potato,Healthy Food,h,
+Cauliflower,Healthy Food,hs,
+Pumpkin seeds,Healthy Food,h,
+Cottage cheese,Healthy Food,h,
+Applesauce,Healthy Food,hs,
+Whole grain,Healthy Food,h,
+Fruit salad,Healthy Food,h,
+Veggie sticks,Healthy Food,h,
+Bedtime,Sleep & Bedtime,chwsx,Time to go to sleep
+Pajamas,Sleep & Bedtime,chwsx,What you wear to bed
+Dream,Sleep & Bedtime,chwsx,Pictures in your mind at night
+Nightmare,Sleep & Bedtime,chsx,Scary dream
+Lullaby,Sleep & Bedtime,chwsx,Song to help a baby sleep
+Nap,Sleep & Bedtime,chsx,Short daytime snooze
+Snooze,Sleep & Bedtime,chwsx,Sleep lightly
+Slumber,Sleep & Bedtime,hwsx,Sleep
+Insomnia,Sleep & Bedtime,hsx,Trouble sleeping
+Sleepwalk,Sleep & Bedtime,chsx,Walk while asleep
+Teddy bear,Sleep & Bedtime,ch,
+Night light,Sleep & Bedtime,h,Little glow in the dark
+Alarm clock,Sleep & Bedtime,ch,
+Bedtime story,Sleep & Bedtime,ch,
+Mattress,Sleep & Bedtime,hsx,Springy bed pad
+Sheets,Sleep & Bedtime,hwsx,Bed linen
+Comforter,Sleep & Bedtime,hsx,Thick bed cover
+Lullabies,Sleep & Bedtime,hs,
+Goodnight,Sleep & Bedtime,chsx,Say it before bed
+Sweet dreams,Sleep & Bedtime,h,
+Tuck in,Sleep & Bedtime,ch,
+Sleeping bag,Sleep & Bedtime,h,
+Sleepover,Sleep & Bedtime,hsx,Party with pajamas
+Slippers,Sleep & Bedtime,hsx,Cozy house shoes
+Bathrobe,Sleep & Bedtime,hsx,Fluffy after a shower
+Rest,Sleep & Bedtime,hwsx,Take a break
+Relax,Sleep & Bedtime,chwsx,Chill out
+Wake up,Sleep & Bedtime,ch,
+Sunrise,Sleep & Bedtime,hwsx,When morning begins
+Morning,Sleep & Bedtime,hwsx,Start of the day
+Midnight,Sleep & Bedtime,hsx,12 AM
+Moon,Sleep & Bedtime,hwsx,Glows at night
+Stars,Sleep & Bedtime,hwsx,Twinkle in the night sky
+Pillowcase,Sleep & Bedtime,hsx,Covers your pillow
+Bunk bed,Sleep & Bedtime,h,Beds stacked on each other
+Crib,Sleep & Bedtime,hwsx,Baby's bed
+Nightgown,Sleep & Bedtime,hsx,Long sleeping dress
+Dozing,Sleep & Bedtime,hws,
+Sleepyhead,Sleep & Bedtime,hs,
+Early bird,Sleep & Bedtime,h,
+Night owl,Sleep & Bedtime,h,
+Toothpaste,Hygiene,hsx,Minty paste for brushing
+Floss,Hygiene,chwsx,String for between teeth
+Mouthwash,Hygiene,chsx,Swish and spit
+Comb,Hygiene,chwsx,Fixes tangled hair
+Brush,Hygiene,chws,
+Hairbrush,Hygiene,chs,
+Deodorant,Hygiene,hsx,Stops body odor
+Lotion,Hygiene,hwsx,Moisturizes dry skin
+Sunscreen,Hygiene,hsx,Protects from sunburn
+Tissue,Hygiene,hwsx,Soft paper for a runny nose
+Washcloth,Hygiene,hsx,Small bath towel
+Bathtub,Hygiene,hwsx,Where you soak
+Bubble bath,Hygiene,h,
+Sponge,Hygiene,hwsx,Soaks up soapy water
+Hand sanitizer,Hygiene,h,
+Wash hands,Hygiene,ch,
+Nail clippers,Hygiene,h,
+Razor,Hygiene,hwsx,Shaving tool
+Haircut,Hygiene,chwsx,Trip to the barber
+Hairdryer,Hygiene,chs,
+Conditioner,Hygiene,hsx,Hair softener
+Bath,Hygiene,chwsx,Wash in a tub
+Rinse,Hygiene,chwsx,Wash off the soap
+Scrub,Hygiene,chwsx,Rub hard to clean
+Lather,Hygiene,chwsx,Make soap bubbles
+Clean,Hygiene,hwsx,Not dirty
+Fresh,Hygiene,hwsx,Newly clean
+Brush teeth,Hygiene,ch,
+Wipe,Hygiene,chws,
+Cotton swab,Hygiene,h,
+Cotton ball,Hygiene,h,
+Lip balm,Hygiene,h,Chapstick for lips
+Perfume,Hygiene,hwsx,Fragrance
+Comb hair,Hygiene,ch,
+Dentist,Hygiene,chwsx,Cleans your teeth
+Bubbles,Hygiene,hwsx,Soapy spheres
+Rubber duck,Hygiene,h,Bath toy
+Toilet,Hygiene,hwsx,Bathroom fixture
+Flush,Hygiene,chwsx,Send it away
+Sink,Hygiene,hwsx,Where you wash your hands
+Mirror,Hygiene,hwsx,Shows your reflection
+Germs,Hygiene,hwsx,Tiny things that make you sick
+Dirt,Hygiene,hwsx,Mud and grime
+First aid kit,First Aid,h,
+Gauze,First Aid,hwsx,Thin wrap for wounds
+Tweezers,First Aid,hsx,Pulls out splinters
+Splinter,First Aid,chsx,Tiny wood piece in your finger
+Scab,First Aid,hwsx,Crust over a cut
+Bruise,First Aid,hwsx,Purple mark after a bump
+Scrape,First Aid,chwsx,Skinned knee
+Cut,First Aid,chsx,Small injury with blood
+Blister,First Aid,hwsx,Bubble on your heel
+Bee sting,First Aid,ch,
+Mosquito bite,First Aid,ch,
+Sunburn,First Aid,chwsx,Red from too much sun
+Nosebleed,First Aid,chs,
+Sprain,First Aid,chwsx,Twisted ankle
+Cast,First Aid,hwsx,Plaster on a broken arm
+Wheelchair,First Aid,chs,
+Ambulance,First Aid,hsx,Emergency vehicle
+Paramedic,First Aid,hsx,Emergency medical worker
+Hospital,First Aid,hsx,Where sick people go
+Emergency,First Aid,hsx,Urgent situation
+Call 911,First Aid,ch,
+Ointment,First Aid,hsx,Cream for cuts
+Antiseptic,First Aid,hsx,Germ-killing cleaner
+Cold compress,First Aid,h,
+Heating pad,First Aid,h,
+Medicine,First Aid,hsx,Taken when you are sick
+Pill,First Aid,chwsx,Swallow it
+Syrup,First Aid,hwsx,Liquid cough medicine
+Cough drop,First Aid,h,
+Tape,First Aid,hwsx,Sticky roll
+Elastic bandage,First Aid,h,
+Eye patch,First Aid,ch,
+Splint,First Aid,hwsx,Holds a broken finger
+Stitches,First Aid,hsx,Thread for a deep cut
+Itch,First Aid,chwsx,Scratch it
+Scratch,First Aid,chws,
+Pain,First Aid,chwsx,Ouch
+Ouch,First Aid,chwsx,What you say when hurt
+Boo-boo,First Aid,ch,
+Hurt,First Aid,chws,
+Heal,First Aid,hwsx,Get better
+Recover,First Aid,hwsx,Get well again
+Better,First Aid,hwsx,Not as sick
+CPR,First Aid,chs,
+Choking,First Aid,chws,
+Recovery position,First Aid,h,
+Safety pin,First Aid,h,
+Fever,Doctor Visits,hwsx,High temperature
+Cold,Doctor Visits,chwsx,Runny nose illness
+Flu,Doctor Visits,hsx,Winter illness with aches
+Sore throat,Doctor Visits,ch,
+Headache,Doctor Visits,chsx,Pain in your head
+Stomachache,Doctor Visits,chs,
+Earache,Doctor Visits,chws,
+Toothache,Doctor Visits,chs,
+Runny nose,Doctor Visits,ch,

@@ -1,5 +1,5 @@
 // Wizard pieces: step indicator, edit warning, size meter, and the setup, theme, guests and finish steps.
-import { a, classes, cls, div, iconButton, input, li, p, plainButton, span, ul } from '../core/dom.js';
+import { a, classes, cls, div, iconButton, input, labeledButton, li, p, plainButton, setPressed, span, ul } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { FIRST_YEAR, LAST_YEAR, encodeParty, partyUrl } from '../data/codec.js';
@@ -52,6 +52,8 @@ const STR = {
   date: 'Date',
   partyDate: 'Party date',
   dateHint: 'Shows the party under Coming up until the day has passed.',
+  wait: 'Lock Games Until The Party Day',
+  waitHint: 'Send the link early: guests can join now and see a countdown, and the games open on the day. You can always play them.',
   madeOne: 'Already made one?',
   editParty: 'Edit A Party',
   theme: 'Theme',
@@ -243,11 +245,29 @@ export function setupStep(draft, change) {
   });
   const date = input({ class: 'field wizard-date', type: 'date', 'aria-label': STR.partyDate, min: `${FIRST_YEAR}-01-01`, max: `${LAST_YEAR}-12-31` });
   date.value = draft.party.date || '';
+  // Waiting for the day needs a day: the toggle shows once there is a date.
+  const wait = labeledButton(iconId.lock, STR.wait, 'wizard-wait');
+  const waitRow = div('wizard-wait-row');
+  waitRow.append(wait, infoTip(STR.waitHint));
+  const showWait = () => {
+    waitRow.hidden = !date.value;
+    setPressed(wait, Boolean(draft.party.wait));
+  };
+  wait.addEventListener(evt.click, () => {
+    if (draft.party.wait) delete draft.party.wait;
+    else draft.party.wait = true;
+    feel('tap');
+    showWait();
+    change();
+  });
   const onDate = () => {
     if (draft.party.date === date.value) return;
     draft.party.date = date.value;
+    if (!date.value) delete draft.party.wait;
+    showWait();
     change();
   };
+  showWait();
   date.addEventListener(evt.input, onDate);
   date.addEventListener(evt.change, onDate);
   const caption = textField(STR.captionPlaceholder, 'wizard-caption', { maxlength: MAX_CAPTION, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': STR.captionField });
@@ -285,6 +305,7 @@ export function setupStep(draft, change) {
   box.append(
     labeledField(STR.partyNameLabel, name, STR.partyNameHint),
     labeledField(STR.date, date, STR.dateHint),
+    waitRow,
     labeledField(STR.caption, caption, STR.captionHint),
   );
   return box;

@@ -1,4 +1,5 @@
 import { clockTime } from '../core/time.js';
+import { packTotal } from '../data/packs.js';
 
 export const MIN_LEN = 2;
 export const MAX_LEN = 15;
@@ -293,8 +294,10 @@ export function summaryText(def, state) {
 export function validateDef(def) {
   const words = wordsOf(def).filter(([answer, clue]) => answer || clue);
   const problems = [];
-  if (words.length < MIN_WORDS) problems.push(`Add at least ${MIN_WORDS} words (${words.length} so far).`);
-  if (words.length > MAX_WORDS) problems.push(`Use at most ${MAX_WORDS} words.`);
+  const fromPack = packTotal(def, 'crossword');
+  const total = words.length + fromPack;
+  if (total < MIN_WORDS) problems.push(`Add at least ${MIN_WORDS} words (${total} so far).`);
+  if (total > MAX_WORDS) problems.push(`Use at most ${MAX_WORDS} words.`);
   const seen = new Set();
   let shapeOk = true;
   words.forEach(([answer, clue], i) => {
@@ -312,7 +315,7 @@ export function validateDef(def) {
     if (seen.has(answer)) problems.push(`${answer} is in the list twice.`);
     seen.add(answer);
   });
-  if (shapeOk && words.length >= MIN_WORDS) {
+  if (shapeOk && !fromPack && words.length >= MIN_WORDS) {
     for (const w of layout(words).unplaced) problems.push(`${w.answer} does not cross any other word. Use words that share letters.`);
   }
   return problems;

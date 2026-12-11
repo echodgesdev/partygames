@@ -15,6 +15,8 @@ import {
 import * as charades from '../../js/games/charades-logic.js';
 import * as headbands from '../../js/games/headbands-logic.js';
 import * as core from '../../js/core/turn-timer.js';
+import charadesGame from '../../js/games/charades.js';
+import headbandsGame from '../../js/games/headbands.js';
 
 test('word turns: words, turn length and validation', () => {
   eq(wordsOf({ w: [' a ', null, 'b'] }), ['a', '', 'b']);
@@ -40,4 +42,13 @@ test('charades and headbands share one rule set and the core tension helpers', (
   eq(charades.tensionOf === core.tensionOf, true);
   eq(headbands.tensionTick === core.tensionTick, true);
   eq(charades.WARN_SECONDS, 10);
+});
+
+test('word turns: pack words count toward the word minimum', () => {
+  for (const game of [charadesGame, headbandsGame]) {
+    eq(game.validate({ w: [], k: [1, 40, 500] }), []);
+    eq(game.validate({ w: [] }).length > 0, true);
+    eq(game.validate({ w: ['a'], k: [1, 1, 500] }).length > 0, true);
+    eq(game.validate({ w: ['a', 'b'], k: [1, 1, 500] }), []);
+  }
 });

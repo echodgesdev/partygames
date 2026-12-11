@@ -83,7 +83,7 @@ function blank() {
 }
 
 function validate(def) {
-  return validateWords(def, STR);
+  return validateWords(def, STR, 'headbands');
 }
 
 function editor(def, onChange) {

@@ -1,0 +1,501 @@
+word,category,games,clue
+Frozen,Animated Movies,chwsx,Disney tale of Elsa and Anna
+The Lion King,Disney Classics,ch,
+Home Alone,Family Films,ch,
+Batman,Superheroes,chwsx,Dark Knight of Gotham
+Star Wars,Sci-Fi & Fantasy,ch,
+Friends,TV Shows,chsx,Sitcom set in a New York coffee shop
+Comedy,Genres,chwsx,Funny film type
+Director,Movie-Making,chsx,"Person who calls ""Action!"""
+Tom Hanks,Awards & Stars,ch,
+Toy Story,Animated Movies,ch,
+Aladdin,Disney Classics,chwsx,Street rat with a magic lamp
+Jumanji,Family Films,chwsx,Board game that comes alive
+Superman,Superheroes,chsx,Man of Steel
+Harry Potter,Sci-Fi & Fantasy,ch,
+The Simpsons,TV Shows,ch,
+Elsa,Characters,chwsx,Ice queen
+Drama,Genres,chwsx,Serious film type
+Actor,Movie-Making,chwsx,Person who plays a role
+Dwayne Johnson,Awards & Stars,ch,
+Finding Nemo,Animated Movies,ch,
+Beauty and the Beast,Disney Classics,ch,
+Matilda,Family Films,chwsx,Girl with telekinesis and a mean Trunchbull
+Spider-Man,Superheroes,ch,
+The Lord of the Rings,Sci-Fi & Fantasy,ch,
+SpongeBob SquarePants,TV Shows,ch,
+Anna,Characters,chwsx,Elsa's sister
+Action,Genres,chwsx,Chases and explosions genre
+Actress,Movie-Making,chwsx,Woman who plays a role
+Robin Williams,Awards & Stars,ch,
+Shrek,Animated Movies,chwsx,Green ogre of a swamp
+The Little Mermaid,Disney Classics,ch,
+The Sandlot,Family Films,ch,
+Wonder Woman,Superheroes,ch,
+The Hobbit,Sci-Fi & Fantasy,ch,
+Sesame Street,TV Shows,ch,
+Olaf,Characters,chwsx,Snowman who loves warm hugs
+Adventure,Genres,chs,
+Popcorn,Movie-Making,chwsx,Buttery theater snack
+Will Smith,Awards & Stars,ch,
+Moana,Animated Movies,chwsx,Polynesian voyager who sails with Maui
+Cinderella,Disney Classics,chsx,Fairy tale girl with a glass slipper
+E.T.,Family Films,ch,
+Iron Man,Superheroes,ch,
+Narnia,Sci-Fi & Fantasy,chsx,Land through a wardrobe
+Bluey,TV Shows,chwsx,Aussie cartoon about a blue heeler pup
+Simba,Characters,chwsx,Lion cub who becomes king
+Horror,Genres,chwsx,Scary film type
+Sequel,Movie-Making,chwsx,Follow-up film
+Ryan Reynolds,Awards & Stars,ch,
+Coco,Animated Movies,chwsx,Pixar film about Día de los Muertos
+Snow White,Disney Classics,ch,
+Hook,Family Films,chwsx,Peter Pan film with Robin Williams
+Captain America,Superheroes,ch,
+Avatar,Sci-Fi & Fantasy,chwsx,Blue Na'vi film
+Paw Patrol,TV Shows,ch,
+Mufasa,Characters,chwsx,Simba's father
+Romance,Genres,chwsx,Love story genre
+Script,Movie-Making,chwsx,Written lines for actors
+Meryl Streep,Awards & Stars,ch,
+Up,Animated Movies,chx,Pixar film with a house lifted by balloons
+Sleeping Beauty,Disney Classics,ch,
+Elf,Family Films,chsx,Will Ferrell in green tights
+Thor,Superheroes,chwsx,God of thunder with a hammer
+Jurassic Park,Sci-Fi & Fantasy,ch,
+Peppa Pig,TV Shows,ch,
+Nala,Characters,chwsx,Simba's friend
+Musical,Genres,chwsx,Film with song and dance
+Screenplay,Movie-Making,chsx,Film's written story
+Julia Roberts,Awards & Stars,ch,
+Cars,Animated Movies,chwsx,Pixar film starring Lightning McQueen
+Pinocchio,Disney Classics,chsx,Wooden puppet whose nose grows
+The Goonies,Family Films,ch,
+Hulk,Superheroes,chwsx,Green rage monster
+Star Trek,Sci-Fi & Fantasy,ch,
+Scooby-Doo,TV Shows,ch,
+Timon,Characters,chwsx,Meerkat who sings Hakuna Matata
+Western,Genres,chwsx,Cowboy film genre
+Camera,Movie-Making,chwsx,Device that films scenes
+Jim Carrey,Awards & Stars,ch,
+Encanto,Animated Movies,chsx,Disney film about the Madrigal family
+Bambi,Disney Classics,chwsx,Young deer in the forest
+Back to the Future,Family Films,ch,
+Black Panther,Superheroes,ch,
+Men in Black,Sci-Fi & Fantasy,ch,
+Gilligan's Island,TV Shows,ch,
+Pumbaa,Characters,chwsx,Warthog friend of Timon
+Mystery,Genres,chwsx,Whodunit genre
+Producer,Movie-Making,chsx,Person who finances a movie
+Harrison Ford,Awards & Stars,ch,
+Inside Out,Animated Movies,ch,
+Dumbo,Disney Classics,chwsx,Elephant with big flying ears
+Paddington,Family Films,chsx,Bear from Peru who loves marmalade
+Aquaman,Superheroes,chs,
+The Matrix,Sci-Fi & Fantasy,ch,
+Full House,TV Shows,ch,
+Woody,Characters,chwsx,Cowboy toy
+Thriller,Genres,chsx,Suspenseful genre
+Studio,Movie-Making,chwsx,Company that makes films
+Tom Cruise,Awards & Stars,ch,
+Despicable Me,Animated Movies,ch,
+Peter Pan,Disney Classics,ch,
+Babe,Family Films,chwsx,Pig who herds sheep
+Flash,Superheroes,chwsx,Speedy DC hero
+Wall-E,Sci-Fi & Fantasy,ch,
+Seinfeld,TV Shows,chsx,Sitcom about nothing
+Buzz Lightyear,Characters,ch,
+Fantasy,Genres,chwsx,Genre of magic and dragons
+Set,Movie-Making,chsx,Constructed scene location
+Emma Watson,Awards & Stars,ch,
+Minions,Animated Movies,chsx,Yellow goggle-wearing sidekicks
+Alice in Wonderland,Disney Classics,ch,
+Free Willy,Family Films,ch,
+The Avengers,Superheroes,ch,
+Tron,Sci-Fi & Fantasy,chwsx,Film set inside a computer
+The Office,TV Shows,ch,
+Nemo,Characters,chwsx,Clownfish who gets lost
+Animation,Genres,chs,
+Stunt,Movie-Making,chwsx,Dangerous action by a double
+Daniel Radcliffe,Awards & Stars,ch,
+Madagascar,Animated Movies,chsx,Zoo animals stranded on an island
+Lady and the Tramp,Disney Classics,ch,
+Beethoven,Family Films,chsx,Big St. Bernard dog
+Guardians of the Galaxy,Superheroes,ch,
+Dune,Sci-Fi & Fantasy,chwsx,Desert planet saga
+Stranger Things,TV Shows,ch,
+Dory,Characters,chwsx,Forgetful blue tang
+Cartoon,Genres,chwsx,Animated show
+Cast,Movie-Making,chwsx,All the actors in a film
+Chris Pratt,Awards & Stars,ch,
+Ratatouille,Animated Movies,chsx,Rat who cooks in Paris
+101 Dalmatians,Disney Classics,ch,
+Marley & Me,Family Films,ch,
+Ant-Man,Superheroes,ch,
+Transformers,Sci-Fi & Fantasy,chs,
+Mario,Characters,chwsx,Mustached plumber
+Documentary,Genres,chsx,Non-fiction film
+Crew,Movie-Making,chwsx,Behind-the-scenes workers
+Zendaya,Awards & Stars,chwsx,Star of Spider-Man and Euphoria
+Kung Fu Panda,Animated Movies,ch,
+The Jungle Book,Disney Classics,ch,
+Air Bud,Family Films,ch,
+Doctor Strange,Superheroes,ch,
+The Hunger Games,Sci-Fi & Fantasy,ch,
+Survivor,TV Shows,chsx,Reality show on a remote island
+Luigi,Characters,chwsx,Mario's brother
+Sci-fi,Genres,ch,
+Premiere,Movie-Making,chsx,First showing of a film
+How to Train Your Dragon,Animated Movies,ch,
+Mulan,Disney Classics,chwsx,Disney heroine who joins the army
+Annie,Family Films,chwsx,Orphan with a dog named Sandy
+Captain Marvel,Superheroes,ch,
+Percy Jackson,Sci-Fi & Fantasy,ch,
+American Idol,TV Shows,ch,
+Bart Simpson,Characters,ch,
+Family,Genres,chwsx,Kid-friendly genre
+Trailer,Movie-Making,chwsx,Preview of a coming movie
+Charlie Chaplin,Awards & Stars,ch,
+"Monsters, Inc.",Animated Movies,ch,
+Pocahontas,Disney Classics,chs,
+Grease,Family Films,chwsx,Musical with Danny and Sandy
+Black Widow,Superheroes,ch,
+Spiderwick,Sci-Fi & Fantasy,chs,
+Jeopardy,TV Shows,chsx,Quiz show answered in question form
+Homer Simpson,Characters,ch,
+Superhero,Genres,chs,
+Ticket,Movie-Making,chwsx,Pass to get into a theater
+Walt Disney,Awards & Stars,ch,
+The Incredibles,Animated Movies,ch,
+Hercules,Disney Classics,chsx,Disney demigod hero
+The Sound of Music,Family Films,ch,
+Hawkeye,Superheroes,chwsx,Archer Avenger
+Twilight,Sci-Fi & Fantasy,chs,
+Wheel of Fortune,TV Shows,ch,
+Mickey,Characters,chwsx,Famous Disney mouse
+Spy,Genres,chsx,Secret agent genre
+Theater,Movie-Making,chwsx,Place to watch films
+Steven Spielberg,Awards & Stars,ch,
+Wreck-It Ralph,Animated Movies,ch,
+Tarzan,Disney Classics,chwsx,Ape man of the jungle
+Willy Wonka,Family Films,ch,
+Shazam,Superheroes,chwsx,Boy who says a word to become a hero
+The Price Is Right,TV Shows,ch,
+Donald,Characters,chwsx,Duck with a sailor hat
+Heist,Genres,chwsx,Robbery caper genre
+Cinema,Movie-Making,chwsx,Movie house
+George Lucas,Awards & Stars,ch,
+Big Hero 6,Animated Movies,ch,
+The Aristocats,Disney Classics,ch,
+Charlie and the Chocolate Factory,Family Films,ch,
+Deadpool,Superheroes,chs,
+Stardust,Sci-Fi & Fantasy,chs,
+Saturday Night Live,TV Shows,ch,
+Snoopy,Characters,chwsx,Charlie Brown's beagle
+Disaster,Genres,chs,
+Screen,Movie-Making,chwsx,Where films are projected
+Alfred Hitchcock,Awards & Stars,ch,
+Zootopia,Animated Movies,chsx,Disney city of talking animals
+Robin Hood,Disney Classics,ch,
+The Parent Trap,Family Films,ch,
+Wolverine,Superheroes,chs,
+The NeverEnding Story,Sci-Fi & Fantasy,ch,
+Charlie Brown,Characters,ch,
+Silent film,Genres,ch,
+Clapboard,Movie-Making,chsx,Slate snapped before a take
+Turning Red,Animated Movies,ch,
+The Rescuers,Disney Classics,ch,
+Freaky Friday,Family Films,ch,
+Cyborg,Superheroes,chwsx,"Half-man, half-machine hero"
+Willow,Sci-Fi & Fantasy,chwsx,Fantasy about a little farmer with a baby
+Mister Rogers,TV Shows,ch,
+Winnie,Characters,chwsx,Bear who loves honey
+Reality TV,Genres,ch,
+Take,Movie-Making,chwsx,One try at filming a scene
+Golden Globe,Awards & Stars,ch,
+Luca,Animated Movies,chwsx,Pixar film about sea monsters in Italy
+Fantasia,Disney Classics,chsx,Mickey as a sorcerer's apprentice
+Mrs. Doubtfire,Family Films,ch,
+Robin,Superheroes,chwsx,Batman's sidekick
+Labyrinth,Sci-Fi & Fantasy,chs,
+Barney,TV Shows,chwsx,Purple dinosaur
+Tigger,Characters,chwsx,Bouncy stripy pal
+Soap opera,Genres,ch,
+Cut,Movie-Making,chsx,Director's word to stop filming
+Emmy,Awards & Stars,chwsx,TV's top trophy
+Brave,Animated Movies,chwsx,Pixar story of an archer princess Merida
+Tangled,Disney Classics,chwsx,Rapunzel's tale with a frying pan
+Night at the Museum,Family Films,ch,
+Joker,Superheroes,chwsx,Batman's clown-faced foe
+The Golden Compass,Sci-Fi & Fantasy,ch,
+Teletubbies,TV Shows,chs,
+Eeyore,Characters,chwsx,Gloomy donkey
+Talk show,Genres,ch,
+Tony,Awards & Stars,chwsx,Broadway trophy
+Ice Age,Animated Movies,ch,
+Princess and the Frog,Disney Classics,ch,
+Stuart Little,Family Films,ch,
+Catwoman,Superheroes,chs,
+Dora the Explorer,TV Shows,ch,
+Piglet,Characters,chwsx,Small friend of Pooh
+Game show host,Genres,ch,
+Scene,Movie-Making,chwsx,Part of a film in one place
+Grammy,Awards & Stars,chwsx,Music's top trophy
+Happy Feet,Animated Movies,ch,
+Lilo & Stitch,Disney Classics,ch,
+Charlotte's Web,Family Films,ch,
+Green Lantern,Superheroes,ch,
+Close Encounters,Sci-Fi & Fantasy,ch,
+Blue's Clues,TV Shows,ch,
+Kermit,Characters,chwsx,Green frog Muppet
+Late night,Genres,ch,
+Film,Movie-Making,chwsx,"Movie, in short"
+Academy Awards,Awards & Stars,ch,
+Rio,Animated Movies,chsx,Animated film about a blue macaw
+Atlantis,Disney Classics,chs,
+Mighty Ducks,Family Films,ch,
+Loki,Superheroes,chwsx,Thor's trickster brother
+Interstellar,Sci-Fi & Fantasy,chs,
+The Muppet Show,TV Shows,ch,
+Miss Piggy,Characters,ch,
+Sports movie,Genres,ch,
+Oscar,Movie-Making,chwsx,Golden statuette
+Hollywood,Awards & Stars,chsx,Home of the film industry
+Sing,Animated Movies,chws,
+Treasure Planet,Disney Classics,ch,
+The Karate Kid,Family Films,ch,
+Thanos,Superheroes,chwsx,Snap-happy villain with a gauntlet
+Gravity,Sci-Fi & Fantasy,chwsx,Space film with Sandra Bullock
+Gravity Falls,TV Shows,ch,
+Elmo,Characters,chwsx,Red furry Sesame Street monster
+Road trip,Genres,ch,
+Award,Movie-Making,chwsx,Prize for a performance
+Walk of Fame,Awards & Stars,ch,
+Trolls,Animated Movies,chwsx,"Colorful, hair-raising singers"
+Oliver & Company,Disney Classics,ch,
+Rookie of the Year,Family Films,ch,
+Venom,Superheroes,chwsx,Symbiote antihero
+Hugo,Sci-Fi & Fantasy,chwsx,Boy in a Paris train station
+Phineas and Ferb,TV Shows,ch,
+Big Bird,Characters,ch,
+Buddy comedy,Genres,ch,
+Red carpet,Movie-Making,ch,
+Broadway,Awards & Stars,chsx,New York theater district
+Cloudy with a Chance of Meatballs,Animated Movies,ch,
+The Fox and the Hound,Disney Classics,ch,
+Little Giants,Family Films,ch,
+Supergirl,Superheroes,chs,
+Avatar The Last Airbender,TV Shows,ch,
+Cookie Monster,Characters,ch,
+Rom-com,Genres,ch,
+Autograph,Movie-Making,chsx,Star's signature
+Disney World,Awards & Stars,ch,
+The Lego Movie,Animated Movies,ch,
+Winnie the Pooh,Disney Classics,ch,
+Cool Runnings,Family Films,ch,
+Batgirl,Superheroes,chs,
+Fantastic Beasts,Sci-Fi & Fantasy,ch,
+Teen Wolf,TV Shows,ch,
+Grover,Characters,chwsx,Blue Sesame Street monster
+Parody,Genres,chwsx,Spoof genre
+Paparazzi,Movie-Making,chsx,Celebrity-chasing photographers
+Universal Studios,Awards & Stars,ch,
+Spirited Away,Animated Movies,ch,
+Mary Poppins,Disney Classics,ch,Nanny with a magic umbrella
+Remember the Titans,Family Films,ch,
+Wizard,Sci-Fi & Fantasy,chwsx,Spell caster
+Happy Days,TV Shows,ch,
+Bert,Characters,chwsx,Ernie's roommate
+Satire,Genres,chwsx,Mocking humor genre
+Celebrity,Movie-Making,chsx,Famous person
+Netflix,Awards & Stars,chwsx,Streaming red-logo giant
+My Neighbor Totoro,Animated Movies,ch,
+The Sword in the Stone,Disney Classics,ch,
+Space Jam,Family Films,ch,
+Dragon,Sci-Fi & Fantasy,chwsx,Fire-breathing beast
+Cheers,TV Shows,chwsx,Bar where everybody knows your name
+Ernie,Characters,chwsx,Bert's rubber-duck-loving roommate
+Prequel,Genres,chwsx,Story that comes before the original
+Star,Movie-Making,chwsx,Famous performer
+Hulu,Awards & Stars,chwsx,Streaming service with a green logo
+Bolt,Animated Movies,chwsx,Disney dog who thinks he has powers
+Song of the South,Disney Classics,ch,
+Ghostbusters,Family Films,chs,
+Teen Titans,Superheroes,ch,
+Alien,Sci-Fi & Fantasy,chwsx,Visitor from another planet
+Frasier,TV Shows,chwsx,Seattle radio psychiatrist
+Yoda,Characters,chwsx,Small green Jedi master
+Remake,Genres,chwsx,New version of an old film
+Extra,Movie-Making,chwsx,Background actor
+Disney Plus,Awards & Stars,ch,
+Chicken Run,Animated Movies,ch,
+Brother Bear,Disney Classics,ch,
+Gremlins,Family Films,chsx,Little creatures you shouldn't feed after midnight
+Justice League,Superheroes,ch,
+Robot,Sci-Fi & Fantasy,chwsx,Mechanical man
+The Brady Bunch,TV Shows,ch,
+Darth Vader,Characters,ch,
+Reboot,Genres,chwsx,Fresh restart of a franchise
+Stuntman,Movie-Making,chs,
+YouTube,Awards & Stars,chs,
+Kubo,Animated Movies,chs,
+Home on the Range,Disney Classics,ch,
+Mannequin,Family Films,chs,
+X-Men,Superheroes,ch,
+Spaceship,Sci-Fi & Fantasy,chsx,Vessel for galaxy travel
+The Addams Family,TV Shows,ch,
+Luke Skywalker,Characters,ch,
+Spin-off,Genres,ch,
+Costume,Movie-Making,chwsx,Outfit for a role
+TikTok,Awards & Stars,chs,
+Coraline,Animated Movies,chsx,Stop-motion film with button eyes
+Bedknobs and Broomsticks,Disney Classics,ch,
+Big,Family Films,chsx,Tom Hanks as a kid in a man's body
+Fantastic Four,Superheroes,ch,
+Lightsaber,Sci-Fi & Fantasy,chsx,Jedi's glowing sword
+The Munsters,TV Shows,ch,
+Han Solo,Characters,ch,
+Franchise,Genres,chs,
+Makeup,Movie-Making,chwsx,Cosmetics for actors
+Spotify,Awards & Stars,chs,
+The Secret Life of Pets,Animated Movies,ch,
+Pete's Dragon,Disney Classics,ch,
+Splash,Family Films,chwsx,Tom Hanks and a mermaid
+Time machine,Sci-Fi & Fantasy,ch,
+Bewitched,TV Shows,chs,
+Chewbacca,Characters,chsx,Wookiee co-pilot
+Trilogy,Genres,chwsx,Set of three films
+Soundtrack,Movie-Making,chsx,Music from a film
+Hotel Transylvania,Animated Movies,ch,
+Enchanted,Disney Classics,chs,
+Titanic,Family Films,chwsx,Ship that hit an iceberg
+Kryptonite,Superheroes,chsx,Superman's weak spot
+Wand,Sci-Fi & Fantasy,chwsx,Wizard's stick
+I Love Lucy,TV Shows,ch,
+R2-D2,Characters,ch,
+Classic,Genres,chwsx,Timeless film
+Credits,Movie-Making,chwsx,List shown at the end
+DreamWorks,Awards & Stars,chsx,Studio behind Shrek
+Megamind,Animated Movies,chs,
+Maleficent,Disney Classics,chs,
+Jaws,Family Films,chwsx,Shark film that needed a bigger boat
+Utility belt,Superheroes,ch,
+Magic carpet,Sci-Fi & Fantasy,ch,
+The Mandalorian,TV Shows,ch,
+Blockbuster,Genres,chsx,Huge summer hit
+Subtitles,Movie-Making,chsx,Words along the bottom of the screen
+Warner Bros,Awards & Stars,ch,
+Open Season,Animated Movies,ch,
+Cruella,Disney Classics,chwsx,Spotted-coat villain origin story
+Forrest Gump,Family Films,ch,
+Cape,Superheroes,chwsx,Hero's flowing garment
+Fairy,Sci-Fi & Fantasy,chwsx,Winged sprite
+Modern Family,TV Shows,ch,
+Hermione,Characters,chsx,Brainy witch
+Indie,Genres,chwsx,Low-budget independent film
+Special effects,Movie-Making,ch,
+Paramount,Awards & Stars,chsx,Studio with a mountain logo
+Over the Hedge,Animated Movies,ch,
+Mickey Mouse,Disney Classics,ch,
+The Wizard of Oz,Family Films,ch,
+Mask,Superheroes,chwsx,Hero's face covering
+Unicorn,Sci-Fi & Fantasy,chwsx,Horned horse
+Parks and Recreation,TV Shows,ch,
+Dumbledore,Characters,chsx,Hogwarts headmaster
+Cult film,Genres,ch,
+Green screen,Movie-Making,ch,
+Lucasfilm,Awards & Stars,chs,
+Bee Movie,Animated Movies,ch,
+Donald Duck,Disney Classics,ch,
+Sidekick,Superheroes,chsx,Hero's helper
+Goblin,Sci-Fi & Fantasy,chwsx,Greedy green creature
+The Big Bang Theory,TV Shows,ch,
+Hagrid,Characters,chwsx,Giant Hogwarts groundskeeper
+Binge-watch,Genres,ch,
+Marvel Studios,Awards & Stars,ch,
+Antz,Animated Movies,chwsx,Ant colony animated film
+Goofy,Disney Classics,chwsx,Dopey Disney dog
+The Greatest Showman,Family Films,ch,
+Villain,Superheroes,chwsx,The bad guy
+Dinosaur,Sci-Fi & Fantasy,chsx,Prehistoric giant
+Doctor Who,TV Shows,ch,
+Gandalf,Characters,chwsx,Wizard in a pointy hat
+Editor,Movie-Making,chwsx,Person who trims the footage
+A Bug's Life,Animated Movies,ch,
+Pluto,Disney Classics,chwsx,Mickey's pet pup
+Wonka,Family Films,chwsx,Chocolate maker prequel
+Hero,Superheroes,chwsx,The good guy
+Wormhole,Sci-Fi & Fantasy,chs,
+Downton Abbey,TV Shows,ch,
+Frodo,Characters,chwsx,Ring bearer
+Lighting,Movie-Making,chs,
+Muppets,Awards & Stars,chsx,Jim Henson's felt crew
+Abominable,Animated Movies,chs,
+Minnie,Disney Classics,chwsx,Mickey's sweetheart
+Barbie,Family Films,chwsx,Doll-based hit with Ken
+Superpower,Superheroes,chs,
+Hobbit,Sci-Fi & Fantasy,chwsx,Short furry-footed fantasy folk
+The Crown,TV Shows,ch,
+Boom mic,Movie-Making,ch,
+Sonic the Hedgehog,Animated Movies,ch,
+Disneyland,Disney Classics,chs,
+Dolittle,Family Films,chs,
+Secret identity,Superheroes,ch,
+Bob the Builder,TV Shows,ch,
+Donkey,Characters,chwsx,Talkative sidekick
+Film reel,Movie-Making,ch,
+Hogwarts,Awards & Stars,chsx,Wizard school
+The Bad Guys,Animated Movies,ch,
+Pixar,Disney Classics,chwsx,Animation studio with a bouncing lamp
+Flubber,Family Films,chwsx,Green goo from a professor
+Bat-Signal,Superheroes,ch,
+Thomas the Tank Engine,TV Shows,ch,
+Fiona,Characters,chwsx,Shrek's wife
+Blooper,Movie-Making,chwsx,Flub in a take
+Gotham,Awards & Stars,chwsx,Batman's city
+Puss in Boots,Animated Movies,ch,
+"Honey, I Shrunk the Kids",Family Films,ch,
+Marvel,Superheroes,chwsx,Comics giant behind the Avengers
+Arthur,TV Shows,chwsx,Aardvark cartoon on PBS
+Stitch,Characters,chwsx,Blue alien from Hawaii
+Cameo,Movie-Making,chwsx,Brief guest appearance
+Wakanda,Awards & Stars,chwsx,Black Panther's kingdom
+Sister Act,Family Films,ch,
+Magic School Bus,TV Shows,ch,
+Baloo,Characters,chwsx,Bear who sings the Bare Necessities
+Drive-in,Movie-Making,ch,
+Arendelle,Awards & Stars,chsx,Frozen kingdom
+The Princess Bride,Family Films,ch,
+Wild Kratts,TV Shows,ch,
+Mowgli,Characters,chwsx,Boy raised by wolves
+Matinee,Movie-Making,chwsx,Afternoon showing
+Reading Rainbow,TV Shows,ch,
+Snack bar,Movie-Making,ch,
+Neverland,Awards & Stars,chsx,Where Peter Pan lives
+Nickelodeon,TV Shows,chs,
+Tinker Bell,Characters,ch,
+Opening night,Movie-Making,ch,
+Oz,Awards & Stars,chx,Land beyond the yellow brick road
+Cartoon Network,TV Shows,ch,
+Captain Hook,Characters,ch,
+Box office,Movie-Making,ch,
+Agrabah,Awards & Stars,chsx,Aladdin's city
+Looney Tunes,TV Shows,ch,
+Movie night,Movie-Making,ch,
+Pride Rock,Awards & Stars,ch,
+Tom and Jerry,TV Shows,ch,
+Ariel,Characters,chwsx,Mermaid who wants legs
+Streaming,Movie-Making,chsx,Watching online
+Bikini Bottom,Awards & Stars,ch,
+Wipeout,TV Shows,chwsx,Obstacle course game show
+Belle,Characters,chwsx,Book-loving girl and a Beast
+Remote,Movie-Making,chwsx,TV controller
+Springfield,Awards & Stars,chsx,Simpsons' hometown
+Shark Tank,TV Shows,ch,
+Jasmine,Characters,chwsx,Princess of Agrabah
+Channel,Movie-Making,chwsx,TV station
+The Voice,TV Shows,ch,
+Genie,Characters,chwsx,Lamp-dwelling wish granter
+Episode,Movie-Making,chwsx,One installment of a series
+Tatooine,Awards & Stars,chsx,Luke's desert home planet
+Dancing with the Stars,TV Shows,ch,

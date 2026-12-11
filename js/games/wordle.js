@@ -4,6 +4,8 @@ import { wait } from '../core/feel.js';
 import { celebrate, feel } from '../data/juice.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
+import { packTotal } from '../data/packs.js';
+import { packPicker } from './pack-picker.js';
 import {
   MARK, MAX_GUESSES, MAX_LEN, MIN_LEN,
   bestWord, cleanWord, currentStatus, done, guessesUsed, shareText, guessAnnouncement, keyMarksFor, nextRound, normalizeState, progress, scoreGuess, solvedCount, submitGuess,
@@ -55,6 +57,8 @@ function blank() {
 }
 
 function validate(def) {
+  const own = words(def);
+  if (!own.length && packTotal(def, 'wordle') > 0) return [];
   return validateWords(def?.w);
 }
 
@@ -64,12 +68,26 @@ function words(def) {
 
 function editor(def, onChange) {
   let list = [...words(def)];
+  let k = Array.isArray(def?.k) ? def.k : null;
   const box = div('stack wordle-editor');
   const rows = ol('wordle-edit-list');
   const add = button(STR.add, STR.add, 'primary');
+  const picker = packPicker({
+    type: 'wordle',
+    value: k,
+    max: Infinity,
+    step: 1,
+    start: 5,
+    onChange: (next) => {
+      k = next;
+      commit();
+    },
+  });
 
   function commit() {
-    onChange({ w: [...list] });
+    const out = { w: [...list] };
+    if (k) out.k = k;
+    onChange(out);
   }
 
   function renderRows() {
@@ -133,7 +151,7 @@ function editor(def, onChange) {
   });
 
   renderRows();
-  box.append(rows, add);
+  box.append(picker.el, rows, add);
   return box;
 }
 

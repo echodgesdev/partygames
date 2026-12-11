@@ -5,6 +5,7 @@ import { soundButton } from '../ui/sound-button.js';
 import { partyHeader } from '../components/party-bar.js';
 import { findGame, gameCtx, isPlayable, loadSession, role } from '../data/session.js';
 import { boothGame, gameType, isListed, plusOnePlays } from '../games/index.js';
+import { todayKey, waitingForDay } from '../components/parties-logic.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
@@ -39,7 +40,8 @@ export function mount(root, params) {
       mountNotFound(root, STR.gameNotFound);
       return;
     }
-    if (!isPlayable(game) || (session.role === role.plus && !plusOnePlays(game))) {
+    const shut = !session.isHost && waitingForDay(session.party, todayKey());
+    if (shut || !isPlayable(game) || (session.role === role.plus && !plusOnePlays(game))) {
       location.replace(routes.party(params.id));
       return;
     }

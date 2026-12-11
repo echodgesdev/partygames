@@ -1,3 +1,5 @@
+import { packTotal } from '../data/packs.js';
+
 // Rules shared by the pass-the-phone word games (Charades, Headbands): the word pile, turn length, saved state and scores.
 export const SECONDS = [30, 45, 60, 90, 120];
 export const DEFAULT_SECONDS = 60;
@@ -18,8 +20,11 @@ export function turnSeconds(def) {
   return SECONDS.includes(def?.t) ? def.t : DEFAULT_SECONDS;
 }
 
-export function validateDef(def) {
-  const problems = { words: filledCount(def) < MIN_WORDS, long: false, seconds: false };
+// `type` (charades / headbands) counts the def's word-pack words too.
+export function validateDef(def, type) {
+  const total = filledCount(def) + (type ? packTotal(def, type) : 0);
+  const problems = { words: total < MIN_WORDS, long: false, seconds: false };
+  if (total > MAX_WORDS) problems.many = true;
   problems.long = wordsOf(def).some((w) => w.length > MAX_WORD);
   problems.seconds = def?.t !== undefined && !SECONDS.includes(def.t);
   return problems;

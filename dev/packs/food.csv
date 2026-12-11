@@ -1,0 +1,501 @@
+word,category,games,clue
+Pizza,Fast Food & Snacks,hcwsx,Round Italian pie cut in slices
+Ice cream,Desserts & Sweets,hc,
+Hot dog,Fast Food & Snacks,hc,
+Hamburger,Fast Food & Snacks,hcsx,Beef patty in a bun
+Spaghetti,Dishes Around the World,hcsx,Long thin pasta twirled on a fork
+Pancake,Breakfast,hcwsx,Flat breakfast stack flipped in a pan
+Banana,Fruit,hws,
+Apple,Fruit,hcwsx,Fruit said to keep the doctor away
+Popcorn,Fast Food & Snacks,hcwsx,Movie snack that pops
+Chocolate,Desserts & Sweets,hsx,Sweet made from cacao beans
+Cookie,Desserts & Sweets,hcwsx,"Treat with chips, baked on a sheet"
+Sandwich,Fast Food & Snacks,hcs,
+Orange,Fruit,hwsx,Juicy citrus fruit
+Cheese,Cheese & Dairy,hwsx,A mouse's favorite
+Taco,Dishes Around the World,hcwsx,Folded tortilla with filling
+Lemonade,Drinks,hcsx,Sweet and sour summer drink
+Watermelon,Fruit,hcs,
+Strawberry,Fruit,hsx,Red berry with seeds outside
+French fries,Fast Food & Snacks,hc,
+Cake,Desserts & Sweets,hcwsx,Birthday dessert with candles
+Doughnut,Desserts & Sweets,hcsx,Ring-shaped fried treat
+Cupcake,Desserts & Sweets,hcwsx,Small frosted treat
+Pasta,Dishes Around the World,hcws,
+Salad,Vegetables,hcwsx,Bowl of mixed greens
+Soup,Dishes Around the World,hcwsx,Hot liquid meal eaten with a spoon
+Bread,Baking & Bread,hcwsx,Loaf for toast
+Butter,Cheese & Dairy,hwsx,Spread made from cream
+Milkshake,Drinks,hcs,
+Cereal,Breakfast,hcwsx,Breakfast flakes in a bowl
+Waffle,Breakfast,hcwsx,Breakfast grid with syrup pockets
+Toast,Breakfast,hcwsx,Browned bread slice
+Egg,Breakfast,hcsx,Laid by a hen
+Bacon,Meat & Seafood,hws,
+Sausage,Meat & Seafood,hcwsx,Link of seasoned ground meat
+Chicken,Meat & Seafood,hcwsx,Poultry often fried
+Steak,Meat & Seafood,hcwsx,Thick cut of grilled beef
+Candy,Desserts & Sweets,hcwsx,Sugary sweet
+Lollipop,Desserts & Sweets,hcs,
+Pretzel,Fast Food & Snacks,hcwsx,Knotted salty snack
+Nachos,Fast Food & Snacks,hcwsx,Chips smothered in melted cheese
+Burrito,Dishes Around the World,hcwsx,Rolled up tortilla stuffed with beans and rice
+Sushi,Dishes Around the World,hcwsx,Japanese rice and raw fish rolls
+Grapes,Fruit,hws,
+Pineapple,Fruit,hcsx,Spiky tropical fruit
+Coconut,Fruit,hcwsx,Hairy tropical nut with milk inside
+Carrot,Vegetables,hcwsx,Orange root that rabbits love
+Broccoli,Vegetables,hcsx,Little green trees on a plate
+Corn,Vegetables,hcws,
+Potato,Vegetables,hcwsx,Spud
+Tomato,Vegetables,hcwsx,Red fruit often mistaken for a vegetable
+Pumpkin,Vegetables,hcwsx,Halloween jack-o'-lantern base
+Onion,Vegetables,hcwsx,Layered veggie that makes you cry
+Mushroom,Vegetables,hcs,
+Peanut butter,Fast Food & Snacks,hc,
+Jelly,Desserts & Sweets,hcwsx,Fruit spread
+Honey,Desserts & Sweets,hcwsx,Golden syrup from bees
+Marshmallow,Desserts & Sweets,hcsx,Fluffy sweet roasted over a campfire
+Cotton candy,Desserts & Sweets,hc,
+Brownie,Desserts & Sweets,hcwsx,Fudgy square dessert
+Pie,Desserts & Sweets,hcs,
+Muffin,Baking & Bread,hcwsx,Small round baked good
+Bagel,Baking & Bread,hcwsx,Chewy bread ring
+Croissant,Baking & Bread,hcsx,Flaky French crescent
+Pie crust,Baking & Bread,hc,
+Hot chocolate,Drinks,hc,
+Orange juice,Drinks,hc,
+Milk,Drinks,hcwsx,White drink from a cow
+Coffee,Drinks,hws,
+Tea,Drinks,hcsx,Steeped in a cup
+Soda,Drinks,hcwsx,Fizzy drink
+Water,Drinks,hwsx,Clear drink with no calories
+Smoothie,Drinks,hcsx,Blended fruit drink
+Lasagna,Dishes Around the World,hcws,
+Meatball,Meat & Seafood,hcsx,Round ball of ground meat
+Spaghetti and meatballs,Dishes Around the World,hc,
+Mac and cheese,Dishes Around the World,hc,
+Grilled cheese,Fast Food & Snacks,hc,
+Pot roast,Dishes Around the World,hc,
+Fried chicken,Meat & Seafood,hc,
+Chicken nuggets,Fast Food & Snacks,hc,
+Chicken wings,Fast Food & Snacks,hc,
+Onion rings,Fast Food & Snacks,hc,
+Mashed potatoes,Vegetables,hc,
+Baked potato,Vegetables,hc,
+Corn on the cob,Vegetables,hc,
+Chili,Dishes Around the World,hcwsx,Spicy stew with beans
+Hot sauce,Herbs & Spices,hc,
+Ketchup,Fast Food & Snacks,hcwsx,Red tomato condiment
+Mustard,Fast Food & Snacks,hcwsx,Yellow hot dog topping
+Mayonnaise,Fast Food & Snacks,hcs,
+Pickle,Vegetables,hwsx,Cucumber in brine
+Cucumber,Vegetables,hcsx,Cool green veggie
+Lettuce,Vegetables,hcwsx,Leafy salad base
+Spinach,Vegetables,hcwsx,Leafy green that gave Popeye strength
+Celery,Vegetables,hcws,
+Peas,Vegetables,hwsx,Little green balls in a pod
+Beans,Vegetables,hcwsx,Chili legumes
+Pepper,Herbs & Spices,hcwsx,Black spice for the shaker
+Salt,Herbs & Spices,hcwsx,Seasoning for the shaker
+Sugar,Desserts & Sweets,hws,
+Flour,Baking & Bread,hcwsx,Ground wheat for baking
+Dough,Baking & Bread,hcwsx,Mix that rises before baking
+Oven,Kitchen Things,hcwsx,Appliance for baking
+Frying pan,Kitchen Things,hc,
+Spatula,Kitchen Things,hcwsx,Flipping tool
+Whisk,Kitchen Things,hcws,
+Rolling pin,Kitchen Things,hc,
+Blender,Kitchen Things,hcwsx,Machine that makes smoothies
+Toaster,Kitchen Things,hcwsx,Pops up bread
+Microwave,Kitchen Things,hcsx,Heats food in a flash
+Refrigerator,Kitchen Things,hcsx,Keeps food cold
+Spoon,Kitchen Things,hcws,
+Fork,Kitchen Things,hcwsx,Four-pronged eating tool
+Knife,Kitchen Things,hcwsx,Cutting tool
+Chopsticks,Kitchen Things,hcsx,Asian eating sticks
+Plate,Kitchen Things,hcwsx,Dinner dish
+Bowl,Kitchen Things,hcws,
+Cup,Kitchen Things,hcsx,Holds a drink
+Straw,Kitchen Things,hcwsx,Sip through it
+Napkin,Kitchen Things,hcwsx,Wipes your mouth
+Barbecue,Fast Food & Snacks,hcsx,Grilled outdoor feast
+Picnic,Fast Food & Snacks,hcws,
+Lunchbox,Kitchen Things,hcs,
+Kettle,Kitchen Things,hcwsx,Whistles when water boils
+Teapot,Kitchen Things,hcwsx,Short and stout
+Peach,Fruit,hcwsx,Fuzzy summer fruit
+Pear,Fruit,hcwsx,Bell-shaped fruit
+Cherry,Fruit,hcws,
+Lemon,Fruit,hcwsx,Sour yellow citrus
+Lime,Fruit,hcwsx,Green citrus
+Grapefruit,Fruit,hcsx,Tart pink citrus
+Mango,Fruit,hcwsx,Sweet tropical fruit
+Kiwi,Fruit,hcws,
+Blueberry,Fruit,hcsx,Small blue fruit
+Raspberry,Fruit,hcsx,Red berry that also names a rude noise
+Blackberry,Fruit,hcsx,Dark bramble fruit
+Cantaloupe,Fruit,hcsx,Orange melon
+Avocado,Fruit,hcws,
+Plum,Fruit,hwsx,Purple stone fruit
+Apricot,Fruit,hcwsx,Small orange stone fruit
+Fig,Fruit,hsx,Fruit in a famous cookie
+Pomegranate,Fruit,hcsx,Fruit full of red seeds
+Papaya,Fruit,hcws,
+Tangerine,Fruit,hcsx,Small easy-peel citrus
+Cranberry,Fruit,hsx,Tart Thanksgiving berry
+Raisin,Fruit,hcwsx,Dried grape
+Dates,Fruit,hwsx,Sweet fruit from a palm
+Guacamole,Dishes Around the World,hcs,
+Salsa,Dishes Around the World,hcwsx,Chunky tomato dip
+Hummus,Dishes Around the World,hcwsx,Chickpea dip
+Quesadilla,Dishes Around the World,hcsx,Cheese-filled grilled tortilla
+Enchilada,Dishes Around the World,hcsx,Rolled tortilla baked in sauce
+Fajitas,Dishes Around the World,hcws,
+Tamale,Dishes Around the World,hcwsx,Corn husk wrapped treat
+Pad Thai,Dishes Around the World,hc,
+Fried rice,Dishes Around the World,hc,
+Egg roll,Dishes Around the World,hc,
+Dumpling,Dishes Around the World,hcsx,Stuffed dough pocket
+Ramen,Dishes Around the World,hcwsx,Japanese noodle soup
+Curry,Dishes Around the World,hcwsx,Spiced stew from India
+Falafel,Dishes Around the World,hcws,
+Gyro,Dishes Around the World,hcwsx,Greek meat wrap
+Paella,Dishes Around the World,hcwsx,Spanish rice dish
+Pierogi,Dishes Around the World,hcwsx,Polish stuffed dumpling
+Schnitzel,Dishes Around the World,hcsx,Breaded cutlet from Germany
+Risotto,Dishes Around the World,hcws,
+Ravioli,Dishes Around the World,hcwsx,Stuffed pasta squares
+Fettuccine,Dishes Around the World,hcsx,Flat ribbon pasta
+Gnocchi,Dishes Around the World,hcwsx,Potato dumplings
+Fondue,Cheese & Dairy,hcwsx,Melted cheese in a pot
+Stir fry,Dishes Around the World,hc,
+Kebab,Dishes Around the World,hcws,
+Bruschetta,Dishes Around the World,hcsx,Tomato topped toast
+Tiramisu,Desserts & Sweets,hcsx,Coffee flavored Italian dessert
+Crepe,Breakfast,hcwsx,Thin French pancake
+Quiche,Dishes Around the World,hcwsx,Savory egg tart
+Omelet,Breakfast,hcws,
+Oatmeal,Breakfast,hcwsx,Warm porridge
+French toast,Breakfast,hc,
+Hash browns,Breakfast,hc,
+Scrambled eggs,Breakfast,hc,
+Fried egg,Breakfast,hc,
+Boiled egg,Breakfast,hc,
+Granola,Breakfast,hcwsx,Crunchy oats and nuts
+Yogurt,Cheese & Dairy,hwsx,Cultured dairy snack
+Cream cheese,Cheese & Dairy,hc,
+Cheddar,Cheese & Dairy,hcwsx,Sharp orange cheese
+Mozzarella,Cheese & Dairy,hcs,
+Parmesan,Cheese & Dairy,hcsx,Hard grated Italian cheese
+Swiss cheese,Cheese & Dairy,hc,
+Brie,Cheese & Dairy,hwsx,Soft French cheese
+Feta,Cheese & Dairy,hwsx,Crumbly Greek cheese
+Gouda,Cheese & Dairy,hwsx,Dutch cheese
+Cottage cheese,Cheese & Dairy,hc,
+Whipped cream,Cheese & Dairy,hc,
+Sour cream,Cheese & Dairy,hc,
+Cream,Cheese & Dairy,hws,
+Pepperoni,Meat & Seafood,hcsx,Spicy pizza topping
+Meatloaf,Meat & Seafood,hcsx,Baked loaf of ground beef
+Ham,Meat & Seafood,hcsx,Pink holiday meat
+Turkey,Meat & Seafood,hcwsx,Thanksgiving centerpiece
+Ribs,Meat & Seafood,hcws,
+Pork chop,Meat & Seafood,hc,
+Lamb,Meat & Seafood,hcwsx,Young sheep meat
+Salami,Meat & Seafood,hcwsx,Cured sandwich meat
+Jerky,Fast Food & Snacks,hcwsx,Dried chewy meat snack
+Shrimp,Meat & Seafood,hcwsx,Small pink seafood
+Lobster,Meat & Seafood,hcws,
+Crab,Meat & Seafood,hcwsx,Sideways walker with claws
+Salmon,Meat & Seafood,hcwsx,Pink fish that swims upstream
+Tuna,Meat & Seafood,hcwsx,Fish found in a can
+Oyster,Meat & Seafood,hwsx,Shellfish that may hold a pearl
+Clam,Meat & Seafood,hcws,
+Fish and chips,Meat & Seafood,hc,
+Fish sticks,Meat & Seafood,hc,
+Calamari,Meat & Seafood,hcsx,Fried squid
+Sardines,Meat & Seafood,hsx,Tiny canned fish
+Scallops,Meat & Seafood,hsx,Seared seafood in a shell
+Basil,Herbs & Spices,hcwsx,Pesto herb
+Mint,Herbs & Spices,hcws,
+Parsley,Herbs & Spices,hwsx,Common garnish herb
+Oregano,Herbs & Spices,hwsx,Pizza seasoning herb
+Thyme,Herbs & Spices,hwsx,Small leafy herb
+Rosemary,Herbs & Spices,hsx,Piney herb for roasts
+Cinnamon,Herbs & Spices,hs,
+Ginger,Herbs & Spices,hws,
+Garlic,Herbs & Spices,hwsx,Smelly bulb that wards off vampires
+Vanilla,Herbs & Spices,hwsx,Popular ice cream flavor
+Nutmeg,Herbs & Spices,hwsx,Eggnog spice
+Paprika,Herbs & Spices,hws,
+Cumin,Herbs & Spices,hwsx,Earthy taco spice
+Cilantro,Herbs & Spices,hsx,Herb in salsa
+Dill,Herbs & Spices,hwsx,Pickle herb
+Saffron,Herbs & Spices,hwsx,Costly yellow spice
+Wasabi,Herbs & Spices,hcws,
+Ketchup bottle,Kitchen Things,hc,
+Sprinkles,Desserts & Sweets,hcsx,Colorful cake toppers
+Frosting,Desserts & Sweets,hsx,Icing on a cake
+Caramel,Desserts & Sweets,hwsx,Melted sugar sauce
+Fudge,Desserts & Sweets,hcwsx,Rich chocolate sweet
+Candy cane,Desserts & Sweets,hc,
+Gingerbread,Desserts & Sweets,hcs,
+Cheesecake,Desserts & Sweets,hcsx,Creamy dessert with a graham crust
+Sundae,Desserts & Sweets,hcwsx,Ice cream with toppings
+Popsicle,Desserts & Sweets,hcsx,Frozen treat on a stick
+Pudding,Desserts & Sweets,hcwsx,Creamy dessert cup
+Jelly bean,Desserts & Sweets,hc,
+Gummy bear,Desserts & Sweets,hc,
+Candy bar,Desserts & Sweets,hc,
+Chocolate chip,Desserts & Sweets,hc,
+Apple pie,Desserts & Sweets,hc,
+Pumpkin pie,Desserts & Sweets,hc,
+Banana split,Desserts & Sweets,hc,
+Root beer float,Drinks,hc,
+Snow cone,Desserts & Sweets,hc,
+Caramel apple,Desserts & Sweets,hc,
+S'mores,Desserts & Sweets,hc,
+Trail mix,Fast Food & Snacks,hc,
+Potato chips,Fast Food & Snacks,hc,
+Tortilla chips,Fast Food & Snacks,hc,
+Cracker,Fast Food & Snacks,hcwsx,Crisp snack with cheese
+Pretzel stick,Fast Food & Snacks,hc,
+Peanut,Fast Food & Snacks,hcwsx,Ballpark shell snack
+Almond,Fast Food & Snacks,hcwsx,Nut from a tree
+Walnut,Fast Food & Snacks,hcwsx,Brain-shaped nut
+Cashew,Fast Food & Snacks,hcws,
+Pistachio,Fast Food & Snacks,hcsx,Green split-shell nut
+Pecan,Fast Food & Snacks,hwsx,Pie nut
+Rice cake,Fast Food & Snacks,hc,
+Corn dog,Fast Food & Snacks,hc,
+Funnel cake,Desserts & Sweets,hc,
+Churro,Desserts & Sweets,hcwsx,Cinnamon-sugar fried stick
+Pop tart,Breakfast,hc,
+Sloppy joe,Fast Food & Snacks,hc,
+Pulled pork,Meat & Seafood,hc,
+Philly cheesesteak,Fast Food & Snacks,hc,
+Hoagie,Fast Food & Snacks,hcwsx,Long sandwich roll
+Burger,Fast Food & Snacks,hcws,
+Cheeseburger,Fast Food & Snacks,hcsx,Burger topped with a melted slice
+Submarine sandwich,Fast Food & Snacks,hc,
+Club sandwich,Fast Food & Snacks,hc,
+Peanut butter and jelly,Fast Food & Snacks,hc,
+Bologna,Meat & Seafood,hcwsx,Lunch meat slices
+Meat pie,Dishes Around the World,hc,
+Shepherd's pie,Dishes Around the World,hc,
+Pot pie,Dishes Around the World,hc,
+Stew,Dishes Around the World,hcwsx,Slow-cooked chunky meal
+Casserole,Dishes Around the World,hcsx,Baked dish in one pan
+Chowder,Dishes Around the World,hcws,
+Gumbo,Dishes Around the World,hcwsx,Louisiana stew
+Jambalaya,Dishes Around the World,hcsx,Cajun rice dish
+Tempura,Dishes Around the World,hcwsx,Battered Japanese fry
+Teriyaki,Dishes Around the World,hcsx,Sweet soy glaze
+Miso soup,Dishes Around the World,hc,
+Pho,Dishes Around the World,hcs,
+Dim sum,Dishes Around the World,hc,
+Lo mein,Dishes Around the World,hc,
+Spring roll,Dishes Around the World,hc,
+Naan,Baking & Bread,hcwsx,Indian flatbread
+Pita,Baking & Bread,hcwsx,Pocket bread
+Tortilla,Baking & Bread,hcsx,Flat corn or flour wrap
+Baguette,Baking & Bread,hcsx,Long French loaf
+Pretzel bun,Baking & Bread,hc,
+Cinnamon roll,Baking & Bread,hc,
+Biscuit,Baking & Bread,hcws,
+Scone,Baking & Bread,hcwsx,British tea pastry
+Danish,Baking & Bread,hcwsx,Fruit pastry
+Pastry,Baking & Bread,hcwsx,Flaky baked treat
+Cornbread,Baking & Bread,hcsx,Golden southern bread
+Sourdough,Baking & Bread,hcs,
+Rye bread,Baking & Bread,hc,
+Garlic bread,Baking & Bread,hc,
+Breadstick,Baking & Bread,hcsx,Long thin pizzeria bread
+Dinner roll,Baking & Bread,hc,
+Pancake batter,Baking & Bread,hc,
+Yeast,Baking & Bread,hcwsx,Makes dough rise
+Baking soda,Baking & Bread,hc,
+Cookie dough,Baking & Bread,hc,
+Birthday cake,Desserts & Sweets,hc,
+Wedding cake,Desserts & Sweets,hc,
+Eggnog,Drinks,hcwsx,Holiday drink with nutmeg
+Apple cider,Drinks,hc,
+Iced tea,Drinks,hc,
+Fruit punch,Drinks,hc,
+Sparkling water,Drinks,hc,
+Lemon water,Drinks,hc,
+Coffee beans,Drinks,hc,
+Latte,Drinks,hcwsx,Espresso with steamed milk
+Cappuccino,Drinks,hcs,
+Espresso,Drinks,hcsx,Tiny strong coffee
+Milk tea,Drinks,hc,
+Chocolate milk,Drinks,hc,
+Slushie,Drinks,hcwsx,Icy frozen drink
+Juice box,Drinks,hc,
+Champagne,Drinks,hcsx,Bubbly toasted at midnight
+Wine,Drinks,hwsx,Drink from grapes
+Beer,Drinks,hws,
+Cocktail,Drinks,hcsx,Mixed drink with an umbrella
+Mocktail,Drinks,hcs,
+Sangria,Drinks,hcws,
+Tea bag,Drinks,hc,
+Cup of tea,Drinks,hc,
+Cola,Drinks,hwsx,Dark fizzy drink
+Gingerale,Drinks,hs,
+Coconut water,Drinks,hc,
+Lunch,Fast Food & Snacks,hcwsx,Midday meal
+Dinner,Fast Food & Snacks,hcwsx,Evening meal
+Breakfast,Breakfast,hcs,
+Dessert,Desserts & Sweets,hcwsx,Sweet course
+Snack,Fast Food & Snacks,hcwsx,Small bite between meals
+Buffet,Fast Food & Snacks,hcwsx,All you can eat spread
+Leftovers,Fast Food & Snacks,hcsx,Yesterday's dinner
+Recipe,Kitchen Things,hcws,
+Chef,Kitchen Things,hcwsx,Head cook
+Apron,Kitchen Things,hcwsx,Cook's protection
+Grill,Kitchen Things,hcwsx,Backyard cooker
+Cutting board,Kitchen Things,hc,
+Colander,Kitchen Things,hcsx,Pasta strainer
+Ladle,Kitchen Things,hcws,
+Tongs,Kitchen Things,hcwsx,Grill gripper
+Peeler,Kitchen Things,hcwsx,Skin remover
+Grater,Kitchen Things,hcwsx,Shreds cheese
+Measuring cup,Kitchen Things,hc,
+Mixing bowl,Kitchen Things,hc,
+Cookie cutter,Kitchen Things,hc,
+Cookie sheet,Kitchen Things,hc,
+Pizza cutter,Kitchen Things,hc,
+Can opener,Kitchen Things,hc,
+Bottle opener,Kitchen Things,hc,
+Corkscrew,Kitchen Things,hcsx,Wine bottle opener
+Lunch tray,Kitchen Things,hc,
+Salt shaker,Kitchen Things,hc,
+Pepper shaker,Kitchen Things,hc,
+Saucepan,Kitchen Things,hcs,
+Crockpot,Kitchen Things,hcsx,Slow cooker
+Dishwasher,Kitchen Things,hcs,
+Stove,Kitchen Things,hcwsx,Burners and an oven
+Freezer,Kitchen Things,hcwsx,Icy storage
+Pantry,Kitchen Things,hcwsx,Food storage closet
+Fridge,Kitchen Things,hcws,
+Skillet,Kitchen Things,hcwsx,Cast iron pan
+Wok,Kitchen Things,hcsx,Round pan for stir fry
+Rice cooker,Kitchen Things,hc,
+Popcorn machine,Kitchen Things,hc,
+Waffle iron,Kitchen Things,hc,
+Food truck,Fast Food & Snacks,hc,
+Drive thru,Fast Food & Snacks,hc,
+Ice cube,Drinks,hc,
+Ice pop,Desserts & Sweets,hc,
+Celery stick,Vegetables,hc,
+Baby carrots,Vegetables,hc,
+Cauliflower,Vegetables,hcsx,White cousin of broccoli
+Cabbage,Vegetables,hcwsx,Round leafy head
+Eggplant,Vegetables,hcs,
+Zucchini,Vegetables,hcsx,Long green squash
+Squash,Vegetables,hcwsx,Butternut or acorn
+Radish,Vegetables,hcwsx,Small red root
+Beet,Vegetables,hcwsx,Deep red root
+Asparagus,Vegetables,hcs,
+Artichoke,Vegetables,hcsx,Thistle with a heart
+Kale,Vegetables,hcwsx,Trendy leafy green
+Sweet potato,Vegetables,hc,
+Brussels sprouts,Vegetables,hc,
+Green beans,Vegetables,hc,
+Bell pepper,Vegetables,hc,
+Jalapeno,Vegetables,hcsx,Hot green pepper
+Leek,Vegetables,hcwsx,Mild onion cousin
+Yam,Vegetables,hcs,
+Turnip,Vegetables,hcwsx,Round white root
+Olive,Vegetables,hcwsx,Martini fruit
+Chickpea,Vegetables,hcsx,Hummus bean
+Lentil,Vegetables,hcwsx,Small legume in soup
+Edamame,Vegetables,hcws,
+Rice,Dishes Around the World,hcwsx,Grain thrown at weddings
+Noodles,Dishes Around the World,hcwsx,Slurpable strands
+Couscous,Dishes Around the World,hcsx,Tiny North African pasta
+Quinoa,Dishes Around the World,hcwsx,Trendy seed grain
+Tofu,Dishes Around the World,hcws,
+Pesto,Dishes Around the World,hcwsx,Green basil sauce
+Marinara,Dishes Around the World,hcsx,Tomato pasta sauce
+Gravy,Dishes Around the World,hcwsx,Sauce for mashed potatoes
+Barbecue sauce,Herbs & Spices,hc,
+Soy sauce,Herbs & Spices,hc,
+Vinegar,Herbs & Spices,hcwsx,Sour salad dressing base
+Maple syrup,Breakfast,hc,
+Syrup,Breakfast,hcws,
+Jam,Breakfast,hcsx,Fruit spread on toast
+Peanut brittle,Desserts & Sweets,hc,
+Toffee,Desserts & Sweets,hcwsx,Buttery hard candy
+Licorice,Desserts & Sweets,hcsx,Black or red twisted candy
+Bubble gum,Desserts & Sweets,hc,
+Bubble tea,Drinks,hc,
+Truffle,Desserts & Sweets,hcwsx,Rich chocolate ball
+Macaron,Desserts & Sweets,hcws,
+Eclair,Desserts & Sweets,hcwsx,Cream-filled pastry
+Cannoli,Desserts & Sweets,hcwsx,Italian cream-filled shell
+Baklava,Desserts & Sweets,hcwsx,Honey nut pastry
+Flan,Desserts & Sweets,hcwsx,Caramel custard
+Custard,Desserts & Sweets,hcws,
+Sorbet,Desserts & Sweets,hcwsx,Fruity frozen dessert
+Gelato,Desserts & Sweets,hcwsx,Italian ice cream
+Frozen yogurt,Desserts & Sweets,hc,
+Oreo,Desserts & Sweets,hcws,
+Shortbread,Desserts & Sweets,hcsx,Buttery Scottish cookie
+Sugar cookie,Desserts & Sweets,hc,
+Gingersnap,Desserts & Sweets,hcs,
+Pound cake,Desserts & Sweets,hc,
+Angel food cake,Desserts & Sweets,hc,
+Carrot cake,Desserts & Sweets,hc,
+Lemon meringue,Desserts & Sweets,hc,
+Cobbler,Desserts & Sweets,hcwsx,Baked fruit dessert
+Trifle,Desserts & Sweets,hcws,
+Pavlova,Desserts & Sweets,hcws,
+Meringue,Desserts & Sweets,hcsx,Whipped egg white sweet
+Whole wheat,Baking & Bread,hc,
+Oat,Breakfast,hcsx,Porridge grain
+Bran,Breakfast,hcws,
+Eggs Benedict,Breakfast,hc,
+Breakfast burrito,Breakfast,hc,
+Sausage patty,Breakfast,hc,
+Pigs in a blanket,Fast Food & Snacks,hc,
+Deviled eggs,Fast Food & Snacks,hc,
+Cheese ball,Fast Food & Snacks,hc,
+Cheese stick,Fast Food & Snacks,hc,
+Mozzarella sticks,Fast Food & Snacks,hc,
+Spinach dip,Fast Food & Snacks,hc,
+Chips and salsa,Fast Food & Snacks,hc,
+Veggie tray,Fast Food & Snacks,hc,
+Fruit salad,Fruit,hc,
+Fruit bowl,Fruit,hc,
+Fruit snacks,Fruit,hc,
+Applesauce,Fruit,hcsx,Mashed apples
+Orange peel,Fruit,hc,
+Banana bread,Baking & Bread,hc,
+Banana peel,Fruit,hc,
+Coconut milk,Fruit,hc,
+Peach cobbler,Desserts & Sweets,hc,
+Cherry pie,Desserts & Sweets,hc,
+Key lime pie,Desserts & Sweets,hc,
+Pecan pie,Desserts & Sweets,hc,
+Blueberry muffin,Baking & Bread,hc,
+Grape juice,Drinks,hc,
+Apple juice,Drinks,hc,
+Tomato soup,Dishes Around the World,hc,
+Chicken soup,Dishes Around the World,hc,
+Clam chowder,Dishes Around the World,hc,
+Beef stew,Dishes Around the World,hc,
+Beef jerky,Fast Food & Snacks,hc,
+Turkey leg,Meat & Seafood,hc,
+Roast beef,Meat & Seafood,hc,
+Roast chicken,Meat & Seafood,hc,
+Chicken breast,Meat & Seafood,hc,
+Drumstick,Meat & Seafood,hcsx,Chicken leg
+Hot wings,Fast Food & Snacks,hc,
+Lobster roll,Meat & Seafood,hc,
+Crab cake,Meat & Seafood,hc,
+Fish taco,Meat & Seafood,hc,
+Sushi roll,Dishes Around the World,hc,
+Sashimi,Dishes Around the World,hcws,
+Caviar,Meat & Seafood,hcws,

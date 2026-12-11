@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { formatPartyDate, splitParties, todayKey } from '../js/components/parties-logic.js';
+import { formatPartyDate, splitParties, todayKey, waitingForDay } from '../js/components/parties-logic.js';
 
 test('todayKey uses the local calendar day', () => {
   eq(todayKey(new Date(2026, 11, 9, 23, 59)), '2026-12-09');
@@ -32,4 +32,13 @@ test('formatPartyDate', () => {
   eq(formatPartyDate(''), '');
   eq(formatPartyDate('2026-02-30'), '');
   eq(formatPartyDate('19/12/2026'), '');
+});
+
+test('waitingForDay: shut before the party day, open on it and after', () => {
+  const party = { date: '2026-12-19', wait: true };
+  eq(waitingForDay(party, '2026-12-18'), true, 'the day before');
+  eq(waitingForDay(party, '2026-12-19'), false, 'on the day');
+  eq(waitingForDay(party, '2027-01-02'), false, 'after');
+  eq(waitingForDay({ date: '2026-12-19' }, '2026-12-01'), false, 'not set to wait');
+  eq(waitingForDay({ date: '', wait: true }, '2026-12-01'), false, 'no date');
 });

@@ -820,3 +820,20 @@
   flex: 0 0 88px;
   scroll-snap-align: start;
 }
+
+/* Party Setup: lock the games until the party day (shown once there is a date) */
+.wizard-wait-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wizard-wait-row[hidden] {
+  display: none;
+}
+
+.wizard-wait {
+  flex: 1;
+  justify-content: flex-start;
+  text-align: left;
+}

@@ -1,5 +1,6 @@
 // Party templates: a theme, a Photo Booth tagline and ready-made games the host then edits (no DOM).
 // Defs are compact like any stored def (CLAUDE.md def table). Content is general and needs no names.
+import { PACKS } from '../data/packs.js';
 import { THEMES } from '../data/theme.js';
 import { gameType } from '../games/index.js';
 import { KEY_LENGTH, needsGuestList, nextGameId, randomCode } from './wizard-logic.js';
@@ -9,6 +10,12 @@ const POINTS = 10;
 
 function themeIndex(id) {
   return THEMES.findIndex((t) => t.id === id);
+}
+
+// A word game drawing `count` words from a built-in pack: `{ w: [], k: [pack id, count, pack size] }`.
+function fromPack(slug, count) {
+  const pack = PACKS.find((p) => p.slug === slug);
+  return { w: [], k: [pack.id, count, pack.size] };
 }
 
 // [question, [choices], correct index, points]
@@ -54,6 +61,7 @@ export const TEMPLATES = Object.freeze([
           n: 4,
         },
       },
+      { type: 'charades', name: 'Party Charades', def: fromPack('party', 40) },
       {
         type: 'wyr',
         name: 'Would You Rather',
@@ -115,22 +123,12 @@ export const TEMPLATES = Object.freeze([
       {
         type: 'charades',
         name: 'Charades',
-        def: {
-          w: [
-            'Riding a bike', 'Brushing teeth', 'Playing guitar', 'Surfing', 'Baking a cake', 'Taking a selfie',
-            'Walking a dog', 'Mowing the lawn', 'Juggling', 'Fishing', 'Painting a wall', 'Swimming',
-          ],
-        },
+        def: fromPack('actions', 40),
       },
       {
         type: 'headbands',
-        name: 'Headbands',
-        def: {
-          w: [
-            'Pizza', 'Elephant', 'Pirate', 'Astronaut', 'Giraffe', 'Mermaid',
-            'Dinosaur', 'Cowboy', 'Unicorn', 'Robot', 'Lighthouse', 'Penguin',
-          ],
-        },
+        name: 'Movie Headbands',
+        def: fromPack('movies', 40),
       },
       { type: 'scatter', name: 'Letter Categories', def: { c: ['Animal', 'Food', 'City', 'Movie', 'Something in a kitchen', 'Job'] } },
       { type: 'spy', name: 'Spy Among Us', def: { r: SPY_ROUNDS } },
@@ -143,7 +141,7 @@ export const TEMPLATES = Object.freeze([
     theme: themeIndex('garden'),
     caption: 'Oh Baby!',
     games: [
-      { type: 'wordsearch', name: 'Baby Word Search', def: { w: ['BABY', 'CRIB', 'DIAPER', 'ONESIE', 'BOTTLE', 'RATTLE', 'LULLABY', 'STROLLER'] } },
+      { type: 'wordsearch', name: 'Baby Word Search', def: fromPack('kids', 12) },
       {
         type: 'trivia',
         name: 'Baby Trivia',
@@ -224,6 +222,7 @@ export const TEMPLATES = Object.freeze([
           n: 4,
         },
       },
+      { type: 'wordsearch', name: 'Wedding Word Search', def: fromPack('love', 12) },
       {
         type: 'checklist',
         name: 'Party Checklist',

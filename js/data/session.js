@@ -1,4 +1,5 @@
 import { openParty } from './codec.js';
+import { playDef, preloadPacks } from './packs.js';
 import { applyTheme, partyGlyph } from './theme.js';
 import { randomInt } from '../core/math.js';
 import {
@@ -140,6 +141,7 @@ async function openSession(id) {
   }
   const session = { id, code, opened };
   await restore(session);
+  await preloadPacks(session.party.games);
   const entry = { code, session, seen: false };
   cache.set(id, entry);
   return entry;
@@ -188,6 +190,7 @@ export async function enterAsHost(session, pin) {
   clearPlusOne(session.id);
   setHostPin(session.id, pin);
   asHostView(session, party);
+  await preloadPacks(party.games);
   return true;
 }
 
@@ -240,6 +243,7 @@ export async function unlock(session, gameId, code) {
   if (!def) return false;
   setUnlocked(session.id, gameId, code);
   game.def = def;
+  await preloadPacks([game]);
   return true;
 }
 
@@ -252,10 +256,15 @@ export function gameState(session, game) {
 }
 
 // The ctx a game module's play() and answerKey() receive.
+// The def a game plays and counts with: its own words plus any word pack's (see data/packs.js).
+export function playDefOf(game) {
+  return game.def == null ? game.def : playDef(game.type, game.def, game.id);
+}
+
 export function gameCtx(session, game) {
   return {
     gameId: game.id,
-    def: game.def,
+    def: playDefOf(game),
     state: gameState(session, game),
     save: (state) => setProgress(session.id, game.id, progressDef(game), state), // false when storage is full
     guest: session.guest,

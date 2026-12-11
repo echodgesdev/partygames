@@ -8,7 +8,7 @@ import { icon, iconId } from '../core/icons.js';
 import { svg } from '../core/svg.js';
 import { celebrate, feel } from '../data/juice.js';
 import { clearPartyProgress, getStamps, hasStamps, setStamps } from '../data/party-store.js';
-import { BOOTH_ID, gameState, isPlayable, role } from '../data/session.js';
+import { BOOTH_ID, gameState, isPlayable, playDefOf, role } from '../data/session.js';
 import { boothCaption, boothGame, gameType, isListed, plusOnePlays } from '../games/index.js';
 import { routes } from '../routes.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
@@ -50,13 +50,14 @@ export function passportGames(session) {
   return games.map((game) => {
     const type = gameType(game.type);
     const state = gameState(session, game);
-    const stamped = isStamped(type, game.def, state);
+    const def = playDefOf(game);
+    const stamped = isStamped(type, def, state);
     return {
       id: game.id,
       name: game.name,
       glyph: type.icon,
       stamped,
-      progress: stampProgress(type, game.def, state, stamped),
+      progress: stampProgress(type, def, state, stamped),
       playable: isPlayable(game),
       href: gameHref(session, game),
     };

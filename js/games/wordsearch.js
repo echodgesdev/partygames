@@ -4,6 +4,7 @@ import { TIMING } from '../core/feel.js';
 import { endGame, liveRegion, shake } from '../ui/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
+import { packPicker } from './pack-picker.js';
 import { listEditor } from '../ui/list-editor.js';
 import { choiceToggle, labeledField } from '../ui/rows.js';
 import {
@@ -74,13 +75,26 @@ function editor(def, onChange) {
   let words = wordsOf(def);
   let n = sizeOf(def);
   let hard = isHard(def);
+  let k = Array.isArray(def?.k) ? def.k : null;
   const box = div('stack tight');
   const status = div('status');
-  const emit = () => onChange(defFrom(words, n, hard));
+  const emit = () => onChange(defFrom(words, n, hard, k));
 
   function refresh() {
     status.textContent = STR.count(words.length);
   }
+
+  const picker = packPicker({
+    type: 'wordsearch',
+    value: k,
+    max: MAX_WORDS - words.length,
+    step: 1,
+    start: 10,
+    onChange: (next) => {
+      k = next;
+      emit();
+    },
+  });
 
   const sizes = choiceToggle(
     SIZES.map((size) => ({ id: size, label: STR.size(size), title: STR.sizeTitle(size) })),
@@ -105,6 +119,7 @@ function editor(def, onChange) {
   );
 
   box.append(
+    picker.el,
     labeledField(STR.sizeLabel, sizes),
     labeledField(STR.modeLabel, modes),
     status,
@@ -117,6 +132,7 @@ function editor(def, onChange) {
       onChange: (items) => {
         words = items.map(normWord).filter(Boolean);
         refresh();
+        picker.setMax(MAX_WORDS - words.length);
         emit();
       },
     }),

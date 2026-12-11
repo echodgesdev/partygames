@@ -1,7 +1,6 @@
 import { test, eq } from '../harness.js';
 import {
-  cleanOptions, finalRotation, pickResult, problems, pushHistory, remaining, segmentAt, shortText, stateFrom, summaryText,
-} from '../../js/games/wheel-logic.js';
+  cleanOptions, finalRotation, pickResult, problems, pushHistory, remaining, segmentAt, shortText, stateFrom, summaryText, labelLayout, wrapLabel } from '../../js/games/wheel-logic.js';
 import wheel from '../../js/games/wheel.js';
 
 test('wheel: landing angle maps back to the picked segment for many sizes', () => {
@@ -46,4 +45,18 @@ test('wheel: module contract', () => {
   eq(wheel.validate({ o: ['a'] }).length, 1);
   eq(wheel.validate({ o: ['a', 'b'] }), []);
   eq(wheel.summary({ o: ['a', 'b'] }, null), '');
+});
+
+test('wheel: slice labels wrap by word, cut with an ellipsis, and fit their slice', () => {
+  eq(wrapLabel('Pick the next song', 9, 2), ['Pick the', 'next song']);
+  eq(wrapLabel('Pick the next song please', 9, 2), ['Pick the', 'next son…']);
+  eq(wrapLabel('Alexandra', 5, 1), ['Alex…']);
+  eq(wrapLabel('Sing a song', 12, 3), ['Sing a song']);
+  for (const n of [2, 6, 12, 24]) {
+    const fit = labelLayout(n, 100);
+    const halfWidth = (fit.chars * fit.size * 0.56) / 2;
+    const halfHeight = (fit.lines * fit.size * 1.1) / 2;
+    // The label's box stays inside the slice's inner circle, so turning never pushes it out.
+    eq(Math.hypot(halfWidth, halfHeight) <= (100 - fit.r) + 0.01, true, `${n} slices`);
+  }
 });

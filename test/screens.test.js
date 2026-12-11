@@ -358,6 +358,29 @@ function register() {
     await app.waitFor(() => app.query('.guest-game > *'), 'the Quiz screen');
   });
 
+  screenTest('a party that waits for its day: guests get a countdown, the host gets the games', async (app) => {
+    const [y, m, d] = todayKey().split('-').map(Number);
+    const later = new Date(y, m - 1, d + 3);
+    const date = `${later.getFullYear()}-${String(later.getMonth() + 1).padStart(2, '0')}-${String(later.getDate()).padStart(2, '0')}`;
+    const party = { ...smallParty(), date, wait: true };
+    await save(party);
+    setGuestKey(party.id, 'AAA');
+    await app.open(routes.party(party.id));
+    await app.waitFor(() => app.query('.guest-wait'), 'the countdown');
+    eq(app.all('.page .card').length, 0, 'no game cards before the day');
+    eq(app.query('.guest-wait').textContent.includes('3 days to go'), true, 'the days to go');
+    await app.open(routes.game(party.id, 'a'));
+    await app.waitFor(() => app.query('.guest-wait'), 'a game link goes back to the countdown');
+
+    const hosted = { ...party, id: newPartyId() };
+    await save(hosted);
+    setHostPin(hosted.id, PIN);
+    await app.open(routes.party(hosted.id));
+    await app.waitFor(() => app.query('.page .card'), 'the host sees the games');
+    eq(Boolean(app.query('.guest-wait-note')), true, 'with a note that guests wait');
+    eq(app.query('.guest-wait'), null, 'and no countdown');
+  });
+
   screenTest('lobby: passport stamps played games; game screen sound toggle', async (app) => {
     const party = { ...smallParty(), date: todayKey() };
     await save(party);
@@ -676,6 +699,8 @@ function register() {
     await app.waitFor(() => app.query('.qr-sheet svg'), 'the QR code picture');
     eq(listParties().map((p) => ({ name: p.name, date: p.date })), [{ name: 'Wizard Party', date: '2030-05-04' }]);
     eq((await openParty(getPartyCode(listParties()[0].id))).party.caption, 'Cheers!', 'the caption is in the code');
+    await app.click('Go To Your Games');
+    await app.waitFor(() => app.query('.host-dock') && app.query('.card'), 'the lobby with the games');
   });
 
   screenTest('wizard: a custom theme with picked colours, font and emoji dresses the lobby', async (app) => {

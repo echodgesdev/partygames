@@ -1,0 +1,501 @@
+word,category,games,clue
+Santa Claus,Christmas,ch,
+Christmas tree,Christmas,ch,
+Reindeer,Christmas,chsx,Santa's flying team
+Snowman,Christmas,chwsx,Built with a carrot nose
+Presents,Christmas,chsx,Wrapped gifts under the tree
+Stocking,Christmas,chsx,Hung by the fireplace
+Candy cane,Christmas,ch,
+Elf,Christmas,chsx,Santa's little helper
+Sleigh,Christmas,chwsx,Santa's ride
+Ornament,Christmas,chsx,Hung on a tree
+Gingerbread,Christmas,chsx,House or man cookie
+Wreath,Christmas,chwsx,Round door decoration
+Mistletoe,Christmas,hsx,Kiss under it
+Carols,Christmas,chwsx,Songs sung door to door
+Jingle bells,Christmas,ch,
+Angel,Christmas,chwsx,Tree topper
+North Pole,Christmas,h,Where Santa lives
+Christmas Eve,Christmas,h,Night before the big day
+Christmas morning,Christmas,h,
+Eggnog,Christmas,hwsx,Creamy holiday drink
+Fruitcake,Christmas,hsx,Dense dessert with candied fruit
+Tinsel,Christmas,hwsx,Shiny strands on a tree
+Star,Christmas,hwsx,Top of the tree
+Lights,Christmas,chwsx,Twinkly strings on the house
+Chimney,Christmas,chwsx,Santa's entrance
+Fireplace,Christmas,hsx,Where stockings hang
+Snowflake,Christmas,chsx,Unique frozen crystal
+Gift,Christmas,chwsx,Present
+Bow,Christmas,chsx,Ribbon on a package
+Ribbon,Christmas,hwsx,Wraps a gift
+Wrapping paper,Christmas,ch,
+Nativity,Christmas,hsx,Scene with the manger
+Manger,Christmas,hwsx,Baby's bed in the stable
+Shepherd,Christmas,hsx,Watched sheep in the story
+Wise men,Christmas,h,
+Holly,Christmas,hwsx,Prickly green leaves with red berries
+Poinsettia,Christmas,hsx,Red holiday plant
+Nutcracker,Christmas,hsx,Ballet or wooden soldier
+Sugar plum,Christmas,h,Dancing fairy's treat
+Cookies,Christmas,hwsx,Left out for Santa
+Milk,Christmas,hwsx,Drink with the cookies
+Hot cocoa,Christmas,ch,
+Ugly sweater,Christmas,ch,
+Santa hat,Christmas,ch,
+Naughty list,Christmas,h,
+Nice list,Christmas,h,
+Letter to Santa,Christmas,ch,
+Wish list,Christmas,h,
+Secret Santa,Christmas,h,
+White elephant,Christmas,h,Gift swap game
+Advent,Christmas,hwsx,Calendar counting to Christmas
+Jolly,Christmas,hwsx,Merry
+Merry,Christmas,hwsx,Happy at Christmas
+Noel,Christmas,hwsx,Christmas carol word
+Yule,Christmas,hwsx,Old word for Christmas
+Rudolph,Christmas,hwsx,Red-nosed reindeer
+Grinch,Christmas,hwsx,Green villain who stole Christmas
+Frosty,Christmas,hwsx,Famous snowman
+Toy workshop,Christmas,h,
+Toys,Christmas,hwsx,Playthings under the tree
+Sled,Christmas,chwsx,Slides down a hill
+Fir,Christmas,hsx,Evergreen tree
+Pine,Christmas,hwsx,Evergreen needle tree
+Evergreen,Christmas,hsx,Tree that stays green
+Roast turkey,Christmas,h,
+Ham,Christmas,hsx,Holiday dinner meat
+Stuffing,Christmas,hsx,Bread side dish at dinner
+Pudding,Christmas,hwsx,Dessert
+Peppermint,Christmas,hsx,Minty candy
+Candle,Christmas,chwsx,Flickers on a table
+Bells,Christmas,chwsx,Jingle makers on a sleigh
+Choir,Christmas,chwsx,Group that sings carols
+Midnight mass,Christmas,h,
+Boxing Day,Christmas,h,
+Stocking stuffer,Christmas,h,
+Opening gifts,Christmas,ch,
+Tree skirt,Christmas,h,
+Fairy lights,Christmas,h,
+Snow globe,Christmas,ch,
+Christmas cards,Christmas,h,
+Christmas dinner,Christmas,h,
+Christmas cookies,Christmas,h,
+Christmas carol,Christmas,ch,
+Christmas list,Christmas,h,
+Christmas lights,Christmas,ch,
+Christmas movie,Christmas,h,
+Christmas pudding,Christmas,h,
+Christmas stocking,Christmas,ch,
+Hanukkah,Hanukkah,hsx,Festival of lights
+Menorah,Hanukkah,chwsx,Nine-branched candleholder
+Dreidel,Hanukkah,chwsx,Spinning top game
+Latkes,Hanukkah,chwsx,Potato pancakes
+Gelt,Hanukkah,chwsx,Chocolate coins
+Candles,Hanukkah,chwsx,Lit one each night
+Shamash,Hanukkah,hwsx,Helper candle
+Maccabees,Hanukkah,hsx,Heroes of the story
+Temple,Hanukkah,hwsx,Rededicated holy place
+Oil,Hanukkah,hsx,Lasted eight days
+Eight nights,Hanukkah,h,
+Sufganiyot,Hanukkah,hsx,Jelly doughnuts
+Star of David,Hanukkah,h,
+Blessing,Hanukkah,hsx,Prayer said before a meal
+Spinning top,Hanukkah,ch,
+Chocolate coins,Hanukkah,ch,
+Hanukkah gelt,Hanukkah,h,
+Thanksgiving,Thanksgiving,hsx,Fourth Thursday in November
+Turkey,Thanksgiving,chwsx,Gobbles at the feast
+Pumpkin pie,Thanksgiving,ch,
+Cranberry,Thanksgiving,hsx,Tart red sauce berry
+Mashed potatoes,Thanksgiving,h,
+Gravy,Thanksgiving,hwsx,Poured on potatoes
+Pilgrims,Thanksgiving,chsx,Mayflower travelers
+Mayflower,Thanksgiving,hsx,Ship that crossed the Atlantic
+Plymouth,Thanksgiving,hsx,Massachusetts landing spot
+Harvest,Thanksgiving,hwsx,Time to gather crops
+Cornucopia,Thanksgiving,hsx,Horn of plenty
+Feast,Thanksgiving,chwsx,Big holiday meal
+Parade,Thanksgiving,chwsx,Marching spectacle
+Football,Thanksgiving,chsx,Game on TV after dinner
+Gratitude,Thanksgiving,hsx,Being thankful
+Thankful,Thanksgiving,chsx,Feeling grateful
+Scarecrow,Thanksgiving,chsx,Stands in a field
+Pecan pie,Thanksgiving,h,
+Sweet potato,Thanksgiving,h,
+Dinner rolls,Thanksgiving,h,
+Green beans,Thanksgiving,h,
+Leftovers,Thanksgiving,hsx,Food saved for the next day
+Wishbone,Thanksgiving,chsx,Pulled apart for a wish
+Drumstick,Thanksgiving,chsx,Turkey leg
+Carving,Thanksgiving,chwsx,Slicing the turkey
+Gobble,Thanksgiving,chwsx,Turkey sound
+Autumn,Thanksgiving,hwsx,Fall season
+Fall leaves,Thanksgiving,ch,
+Falling leaves,Thanksgiving,h,
+Pumpkin,Thanksgiving,chwsx,Orange gourd
+Squash,Thanksgiving,hwsx,Autumn vegetable
+Acorn,Thanksgiving,hwsx,Squirrel snack
+Hay,Thanksgiving,hsx,Dried grass in the barn
+Hayride,Thanksgiving,chwsx,Wagon trip through the fields
+Apple cider,Thanksgiving,h,
+Cinnamon,Thanksgiving,hsx,Spice in pies
+Nutmeg,Thanksgiving,hwsx,Spice in eggnog
+Family dinner,Thanksgiving,h,
+Give thanks,Thanksgiving,ch,
+Turkey trot,Thanksgiving,ch,
+Tryptophan,Thanksgiving,hsx,Drowsy turkey chemical
+Black Friday,Thanksgiving,h,
+Pumpkin patch,Thanksgiving,h,
+New Year,New Year's,h,
+New Year's Eve,New Year's,h,
+Countdown,New Year's,chsx,"Ten, nine, eight..."
+Midnight,New Year's,hsx,When the ball drops
+Confetti,New Year's,chsx,Paper bits tossed in the air
+Fireworks,New Year's,chs,
+Balloons,New Year's,chsx,Floating party decor
+Party hat,New Year's,ch,
+Champagne,New Year's,hsx,Bubbly toast drink
+Toast,New Year's,chwsx,Raise a glass
+Resolution,New Year's,hsx,Promise made for the year ahead
+Noisemaker,New Year's,chsx,Horn blown at midnight
+Kiss at midnight,New Year's,ch,
+Auld Lang Syne,New Year's,h,Song sung at midnight
+Ball drop,New Year's,h,
+Times Square,New Year's,h,
+Streamers,New Year's,hsx,Paper party decorations
+Party popper,New Year's,ch,
+Sparkler,New Year's,chs,
+Cheers,New Year's,chwsx,Word said when glasses clink
+Clock,New Year's,chwsx,Strikes twelve at midnight
+Fresh start,New Year's,h,
+Calendar,New Year's,hsx,Shows the dates
+January,New Year's,hwsx,First month
+December,New Year's,hsx,Last month
+Midnight kiss,New Year's,h,
+Dance party,New Year's,ch,
+Sparkling cider,New Year's,h,
+Black-eyed peas,New Year's,h,
+Glitter,New Year's,chwsx,Sparkly craft dust
+Valentine,Valentine's Day,hsx,Card or sweetheart
+Cupid,Valentine's Day,chwsx,Winged archer of love
+Heart,Valentine's Day,chwsx,Love symbol
+Roses,Valentine's Day,chwsx,Red flowers for someone special
+Chocolates,Valentine's Day,chsx,Heart-shaped box
+Love letter,Valentine's Day,ch,
+Candy hearts,Valentine's Day,h,
+Valentine's Day,Valentine's Day,h,
+Love,Valentine's Day,hwsx,Valentine feeling
+Romance,Valentine's Day,hwsx,Hearts and flowers
+Sweetheart,Valentine's Day,hsx,Darling
+Kiss,Valentine's Day,chwsx,Smooch
+Hug,Valentine's Day,chsx,Warm embrace
+Bouquet,Valentine's Day,chwsx,Bunch of flowers
+Date night,Valentine's Day,h,
+Flowers,Valentine's Day,chwsx,Roses and tulips
+Teddy bear,Valentine's Day,h,
+Be mine,Valentine's Day,h,
+Arrow,Valentine's Day,hwsx,Cupid's weapon
+Red,Valentine's Day,hsx,Color of roses
+Pink,Valentine's Day,hwsx,Color of a card
+Crush,Valentine's Day,hwsx,Secret admiration
+Admirer,Valentine's Day,hwsx,Secret sender
+Romantic dinner,Valentine's Day,h,
+Love song,Valentine's Day,h,
+Bubble gum,Valentine's Day,h,
+Card,Valentine's Day,chwsx,Sent in the mail
+Envelope,Valentine's Day,hsx,Holds a card
+Sweet talk,Valentine's Day,h,
+February,Valentine's Day,hsx,Month of Valentine's Day
+Heartbeat,Valentine's Day,hsx,Thump in your chest
+Candlelight,Valentine's Day,hsx,Romantic dinner glow
+Dessert,Valentine's Day,chwsx,Sweet course
+Strawberries,Valentine's Day,hsx,Chocolate-dipped red berries
+Easter,Easter,hwsx,Spring holiday
+Easter bunny,Easter,ch,
+Easter egg,Easter,ch,
+Egg hunt,Easter,ch,
+Basket,Easter,chwsx,Holds eggs and candy
+Jelly beans,Easter,h,Sweet little oval candy
+Chick,Easter,chwsx,Baby bird
+Peeps,Easter,hws,
+Lily,Easter,hwsx,Easter flower
+Bonnet,Easter,chwsx,Fancy spring hat
+Chocolate bunny,Easter,h,
+Dye,Easter,chsx,Color the eggs
+Egg roll,Easter,h,
+Sunday,Easter,hwsx,Day of Easter
+Spring,Easter,hwsx,Easter season
+Lamb,Easter,chwsx,Baby sheep
+Tulips,Easter,hwsx,Dutch spring flowers
+Daffodils,Easter,hsx,Yellow spring blooms
+Pastel,Easter,hwsx,Soft pale color
+Marshmallow,Easter,chsx,Fluffy campfire treat
+Rabbit,Easter,chwsx,Hops with long ears
+Hop,Easter,chsx,Bunny move
+Hide and seek,Easter,ch,
+Easter basket,Easter,ch,
+Easter parade,Easter,ch,
+Egg decorating,Easter,ch,
+Egg toss,Easter,ch,
+Egg race,Easter,ch,
+Spring flowers,Easter,h,
+Church,Easter,hwsx,Place of worship
+Easter bonnet,Easter,ch,
+Hot cross buns,Easter,h,
+Resurrection,Easter,hs,
+Carrot,Easter,chwsx,Bunny's favorite snack
+Cottontail,Easter,hsx,Rabbit with a fluffy tail
+Painted eggs,Easter,h,
+Plastic eggs,Easter,h,
+Grass,Easter,hwsx,Green basket filler
+Fourth of July,Fourth of July,h,
+Independence Day,Fourth of July,h,
+Flag,Fourth of July,chwsx,Stars and stripes
+Barbecue,Fourth of July,chsx,Backyard grilling party
+Hot dog,Fourth of July,ch,
+Hamburger,Fourth of July,chsx,Grilled patty on a bun
+Red white and blue,Fourth of July,h,
+Stars and stripes,Fourth of July,h,
+Uncle Sam,Fourth of July,h,
+Liberty Bell,Fourth of July,h,Cracked Philadelphia symbol
+Statue of Liberty,Fourth of July,ch,
+Bald eagle,Fourth of July,h,National bird
+Declaration,Fourth of July,hsx,Document signed in 1776
+Patriotic,Fourth of July,hsx,Loving your country
+America,Fourth of July,hwsx,USA
+Freedom,Fourth of July,hwsx,Liberty
+Picnic,Fourth of July,chwsx,Meal on a blanket outdoors
+Watermelon,Fourth of July,hsx,Summer picnic fruit
+Corn on the cob,Fourth of July,h,
+Lemonade,Fourth of July,chsx,Sour-sweet summer drink
+Sunscreen,Fourth of July,hsx,Lotion against sunburn
+Fire pit,Fourth of July,h,
+Cookout,Fourth of July,hwsx,Grilling gathering
+Campfire,Fourth of July,chsx,Where s'mores are made
+Lawn chairs,Fourth of July,h,
+Firecracker,Fourth of July,chsx,Small noisy explosive
+Boom,Fourth of July,chwsx,Loud bang
+Marching band,Fourth of July,ch,
+Trumpet,Fourth of July,chwsx,Brass horn
+Drum,Fourth of July,chwsx,Beaten in a marching band
+Founding Fathers,Fourth of July,h,
+Betsy Ross,Fourth of July,h,
+Thirteen colonies,Fourth of July,h,
+July,Fourth of July,hwsx,Month of the Fourth
+Summer,Fourth of July,hwsx,Hottest season
+Sparklers,Fourth of July,chs,
+Pool party,Fourth of July,h,
+Ice cream,Fourth of July,ch,
+Popsicle,Fourth of July,chsx,Frozen treat on a stick
+St. Patrick's Day,St. Patrick's Day,h,
+Shamrock,St. Patrick's Day,chsx,Three-leaf clover
+Leprechaun,St. Patrick's Day,chsx,Little Irish trickster
+Pot of gold,St. Patrick's Day,h,
+Rainbow,St. Patrick's Day,chwsx,Ends at a pot of gold
+Clover,St. Patrick's Day,hwsx,Lucky plant
+Four-leaf clover,St. Patrick's Day,h,
+Gold coins,St. Patrick's Day,h,
+Ireland,St. Patrick's Day,hwsx,Emerald Isle
+Irish jig,St. Patrick's Day,ch,
+Green,St. Patrick's Day,hwsx,Color to wear to avoid a pinch
+Pinch,St. Patrick's Day,chwsx,What you get if you wear no green
+Luck,St. Patrick's Day,hwsx,Good fortune
+Lucky charm,St. Patrick's Day,h,
+Bagpipes,St. Patrick's Day,chsx,Scottish and Irish wind instrument
+Corned beef,St. Patrick's Day,h,
+Cabbage,St. Patrick's Day,hwsx,Served with corned beef
+Emerald,St. Patrick's Day,hwsx,Green gem
+Beard,St. Patrick's Day,chwsx,Leprechaun facial hair
+Top hat,St. Patrick's Day,h,
+March,St. Patrick's Day,hwsx,Month of St. Patrick's Day
+Irish,St. Patrick's Day,hwsx,From Dublin
+Celtic,St. Patrick's Day,hwsx,Ancient Irish culture
+Harp,St. Patrick's Day,hwsx,Irish symbol
+Blarney stone,St. Patrick's Day,h,
+Snakes,St. Patrick's Day,hwsx,Banished by St. Patrick
+Saint Patrick,St. Patrick's Day,h,
+Dance,St. Patrick's Day,chwsx,Move to the beat
+Green beer,St. Patrick's Day,h,
+Soda bread,St. Patrick's Day,h,
+Gold,St. Patrick's Day,hwsx,Leprechaun's treasure
+Hat,St. Patrick's Day,hsx,Head covering
+Pot,St. Patrick's Day,hsx,Where the gold is kept
+Birthday,Birthdays,hsx,Yearly celebration of your birth
+Birthday cake,Birthdays,ch,
+Blow out candles,Birthdays,ch,
+Make a wish,Birthdays,ch,
+Balloon,Birthdays,chwsx,Latex party float
+Pinata,Birthdays,chwsx,Hit it to release candy
+Cupcake,Birthdays,chwsx,Mini cake
+Frosting,Birthdays,hsx,Icing on a cake
+Sing happy birthday,Birthdays,ch,
+Happy Birthday,Birthdays,h,
+Party,Birthdays,chwsx,Fun gathering
+Guest,Birthdays,hwsx,Invited visitor
+Invitation,Birthdays,hsx,Asks you to the party
+Surprise party,Birthdays,ch,
+Surprise,Birthdays,chsx,Shout it when the lights come on
+Cake,Birthdays,chwsx,Frosted dessert with candles
+Slice,Birthdays,chwsx,Piece of cake
+Blindfold,Birthdays,chsx,Worn in pin-the-tail
+Pin the tail,Birthdays,ch,
+Musical chairs,Birthdays,ch,
+Piñata,Birthdays,ch,
+Goody bag,Birthdays,h,
+Party favor,Birthdays,h,
+Clown,Birthdays,chwsx,Funny party entertainer
+Magician,Birthdays,chsx,Pulls rabbits from hats
+Bouncy house,Birthdays,ch,
+Face paint,Birthdays,ch,
+Pizza,Birthdays,hwsx,Cheesy party food
+Juice box,Birthdays,h,
+Age,Birthdays,hsx,How old you are
+Years old,Birthdays,h,
+Turning ten,Birthdays,ch,
+Birthday girl,Birthdays,h,
+Birthday boy,Birthdays,h,
+Birthday song,Birthdays,ch,
+Birthday crown,Birthdays,h,
+Birthday wish,Birthdays,h,
+Birthday card,Birthdays,h,
+Birthday party,Birthdays,ch,
+Cake topper,Birthdays,h,
+Party games,Birthdays,ch,
+Treat bag,Birthdays,h,
+Noise maker,Birthdays,h,
+Banner,Birthdays,hwsx,Hung across the wall
+Wrapping,Birthdays,chs,
+Snowball,Winter Fun,chsx,Packed winter missile
+Snowball fight,Winter Fun,ch,
+Snow angel,Winter Fun,ch,
+Sledding,Winter Fun,chsx,Riding down a snowy hill
+Ice skating,Winter Fun,ch,
+Skiing,Winter Fun,chwsx,Gliding down a mountain on long boards
+Snowboarding,Winter Fun,chsx,Riding one board down snow
+Build a snowman,Winter Fun,ch,
+Igloo,Winter Fun,chwsx,Ice house
+Icicle,Winter Fun,hwsx,Frozen drip
+Blizzard,Winter Fun,chsx,Heavy snowstorm
+Snowstorm,Winter Fun,hsx,Heavy snowfall
+Frost,Winter Fun,hwsx,Ice on the window
+Mittens,Winter Fun,chwsx,Gloves with no finger slots
+Scarf,Winter Fun,chwsx,Wrapped around your neck
+Earmuffs,Winter Fun,chsx,Keep ears warm
+Snow boots,Winter Fun,h,
+Parka,Winter Fun,hwsx,Warm coat
+Beanie,Winter Fun,hwsx,Knit cap
+Hot chocolate,Winter Fun,ch,
+Marshmallows,Winter Fun,hs,
+Cozy,Winter Fun,chwsx,Warm and snug
+Blanket,Winter Fun,hwsx,Wrap up in it
+Snow day,Winter Fun,h,
+Snow shovel,Winter Fun,ch,
+Toboggan,Winter Fun,hs,
+Hockey,Winter Fun,chwsx,Sport with a puck
+Penguin,Winter Fun,chwsx,Antarctic bird in a tuxedo
+Polar bear,Winter Fun,ch,
+Frozen pond,Winter Fun,h,
+Snowflakes,Winter Fun,chsx,Falling white crystals
+Winter,Winter Fun,hwsx,Coldest season
+Cold,Winter Fun,chwsx,Opposite of hot
+Freezing,Winter Fun,chsx,Below zero
+Shiver,Winter Fun,chwsx,Shake from the cold
+Chilly,Winter Fun,hwsx,Rather cold
+Fleece,Winter Fun,hwsx,Soft warm jacket material
+Wool,Winter Fun,hwsx,Sheep's coat
+Long johns,Winter Fun,h,
+Snowsuit,Winter Fun,hs,
+Snowplow,Winter Fun,hs,
+Ski lift,Winter Fun,h,
+Slopes,Winter Fun,hwsx,Where skiers glide
+Ice fishing,Winter Fun,ch,
+Hot tea,Winter Fun,h,
+Soup,Winter Fun,chwsx,Warm bowl for cold days
+Mug,Winter Fun,hsx,Holds hot cocoa
+Cabin,Winter Fun,hwsx,Log house in the woods
+Log fire,Winter Fun,h,
+Cross-country,Winter Fun,h,
+Curling,Winter Fun,chwsx,Winter sport with stones and brooms
+Sleigh ride,Winter Fun,ch,
+Winter coat,Winter Fun,ch,
+Snow pants,Winter Fun,h,
+Snowshoes,Winter Fun,chs,
+Ice cube,Winter Fun,h,
+Winter wonderland,Winter Fun,h,
+Diwali,Other Holidays,hwsx,Hindu festival of lights
+Lunar New Year,Other Holidays,h,
+Kwanzaa,Other Holidays,hwsx,Week-long December harvest celebration
+Mother's Day,Other Holidays,h,
+Father's Day,Other Holidays,h,
+Memorial Day,Other Holidays,h,
+Labor Day,Other Holidays,h,
+Veterans Day,Other Holidays,h,
+Presidents Day,Other Holidays,h,
+Martin Luther King Day,Other Holidays,h,
+Earth Day,Other Holidays,h,
+Groundhog Day,Other Holidays,h,
+Cinco de Mayo,Other Holidays,h,
+Mardi Gras,Other Holidays,h,
+Passover,Other Holidays,hsx,Spring Jewish holiday with a seder
+Ramadan,Other Holidays,hwsx,Month of fasting
+Eid,Other Holidays,hsx,Festival ending Ramadan
+Holi,Other Holidays,hwsx,Festival of colors
+Juneteenth,Other Holidays,hsx,June 19th holiday
+Rosh Hashanah,Other Holidays,h,
+Oktoberfest,Other Holidays,hsx,German beer festival
+Chinese New Year,Other Holidays,h,
+Red envelopes,Other Holidays,h,
+Dragon dance,Other Holidays,ch,
+Lanterns,Other Holidays,chsx,Paper lights on a string
+Firecrackers,Other Holidays,hsx,Chinese New Year noisemakers
+Lion dance,Other Holidays,ch,
+Zodiac,Other Holidays,hwsx,Twelve animals in Chinese astrology
+Rangoli,Other Holidays,hws,
+Diya,Other Holidays,hwsx,Small clay oil lamp
+Sweets,Other Holidays,hwsx,Candy and treats
+Seven candles,Other Holidays,h,
+Unity,Other Holidays,hwsx,Togetherness
+Harvest festival,Other Holidays,h,
+Flag day,Other Holidays,h,
+Arbor Day,Other Holidays,h,
+Flowers for Mom,Other Holidays,h,
+Breakfast in bed,Other Holidays,ch,
+Tie,Other Holidays,chsx,Dad's gift
+World Cup,Other Holidays,h,
+Pancake Day,Other Holidays,h,
+Pancakes,Other Holidays,chsx,Flapjacks
+Maracas,Other Holidays,chwsx,Shaken music makers
+Beads,Other Holidays,chwsx,Thrown at Mardi Gras
+Masks,Other Holidays,chwsx,Worn on your face at a masquerade
+Carnival,Other Holidays,hsx,Festival with rides and games
+Costume parade,Other Holidays,ch,
+Holiday,Other Holidays,hwsx,Day off for celebrating
+Celebration,Other Holidays,chsx,Festive party
+Festival,Other Holidays,hsx,Big public fair
+Tradition,Other Holidays,hsx,Custom passed down
+Gathering,Other Holidays,hsx,Get-together
+Day off,Other Holidays,h,
+Long weekend,Other Holidays,h,
+Fireworks show,Other Holidays,ch,
+Halloween,Halloween,hsx,October 31st
+Trick or treat,Halloween,ch,
+Jack-o'-lantern,Halloween,ch,
+Costume,Halloween,chwsx,Dress-up outfit
+Ghost,Halloween,chwsx,Spooky spirit
+Witch,Halloween,chwsx,Flies on a broom
+Candy corn,Halloween,h,
+Tree lights,Christmas,ch,
+Frosty snowman,Christmas,ch,
+Ice,Christmas,hsx,Frozen water
+Sleigh bells,Christmas,ch,
+Gingerbread house,Christmas,ch,
+Glad tidings,Christmas,h,
+Christmas spirit,Christmas,h,
+Holiday spirit,Christmas,h,
+Peace on earth,Christmas,h,
+Good will,Christmas,h,
+Silent night,Christmas,h,
+Joy to the world,Christmas,h,
+Jingle,Christmas,chwsx,Bell sound
+Ho ho ho,Christmas,ch,

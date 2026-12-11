@@ -1,0 +1,501 @@
+word,category,games,clue
+Pacifier,Baby,chsx,Soothing item a baby sucks on
+Teddy,Toys,hwsx,Cuddly toy bear's nickname
+Swing,Playground,chwsx,Playground seat on chains
+Teacher,School,chwsx,Person who runs the classroom
+Cinderella,Stories,hsx,Fairy tale girl who lost a slipper
+Hide and seek,Kids Games,h,
+Pajamas,Bedtime,chwsx,Bedtime outfit
+Finger paint,Arts and Crafts,ch,
+Peanut butter and jelly,Kid Snacks,h,
+First steps,Milestones,ch,
+Hugging,Actions,chwsx,Wrapping arms around someone
+Giggle,Fun,chwsx,Silly little laugh
+Diaper,Baby,chwsx,Changed when a baby is soggy
+Doll,Toys,chwsx,Toy you might brush and dress
+Slide,Playground,chwsx,Playground ramp to whoosh down
+Backpack,School,chsx,Carries books to school
+Snow White,Stories,h,
+Simon Says,Kids Games,ch,
+Nightlight,Bedtime,hsx,Small lamp that keeps the dark away
+Watercolor,Arts and Crafts,hsx,Runny paint used with water
+Grilled cheese,Kid Snacks,h,
+First word,Milestones,h,
+Crying,Actions,chwsx,Tears falling
+Racing,Fun,chwsx,Going all out to win
+Bottle,Baby,chwsx,Where a baby's milk comes from
+Blocks,Toys,chwsx,Stackable wooden cubes
+Seesaw,Playground,chwsx,Up-and-down board for two
+Pencil,School,chwsx,Wooden writing tool
+Goldilocks,Stories,hsx,Girl who tried three bowls of porridge
+Duck Duck Goose,Kids Games,ch,
+Bedtime story,Bedtime,h,
+Paintbrush,Arts and Crafts,chsx,Tool for spreading color
+Mac and cheese,Kid Snacks,h,
+First tooth,Milestones,h,
+Sneezing,Actions,chsx,Achoo!
+Sprinting,Fun,chsx,Running at top speed
+Crib,Baby,chwsx,Baby's bed with bars
+Legos,Toys,hwsx,Interlocking plastic bricks
+Sandbox,Playground,chwsx,Box of sand for digging
+Eraser,School,chwsx,Rubs out mistakes
+Little Red Riding Hood,Stories,h,
+Red Light Green Light,Kids Games,ch,
+Teddy bear hug,Bedtime,h,
+Glitter,Arts and Crafts,hwsx,Sparkly craft dust
+Chicken nuggets,Kid Snacks,h,
+Losing a tooth,Milestones,ch,
+Tickling,Actions,chsx,Wiggling fingers to cause giggles
+Skating,Fun,chwsx,Gliding on ice or wheels
+Stroller,Baby,chsx,Wheeled seat for pushing a baby
+Puzzle,Toys,chwsx,"Jigsaw, for one"
+Monkey bars,Playground,ch,
+Crayon,School,chwsx,Waxy coloring stick
+Three Little Pigs,Stories,h,
+Freeze tag,Kids Games,ch,
+Sleepover,Bedtime,hsx,Night at a friend's house
+Sticker,Arts and Crafts,chwsx,Peel-and-stick decoration
+Fish sticks,Kid Snacks,h,
+Learning to walk,Milestones,ch,
+Bouncing,Actions,chsx,Springing up and down
+Tumbling,Fun,chsx,Rolling head over heels
+Rattle,Baby,chwsx,Shaking baby toy that makes noise
+Kite,Toys,chwsx,Flies on a string
+Jungle gym,Playground,h,
+Notebook,School,hsx,Pad for writing notes
+Humpty Dumpty,Stories,ch,
+Capture the flag,Kids Games,ch,
+Goodnight kiss,Bedtime,h,
+Construction paper,Arts and Crafts,h,
+Hot dog,Kid Snacks,h,
+Learning to read,Milestones,ch,
+Marching,Actions,chsx,Stepping in time like a band
+Sneaking,Fun,chsx,Moving quietly so nobody notices
+Bib,Baby,chsx,Worn under the chin at mealtime
+Yo-yo,Toys,ch,
+Merry-go-round,Playground,ch,
+Homework,School,hsx,Schoolwork done at home
+Jack and Jill,Stories,ch,
+Leapfrog,Kids Games,chsx,Game of jumping over bent backs
+Tuck in,Bedtime,ch,
+Safety scissors,Arts and Crafts,h,
+Pizza bagel,Kid Snacks,h,
+Riding a bike,Milestones,ch,
+Galloping,Actions,chsx,Running like a horse
+Peeking,Fun,chwsx,Taking a quick look
+Onesie,Baby,chwsx,One-piece baby outfit
+Jump rope,Toys,ch,
+Hopscotch,Playground,chsx,Chalk squares you hop through
+Lunchbox,School,hsx,Carries a midday meal to school
+Little Bo Peep,Stories,ch,
+Hopscotch game,Kids Games,h,
+Sleepy,Bedtime,chwsx,Ready for bed
+Glue,Arts and Crafts,chwsx,Sticky craft stuff
+Apple slices,Kid Snacks,h,
+Potty training,Milestones,h,
+Twirling,Actions,chsx,Spinning in a circle
+Wobbling,Fun,chsx,Unsteady rocking
+Teddy bear,Baby,h,
+Hula hoop,Toys,ch,
+Tetherball,Playground,hsx,Ball on a rope around a pole
+Classroom,School,hsx,Where students learn
+Little Miss Muffet,Stories,ch,
+Jump rope game,Kids Games,h,
+Yawning,Bedtime,chwsx,Big open-mouthed sign of tiredness
+Macaroni art,Arts and Crafts,h,
+Applesauce,Kid Snacks,hsx,Mashed fruit snack
+Birthday,Milestones,chsx,Yearly day with cake and candles
+Stomping,Actions,chsx,Heavy loud steps
+Balancing,Fun,chsx,Staying steady on one foot
+Baby powder,Baby,h,
+Rocking horse,Toys,h,
+Sandcastle,Playground,chsx,Beach tower built with a bucket
+Chalkboard,School,hsx,Dark teacher's writing surface
+Old MacDonald,Stories,ch,
+Musical statues,Kids Games,h,
+Snoring,Bedtime,chwsx,Noisy sleep sound
+Pipe cleaner,Arts and Crafts,h,
+Goldfish crackers,Kid Snacks,h,
+Growing up,Milestones,h,
+Whispering,Actions,chsx,Speaking very quietly
+Clown,Fun,chwsx,Red-nosed circus funnyman
+Baby shower,Baby,ch,
+Toy car,Toys,ch,
+Climbing wall,Playground,h,
+Whiteboard,School,hsx,Wipe-clean board in a classroom
+Mary had a little lamb,Stories,ch,
+Pin the tail,Kids Games,ch,
+Dreaming,Bedtime,chsx,Seeing stories while asleep
+Pom-pom,Arts and Crafts,h,
+Animal crackers,Kid Snacks,h,
+Growth spurt,Milestones,h,
+Kissing,Actions,chwsx,Smooch
+Lullaby,Baby,chwsx,Soft song to help a baby sleep
+Toy train,Toys,h,
+Tire swing,Playground,h,
+Recess bell,School,h,
+Twinkle Twinkle,Stories,h,
+Pass the parcel,Kids Games,h,
+Nightmare,Bedtime,chsx,Scary dream
+Googly eyes,Arts and Crafts,h,
+Graham cracker,Kid Snacks,h,
+Height chart,Milestones,h,
+Blinking,Actions,chsx,Eyelids flicking
+Diaper bag,Baby,h,
+Dollhouse,Toys,hsx,Tiny home with tiny furniture
+Spring rider,Playground,h,
+School bus,School,ch,
+Hickory Dickory Dock,Stories,ch,
+Follow the leader,Kids Games,ch,
+Pillow,Bedtime,chwsx,Soft head rest
+Origami,Arts and Crafts,chwsx,Japanese paper folding
+Fruit snacks,Kid Snacks,h,
+Learning to swim,Milestones,ch,
+Winking,Actions,chwsx,Closing one eye
+High chair,Baby,h,
+Action figure,Toys,h,
+Teeter-totter,Playground,h,
+Principal,School,hsx,Head of the school
+Itsy Bitsy Spider,Stories,ch,
+Red Rover,Kids Games,ch,
+Blanket,Bedtime,chwsx,Warm bed cover
+Paper airplane,Arts and Crafts,ch,
+Juice box,Kid Snacks,h,
+Tying shoes,Milestones,ch,
+Pouting,Actions,chwsx,Sulky lip push
+Burp cloth,Baby,h,
+Stuffed animal,Toys,h,
+Playground,Playground,hsx,Outdoor place with swings
+Desk,School,hwsx,Student's table in class
+Row Row Row Your Boat,Stories,ch,
+Mother May I,Kids Games,ch,
+Slippers,Bedtime,chsx,Cozy indoor shoes
+Paper chain,Arts and Crafts,h,
+Chocolate milk,Kid Snacks,h,
+Counting,Milestones,hsx,"One, two, three"
+Tiptoe,Actions,chwsx,Walk on your toes
+Formula,Baby,hwsx,Powdered baby milk substitute
+Play dough,Toys,h,
+Recess,Playground,hwsx,Break from class to play
+Ruler,School,hwsx,Straight-edged measuring stick
+Baa Baa Black Sheep,Stories,ch,
+Sardines,Kids Games,hsx,Hide-and-seek where all squeeze together
+Bathrobe,Bedtime,hsx,Cozy wrap after a bath
+Coloring book,Arts and Crafts,h,
+Cookies,Kid Snacks,chwsx,Baked treats with milk
+Sleeping through the night,Milestones,h,
+Sleeping,Actions,chsx,Out cold in bed
+Playpen,Baby,hwsx,Fenced-in play area for little ones
+Slinky,Toys,hwsx,Coiled spring that walks downstairs
+Scissors,School,chsx,Two blades used for snipping paper
+Jack Be Nimble,Stories,ch,
+Kick the can,Kids Games,h,
+Brushing teeth,Bedtime,ch,
+Colored pencils,Arts and Crafts,h,
+Milk and cookies,Kid Snacks,h,
+First day of school,Milestones,h,
+Eating,Actions,chwsx,Munching a meal
+Car seat,Baby,h,
+Bubbles,Toys,chwsx,Blown from a little wand
+Tag,Playground,chsx,You're it!
+Glue stick,School,h,
+Wheels on the Bus,Stories,ch,
+Four square,Kids Games,h,
+Bubble bath,Bedtime,ch,
+Chalk,Arts and Crafts,hwsx,Sidewalk drawing stick
+Cupcake,Kid Snacks,chwsx,Little frosted cake
+Crawling baby,Milestones,h,
+Chewing,Actions,chwsx,Working your jaws on food
+Baby monitor,Baby,h,
+Balloon,Toys,chwsx,Floating party toy that pops
+Swinging,Playground,chsx,Going back and forth on a seat
+Markers,School,hwsx,Felt-tip coloring pens
+London Bridge,Stories,h,
+Dodgeball,Kids Games,chsx,Throwing game where you avoid hits
+Bunk bed,Bedtime,h,
+Easel,Arts and Crafts,hwsx,Stand that holds a painting
+Popsicle,Kid Snacks,chsx,Frozen treat on a stick
+Sitting up,Milestones,ch,
+Splashing,Actions,chsx,Making water fly in the pool
+Nursery,Baby,hwsx,Room set up for a newborn
+Marbles,Toys,chwsx,Small glass balls for rolling
+Climbing,Playground,chsx,Going up the jungle gym
+Stapler,School,hwsx,Desk tool that clips pages together
+Pat-a-cake,Stories,ch,
+Kickball,Kids Games,chsx,Baseball-style game with a big rubber ball
+Sleeping bag,Bedtime,h,
+Paint palette,Arts and Crafts,h,
+Ice cream cone,Kid Snacks,ch,
+Rolling over,Milestones,ch,
+Spinning,Actions,chsx,Going round and round
+Booties,Baby,hwsx,Tiny knitted foot warmers
+Jack-in-the-box,Toys,ch,
+Sliding,Playground,chwsx,Whooshing down a ramp
+Textbook,School,hsx,Big school book
+Peter Pan,Stories,h,
+Tug of war,Kids Games,ch,
+Lullaby song,Bedtime,h,
+Clay,Arts and Crafts,chwsx,Moldable earth for pots
+Cotton candy,Kid Snacks,ch,
+Waving,Milestones,chwsx,Friendly hand motion
+Wiggle,Actions,chwsx,Squirm side to side
+Changing table,Baby,h,
+Spinning top,Toys,ch,
+Skipping,Playground,chsx,Hop-step way to move happily
+Spelling bee,School,h,
+Pinocchio,Stories,chsx,Puppet whose nose grew
+Sack race,Kids Games,ch,
+Moon,Bedtime,hwsx,Glows in the night sky
+Pottery,Arts and Crafts,hwsx,Vases and bowls made of clay
+Lollipop,Kid Snacks,chsx,Candy on a stick
+Clapping,Milestones,chsx,Hands coming together for applause
+Flapping,Actions,chsx,Waving arms like wings
+Baby wipes,Baby,h,
+Toy soldier,Toys,h,
+Hopping,Playground,chwsx,Moving on one foot
+Show and tell,School,h,
+Rapunzel,Stories,hsx,Princess with very long hair
+Egg and spoon race,Kids Games,ch,
+Stars,Bedtime,hwsx,Twinkling night lights
+Collage,Arts and Crafts,hwsx,Art made by gluing pieces together
+Gummy bears,Kid Snacks,h,
+Talking,Milestones,chwsx,Using your voice to chat
+Roaring,Actions,chwsx,Making a loud lion noise
+Baby food,Baby,h,
+Rubber ball,Toys,ch,
+Running,Playground,chwsx,Faster than walking
+Field trip,School,h,
+Sleeping Beauty,Stories,h,
+Three-legged race,Kids Games,ch,
+Sandman,Bedtime,hwsx,Sprinkles dreams at night
+Stencil,Arts and Crafts,hwsx,Cutout used to trace shapes
+Jelly beans,Kid Snacks,h,
+Smiling,Milestones,chwsx,Happy face
+Stretching,Actions,chsx,Reaching out long
+Sippy cup,Baby,h,
+Bouncy ball,Toys,ch,
+Jumping,Playground,chwsx,Leaping off the ground
+Report card,School,h,
+Hansel and Gretel,Stories,h,
+Wheelbarrow race,Kids Games,ch,
+Nap,Bedtime,chsx,Short daytime snooze
+Stamp,Arts and Crafts,hwsx,Inked block that prints
+Pretzel,Kid Snacks,chwsx,Salty twisted snack
+Laughing,Milestones,chsx,Ha ha ha
+Shivering,Actions,chsx,Shaking from cold
+Teether,Baby,hwsx,Gum-soothing chew toy
+Skateboard,Toys,chsx,Board with four wheels
+Cartwheel,Playground,chsx,Sideways hands-and-feet spin
+Gold star,School,h,
+Gingerbread Man,Stories,h,
+Relay race,Kids Games,ch,
+Counting sheep,Bedtime,ch,
+Ink pad,Arts and Crafts,h,
+Popcorn,Kid Snacks,chwsx,Movie snack that pops
+Walking,Milestones,chwsx,Putting one foot in front of the other
+Waddle,Actions,chwsx,Walk like a duck
+Swaddle,Baby,chwsx,Wrap snugly in a blanket
+Scooter,Toys,chwsx,Kick-pushed ride with handlebars
+Somersault,Playground,chsx,Forward roll
+Hall pass,School,h,
+Three Bears,Stories,h,
+Treasure hunt,Kids Games,ch,
+Lights out,Bedtime,h,
+Popsicle stick,Arts and Crafts,h,
+Banana,Kid Snacks,chwsx,Yellow peeled fruit
+Dancing,Milestones,chwsx,Moving to music
+Slithering,Actions,chsx,Moving like a snake
+Cradle,Baby,chwsx,Rocking baby bed
+Tricycle,Toys,chsx,Three-wheeled ride
+Handstand,Playground,chsx,Upside-down pose on palms
+Library,School,hwsx,Place to borrow books
+Big Bad Wolf,Stories,ch,
+Scavenger hunt,Kids Games,ch,
+Monster under the bed,Bedtime,h,
+Beads,Arts and Crafts,hwsx,Strung on a necklace
+Grapes,Kid Snacks,hwsx,Small fruit on a vine
+Singing,Milestones,chwsx,Making music with your voice
+Hopping frog,Actions,ch,
+Bassinet,Baby,hsx,Small bedside baby bed
+Wagon,Toys,chwsx,Red toy for pulling things
+Piggyback,Playground,chsx,Ride on someone's back
+Cafeteria,School,hsx,School lunch room
+Ugly Duckling,Stories,h,
+Marco Polo,Kids Games,ch,
+Closet monster,Bedtime,h,
+Friendship bracelet,Arts and Crafts,h,
+Cheerios,Kid Snacks,hsx,Round oat cereal
+Big kid bed,Milestones,h,
+Bunny hop,Actions,ch,
+Baby bump,Baby,h,
+Walkie talkie,Toys,h,
+Sprinkler,Playground,chsx,Lawn water spinner
+Gym class,School,h,
+Jack and the Beanstalk,Stories,h,
+Blind man's bluff,Kids Games,ch,
+Pillow fight,Bedtime,ch,
+Yarn,Arts and Crafts,hwsx,Wool strand for knitting
+Cereal,Kid Snacks,hwsx,Breakfast bowl crunch
+Training pants,Milestones,h,
+Crab walk,Actions,ch,
+Crawling,Baby,chsx,Moving on hands and knees
+Toy robot,Toys,ch,
+Splash pad,Playground,h,
+Art class,School,h,
+Puss in Boots,Stories,h,
+Hot potato,Kids Games,ch,
+Sleepwalking,Bedtime,chsx,Strolling while asleep
+Knitting,Arts and Crafts,chsx,Making a scarf with needles
+Oatmeal,Kid Snacks,hwsx,Warm breakfast porridge
+Loose tooth,Milestones,ch,
+Snowman,Actions,chwsx,Frosty's kind
+Giggling,Baby,chsx,Little laughs
+Puppet,Toys,chwsx,Toy worn on your hand
+Wading pool,Playground,h,
+Music class,School,h,
+Rumpelstiltskin,Stories,hx,Fairy tale man who spun straw into gold
+Telephone,Kids Games,hsx,Whispering game down a line
+Night owl,Bedtime,h,
+Sewing,Arts and Crafts,chwsx,Stitching with needle and thread
+Pancakes,Kid Snacks,hsx,Flat griddle breakfast with syrup
+Tooth fairy visit,Milestones,h,
+Snowball,Actions,chsx,Winter throwing missile
+Drooling,Baby,chsx,Baby's wet chin habit
+Magic wand,Toys,ch,
+Puddle,Playground,chwsx,Jump in it after rain
+Science fair,School,h,
+Tom Thumb,Stories,h,
+I Spy,Kids Games,h,
+Cuddle,Bedtime,chwsx,Hug closely
+Scrapbook,Arts and Crafts,hsx,Album of pasted memories
+Waffles,Kid Snacks,hwsx,Grid-patterned breakfast
+Lost tooth,Milestones,h,
+Sledding,Actions,chsx,Riding down a snowy hill
+Baby oil,Baby,h,
+Water gun,Toys,ch,
+Mud pie,Playground,ch,
+Math,School,hwsx,Subject with numbers
+Pied Piper,Stories,h,
+Twenty Questions,Kids Games,h,
+Warm milk,Bedtime,h,
+Handprint,Arts and Crafts,hsx,Painted palm on paper
+French toast,Kid Snacks,h,
+Piano recital,Milestones,h,
+Kicking,Actions,chwsx,Striking a ball with your foot
+Rocking chair,Baby,h,
+Pogo stick,Toys,ch,
+Scraped knee,Playground,h,
+Reading,School,chwsx,Looking at a book's words
+Little Mermaid,Stories,h,
+Rock paper scissors,Kids Games,ch,
+Comforter,Bedtime,hsx,Thick bed cover
+Paper mache,Arts and Crafts,h,
+Cheese stick,Kid Snacks,h,
+Spelling A+,Milestones,h,
+Throwing,Actions,chsx,Tossing through the air
+Baby gate,Baby,h,
+Frisbee,Toys,chwsx,Flying disc
+Band-aid,Playground,h,
+Writing,School,chwsx,Putting words on paper
+Beauty and the Beast,Stories,h,
+Thumb war,Kids Games,ch,
+Hot cocoa,Bedtime,h,
+Mosaic,Arts and Crafts,hwsx,Picture made of small tiles
+String cheese,Kid Snacks,h,
+Graduating,Milestones,hsx,Finishing school with a ceremony
+Catching,Actions,chsx,Grabbing a ball in flight
+Jumper,Baby,hwsx,Bouncy baby seat on a spring
+Boomerang,Toys,hsx,Throwing toy that returns
+Bike ride,Playground,ch,
+Aladdin,Stories,hwsx,Boy with a magic lamp
+Patty cake,Kids Games,ch,
+Stuffed bunny,Bedtime,h,
+Doodle,Arts and Crafts,chwsx,Aimless pen drawing
+Fruit roll,Kid Snacks,h,
+Sleepover first,Milestones,h,
+Pointing,Actions,chsx,Showing with a finger
+Newborn,Baby,hwsx,Just arrived in the world
+Piggy bank,Toys,h,
+Training wheels,Playground,h,
+Alphabet,School,hsx,A to Z
+Alice in Wonderland,Stories,h,
+Cat's cradle,Kids Games,ch,
+Security blanket,Bedtime,h,
+Scribble,Arts and Crafts,chsx,Messy lines
+Raisins,Kid Snacks,hwsx,Dried grapes
+Haircut,Milestones,chwsx,Trip to the barber
+Shrugging,Actions,chsx,Lifting shoulders to say who knows
+Infant,Baby,hwsx,Very young child
+Toy box,Toys,h,
+Helmet,Playground,hwsx,Head protection for bike riders
+Backpack zipper,School,h,
+Mad Hatter,Stories,h,
+Jacks,Kids Games,chwsx,Game with a small ball and metal stars
+Glow in the dark,Bedtime,h,
+Drawing,Arts and Crafts,chwsx,Picture made with a pencil
+Fruit cup,Kid Snacks,h,
+Lemonade,Milestones,hsx,Sweet yellow drink from a stand
+Nodding,Actions,chwsx,Saying yes with your head
+Toddler,Baby,hwsx,"Wobbly walker, age two or so"
+Train set,Toys,h,
+Skinned knee,Playground,h,
+Pencil case,School,h,
+Cheshire Cat,Stories,h,
+Marbles game,Kids Games,h,
+Flashlight,Bedtime,chsx,Handheld beam of light
+Painting,Arts and Crafts,chsx,Picture made with a brush
+Pudding,Kid Snacks,hwsx,Creamy cup dessert
+Birthday candles,Milestones,ch,
+Twins,Baby,chwsx,Two babies born together
+Tea set,Toys,h,
+Picnic,Playground,hwsx,Meal on a blanket outdoors
+Sharpener,School,hsx,Gives a pencil a point
+Wizard of Oz,Stories,h,
+Uno,Kids Games,hsx,Colorful card game with Skip and Reverse
+Ghost story,Bedtime,h,
+Sculpting,Arts and Crafts,chsx,Shaping clay into art
+Jell-O,Kid Snacks,h,
+Growing taller,Milestones,ch,
+Snoozing,Actions,chsx,Taking a quick nap
+Babysitter,Baby,hsx,Looks after kids while parents are out
+Race car,Toys,h,
+Treehouse,Playground,hsx,Play house up in the branches
+Globe,School,hwsx,Round model of the Earth
+Dorothy,Stories,hwsx,Kansas girl who followed a yellow brick road
+Go Fish,Kids Games,ch,
+Campfire,Bedtime,hsx,Marshmallow-roasting blaze
+Cutting,Arts and Crafts,chwsx,Snipping with scissors
+Ants on a log,Kid Snacks,h,
+Boy,Milestones,hsx,Young male child
+Gender reveal,Baby,h,
+Toy truck,Toys,h,
+Lemonade stand,Playground,h,
+Calculator,School,hsx,Handheld number cruncher
+Scarecrow,Stories,hsx,Oz character who wanted a brain
+Old Maid,Kids Games,h,
+Tent,Bedtime,hwsx,Canvas shelter for camping
+Pasting,Arts and Crafts,chwsx,Sticking with glue
+Pizza,Kid Snacks,chwsx,Cheesy round slice
+Girl,Milestones,hwsx,Young female child
+Due date,Baby,h,
+Dinosaur,Toys,hsx,Roaring toy from long ago
+Hide-out,Playground,h,
+Flashcards,School,hsx,Study cards with questions on them
+Tin Man,Stories,h,
+Memory,Kids Games,hwsx,Matching game of flipped cards
+Snuggling,Bedtime,chsx,Cozying up
+Tracing,Arts and Crafts,chwsx,Copying a drawing through thin paper
+Spaghetti,Kid Snacks,chsx,Long noodles with sauce
+Brother,Milestones,hwsx,Boy sibling
+Crouching,Actions,chsx,Squatting down low
+Hiccups,Baby,chwsx,Annoying little gulps of air
+Etch A Sketch,Toys,h,
+Fort,Playground,hwsx,Pillow and blanket hideout
+Recess game,School,h,
+Cowardly Lion,Stories,h,
+Candy Land,Kids Games,h,
+Midnight,Bedtime,hsx,Twelve o'clock at night
+Coloring,Arts and Crafts,chsx,Filling in a picture with crayons
+Meatballs,Kid Snacks,hsx,Round bits of beef on pasta
+Sister,Milestones,hwsx,Girl sibling
+Diaper cake,Baby,h,

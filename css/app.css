@@ -207,6 +207,92 @@ summary:focus-visible,
   white-space: nowrap;
 }
 
+/* Play surfaces: taps, double taps and long presses never start a text selection or the
+   copy menu. Text fields stay selectable, and pictures keep their save menu. */
+.guest-game,
+.hdr-wrap,
+.bottom-docks,
+.tv,
+.passport-page,
+.splash {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.guest-game :is(input, textarea, [contenteditable='true']) {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.guest-game img {
+  -webkit-touch-callout: default;
+}
+
+/* Word pack choice in game editors (games/pack-picker.js) */
+.pack-picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pack-picker-row[hidden] {
+  display: none;
+}
+
+.pack-picker-count {
+  min-width: 80px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* The shared on-screen letter keyboard (ui/keyboard.js) */
+.kb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.kb-key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.kb-key:active {
+  filter: brightness(0.9);
+}
+
+.kb-key-wide {
+  flex-grow: 1.6;
+  font-size: 18px;
+}
+
+@media (max-height: 680px) {
+  .kb-key {
+    height: 40px;
+  }
+}
+
 /* Every on-screen QR code: centered, and as large as its box allows */
 .qr-box {
   display: flex;

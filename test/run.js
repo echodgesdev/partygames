@@ -50,6 +50,7 @@ const files = [
   './demo.test.js',
   './feel.test.js',
   './party-logo.test.js',
+  './packs.test.js',
   './parties-logic.test.js',
   './passport.test.js',
   './qr.test.js',

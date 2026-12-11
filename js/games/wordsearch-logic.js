@@ -1,4 +1,5 @@
 import { clockTime } from '../core/time.js';
+import { packTotal } from '../data/packs.js';
 
 export const SIZES = [8, 10, 12, 15];
 export const DEFAULT_SIZE = 10;
@@ -21,10 +22,11 @@ export function isHard(def) {
   return def?.d === 1;
 }
 
-export function defFrom(words, n, hard) {
+export function defFrom(words, n, hard, k) {
   const def = { w: words };
   if (n !== DEFAULT_SIZE) def.n = n;
   if (hard) def.d = 1;
+  if (k) def.k = k;
   return def;
 }
 
@@ -178,17 +180,18 @@ export function validateDef(def) {
   const n = sizeOf(def);
   const raw = Array.isArray(def?.w) ? def.w : [];
   const words = raw.map(normWord).filter(Boolean);
+  const total = words.length + packTotal(def, 'wordsearch');
   const problems = [];
   if (def?.n !== undefined && !SIZES.includes(def.n)) problems.push('Grid size must be 8, 10, 12 or 15.');
-  if (words.length < MIN_WORDS) problems.push(`Add at least ${MIN_WORDS} words.`);
-  if (words.length > MAX_WORDS) problems.push(`Use at most ${MAX_WORDS} words.`);
+  if (total < MIN_WORDS) problems.push(`Add at least ${MIN_WORDS} words.`);
+  if (total > MAX_WORDS) problems.push(`Use at most ${MAX_WORDS} words.`);
   const bad = words.filter((w) => !WORD_RE.test(w));
   if (bad.length) problems.push(`Letters A to Z only: ${bad.join(', ')}.`);
   const range = words.filter((w) => WORD_RE.test(w) && (w.length < MIN_LETTERS || w.length > n));
   if (range.length) problems.push(`Words need ${MIN_LETTERS} to ${n} letters: ${range.join(', ')}.`);
   const dupes = words.filter((w, i) => words.indexOf(w) !== i);
   if (dupes.length) problems.push(`Duplicate words: ${[...new Set(dupes)].join(', ')}.`);
-  if (!bad.length && !range.length && !dupes.length && words.length >= MIN_WORDS && words.length <= MAX_WORDS) {
+  if (!bad.length && !range.length && !dupes.length && words.length > 0 && total >= MIN_WORDS && total <= MAX_WORDS) {
     const { unplaced } = buildGrid(words, n, isHard(def), gridSeed('', words));
     if (unplaced.length) problems.push(`These words do not fit: ${unplaced.join(', ')}. Use a bigger grid or fewer words.`);
   }

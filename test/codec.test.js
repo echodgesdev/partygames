@@ -215,6 +215,17 @@ test('codec keeps an open party, and old codes open as not open', async () => {
   eq('open' in (await closed.asHost(PIN)), false, 'nor in the host view');
 });
 
+test('codec keeps "wait for the party day", only with a date', async () => {
+  const waits = await openParty(await encodeParty({ ...party(), date: '2026-12-19', wait: true }, PIN));
+  eq(waits.party.wait, true, 'public view');
+  eq((await waits.asHost(PIN)).wait, true, 'host view');
+  eq(waits.party.date, '2026-12-19', 'the date is unchanged');
+  const undated = await openParty(await encodeParty({ ...party(), date: '', wait: true }, PIN));
+  eq('wait' in undated.party, false, 'no date, nothing to wait for');
+  const plain = await openParty(await encodeParty({ ...party(), date: '2026-12-19' }, PIN));
+  eq('wait' in plain.party, false, 'off by default');
+});
+
 test('codec invite links: extractCode ignores the /KEY suffix, inviteKey reads it', async () => {
   const code = await encodeParty(party(), PIN);
   const url = inviteUrl(code, 'a1b', 'https://me.github.io/party/');

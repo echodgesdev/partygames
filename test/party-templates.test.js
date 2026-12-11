@@ -104,7 +104,7 @@ test('applyTemplate: keeps id, name, date and guests, sets theme and tagline', (
   eq(after.guests.map((g) => [g.name, g.key]), before.guests.map((g) => [g.name, g.key]));
   eq(THEMES[after.theme].id, 'wedding');
   eq(after.caption, 'Love Is In The Air');
-  eq(after.games.map((g) => g.type), ['trivia', 'mixer', 'bingo', 'checklist']);
+  eq(after.games.map((g) => g.type), ['trivia', 'mixer', 'bingo', 'wordsearch', 'checklist']);
 });
 
 test('applyTemplate: unique game ids, a lock code for trivia only, no stale secrets', () => {

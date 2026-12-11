@@ -1,0 +1,501 @@
+word,category,games,clue
+George Washington,Presidents,h,
+Cleopatra,Historical Figures,hsx,Last pharaoh of Egypt's Ptolemaic line
+Einstein,Scientists & Inventors,hsx,Relativity physicist with wild hair
+Shakespeare,Artists & Writers,hsx,Bard of Avon
+Madonna,Musicians,chwsx,Queen of Pop
+Zendaya,Actors & Comedians,chwsx,Spider-Man and Euphoria actress
+Oprah,TV Personalities,chwsx,Talk show queen
+Pele,Athletes,chwsx,Brazilian soccer legend
+Columbus,Explorers,hsx,Sailed the ocean blue in 1492
+Santa Claus,Legendary & Folk Figures,ch,
+Batman,Fictional Characters,chwsx,Caped Crusader of Gotham
+Abraham Lincoln,Presidents,h,
+Napoleon,Historical Figures,hsx,Short French emperor of legend
+Galileo,Scientists & Inventors,hwsx,Italian astronomer with a telescope
+Picasso,Artists & Writers,hwsx,Cubist painter of Guernica
+Beyonce,Musicians,chwsx,Singer of Halo and Single Ladies
+Tom Hanks,Actors & Comedians,ch,
+Oprah Winfrey,TV Personalities,ch,
+Michael Jordan,Athletes,ch,
+Magellan,Explorers,hsx,First to lead a trip around the globe
+Robin Hood,Legendary & Folk Figures,ch,
+Superman,Fictional Characters,chsx,Man of Steel
+Thomas Jefferson,Presidents,h,
+Gandhi,Historical Figures,hwsx,Leader of India's peaceful independence movement
+Albert Einstein,Scientists & Inventors,h,
+Rembrandt,Artists & Writers,hsx,Dutch master of The Night Watch
+Shakira,Musicians,chwsx,Colombian star famed for hip shaking
+Julia Roberts,Actors & Comedians,ch,
+Ellen DeGeneres,TV Personalities,ch,
+LeBron James,Athletes,ch,
+Amundsen,Explorers,hsx,First to reach the South Pole
+King Arthur,Legendary & Folk Figures,ch,
+Hulk,Fictional Characters,chwsx,Big green Avenger
+Theodore Roosevelt,Presidents,h,
+Julius Caesar,Historical Figures,h,
+Isaac Newton,Scientists & Inventors,h,
+Michelangelo,Artists & Writers,hsx,Sculptor of David and Sistine Chapel painter
+Rihanna,Musicians,chwsx,Singer of Umbrella
+Will Smith,Actors & Comedians,ch,
+Jimmy Fallon,TV Personalities,ch,
+Kobe Bryant,Athletes,ch,
+Christopher Columbus,Explorers,h,
+Paul Bunyan,Legendary & Folk Figures,ch,
+Elsa,Fictional Characters,chwsx,Frozen queen who let it go
+Franklin Roosevelt,Presidents,h,
+Joan of Arc,Historical Figures,h,
+Charles Darwin,Scientists & Inventors,h,
+Homer,Artists & Writers,hwsx,Ancient Greek author of the Odyssey
+Adele,Musicians,chwsx,Singer of Hello and Rolling in the Deep
+Dwayne Johnson,Actors & Comedians,ch,
+Jimmy Kimmel,TV Personalities,ch,
+Stephen Curry,Athletes,ch,
+Neil Armstrong,Explorers,ch,
+Johnny Appleseed,Legendary & Folk Figures,ch,
+Anna,Fictional Characters,chwsx,Elsa's fearless sister
+John F. Kennedy,Presidents,h,
+Martin Luther King Jr.,Historical Figures,h,
+Thomas Edison,Scientists & Inventors,h,
+Pablo Picasso,Artists & Writers,h,
+Cher,Musicians,chwsx,Singer of Believe
+Robin Williams,Actors & Comedians,ch,
+Johnny Carson,TV Personalities,ch,
+Shaquille O'Neal,Athletes,ch,
+Buzz Aldrin,Explorers,ch,
+Pecos Bill,Legendary & Folk Figures,ch,
+Woody,Fictional Characters,chwsx,Cowboy toy
+Barack Obama,Presidents,h,
+Rosa Parks,Historical Figures,h,
+Nikola Tesla,Scientists & Inventors,h,
+Vincent van Gogh,Artists & Writers,h,
+Bono,Musicians,chwsx,U2 frontman
+Charlie Chaplin,Actors & Comedians,ch,
+David Letterman,TV Personalities,ch,
+Magic Johnson,Athletes,ch,
+Amelia Earhart,Explorers,ch,
+John Henry,Legendary & Folk Figures,ch,
+Simba,Fictional Characters,chwsx,Lion cub who became king
+Ronald Reagan,Presidents,h,
+Harriet Tubman,Historical Figures,h,
+Marie Curie,Scientists & Inventors,h,
+Claude Monet,Artists & Writers,h,
+Prince,Musicians,chwsx,Purple Rain singer
+Marilyn Monroe,Actors & Comedians,ch,
+Conan O'Brien,TV Personalities,ch,
+Larry Bird,Athletes,ch,
+Meriwether Lewis,Explorers,h,
+Easter Bunny,Legendary & Folk Figures,ch,
+Shrek,Fictional Characters,chwsx,Green ogre
+Dwight Eisenhower,Presidents,h,
+Susan B. Anthony,Historical Figures,h,
+Stephen Hawking,Scientists & Inventors,h,
+Salvador Dali,Artists & Writers,h,
+Elvis,Musicians,chwsx,The King of Rock and Roll
+Audrey Hepburn,Actors & Comedians,ch,
+Stephen Colbert,TV Personalities,ch,
+Muhammad Ali,Athletes,ch,
+William Clark,Explorers,h,
+Tooth Fairy,Legendary & Folk Figures,ch,
+Yoda,Fictional Characters,chwsx,Small green Jedi master
+Harry Truman,Presidents,h,
+Paul Revere,Historical Figures,h,
+Alexander Graham Bell,Scientists & Inventors,h,
+Frida Kahlo,Artists & Writers,h,
+Mozart,Musicians,chwsx,Child prodigy composer of Eine kleine Nachtmusik
+Meryl Streep,Actors & Comedians,ch,
+Jon Stewart,TV Personalities,ch,
+Babe Ruth,Athletes,ch,
+Ferdinand Magellan,Explorers,h,
+Mother Goose,Legendary & Folk Figures,ch,
+Gandalf,Fictional Characters,chwsx,Wizard who guided Frodo
+John Adams,Presidents,h,
+Betsy Ross,Historical Figures,h,
+Louis Pasteur,Scientists & Inventors,h,
+Andy Warhol,Artists & Writers,h,
+Beethoven,Musicians,chsx,Composer who went deaf
+Denzel Washington,Actors & Comedians,ch,
+Walter Cronkite,TV Personalities,ch,
+Jackie Robinson,Athletes,ch,
+Leif Erikson,Explorers,h,
+Zeus,Legendary & Folk Figures,chwsx,King of the Greek gods
+Frodo,Fictional Characters,chwsx,Hobbit who carried the Ring
+James Madison,Presidents,h,
+Davy Crockett,Historical Figures,h,
+Leonardo da Vinci,Scientists & Inventors,h,
+Georgia O'Keeffe,Artists & Writers,h,
+Elvis Presley,Musicians,ch,
+Morgan Freeman,Actors & Comedians,ch,
+Fred Rogers,TV Personalities,ch,
+Derek Jeter,Athletes,ch,
+Vasco da Gama,Explorers,h,
+Hercules,Legendary & Folk Figures,chsx,Strongman of twelve labors
+Pinocchio,Fictional Characters,chsx,Puppet whose nose grew
+Andrew Jackson,Presidents,h,
+Daniel Boone,Historical Figures,h,
+George Washington Carver,Scientists & Inventors,h,
+Norman Rockwell,Artists & Writers,h,
+Michael Jackson,Musicians,ch,
+Harrison Ford,Actors & Comedians,ch,
+Bob Ross,TV Personalities,ch,
+Hank Aaron,Athletes,ch,
+James Cook,Explorers,h,
+Thor,Legendary & Folk Figures,chwsx,Norse god of thunder
+Snoopy,Fictional Characters,chwsx,Charlie Brown's beagle
+Ulysses Grant,Presidents,h,
+Queen Victoria,Historical Figures,h,
+Henry Ford,Scientists & Inventors,h,
+Jackson Pollock,Artists & Writers,h,
+Taylor Swift,Musicians,ch,
+Tom Cruise,Actors & Comedians,ch,
+Julia Child,TV Personalities,ch,
+Willie Mays,Athletes,ch,
+Roald Amundsen,Explorers,h,
+Merlin,Legendary & Folk Figures,chwsx,Wizard of Camelot
+Pikachu,Fictional Characters,chwsx,Electric Pokemon
+Jimmy Carter,Presidents,h,
+Queen Elizabeth,Historical Figures,h,
+Steve Jobs,Scientists & Inventors,h,
+William Shakespeare,Artists & Writers,h,
+Elton John,Musicians,ch,
+Brad Pitt,Actors & Comedians,ch,
+Martha Stewart,TV Personalities,ch,
+Lou Gehrig,Athletes,ch,
+Edmund Hillary,Explorers,h,
+Poseidon,Legendary & Folk Figures,chsx,Greek god of the sea
+Mario,Fictional Characters,chwsx,Nintendo plumber
+Bill Clinton,Presidents,h,
+Alexander the Great,Historical Figures,h,
+Bill Gates,Scientists & Inventors,h,
+Mark Twain,Artists & Writers,h,
+Paul McCartney,Musicians,ch,
+Angelina Jolie,Actors & Comedians,ch,
+Gordon Ramsay,TV Personalities,ch,
+Tom Brady,Athletes,ch,
+Tenzing Norgay,Explorers,h,
+Athena,Legendary & Folk Figures,chwsx,Greek goddess of wisdom
+Sonic,Fictional Characters,chwsx,Speedy blue hedgehog
+Gerald Ford,Presidents,h,
+Mother Teresa,Historical Figures,h,
+Jane Goodall,Scientists & Inventors,h,
+Charles Dickens,Artists & Writers,h,
+John Lennon,Musicians,ch,
+Jennifer Aniston,Actors & Comedians,ch,
+Guy Fieri,TV Personalities,ch,
+Peyton Manning,Athletes,ch,
+John Glenn,Explorers,h,
+Apollo,Legendary & Folk Figures,chwsx,Greek god of the sun and music
+Goofy,Fictional Characters,chwsx,Disney dog who says gawrsh
+Lyndon Johnson,Presidents,h,
+Nelson Mandela,Historical Figures,h,
+Carl Sagan,Scientists & Inventors,h,
+Jane Austen,Artists & Writers,h,
+Ringo Starr,Musicians,ch,
+Sandra Bullock,Actors & Comedians,ch,
+Rachael Ray,TV Personalities,ch,
+Patrick Mahomes,Athletes,ch,
+Yuri Gagarin,Explorers,h,
+Medusa,Legendary & Folk Figures,chwsx,Gorgon with snakes for hair
+Garfield,Fictional Characters,chsx,Lasagna-loving cat
+Herbert Hoover,Presidents,h,
+Winston Churchill,Historical Figures,h,
+Neil deGrasse Tyson,Scientists & Inventors,h,
+Dr. Seuss,Artists & Writers,h,
+George Harrison,Musicians,ch,
+Johnny Depp,Actors & Comedians,ch,
+Emeril Lagasse,TV Personalities,ch,
+Joe Montana,Athletes,ch,
+Jacques Cousteau,Explorers,h,
+Cupid,Legendary & Folk Figures,chwsx,Winged god of love
+Tarzan,Fictional Characters,chwsx,Lord of the jungle
+Calvin Coolidge,Presidents,h,
+Florence Nightingale,Historical Figures,h,
+Gregor Mendel,Scientists & Inventors,h,
+J.K. Rowling,Artists & Writers,h,
+Johann Sebastian Bach,Musicians,ch,
+Leonardo DiCaprio,Actors & Comedians,ch,
+Ree Drummond,TV Personalities,ch,
+Jerry Rice,Athletes,ch,
+Charles Lindbergh,Explorers,h,
+Odin,Legendary & Folk Figures,chwsx,Norse All-Father
+Paddington,Fictional Characters,chsx,Bear from Peru who loves marmalade
+William Taft,Presidents,h,
+Helen Keller,Historical Figures,h,
+Alexander Fleming,Scientists & Inventors,h,
+Roald Dahl,Artists & Writers,h,
+Frank Sinatra,Musicians,ch,
+Jim Carrey,Actors & Comedians,ch,
+Bob Barker,TV Personalities,ch,
+Walter Payton,Athletes,ch,
+Ernest Shackleton,Explorers,h,
+Loki,Legendary & Folk Figures,chwsx,Norse trickster god
+Dumbo,Fictional Characters,chwsx,Flying circus elephant
+Woodrow Wilson,Presidents,h,
+Anne Frank,Historical Figures,h,
+Jonas Salk,Scientists & Inventors,h,
+Edgar Allan Poe,Artists & Writers,h,
+Louis Armstrong,Musicians,ch,
+Eddie Murphy,Actors & Comedians,ch,
+Alex Trebek,TV Personalities,ch,
+Serena Williams,Athletes,ch,
+Amerigo Vespucci,Explorers,h,
+Sinbad,Legendary & Folk Figures,chwsx,Sailor of Arabian tales
+Bambi,Fictional Characters,chwsx,Fawn in the forest
+James Monroe,Presidents,h,
+Annie Oakley,Historical Figures,h,
+Archimedes,Scientists & Inventors,hsx,Greek who shouted Eureka
+Ernest Hemingway,Artists & Writers,h,
+Dolly Parton,Musicians,ch,
+Steve Martin,Actors & Comedians,ch,
+Pat Sajak,TV Personalities,ch,
+Venus Williams,Athletes,ch,
+Henry Hudson,Explorers,h,
+Aladdin,Legendary & Folk Figures,chwsx,Boy with a magic lamp
+Nemo,Fictional Characters,chwsx,Clownfish who got lost
+Joe Biden,Presidents,h,
+Sitting Bull,Historical Figures,h,
+Copernicus,Scientists & Inventors,hsx,Said the Earth orbits the sun
+Maya Angelou,Artists & Writers,h,
+Johnny Cash,Musicians,ch,
+Bill Murray,Actors & Comedians,ch,
+Vanna White,TV Personalities,ch,
+Roger Federer,Athletes,ch,
+Ponce de Leon,Explorers,h,
+Cinderella,Legendary & Folk Figures,chsx,Girl who lost a glass slipper
+Dory,Fictional Characters,chwsx,Forgetful blue tang
+George Bush,Presidents,h,
+Wyatt Earp,Historical Figures,h,
+Johannes Kepler,Scientists & Inventors,h,
+Robert Frost,Artists & Writers,h,
+Bob Dylan,Musicians,ch,
+Betty White,Actors & Comedians,ch,
+Steve Irwin,TV Personalities,ch,
+Rafael Nadal,Athletes,ch,
+Matthew Henson,Explorers,h,
+Rapunzel,Legendary & Folk Figures,chsx,Princess with very long hair
+Olaf,Fictional Characters,chwsx,Snowman who loves warm hugs
+Buffalo Bill,Historical Figures,h,
+Michael Faraday,Scientists & Inventors,h,
+Emily Dickinson,Artists & Writers,h,
+Bruce Springsteen,Musicians,ch,
+Lucille Ball,Actors & Comedians,ch,
+Simon Cowell,TV Personalities,ch,
+Novak Djokovic,Athletes,ch,
+Robert Peary,Explorers,h,
+Bigfoot,Legendary & Folk Figures,chwsx,Elusive hairy forest creature
+Moana,Fictional Characters,chwsx,Pacific voyager with a boat
+Benjamin Franklin,Historical Figures,h,
+Samuel Morse,Scientists & Inventors,h,
+Hans Christian Andersen,Artists & Writers,h,
+Stevie Wonder,Musicians,ch,
+Jackie Chan,Actors & Comedians,ch,
+Ryan Seacrest,TV Personalities,ch,
+Tiger Woods,Athletes,ch,
+Zebulon Pike,Explorers,h,
+Sasquatch,Legendary & Folk Figures,chsx,Another name for a Pacific Northwest legend
+Maui,Fictional Characters,chwsx,Demigod with a fish hook
+Confucius,Historical Figures,hsx,Ancient Chinese philosopher
+Guglielmo Marconi,Scientists & Inventors,h,
+Beatrix Potter,Artists & Writers,h,
+Ray Charles,Musicians,ch,
+Bruce Lee,Actors & Comedians,ch,
+Regis Philbin,TV Personalities,ch,
+Arnold Palmer,Athletes,ch,
+Sally Ride,Explorers,h,
+Goldilocks,Legendary & Folk Figures,chsx,Visitor to three bears' house
+Belle,Fictional Characters,chwsx,Beauty who loved a Beast
+Aristotle,Historical Figures,hsx,Greek philosopher and tutor of Alexander
+Mark Zuckerberg,Scientists & Inventors,h,
+Lewis Carroll,Artists & Writers,h,
+Aretha Franklin,Musicians,ch,
+Arnold Schwarzenegger,Actors & Comedians,ch,
+Dick Clark,TV Personalities,ch,
+Jack Nicklaus,Athletes,ch,
+Michael Collins,Explorers,h,
+Achilles,Legendary & Folk Figures,chsx,Greek hero with a weak heel
+Ariel,Fictional Characters,chwsx,Little Mermaid
+Socrates,Historical Figures,hsx,Philosopher who taught by questioning
+Ada Lovelace,Scientists & Inventors,h,
+C.S. Lewis,Artists & Writers,h,
+Whitney Houston,Musicians,ch,
+Sylvester Stallone,Actors & Comedians,ch,
+LeVar Burton,TV Personalities,ch,
+Michael Phelps,Athletes,ch,
+Ibn Battuta,Explorers,h,
+Odysseus,Legendary & Folk Figures,chsx,Hero of a long journey home
+Jasmine,Fictional Characters,chwsx,Princess who flew on a carpet
+Plato,Historical Figures,hwsx,Greek philosopher who wrote The Republic
+J.R.R. Tolkien,Artists & Writers,h,
+Mariah Carey,Musicians,ch,
+Clint Eastwood,Actors & Comedians,ch,
+David Attenborough,TV Personalities,ch,
+Simone Biles,Athletes,ch,
+Jim Lovell,Explorers,h,
+Hermes,Legendary & Folk Figures,chwsx,Winged-sandal messenger god
+Matilda,Fictional Characters,chwsx,Girl with telekinesis in a Dahl tale
+Pocahontas,Historical Figures,hsx,Powhatan woman tied to Jamestown
+Katherine Johnson,Scientists & Inventors,h,
+Agatha Christie,Artists & Writers,h,
+Celine Dion,Musicians,ch,
+John Wayne,Actors & Comedians,ch,
+Anderson Cooper,TV Personalities,ch,
+Usain Bolt,Athletes,ch,
+Hades,Legendary & Folk Figures,chwsx,Greek god of the underworld
+Elmo,Fictional Characters,chwsx,Red Sesame Street monster
+Sacagawea,Historical Figures,hsx,Guide for Lewis and Clark
+Grace Hopper,Scientists & Inventors,h,
+Stephen King,Artists & Writers,h,
+Lady Gaga,Musicians,ch,
+Humphrey Bogart,Actors & Comedians,ch,
+Barbara Walters,TV Personalities,ch,
+Jesse Owens,Athletes,ch,
+Aphrodite,Legendary & Folk Figures,chsx,Greek goddess of love
+Mickey Mouse,Fictional Characters,ch,
+Marco Polo,Historical Figures,h,
+Alan Turing,Scientists & Inventors,h,
+Shel Silverstein,Artists & Writers,h,
+Katy Perry,Musicians,ch,
+Judy Garland,Actors & Comedians,ch,
+Tyra Banks,TV Personalities,ch,
+Wayne Gretzky,Athletes,ch,
+Perseus,Legendary & Folk Figures,chwsx,Slayer of Medusa
+Bugs Bunny,Fictional Characters,ch,
+King Tut,Historical Figures,h,
+Bill Nye,Scientists & Inventors,h,
+Beverly Cleary,Artists & Writers,h,
+Ariana Grande,Musicians,ch,
+Shirley Temple,Actors & Comedians,ch,
+Heidi Klum,TV Personalities,ch,
+Lionel Messi,Athletes,ch,
+Theseus,Legendary & Folk Figures,chwsx,Hero who beat the Minotaur
+Sherlock Holmes,Fictional Characters,ch,
+Genghis Khan,Historical Figures,h,
+Edwin Hubble,Scientists & Inventors,h,
+Louisa May Alcott,Artists & Writers,h,
+Justin Bieber,Musicians,ch,
+Ryan Reynolds,Actors & Comedians,ch,
+Steve Harvey,TV Personalities,ch,
+Cristiano Ronaldo,Athletes,ch,
+Atlas,Legendary & Folk Figures,chwsx,Titan who holds up the sky
+Harry Potter,Fictional Characters,ch,
+Charlemagne,Historical Figures,hsx,Medieval emperor of the Franks
+Johannes Gutenberg,Scientists & Inventors,h,
+Laura Ingalls Wilder,Artists & Writers,h,
+Bruno Mars,Musicians,ch,
+Chris Hemsworth,Actors & Comedians,ch,
+Jay Leno,TV Personalities,ch,
+David Beckham,Athletes,ch,
+Prometheus,Legendary & Folk Figures,chsx,Titan who stole fire
+Hermione Granger,Fictional Characters,ch,
+Eli Whitney,Scientists & Inventors,h,
+Walt Whitman,Artists & Writers,h,
+Ed Sheeran,Musicians,ch,
+Tom Holland,Actors & Comedians,ch,
+Mike Rowe,TV Personalities,ch,
+Mia Hamm,Athletes,ch,
+Midas,Legendary & Folk Figures,chwsx,King with a golden touch
+Spider-Man,Fictional Characters,ch,
+Orville Wright,Scientists & Inventors,h,
+Charles Schulz,Artists & Writers,h,
+Billie Eilish,Musicians,ch,
+Emma Watson,Actors & Comedians,ch,
+Neil Patrick Harris,TV Personalities,ch,
+Megan Rapinoe,Athletes,ch,
+Mulan,Legendary & Folk Figures,chwsx,Warrior who took her father's place
+Wonder Woman,Fictional Characters,ch,
+Wilbur Wright,Scientists & Inventors,h,
+Walt Disney,Artists & Writers,h,
+Olivia Rodrigo,Musicians,ch,
+Daniel Radcliffe,Actors & Comedians,ch,
+Drew Barrymore,TV Personalities,ch,
+Neymar,Athletes,chwsx,Brazilian soccer star
+Gretel,Legendary & Folk Figures,chwsx,Fairy-tale sister of Hansel
+Iron Man,Fictional Characters,ch,
+Houdini,Scientists & Inventors,hwsx,Famed escape artist
+Jim Henson,Artists & Writers,h,
+Harry Styles,Musicians,ch,
+Ben Stiller,Actors & Comedians,ch,
+Kelly Ripa,TV Personalities,ch,
+Diego Maradona,Athletes,ch,
+Hansel,Legendary & Folk Figures,chwsx,Fairy-tale brother of Gretel
+Captain America,Fictional Characters,ch,
+Eric Carle,Artists & Writers,h,
+Jimi Hendrix,Musicians,ch,
+Adam Sandler,Actors & Comedians,ch,
+Al Roker,TV Personalities,ch,
+Tony Hawk,Athletes,ch,
+Snow White,Legendary & Folk Figures,ch,
+Buzz Lightyear,Fictional Characters,ch,
+Judy Blume,Artists & Writers,h,
+Freddie Mercury,Musicians,ch,
+Kevin Hart,Actors & Comedians,ch,
+Savannah Guthrie,TV Personalities,ch,
+Shaun White,Athletes,ch,
+Little Red Riding Hood,Legendary & Folk Figures,ch,
+Homer Simpson,Fictional Characters,ch,
+Mo Willems,Artists & Writers,h,
+Bob Marley,Musicians,ch,
+Melissa McCarthy,Actors & Comedians,ch,
+Carson Daly,TV Personalities,ch,
+Nadia Comaneci,Athletes,ch,
+Peter Pan,Legendary & Folk Figures,ch,
+Bart Simpson,Fictional Characters,ch,
+Rick Riordan,Artists & Writers,h,
+Willie Nelson,Musicians,ch,
+Tina Fey,Actors & Comedians,ch,
+Ina Garten,TV Personalities,ch,
+Mark Spitz,Athletes,ch,
+Pied Piper,Legendary & Folk Figures,ch,
+Darth Vader,Fictional Characters,ch,
+Suzanne Collins,Artists & Writers,h,
+Garth Brooks,Musicians,ch,
+Amy Poehler,Actors & Comedians,ch,
+Wilma Rudolph,Athletes,ch,
+Rip Van Winkle,Legendary & Folk Figures,ch,
+Luke Skywalker,Fictional Characters,ch,
+Dav Pilkey,Artists & Writers,h,
+Kelly Clarkson,Musicians,ch,
+Mel Brooks,Actors & Comedians,ch,
+Jim Thorpe,Athletes,ch,
+Ichabod Crane,Legendary & Folk Figures,ch,
+Princess Leia,Fictional Characters,ch,
+Aesop,Artists & Writers,hwsx,Ancient teller of fables
+Miley Cyrus,Musicians,ch,
+Jerry Seinfeld,Actors & Comedians,ch,
+Billie Jean King,Athletes,ch,
+Jack Frost,Legendary & Folk Figures,ch,
+Han Solo,Fictional Characters,ch,
+Banksy,Artists & Writers,hwsx,Anonymous street artist
+Jennifer Lopez,Musicians,ch,
+Buster Keaton,Actors & Comedians,ch,
+Bo Jackson,Athletes,ch,
+Father Time,Legendary & Folk Figures,ch,
+Dorothy Gale,Fictional Characters,ch,
+Rockwell Kent,Artists & Writers,h,
+Britney Spears,Musicians,ch,
+Groucho Marx,Actors & Comedians,ch,
+Deion Sanders,Athletes,ch,
+Ali Baba,Legendary & Folk Figures,ch,
+Mary Poppins,Fictional Characters,ch,
+Leo Tolstoy,Artists & Writers,h,
+Luciano Pavarotti,Musicians,ch,
+Danny Kaye,Actors & Comedians,ch,
+Travis Kelce,Athletes,ch,
+King Midas,Legendary & Folk Figures,ch,
+Winnie the Pooh,Fictional Characters,ch,
+Yo-Yo Ma,Musicians,ch,
+Gene Kelly,Actors & Comedians,ch,
+Aaron Rodgers,Athletes,ch,
+Mother Nature,Legendary & Folk Figures,ch,
+Charlie Brown,Fictional Characters,ch,
+Tina Turner,Musicians,ch,
+Fred Astaire,Actors & Comedians,ch,
+Shohei Ohtani,Athletes,ch,
+Uncle Sam,Legendary & Folk Figures,ch,
+Scooby-Doo,Fictional Characters,ch,
+Jon Bon Jovi,Musicians,ch,
+Julie Andrews,Actors & Comedians,ch,
+Mike Trout,Athletes,ch,
+Lady Liberty,Legendary & Folk Figures,ch,
+SpongeBob SquarePants,Fictional Characters,ch,
+Chuck Berry,Musicians,ch,

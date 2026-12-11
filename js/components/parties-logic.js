@@ -31,3 +31,8 @@ export function formatPartyDate(date) {
   if (day.getMonth() !== m - 1 || day.getDate() !== d) return '';
   return `${DAYS[day.getDay()]} ${d} ${MONTHS[m - 1]} ${y}`;
 }
+
+// A party set to wait for its day keeps its games shut for guests until then (the host always plays).
+export function waitingForDay(party, today) {
+  return Boolean(party?.wait && isPartyDate(party.date) && isPartyDate(today) && today < party.date);
+}

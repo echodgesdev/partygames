@@ -271,3 +271,12 @@ test('wizard: the Photo Booth caption is cleaned on save, and an old photobooth 
   eq(draftFromParty({ ...old, caption: 'Mine' }, '1234').party.caption, 'Mine', 'a party caption wins');
   eq(reviveDraft({ party: { id: 'abc123', games: old.games } }).party.games.some((g) => g.type === 'photobooth'), false, 'revive drops it too');
 });
+
+test('wizard keeps "wait for the party day" through save, edit and revive, only with a date', async () => {
+  const party = { id: 'abc123', name: 'Later', theme: 0, date: '2026-12-19', wait: true, caption: '', games: [], guests: [{ name: 'Ann', key: 'ANN', secrets: {} }] };
+  eq(cleanParty(party).wait, true, 'save keeps it');
+  eq('wait' in cleanParty({ ...party, date: '' }), false, 'save drops it without a date');
+  const host = await (await openParty(await encodeParty(cleanParty(party), '1234'))).asHost('1234');
+  eq(draftFromParty(host, '1234').party.wait, true, 'edit keeps it');
+  eq(reviveDraft({ party, pin: '1234' }).party.wait, true, 'revive keeps it');
+});

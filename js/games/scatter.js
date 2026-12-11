@@ -1,13 +1,14 @@
-import { button, classes, div, input, li, ol, p, plainButton, span, strong } from '../core/dom.js';
+import { button, classes, cls, div, input, li, ol, p, plainButton, span, strong } from '../core/dom.js';
 import { feel } from '../data/juice.js';
 import { countUp, TIMING, wait } from '../core/feel.js';
 import { turnTimer } from '../core/turn-timer.js';
 import { endGame, liveRegion, paintTension, shake } from '../ui/game-kit.js';
-import { evt } from '../core/events.js';
+import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { randomInt } from '../core/math.js';
 import { clockTime } from '../core/time.js';
 import { choiceToggle, labeledField } from '../ui/rows.js';
+import { letterKeyboard } from '../ui/keyboard.js';
 import { listEditor } from '../ui/list-editor.js';
 import { confirmDialog } from '../ui/modal.js';
 import {
@@ -61,6 +62,10 @@ const STR = {
   rolled: (letter) => `Letter ${letter}`,
   done: "I'm Done",
   doneTitle: 'End the round early',
+  space: 'Space',
+  nextField: 'Next ›',
+  nextFieldTitle: 'Next category',
+  backspace: 'Backspace',
   countsTitle: (cat) => `Counts: ${cat}`,
   countsLabel: (cat, answer) => `Counts: ${cat}, ${answer || 'no answer'}`,
   noAnswer: 'No answer',
@@ -282,7 +287,22 @@ function play(root, ctx) {
     const head = div('scatter-head');
     head.append(bigLetter(current[0]), face);
     const list = div('stack tight scatter-fields');
+    const fields = [];
+    const rows = [];
+    let active = 0;
+    const select = (i) => {
+      active = i;
+      rows.forEach((row, n) => row.classList.toggle(cls.active, n === i));
+    };
+    const goTo = (i) => {
+      const next = (i + fields.length) % fields.length;
+      select(next);
+      const field = fields[next];
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: 'nearest' });
+    };
     categories.forEach((cat, i) => {
+      // inputmode none: the on-screen keyboard below types, so the phone's own stays away; a real keyboard still works.
       const field = input({
         class: 'field scatter-input',
         type: 'text',
@@ -290,19 +310,69 @@ function play(root, ctx) {
         'aria-label': cat,
         autocomplete: 'off',
         spellcheck: 'false',
+        inputmode: 'none',
+        enterkeyhint: 'next',
       });
       field.value = current[1][i];
       field.addEventListener(evt.input, () => {
         current[1][i] = field.value;
         persist();
       });
+      field.addEventListener(evt.focus, () => select(i));
+      field.addEventListener(evt.keydown, (e) => {
+        if (e.key !== keys.enter) return;
+        e.preventDefault();
+        goTo(i + 1);
+      });
       const row = div('scatter-field');
-      row.append(span('scatter-cat', cat), field);
+      const name = span('scatter-cat', cat);
+      name.addEventListener(evt.click, () => goTo(i));
+      row.append(name, field);
       list.append(row);
+      fields.push(field);
+      rows.push(row);
     });
+
+    // Typing from the on-screen keys goes where the caret is; each word starts with a capital.
+    const edit = (text, from, to) => {
+      const field = fields[active];
+      field.setRangeText(text, from, to, 'end');
+      field.dispatchEvent(new Event(evt.input));
+    };
+    const caret = () => {
+      const field = fields[active];
+      return [field.selectionStart ?? field.value.length, field.selectionEnd ?? field.value.length];
+    };
+    const typeText = (text) => {
+      const [from, to] = caret();
+      const value = fields[active].value;
+      const before = value.slice(0, from);
+      const wordStart = !before || before.endsWith(' ');
+      if (text === ' ' && wordStart) return;
+      if (value.length - (to - from) + text.length > MAX_ANSWER_LENGTH) return;
+      edit(wordStart ? text : text.toLowerCase(), from, to);
+    };
+    const backspace = () => {
+      const [from, to] = caret();
+      if (from !== to) edit('', from, to);
+      else if (from > 0) edit('', from - 1, from);
+    };
+    const kb = letterKeyboard({
+      onLetter: typeText,
+      onBack: backspace,
+      backTitle: STR.backspace,
+      extra: [
+        { text: STR.space, title: STR.space, extra: 'scatter-space', onPress: () => typeText(' ') },
+        { text: STR.nextField, title: STR.nextFieldTitle, extra: 'kb-key-wide', onPress: () => goTo(active + 1) },
+      ],
+    });
+    const dock = div('scatter-dock');
+    dock.append(kb);
     const done = button(STR.done, STR.doneTitle, 'primary scatter-go');
     done.addEventListener(evt.click, finishRound);
-    box.replaceChildren(head, list, done);
+    box.replaceChildren(head, list, done, dock);
+    select(0);
+    fields[0]?.focus({ preventScroll: true });
     clock.start();
   }
 

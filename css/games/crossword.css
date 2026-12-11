@@ -272,45 +272,6 @@
   line-height: 1.25;
 }
 
-.crossword-kb {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.crossword-kb-row {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-}
-
-.crossword-key {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 46px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  box-shadow: var(--elev-1);
-  color: var(--fg);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  touch-action: manipulation;
-  cursor: pointer;
-}
-
-.crossword-key:active {
-  filter: brightness(0.9);
-}
-
-.crossword-key-wide {
-  flex-grow: 1.6;
-  font-size: 18px;
-}
-
-
 /* Editor */
 .crossword-edit-list {
   display: flex;
@@ -413,10 +374,6 @@
 }
 
 @media (max-height: 680px) {
-  .crossword-key {
-    height: 40px;
-  }
-
   .crossword-bar {
     min-height: 44px;
   }

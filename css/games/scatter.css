@@ -62,24 +62,56 @@
 }
 
 .scatter-entry {
+  flex: none;
+  width: 96px;
   min-height: 44px;
+  margin-inline: auto;
+  font-size: 22px;
+  font-weight: 700;
   text-align: center;
   text-transform: uppercase;
 }
 
 .scatter-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 8px;
 }
 
 .scatter-cat {
-  font-size: 0.85rem;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
   color: var(--muted);
+  cursor: pointer;
 }
 
+.scatter-field.active .scatter-cat {
+  color: var(--fg);
+}
+
+/* .field grows to 200px along its flex line; here it is one line high */
 .scatter-input {
+  flex: none;
   min-height: 44px;
+  /* Room above the docked keyboard when Next scrolls to a field */
+  scroll-margin-bottom: 260px;
+  scroll-margin-top: 120px;
+}
+
+.scatter-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--bg);
+}
+
+.scatter-space {
+  flex-grow: 4;
 }
 
 .scatter-score-row {

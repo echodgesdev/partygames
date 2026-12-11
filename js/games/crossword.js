@@ -5,7 +5,10 @@ import { endGame, liveRegion, shake } from '../ui/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
+import { letterKeyboard } from '../ui/keyboard.js';
 import { toast } from '../ui/toast.js';
+import { packTotal } from '../data/packs.js';
+import { packPicker } from './pack-picker.js';
 import {
   DIRS, EMPTY, MAX_CLUE, MAX_LEN, MAX_WORDS, MIN_LEN, MIN_WORDS,
   cellLabel, cleanAnswer, done as isDone, entriesAt, entryAt, entryCorrect, entryFilled, filledCount, isSolved, layout, layoutFor, letterTotal,
@@ -48,7 +51,6 @@ const STR = {
   unplaced: (list) => `Not in the grid (no crossing): ${list.join(', ')}`,
 };
 
-const KEYBOARD = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 const WRONG_MS = 2200;
 const START_ROWS = 3;
 const POP_CLASS = 'crossword-pop';
@@ -98,6 +100,8 @@ function numberMap(lay) {
   return map;
 }
 
+const filledCount0 = (rows) => rows.filter((r) => r.a || r.c.trim()).length;
+
 function editor(def, onChange) {
   const rows = rawWords(def);
   while (rows.length < START_ROWS) rows.push({ a: '', c: '' });
@@ -107,25 +111,44 @@ function editor(def, onChange) {
   const status = p('crossword-fit');
   const preview = div({ class: 'crossword-preview', 'aria-label': STR.previewLabel });
   const answerFields = [];
+  let pack = Array.isArray(def?.k) ? def.k : null;
+  const picker = packPicker({
+    type: 'crossword',
+    value: pack,
+    max: MAX_WORDS - filledCount0(rows),
+    step: 1,
+    start: 12,
+    onChange: (k) => {
+      pack = k;
+      commit();
+    },
+  });
+
+  function packSize() {
+    return packTotal({ k: pack }, 'crossword');
+  }
 
   function filled() {
     return rows.filter((r) => r.a || r.c.trim());
   }
 
   function commit() {
-    onChange({ w: filled().map((r) => [r.a, r.c.trim()]) });
+    const next = { w: filled().map((r) => [r.a, r.c.trim()]) };
+    if (pack) next.k = pack;
+    onChange(next);
     refresh();
   }
 
   function refresh() {
     const used = filled();
+    picker.setMax(MAX_WORDS - used.length);
     const lay = layout(used.map((r) => [r.a, r.c]));
     const good = used.filter((r) => r.a.length >= MIN_LEN && r.a.length <= MAX_LEN);
     const missing = new Set(lay.unplaced.filter((w) => w.answer.length >= MIN_LEN).map((w) => used[w.index]));
     rows.forEach((row, i) => answerFields[i]?.classList.toggle('crossword-miss', missing.has(row)));
     const placedCount = good.length - missing.size;
     const lines = [];
-    if (good.length < MIN_WORDS) lines.push(span('text-warn', STR.needMore(MIN_WORDS)));
+    if (good.length + (pack ? packSize() : 0) < MIN_WORDS) lines.push(span('text-warn', STR.needMore(MIN_WORDS)));
     else lines.push(span(missing.size ? 'text-warn' : 'text-ok', STR.fit(placedCount, good.length)));
     if (missing.size) lines.push(span('crossword-fit-miss', STR.noCross([...missing].map((r) => r.a))));
     status.replaceChildren(...lines);
@@ -202,7 +225,7 @@ function editor(def, onChange) {
   add.addEventListener(evt.click, addRow);
   renderRows();
   refresh();
-  box.append(status, preview, list, add);
+  box.append(picker.el, status, preview, list, add);
   return box;
 }
 
@@ -285,7 +308,7 @@ function play(root, ctx) {
   const bar = div('crossword-bar');
   bar.append(prev, clueBox, next);
   const dock = div('crossword-dock');
-  dock.append(bar, keyboard());
+  dock.append(bar, letterKeyboard({ onLetter, onBack, backTitle: STR.backspace }));
 
   let donePanel = null;
   let winning = false; // true only while the solving keystroke draws the card, so a re-render never celebrates
@@ -310,26 +333,6 @@ function play(root, ctx) {
   }
 
   box.append(head, grid, lists);
-
-  function keyboard() {
-    const kb = div('crossword-kb');
-    KEYBOARD.forEach((letters, i) => {
-      const row = div('crossword-kb-row');
-      for (const letter of letters) row.append(keyButton(letter, letter, null, () => onLetter(letter)));
-      if (i === 2) row.append(keyButton('⌫', STR.backspace, 'crossword-key-wide', onBack));
-      kb.append(row);
-    });
-    return kb;
-  }
-
-  function keyButton(text, title, extra, handler) {
-    const k = button(text, title, null);
-    k.className = classes('crossword-key', extra);
-    k.tabIndex = -1;
-    k.addEventListener(evt.mousedown, (e) => e.preventDefault());
-    k.addEventListener(evt.click, handler);
-    return k;
-  }
 
   function activeIndex() {
     return entryAt(lay, cur, dir);

@@ -1,6 +1,7 @@
 import { a, div, h2, p, pre } from '../js/core/dom.js';
 import { readPref, writePref, removePref } from '../js/data/prefs.js';
 import { applyTheme } from '../js/data/theme.js';
+import { packInfo, playDef, preloadPacks } from '../js/data/packs.js';
 import { GAME_TYPES, gameType } from '../js/games/index.js';
 import { screenHeader } from '../js/ui/parts.js';
 import { DEV_GAME_ID, GUESTS, SAMPLES, SECRETS } from './samples.js';
@@ -72,8 +73,8 @@ function mountPicker() {
   app.replaceChildren(screenHeader('Game harness', null), body);
 }
 
-function mountEditor(game, body, guests) {
-  let def = SAMPLES[game.type] ?? game.blank();
+function mountEditor(game, body, guests, start) {
+  let def = start;
   const dump = pre();
   const problems = div('stack tight');
   function show() {
@@ -97,7 +98,7 @@ function mountEditor(game, body, guests) {
   show();
 }
 
-function mount() {
+async function mount() {
   const game = gameType(type);
   if (!game) {
     mountPicker();
@@ -106,12 +107,17 @@ function mount() {
   if (query.get('reset') === '1') removePref(stateKey);
   if (query.has('theme')) applyTheme(Number(query.get('theme')));
   const guests = guestsCopy();
-  const def = SAMPLES[game.type] ?? game.blank();
+  const sample = SAMPLES[game.type] ?? game.blank();
+  // &pack=1:20 adds 20 words from pack 1 (the sample's own words stay).
+  const [packId, count] = (query.get('pack') ?? '').split(':').map(Number);
+  const stored = packInfo(packId) ? { ...sample, k: [packId, count || 10, packInfo(packId).size] } : sample;
+  await preloadPacks([{ type: game.type, def: stored }]);
+  const def = view === 'editor' ? stored : playDef(game.type, stored, DEV_GAME_ID);
   const body = div('stack page');
   body.append(nav());
   app.replaceChildren(screenHeader(`${game.label} - ${view}${isHost ? ' (host)' : ''}`, null), body);
   if (view === 'editor') {
-    mountEditor(game, body, guests);
+    mountEditor(game, body, guests, def);
     return;
   }
   const box = div('stack');

@@ -73,7 +73,7 @@ function blank() {
 }
 
 function validate(def) {
-  return validateWords(def, STR);
+  return validateWords(def, STR, 'charades');
 }
 
 function editor(def, onChange) {

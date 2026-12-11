@@ -283,3 +283,43 @@
   margin: 0;
   transform: translateY(-50%);
 }
+
+/* A party waiting for its day: guests get a countdown instead of the games */
+.guest-wait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 20px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+  text-align: center;
+}
+
+.guest-wait-glyph {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.guest-wait-title {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.guest-wait p {
+  margin: 0;
+}
+
+.guest-wait-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}

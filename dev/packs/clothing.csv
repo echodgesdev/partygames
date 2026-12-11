@@ -1,0 +1,501 @@
+word,category,games,clue
+Shirt,Clothes,chwsx,Buttoned top
+Shoes,Shoes,hwsx,Footwear pair
+Hat,Hats and Headwear,chsx,Worn on your head
+Belt,Accessories,chwsx,Holds up pants
+Ring,Jewelry,chwsx,Worn on a finger
+Costume,Costumes and Uniforms,chwsx,Halloween outfit
+Cotton,Fabrics and Patterns,hwsx,Soft plant fiber
+Needle,Sewing and Laundry,chwsx,Sewing tool
+Comb,Beauty and Grooming,chwsx,Tames hair
+Backpack,Bags,chsx,Carried on both shoulders
+T-shirt,Clothes,ch,
+Sneakers,Shoes,chsx,Gym footwear
+Cap,Hats and Headwear,chsx,Baseball topper
+Tie,Accessories,chsx,Dad's neckwear
+Necklace,Jewelry,chsx,Worn around the neck
+Uniform,Costumes and Uniforms,hwsx,School or team outfit
+Wool,Fabrics and Patterns,hwsx,Sheep's coat
+Thread,Sewing and Laundry,hwsx,Pulled through a needle
+Brush,Beauty and Grooming,chwsx,Hairdresser's tool
+Purse,Bags,chwsx,Handbag
+Pants,Clothes,chwsx,Covers both legs
+Boots,Shoes,chwsx,Tall footwear
+Baseball cap,Hats and Headwear,h,
+Necktie,Accessories,hws,
+Bracelet,Jewelry,chsx,Wrist jewelry
+Mask,Costumes and Uniforms,chwsx,Face cover
+Silk,Fabrics and Patterns,hwsx,Worm-made luxury fabric
+Thimble,Sewing and Laundry,hwsx,Finger protector for sewing
+Toothbrush,Beauty and Grooming,chsx,Dental cleaner
+Handbag,Bags,chwsx,Fashionable carrier
+Jeans,Clothes,hwsx,Blue denim bottoms
+Sandals,Shoes,chwsx,Open-toed summer shoes
+Beanie,Hats and Headwear,chwsx,Knit winter cap
+Bow tie,Accessories,ch,Formal neckwear
+Earrings,Jewelry,chsx,Ear jewelry
+Cape,Costumes and Uniforms,chws,
+Denim,Fabrics and Patterns,hwsx,Jeans fabric
+Scissors,Sewing and Laundry,chsx,Cutting tool
+Toothpaste,Beauty and Grooming,chsx,Minty paste
+Briefcase,Bags,chsx,Business bag
+Dress,Clothes,chwsx,One-piece for a party
+Slippers,Shoes,chsx,Worn around the house
+Cowboy hat,Hats and Headwear,ch,
+Gloves,Accessories,chwsx,Hand warmers
+Watch,Jewelry,chws,
+Wings,Costumes and Uniforms,chwsx,Fairy accessory
+Leather,Fabrics and Patterns,hwsx,Tanned hide
+Sewing machine,Sewing and Laundry,ch,
+Razor,Beauty and Grooming,chwsx,Shaving tool
+Suitcase,Bags,chsx,Trip luggage
+Skirt,Clothes,chwsx,Hangs from the waist
+Flip-flops,Shoes,ch,Beach footwear that slap
+Top hat,Hats and Headwear,ch,Magician's tall hat
+Mittens,Accessories,chwsx,Fingerless-hand warmers
+Pendant,Jewelry,hwsx,Hangs from a chain
+Wand,Costumes and Uniforms,chwsx,Wizard's tool
+Linen,Fabrics and Patterns,hwsx,Cool summer cloth
+Button,Sewing and Laundry,hwsx,Shirt fastener
+Shampoo,Beauty and Grooming,chwsx,Hair wash
+Duffel bag,Bags,ch,
+Jacket,Clothes,chwsx,Light outer layer
+Heels,Shoes,chwsx,High-lifted shoes
+Sombrero,Hats and Headwear,chsx,Wide Mexican hat
+Sunglasses,Accessories,chsx,Shades
+Locket,Jewelry,hwsx,Hinged keepsake charm
+Halo,Costumes and Uniforms,chwsx,Angel's ring
+Velvet,Fabrics and Patterns,hwsx,Soft plush cloth
+Zipper,Sewing and Laundry,chwsx,Zips shut
+Conditioner,Beauty and Grooming,hsx,Hair softener
+Tote bag,Bags,ch,
+Coat,Clothes,chwsx,Winter outer layer
+High heels,Shoes,ch,
+Beret,Hats and Headwear,chwsx,French flat cap
+Glasses,Accessories,chwsx,Help you see
+Charm bracelet,Jewelry,h,
+Fairy wings,Costumes and Uniforms,ch,
+Satin,Fabrics and Patterns,hwsx,Smooth shiny fabric
+Hem,Sewing and Laundry,hsx,Folded edge
+Soap,Beauty and Grooming,hwsx,Sudsy cleaner
+Messenger bag,Bags,h,
+Sweater,Clothes,chwsx,Knit pullover
+Loafers,Shoes,hwsx,Slip-on shoes
+Fedora,Hats and Headwear,hwsx,Detective's hat
+Anklet,Jewelry,hwsx,Ankle jewelry
+Superhero costume,Costumes and Uniforms,ch,
+Lace,Fabrics and Patterns,hwsx,Delicate open weave
+Seam,Sewing and Laundry,hwsx,Where fabrics join
+Lotion,Beauty and Grooming,chwsx,Skin moisturizer
+Fanny pack,Bags,ch,
+Shorts,Clothes,hwsx,Summer legwear
+Cowboy boots,Shoes,ch,
+Bowler hat,Hats and Headwear,h,
+Suspenders,Accessories,chsx,Straps that hold up pants
+Brooch,Jewelry,hwsx,Pin on a lapel
+Pirate costume,Costumes and Uniforms,ch,
+Fleece,Fabrics and Patterns,hwsx,Soft warm polyester
+Stitch,Sewing and Laundry,hwsx,One thread loop
+Perfume,Beauty and Grooming,chwsx,Fragrance
+Satchel,Bags,hwsx,Shoulder bag
+Socks,Clothes,chwsx,Worn inside shoes
+Rain boots,Shoes,ch,
+Sun hat,Hats and Headwear,ch,
+Scarf,Accessories,chwsx,Neck wrap
+Choker,Jewelry,hwsx,Tight necklace
+Princess dress,Costumes and Uniforms,ch,
+Corduroy,Fabrics and Patterns,hsx,Ribbed fabric
+Pattern,Sewing and Laundry,hws,
+Cologne,Beauty and Grooming,hwsx,Men's scent
+Clutch,Bags,hwsx,Small evening bag
+Underwear,Clothes,hsx,Undergarments
+Snow boots,Shoes,h,
+Straw hat,Hats and Headwear,h,
+Umbrella,Accessories,chsx,Rainy day cover
+Chain,Jewelry,hwsx,Linked jewelry
+Cowboy costume,Costumes and Uniforms,ch,
+Flannel,Fabrics and Patterns,hwsx,Cozy plaid cloth
+Pin cushion,Sewing and Laundry,h,
+Lipstick,Beauty and Grooming,chsx,Lip color
+Wallet,Bags,chwsx,Billfold
+Pajamas,Clothes,chwsx,Bedtime wear
+Hiking boots,Shoes,ch,
+Bucket hat,Hats and Headwear,h,
+Pearls,Jewelry,hwsx,Oyster gems
+Clown costume,Costumes and Uniforms,ch,
+Nylon,Fabrics and Patterns,hwsx,Synthetic fabric
+Tape measure,Sewing and Laundry,h,
+Lip gloss,Beauty and Grooming,h,
+Lunchbox,Bags,chsx,School meal carrier
+Hoodie,Clothes,chwsx,Sweatshirt with a hood
+Ballet flats,Shoes,ch,
+Visor,Hats and Headwear,chwsx,Cap brim only
+Handkerchief,Accessories,chs,
+Diamond,Jewelry,hwsx,Engagement ring stone
+Clown nose,Costumes and Uniforms,ch,
+Polyester,Fabrics and Patterns,hsx,Plastic-based fabric
+Seamstress,Sewing and Laundry,chs,
+Makeup,Beauty and Grooming,chwsx,Cosmetics
+Lunch bag,Bags,h,
+Sweatshirt,Clothes,hs,
+Flats,Shoes,hws,
+Helmet,Hats and Headwear,chwsx,Head protector
+Bandana,Accessories,hwsx,Cowboy's neck cloth
+Ruby,Jewelry,hwsx,Red gem
+Ghost costume,Costumes and Uniforms,ch,
+Spandex,Fabrics and Patterns,hwsx,Stretchy fabric
+Tailor,Sewing and Laundry,chwsx,Fits your suit
+Mascara,Beauty and Grooming,chwsx,Eyelash color
+Gym bag,Bags,h,
+Vest,Clothes,hwsx,Sleeveless layer
+Clogs,Shoes,chwsx,Wooden shoes
+Hard hat,Hats and Headwear,ch,
+Cufflinks,Accessories,hsx,Shirt sleeve fasteners
+Emerald,Jewelry,hwsx,Green gem
+Witch costume,Costumes and Uniforms,ch,
+Rayon,Fabrics and Patterns,hwsx,Artificial silk
+Washer,Sewing and Laundry,chwsx,Cleans your clothes
+Eyeliner,Beauty and Grooming,hsx,Eye outliner
+Sports bag,Bags,h,
+Cardigan,Clothes,chsx,Buttoned knit
+Moccasins,Shoes,hsx,Soft leather shoes
+Crown,Hats and Headwear,chwsx,King's headwear
+Tie clip,Accessories,h,
+Sapphire,Jewelry,hsx,Blue gem
+Vampire cape,Costumes and Uniforms,ch,
+Cashmere,Fabrics and Patterns,hsx,Luxury goat wool
+Dryer,Sewing and Laundry,chwsx,Heated tumbler
+Eye shadow,Beauty and Grooming,h,
+Diaper bag,Bags,h,
+Leggings,Clothes,hsx,Stretchy pants
+Cleats,Shoes,chwsx,Soccer spikes
+Tiara,Hats and Headwear,chwsx,Princess's sparkly headpiece
+Pocket square,Accessories,h,
+Gold,Jewelry,hwsx,Yellow metal
+Skeleton suit,Costumes and Uniforms,ch,
+Tweed,Fabrics and Patterns,hwsx,Scottish wool
+Iron,Sewing and Laundry,chwsx,Presses wrinkles
+Blush,Beauty and Grooming,hwsx,Cheek color
+Shopping bag,Bags,ch,
+Sweatpants,Clothes,chs,
+Skates,Shoes,chws,
+Headband,Hats and Headwear,chs,
+Lanyard,Accessories,chwsx,Neck cord for a badge
+Silver,Jewelry,hwsx,Gray metal
+Mummy wrap,Costumes and Uniforms,ch,
+Suede,Fabrics and Patterns,hwsx,Napped leather
+Ironing board,Sewing and Laundry,ch,
+Foundation,Beauty and Grooming,hsx,Base makeup
+Grocery bag,Bags,ch,
+Overalls,Clothes,chsx,Farmer's outfit
+Roller skates,Shoes,ch,
+Badge,Accessories,hwsx,Sheriff's emblem
+Platinum,Jewelry,hsx,Precious white metal
+Zombie costume,Costumes and Uniforms,ch,
+Canvas,Fabrics and Patterns,hwsx,Tent fabric
+Hanger,Sewing and Laundry,chwsx,Holds clothes in the closet
+Powder,Beauty and Grooming,hwsx,Fine makeup dust
+Paper bag,Bags,h,
+Jumpsuit,Clothes,hsx,Mechanic's outfit
+Ice skates,Shoes,ch,
+Turban,Hats and Headwear,chwsx,Wrapped headwear
+Name tag,Accessories,h,
+Opal,Jewelry,hwsx,Rainbow gem
+Dinosaur costume,Costumes and Uniforms,ch,
+Terry cloth,Fabrics and Patterns,h,
+Clothesline,Sewing and Laundry,chsx,Dries laundry outside
+Nail polish,Beauty and Grooming,ch,Fingertip color
+Plastic bag,Bags,h,
+Romper,Clothes,hwsx,Shorts and top in one
+Ski boots,Shoes,h,
+Fez,Hats and Headwear,hs,
+Amethyst,Jewelry,hsx,Purple quartz
+Bunny ears,Costumes and Uniforms,ch,
+Mesh,Fabrics and Patterns,hwsx,Netted fabric
+Clothespin,Sewing and Laundry,chsx,Pins wet laundry
+Nail clippers,Beauty and Grooming,h,
+Trash bag,Bags,ch,
+Blouse,Clothes,hwsx,Dressy woman's top
+Combat boots,Shoes,h,
+Hood,Hats and Headwear,hwsx,Jacket's head cover
+Eye patch,Accessories,ch,
+Topaz,Jewelry,hwsx,Yellow gem
+Cat ears,Costumes and Uniforms,ch,
+Sequins,Fabrics and Patterns,hwsx,Shiny sparkly discs
+Laundry basket,Sewing and Laundry,ch,
+Nail file,Beauty and Grooming,h,
+Garbage bag,Bags,h,
+Tank top,Clothes,ch,
+Work boots,Shoes,h,
+Veil,Hats and Headwear,hwsx,Bride's face cover
+Monocle,Accessories,chwsx,One lens for one eye
+Turquoise,Jewelry,hsx,Blue-green stone
+Tail,Costumes and Uniforms,chws,
+Tulle,Fabrics and Patterns,hwsx,Ballerina netting
+Hamper,Sewing and Laundry,hwsx,Dirty clothes bin
+Manicure,Beauty and Grooming,chsx,Hand beauty treatment
+Sleeping bag,Bags,ch,
+Polo shirt,Clothes,h,
+Wedges,Shoes,hws,
+Bonnet,Hats and Headwear,hwsx,Baby's hat
+Jade,Jewelry,hwsx,Green gem
+Animal costume,Costumes and Uniforms,h,
+Chiffon,Fabrics and Patterns,hwsx,Sheer fabric
+Detergent,Sewing and Laundry,hsx,Washing powder
+Pedicure,Beauty and Grooming,chsx,Foot beauty treatment
+Beach bag,Bags,h,
+Dress shirt,Clothes,h,
+Pumps,Shoes,hwsx,Classic dress shoes
+Earmuffs,Hats and Headwear,chsx,Warm ear covers
+Keychain,Accessories,hs,
+Crystal,Jewelry,hwsx,Clear quartz
+Gorilla suit,Costumes and Uniforms,ch,
+Burlap,Fabrics and Patterns,hwsx,Potato sack cloth
+Fabric softener,Sewing and Laundry,h,
+Tweezers,Beauty and Grooming,chsx,Pluck with these
+Cooler bag,Bags,h,
+Raincoat,Clothes,chsx,Keeps you dry
+Stilettos,Shoes,hs,
+Ski mask,Hats and Headwear,ch,
+Hair tie,Accessories,h,
+Gemstone,Jewelry,hsx,Precious rock
+Mascot costume,Costumes and Uniforms,ch,
+Felt,Fabrics and Patterns,hwsx,Pressed wool craft fabric
+Bleach,Sewing and Laundry,hwsx,Whitener
+Hair dryer,Beauty and Grooming,ch,
+Sack,Bags,hwsx,Big bag
+Parka,Clothes,chwsx,Hooded winter coat
+Platform shoes,Shoes,h,
+Balaclava,Hats and Headwear,hs,
+Scrunchie,Accessories,hs,
+Birthstone,Jewelry,hs,
+Chef uniform,Costumes and Uniforms,ch,
+Gauze,Fabrics and Patterns,hwsx,Thin bandage fabric
+Stain,Sewing and Laundry,hwsx,Spot on a shirt
+Curling iron,Beauty and Grooming,ch,
+Burlap sack,Bags,h,
+Windbreaker,Clothes,hs,
+Espadrilles,Shoes,hs,
+Swim cap,Hats and Headwear,ch,
+Ribbon,Accessories,hws,
+Wedding ring,Jewelry,h,
+Nurse uniform,Costumes and Uniforms,ch,
+Muslin,Fabrics and Patterns,hwsx,Plain cotton cloth
+Lint,Sewing and Laundry,hwsx,Fluff in the dryer
+Straightener,Beauty and Grooming,hs,
+Pouch,Bags,hwsx,Small bag
+Poncho,Clothes,chwsx,Cloak with a head hole
+Mules,Shoes,hwsx,Backless shoes
+Shower cap,Hats and Headwear,h,
+Bow,Accessories,hs,
+Engagement ring,Jewelry,h,
+Doctor coat,Costumes and Uniforms,h,
+Taffeta,Fabrics and Patterns,hwsx,Crisp silk-like fabric
+Lint roller,Sewing and Laundry,h,
+Hairspray,Beauty and Grooming,chsx,Hold in a can
+Coin purse,Bags,h,
+Oxfords,Shoes,hwsx,Lace-up dress shoes
+Hairnet,Hats and Headwear,chws,
+Sash,Accessories,hwsx,Beauty queen's band
+Class ring,Jewelry,h,
+Lab coat,Costumes and Uniforms,ch,
+Wool blend,Fabrics and Patterns,h,
+Dry cleaner,Sewing and Laundry,ch,
+Gel,Beauty and Grooming,hsx,Spiky hair product
+Pencil case,Bags,h,
+Cloak,Clothes,chws,
+Brogues,Shoes,hws,
+Wig,Hats and Headwear,chsx,Fake hair
+Cummerbund,Accessories,hs,
+Signet ring,Jewelry,h,
+Scrubs,Costumes and Uniforms,hwsx,Surgeon's clothes
+Fur,Fabrics and Patterns,hsx,Animal coat
+Laundromat,Sewing and Laundry,hsx,Coin washing place
+Hair clip,Beauty and Grooming,h,
+Book bag,Bags,h,
+Robe,Clothes,chwsx,Worn after a shower
+Boat shoes,Shoes,h,
+Party hat,Hats and Headwear,ch,
+Corsage,Accessories,chwsx,Prom wrist flower
+Pearl necklace,Jewelry,h,
+Police uniform,Costumes and Uniforms,ch,
+Faux fur,Fabrics and Patterns,h,
+Closet,Sewing and Laundry,hwsx,Where clothes hang
+Bobby pin,Beauty and Grooming,h,
+School bag,Bags,h,
+Bathrobe,Clothes,chs,
+Water shoes,Shoes,h,
+Santa hat,Hats and Headwear,ch,
+Boutonniere,Accessories,hs,
+Diamond ring,Jewelry,h,
+Army uniform,Costumes and Uniforms,ch,
+Plaid,Fabrics and Patterns,hwsx,Crisscross pattern
+Wardrobe,Sewing and Laundry,hsx,Clothing collection
+Rucksack,Bags,hsx,Hiker's pack
+Nightgown,Clothes,chsx,Long sleepwear
+Tap shoes,Shoes,ch,
+Witch hat,Hats and Headwear,ch,
+Stud earrings,Jewelry,h,
+Navy uniform,Costumes and Uniforms,h,
+Stripes,Fabrics and Patterns,hwsx,Parallel lines pattern
+Dresser,Sewing and Laundry,hwsx,Drawer furniture
+Mirror,Beauty and Grooming,chwsx,Reflecting glass
+Knapsack,Bags,hsx,Soldier's backpack
+Onesie,Clothes,hwsx,Baby bodysuit
+Ballet shoes,Shoes,ch,
+Pirate hat,Hats and Headwear,ch,
+Pin,Accessories,hs,
+Hoop earrings,Jewelry,h,
+Flight suit,Costumes and Uniforms,ch,
+Polka dots,Fabrics and Patterns,h,Spotty pattern
+Drawer,Sewing and Laundry,hwsx,Sliding box
+Deodorant,Beauty and Grooming,chsx,Underarm freshener
+Carry-on,Bags,h,Plane cabin bag
+Swimsuit,Clothes,chsx,Beach wear
+Bowling shoes,Shoes,h,
+Chef hat,Hats and Headwear,ch,
+Patch,Accessories,hws,
+Clip-on earrings,Jewelry,h,
+Spacesuit,Costumes and Uniforms,chs,
+Checkered,Fabrics and Patterns,hsx,Chessboard pattern
+Folded,Sewing and Laundry,hws,
+Sunscreen,Beauty and Grooming,chsx,Burn protector
+Garment bag,Bags,h,
+Bikini,Clothes,chwsx,Two-piece swimsuit
+Running shoes,Shoes,h,
+Graduation cap,Hats and Headwear,ch,
+Cuff,Jewelry,hwsx,Wide bracelet
+Astronaut suit,Costumes and Uniforms,h,
+Floral,Fabrics and Patterns,hwsx,Flower print
+Wrinkle,Sewing and Laundry,hwsx,Crease in cloth
+Moisturizer,Beauty and Grooming,hsx,Skin softener
+Luggage,Bags,hwsx,Trip bags
+Trunks,Clothes,hwsx,Swimming shorts
+Tennis shoes,Shoes,h,
+Mortarboard,Hats and Headwear,chs,
+Bangle,Jewelry,hwsx,Rigid bracelet
+Firefighter gear,Costumes and Uniforms,ch,
+Paisley,Fabrics and Patterns,hwsx,Teardrop swirls
+Starch,Sewing and Laundry,hwsx,Stiffening spray
+Face mask,Beauty and Grooming,h,
+Travel bag,Bags,h,
+Tuxedo,Clothes,chwsx,Formal black suit
+High-tops,Shoes,h,
+Cowl,Hats and Headwear,chwsx,Monk's hood
+Velcro strap,Accessories,h,
+Karate uniform,Costumes and Uniforms,ch,
+Argyle,Fabrics and Patterns,hwsx,Diamond sock pattern
+Steam iron,Sewing and Laundry,h,
+Cotton ball,Beauty and Grooming,h,
+Overnight bag,Bags,h,
+Suit,Clothes,hwsx,Jacket and trousers
+Slip-ons,Shoes,h,
+Wristband,Accessories,hs,
+Crown jewels,Jewelry,ch,
+Judo gi,Costumes and Uniforms,ch,
+Camouflage,Fabrics and Patterns,hsx,Hidden-in-the-woods print
+Spin cycle,Sewing and Laundry,ch,
+Cotton swab,Beauty and Grooming,h,
+Bag of tricks,Bags,h,
+Gown,Clothes,hwsx,Fancy dress
+Crocs,Shoes,hws,
+Hairband,Hats and Headwear,hs,
+Sweatband,Accessories,hs,
+Medal,Jewelry,chwsx,Olympic award
+Cheerleader outfit,Costumes and Uniforms,ch,
+Houndstooth,Fabrics and Patterns,hsx,Jagged check pattern
+Rinse,Sewing and Laundry,hwsx,Final wash step
+Mouthwash,Beauty and Grooming,chsx,Minty rinse
+Goodie bag,Bags,ch,
+Sundress,Clothes,hsx,Summer dress
+Galoshes,Shoes,hsx,Rubbers over shoes
+Headscarf,Hats and Headwear,hs,
+Armband,Accessories,hws,
+Medallion,Jewelry,hsx,Large pendant
+Football uniform,Costumes and Uniforms,ch,
+Gingham,Fabrics and Patterns,hwsx,Picnic tablecloth check
+Floss,Beauty and Grooming,chwsx,Dental string
+Treat bag,Bags,h,
+Khakis,Clothes,hwsx,Tan trousers
+Wellies,Shoes,hwsx,British rain boots
+Yarmulke,Hats and Headwear,hs,
+Shawl,Accessories,chwsx,Wrap for shoulders
+Cameo,Jewelry,hwsx,Carved profile brooch
+Baseball uniform,Costumes and Uniforms,ch,
+Tartan,Fabrics and Patterns,hwsx,Scottish plaid
+Fold laundry,Sewing and Laundry,ch,
+Towel,Beauty and Grooming,chwsx,Dries you off
+Gift bag,Bags,ch,
+Slacks,Clothes,hwsx,Dress pants
+Uggs,Shoes,hws,
+Pith helmet,Hats and Headwear,h,
+Stole,Accessories,hwsx,Fancy wrap
+Beads,Jewelry,hwsx,Stringable baubles
+Basketball jersey,Costumes and Uniforms,h,
+Tie-dye,Fabrics and Patterns,ch,Swirly dyed shirts
+Wash day,Sewing and Laundry,ch,
+Party favor,Bags,h,
+Cargo pants,Clothes,h,
+Jelly shoes,Shoes,h,
+Stetson,Hats and Headwear,hws,
+Boa,Accessories,chs,
+Bead necklace,Jewelry,h,
+Soccer jersey,Costumes and Uniforms,h,
+Animal print,Fabrics and Patterns,h,
+Sort whites,Sewing and Laundry,ch,
+Bath bomb,Beauty and Grooming,h,
+Drawstring bag,Bags,h,
+Capris,Clothes,hwsx,Cropped pants
+Glass slipper,Shoes,ch,Cinderella's footwear
+Derby,Hats and Headwear,hws,
+Muff,Accessories,hwsx,Hand-warming tube
+Friendship bracelet,Jewelry,h,
+Hockey jersey,Costumes and Uniforms,h,
+Leopard print,Fabrics and Patterns,h,
+Color run,Sewing and Laundry,h,
+Bubble bath,Beauty and Grooming,ch,
+Saddlebag,Bags,hs,
+Bermuda shorts,Clothes,h,
+Ruby slippers,Shoes,h,
+Trilby,Hats and Headwear,hws,
+Fan,Accessories,chs,
+Lei,Jewelry,chsx,Hawaiian flower necklace
+Marching band uniform,Costumes and Uniforms,ch,
+Zebra stripes,Fabrics and Patterns,h,
+Shrink,Sewing and Laundry,chwsx,Get smaller in the wash
+Loofah,Beauty and Grooming,hwsx,Scrubbing sponge
+Mailbag,Bags,hwsx,Postal carrier
+Tights,Clothes,hwsx,Dancer's leg wear
+Shoelace,Shoes,chsx,Ties your sneaker
+Tricorn,Hats and Headwear,hws,
+Parasol,Accessories,chwsx,Sun umbrella
+Amulet,Jewelry,hwsx,Lucky charm
+Scout uniform,Costumes and Uniforms,h,
+Chevron,Fabrics and Patterns,hwsx,V-shaped pattern
+Patch up,Sewing and Laundry,ch,
+Sponge,Beauty and Grooming,hwsx,Absorbent cleaner
+Sandbag,Bags,hwsx,Flood barrier
+Stockings,Clothes,hsx,Long socks
+Insole,Shoes,hws,
+Newsboy cap,Hats and Headwear,h,
+Cane,Accessories,chwsx,Walking aid
+Talisman,Jewelry,hsx,Lucky object
+School uniform,Costumes and Uniforms,h,
+Herringbone,Fabrics and Patterns,hsx,Zigzag weave
+Mending,Sewing and Laundry,chwsx,Repairing
+Aftershave,Beauty and Grooming,chsx,Post-shave scent
+Beanbag,Bags,hwsx,Cozy seat or toss game
+Pantyhose,Clothes,hs,
+Sole,Shoes,hwsx,Bottom of a shoe
+Flat cap,Hats and Headwear,h,
+Walking stick,Accessories,ch,
+Jewelry box,Jewelry,h,
+Graduation gown,Costumes and Uniforms,h,
+Pinstripe,Fabrics and Patterns,hsx,Fine suit stripe
+Darn,Sewing and Laundry,chwsx,Fix a sock hole
+Shaving cream,Beauty and Grooming,ch,
+Punching bag,Bags,ch,
+Bra,Clothes,hs,
+Heel,Shoes,hwsx,Back of a shoe
+Trucker hat,Hats and Headwear,h,
+Hearing aid,Accessories,ch,

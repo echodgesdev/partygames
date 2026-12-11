@@ -99,6 +99,14 @@ test('wordle: word cleaning and validation', () => {
   eq(validateWords(['CR4NE']).length, 1);
 });
 
+test('wordle: validate with word packs', () => {
+  eq(wordleGame.validate({ w: [], k: [1, 5, 500] }), []);
+  eq(wordleGame.validate({ w: [] }), ['Add at least one word']);
+  eq(wordleGame.validate({ w: ['CRANE'], k: [1, 5, 500] }), []);
+  eq(wordleGame.validate({ w: ['CAT'], k: [1, 5, 500] }).length, 1);
+  eq(wordleGame.validate({ w: ['CRANE', 'PARTY'] }), []);
+});
+
 test('wordle: tile and guess labels', () => {
   eq(tileLabel(2, 3, 'A', 'c'), 'Row 2, letter 3, A, correct spot');
   eq(tileLabel(1, 1, 'B', 'p'), 'Row 1, letter 1, B, present');

@@ -6,7 +6,7 @@ import { div, h2, h3, labeledButton, p, section, span, table, tbody, td, th, the
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { partyUrl } from '../data/codec.js';
-import { gameCtx } from '../data/session.js';
+import { gameCtx, playDefOf } from '../data/session.js';
 import { gameType } from '../games/index.js';
 
 const STR = {
@@ -34,7 +34,7 @@ let pack = null;
 
 export function answerKeyNode(session, game) {
   try {
-    return gameType(game.type)?.answerKey?.(game.def, gameCtx(session, game)) ?? null;
+    return gameType(game.type)?.answerKey?.(playDefOf(game), gameCtx(session, game)) ?? null;
   } catch {
     return null;
   }

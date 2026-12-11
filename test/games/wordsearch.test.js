@@ -115,6 +115,18 @@ test('wordsearch: validate', () => {
   eq(validateDef({ w: crowded, n: 8 }).some((m) => m.includes('do not fit')), true);
 });
 
+test('wordsearch: validate counts pack words', () => {
+  eq(validateDef({ w: [], k: [1, 10, 500] }), []);
+  eq(validateDef({ w: [] }).length, 1);
+  eq(validateDef({ w: ['CAT'], k: [1, 2, 500] }), []);
+  eq(validateDef({ w: ['CAT'], k: [1, 1, 500] }).length, 1);
+  eq(validateDef({ w: WORDS.concat(['TREE', 'FROG', 'LION']), k: [1, 25, 500] }).some((m) => m.includes('at most')), true);
+  eq(validateDef({ w: ['CAT', 'D0G'], k: [1, 10, 500] }).length, 1);
+  eq(validateDef({ w: ['ELEPHANTS'], n: 8, k: [1, 10, 500] }).length, 1);
+  eq(defFrom(['A'], 10, false, [1, 10, 500]), { w: ['A'], k: [1, 10, 500] });
+  eq('k' in defFrom(['A'], 10, false, null), false);
+});
+
 test('wordsearch: summary', () => {
   const def = { w: WORDS };
   eq(summaryText(def, null), '');

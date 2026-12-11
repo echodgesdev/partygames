@@ -1,4 +1,4 @@
-import { cls, div, labeledButton, li, ol, p, setPressed, span } from '../core/dom.js';
+import { div, labeledButton, p, setPressed, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { TIMING, reducedMotion, wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
@@ -12,7 +12,9 @@ import {
   MAX_OPTIONS,
   MAX_TEXT,
   cleanOptions,
+  LINE_EM,
   finalRotation,
+  labelLayout,
   pickResult,
   problems,
   pushHistory,
@@ -22,6 +24,7 @@ import {
   segmentCenter,
   stateFrom,
   summaryText,
+  wrapLabel,
 } from './wheel-logic.js';
 
 const SPIN_MS = 3500;
@@ -29,7 +32,6 @@ const SPIN_MS_REDUCED = 900;
 const TICK_GAP_MS = 70;
 const RADIUS = 100;
 const HUB = 14;
-const LABEL_R = 66;
 const COLOURS = 5;
 const FLICK = [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-18deg)', offset: 0.3 }, { transform: 'rotate(0deg)' }];
 
@@ -50,12 +52,10 @@ const STR = {
   ready: 'Tap the wheel or press Spin',
   result: 'Result',
   recent: 'Recent results',
-  legend: 'On The Wheel',
   reset: 'Reset Wheel',
   allPicked: 'Every option has been picked. Reset the wheel to go again.',
   empty: 'No options yet.',
-  chip: (n, text) => `${n}. ${text}`,
-  landed: (n, text) => `${n}. ${text}.`,
+  landed: (text) => `${text}.`,
 };
 
 function blank() {
@@ -119,7 +119,9 @@ function segmentClass(index, count) {
   return `wheel-seg wheel-c${wrap ? COLOURS - 1 : index % COLOURS}`;
 }
 
-function buildWheel(count) {
+function buildWheel(options) {
+  const count = options.length;
+  const fit = labelLayout(count, RADIUS);
   const root = svg('svg', { viewBox: `${-RADIUS - 4} ${-RADIUS - 4} ${RADIUS * 2 + 8} ${RADIUS * 2 + 8}`, class: 'wheel-svg', 'aria-hidden': 'true' });
   const labels = [];
   const segs = [];
@@ -132,8 +134,13 @@ function buildWheel(count) {
     segs.push(seg);
   }
   for (let i = 0; i < count; i += 1) {
-    const [x, y] = polar(LABEL_R, segmentCenter(count, i) - 90);
-    const text = svg('text', { x, y, class: 'wheel-num' }, String(i + 1));
+    const [x, y] = polar(fit.r, segmentCenter(count, i) - 90);
+    const lines = wrapLabel(options[i], fit.chars, fit.lines);
+    const text = svg('text', { x, y, class: 'wheel-label', 'font-size': fit.size.toFixed(2) });
+    lines.forEach((line, n) => {
+      const dy = n ? LINE_EM : -((lines.length - 1) / 2) * LINE_EM;
+      text.append(svg('tspan', { x, dy: `${dy}em` }, line));
+    });
     root.append(text);
     labels.push(text);
   }
@@ -159,7 +166,7 @@ function play(root, ctx) {
   const abort = new AbortController();
   let current = history[history.length - 1] ?? -1;
 
-  const wheel = buildWheel(count);
+  const wheel = buildWheel(options);
 
   const disc = div({ class: 'wheel-disc', role: 'button', tabindex: '0', 'aria-label': STR.wheelLabel });
   disc.append(wheel.root);
@@ -169,25 +176,13 @@ function play(root, ctx) {
 
   const live = liveRegion();
   const resultBox = div('wheel-result');
-  const resultNum = span('wheel-result-num');
   const resultText = div('wheel-result-text');
-  resultBox.append(resultNum, resultText);
+  resultBox.append(resultText);
   const spinLabel = span();
   const spinBtn = labeledButton(iconId.play, spinLabel, 'primary wheel-go');
   const done = p('wheel-done', STR.allPicked);
   const resetBtn = labeledButton(iconId.rotateLeft, STR.reset);
   const chips = div({ class: 'wheel-chips', role: 'list', 'aria-label': STR.recent });
-  const legend = ol('wheel-legend');
-  const rows = options.map((text, i) => {
-    const row = li('wheel-row');
-    row.append(
-      span({ class: `wheel-swatch ${segmentClass(i, count).split(' ')[1]}`, 'aria-hidden': 'true' }),
-      span('wheel-row-num', String(i + 1)),
-      span('wheel-row-text', text),
-    );
-    legend.append(row);
-    return row;
-  });
 
   function setRotation(deg) {
     wheel.root.style.transform = `rotate(${deg}deg)`;
@@ -206,13 +201,12 @@ function play(root, ctx) {
     resetBtn.hidden = !removable || !gone.length;
     resetBtn.disabled = spinning;
     disc.setAttribute('aria-disabled', String(spinning || finished));
-    rows.forEach((row, i) => row.classList.toggle(cls.done, gone.includes(i)));
     wheel.segs.forEach((seg, i) => seg.classList.toggle('wheel-gone', gone.includes(i)));
+    wheel.labels.forEach((label, i) => label.classList.toggle('wheel-gone', gone.includes(i)));
     resultBox.classList.toggle('wheel-empty', current < 0);
-    resultNum.textContent = current < 0 ? '' : String(current + 1);
     resultText.textContent = current < 0 ? STR.ready : options[current];
     chips.replaceChildren(...history.map((n) => {
-      const chip = span('wheel-chip', STR.chip(n + 1, options[n]));
+      const chip = span('wheel-chip', options[n]);
       chip.setAttribute('role', 'listitem');
       return chip;
     }));
@@ -238,7 +232,7 @@ function play(root, ctx) {
     void resultBox.offsetWidth;
     resultBox.classList.add('wheel-pop');
     feel('reveal');
-    const landed = STR.landed(index + 1, options[index]);
+    const landed = STR.landed(options[index]);
     live.say(remaining(count, gone).length ? landed : `${landed} ${STR.allPicked}`);
   }
 
@@ -300,7 +294,7 @@ function play(root, ctx) {
   });
 
   const box = div('wheel-box');
-  box.append(stage, resultBox, spinBtn, done, resetBtn, chips, div('section-label', STR.legend), legend, live.el);
+  box.append(stage, resultBox, spinBtn, done, resetBtn, chips, live.el);
   root.replaceChildren(box);
   setRotation(0);
   render();

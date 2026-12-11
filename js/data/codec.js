@@ -7,7 +7,7 @@
 // Container: [version 3][party id x3][salt x2] then the scrambled payload. Version 2 codes still open.
 // Payload: [check x2][settings, v3 only: 1-6 byte varint][flag 0 = raw UTF-8 JSON | 1 = deflate-raw of it][bytes], smaller wins.
 //   check = 16-bit FNV-1a of everything after it; a damaged code fails it.
-//   settings = bit fields (SETTINGS below): theme, open, font, transition, date, texture, sound pack. Unsigned LEB128, so
+//   settings = bit fields (SETTINGS below): theme, open, font, transition, date, texture, sound pack, wait for the day. Unsigned LEB128, so
 //   a party with only a theme spends 1 byte, one with a date 4, a Custom one with a texture 5, with a sound pack past Sparkle 6.
 //   scramble = XOR with an xorshift32 stream seeded from the party id and salt.
 // JSON (v3): [partyName, hostPin, [game...], [guest...], style?, caption?]
@@ -31,7 +31,7 @@ const VERSIONS = new Set([String(OLD_VERSION), String(VERSION)]);
 
 // The settings bits: [name, lowest bit, width]. The date is highest so a party without one stays short. All fit in 29 bits, so plain bit operators are safe.
 // day = days since 2020-01-01 plus 1, 0 = no date (15 bits: through 2109). Never move a field; only add above bit 28.
-const SETTINGS = [['theme', 0, 5], ['open', 5, 1], ['font', 6, 3], ['burst', 9, 5], ['day', 14, 15], ['texture', 29, 5], ['sound', 34, 3]];
+const SETTINGS = [['theme', 0, 5], ['open', 5, 1], ['font', 6, 3], ['burst', 9, 5], ['day', 14, 15], ['texture', 29, 5], ['sound', 34, 3], ['wait', 37, 1]];
 const DAY_MS = 86400000;
 const EPOCH = Date.UTC(2020, 0, 1);
 const LAST_DAY = 2 ** 15 - 1;
@@ -261,6 +261,7 @@ export async function encodeParty(party, hostPin) {
     day: dayOf(party.date),
     texture: custom?.texture ?? 0,
     sound: custom?.sound ?? 0,
+    wait: party.wait && dayOf(party.date) ? 1 : 0,
   });
   const value = [
     party.name ?? '',
@@ -318,7 +319,7 @@ async function readCode(code) {
 
 function readV3(value) {
   const s = readSettings(value[1]);
-  return { theme: s.theme, date: dateOf(s.day), open: s.open === 1, font: s.font, burst: s.burst, texture: s.texture, sound: s.sound, rawStyle: value[5], rawCaption: value[6] };
+  return { theme: s.theme, date: dateOf(s.day), open: s.open === 1, font: s.font, burst: s.burst, texture: s.texture, sound: s.sound, wait: s.wait === 1 && s.day > 0, rawStyle: value[5], rawCaption: value[6] };
 }
 
 function readV2(value) {
@@ -330,7 +331,7 @@ function readV2(value) {
 export async function openParty(code) {
   const { id, version, value } = await readCode(code);
   const [name, , pin, gameList, guestList] = value;
-  const { theme, date, open, rawStyle, rawCaption, font, burst, texture, sound } = version === OLD_VERSION ? readV2(value) : readV3(value);
+  const { theme, date, open, wait, rawStyle, rawCaption, font, burst, texture, sound } = version === OLD_VERSION ? readV2(value) : readV3(value);
   const caption = typeof rawCaption === 'string' ? rawCaption.trim() : '';
   const games = gameList.map(([gid, t, gname, lock, def]) => ({ id: gid, type: TYPES[t], name: gname, lock: lock || null, def: def ?? null }));
   const guests = guestList.map(([gname, key, secrets]) => ({ name: gname, key, secrets: secrets ?? {} }));
@@ -345,6 +346,7 @@ export async function openParty(code) {
     date,
     caption,
     ...(open ? { open: true } : {}),
+    ...(wait ? { wait: true } : {}),
     ...(style ? { style } : {}),
     games: games.map((g) => (g.lock ? { ...g, lock: true, def: null } : clone(g))),
     guests: [],
