@@ -84,7 +84,7 @@ export const TEMPLATES = Object.freeze([
     theme: themeIndex('lodge'),
     caption: 'Merry And Bright',
     games: [
-      { type: 'wordle', name: 'Holiday Wordle', def: { w: ['SANTA', 'TINSEL', 'SLEIGH', 'JOLLY', 'ELVES', 'COCOA'] } },
+      { type: 'wordle', name: 'Holiday Wordle', def: fromPack('christmas', 6) },
       {
         type: 'trivia',
         name: 'Holiday Trivia',
@@ -99,17 +99,7 @@ export const TEMPLATES = Object.freeze([
           ],
         },
       },
-      {
-        type: 'charades',
-        name: 'Holiday Charades',
-        def: {
-          w: [
-            'Decorating the tree', 'Wrapping a gift', 'Building a snowman', 'Hanging stockings',
-            'Roasting chestnuts', 'Sleigh ride', 'Singing carols', 'Ice skating',
-            'Baking cookies', 'Sipping cocoa', 'Shoveling snow', 'Opening presents',
-          ],
-        },
-      },
+      { type: 'charades', name: 'Holiday Charades', def: fromPack('christmas', 40) },
       { type: 'santa', name: 'Secret Santa', def: {} },
     ],
   },

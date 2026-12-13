@@ -56,7 +56,7 @@ const STR = {
   stepSay: (phase, line) => `${phase}. ${line}`,
   holding: 'Release to hide',
   showFive: 'Show For 5 Seconds',
-  secret: 'Keep it secret! Nobody else should see this screen.',
+  secret: 'Keep it secret! Do not let anyone else see this screen.',
   team: (t) => (t === WOLF ? 'Team Werewolf' : 'Team Village'),
   atNight: 'At Night',
   noRoleTitle: 'No role for you yet',

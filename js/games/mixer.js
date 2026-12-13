@@ -52,7 +52,7 @@ const STARTERS = [
   'What is something you are looking forward to?',
   'Which book or show have you recommended most often?',
   'What is the funniest thing that has happened to you recently?',
-  'What is your dream holiday?',
+  'What is your dream vacation?',
   'What is the best piece of advice you have been given?',
   'If you won a free day off tomorrow, how would you spend it?',
   'How do you know the host?',

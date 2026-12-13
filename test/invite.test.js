@@ -12,8 +12,8 @@ test('invite: party label adds a short date when there is one', () => {
 });
 
 test('invite: party message asks for a key unless the party is open', () => {
-  eq(partyMessage(PARTY, LINK), `You're invited to Christmas Party (Sat 19 Dec)! Tap to see tonight's games: ${LINK}. You need your own guest key to join: get it from the host.`);
-  eq(partyMessage({ ...PARTY, open: true }, LINK), `You're invited to Christmas Party (Sat 19 Dec)! Tap to see tonight's games: ${LINK}.`);
+  eq(partyMessage(PARTY, LINK), `You're invited to Christmas Party (Sat 19 Dec)! Ask the host for your own guest key, then tap to join: ${LINK}`);
+  eq(partyMessage({ ...PARTY, open: true }, LINK), `You're invited to Christmas Party (Sat 19 Dec)! Tap to see the games: ${LINK}`);
 });
 
 test('invite: personal message uses the first name and their own link, with no key to type', () => {

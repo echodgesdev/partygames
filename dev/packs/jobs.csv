@@ -13,7 +13,7 @@ Pirate,Fantasy Jobs,chwsx,Sails the seven seas
 Nurse,Medical,chwsx,Hospital caregiver
 Principal,School,hsx,Head of school
 Police officer,Emergency Services,ch,
-Electrician,Trades,chsx,Wire expert
+Electrician,Trades,chsx,Installs and repairs wiring
 Baker,Food Service,chwsx,Makes bread
 Actress,Arts & Entertainment,chws,
 Astronaut,Science & Tech,chsx,Space traveler
@@ -32,24 +32,24 @@ Referee,Sports & Outdoors,chwsx,Blows the whistle
 Taxi driver,Transportation,ch,
 Secretary,Office & Business,chsx,Office assistant
 Witch,Fantasy Jobs,chwsx,Broom rider
-Surgeon,Medical,chwsx,Operates
-Librarian,School,chsx,Book keeper
+Surgeon,Medical,chwsx,Doctor who operates
+Librarian,School,chsx,Lends out books
 Sheriff,Emergency Services,chwsx,County lawman
-Painter,Trades,chwsx,Wall colorer
+Painter,Trades,chwsx,Brushes color onto walls
 Waitress,Food Service,chsx,Female server
 Dancer,Arts & Entertainment,chwsx,Ballet performer
-Biologist,Science & Tech,hsx,Life studier
+Biologist,Science & Tech,hsx,Scientist who studies living things
 Umpire,Sports & Outdoors,chwsx,Baseball judge
 Truck driver,Transportation,ch,
 Receptionist,Office & Business,chsx,Front desk greeter
 Knight,Fantasy Jobs,chwsx,Wears armor
 Veterinarian,Medical,chsx,Animal doctor
 Janitor,School,chwsx,School custodian
-Paramedic,Emergency Services,hsx,Ambulance medic
+Paramedic,Emergency Services,hsx,Emergency responder in an ambulance
 Mechanic,Trades,chsx,Car fixer
 Cook,Food Service,chws,
 Musician,Arts & Entertainment,chsx,Plays an instrument
-Physicist,Science & Tech,hsx,Energy expert
+Physicist,Science & Tech,hsx,Scientist like Einstein
 Soccer player,Sports & Outdoors,ch,
 Train conductor,Transportation,ch,
 Accountant,Office & Business,chsx,Number cruncher
@@ -65,7 +65,7 @@ Lawyer,Office & Business,chwsx,Court advocate
 Queen,Fantasy Jobs,chwsx,Royal female ruler
 School nurse,School,h,
 Fire truck,Emergency Services,h,
-Welder,Trades,chwsx,Metal joiner
+Welder,Trades,chwsx,Joins metal with heat
 Bartender,Food Service,chsx,Drink mixer
 Sculptor,Arts & Entertainment,chsx,Carves statues
 Engineer,Science & Tech,chsx,Designs machines
@@ -83,7 +83,7 @@ Football player,Sports & Outdoors,ch,
 Flight attendant,Transportation,ch,
 Teller,Office & Business,hws,
 Princess,Fantasy Jobs,chsx,Royal daughter
-Optometrist,Medical,hsx,Eye checker
+Optometrist,Medical,hsx,Eye exam doctor
 Tutor,School,hwsx,Private teacher
 Ambulance,Emergency Services,hsx,Emergency medical vehicle
 Bricklayer,Trades,chs,
@@ -125,7 +125,7 @@ Geologist,Science & Tech,hsx,Rock expert
 Runner,Sports & Outdoors,chwsx,Marathon participant
 Race car driver,Transportation,ch,
 Mayor,Office & Business,chwsx,City leader
-Mermaid,Fantasy Jobs,chwsx,Half fish
+Mermaid,Fantasy Jobs,chwsx,"Half woman, half fish"
 Dermatologist,Medical,h,
 Crossing guard,School,ch,
 Siren,Emergency Services,chwsx,Loud alarm
@@ -154,13 +154,13 @@ Fisherman,Trades,chsx,Angler
 Dishwasher,Food Service,hsx,Plate cleaner
 Ringmaster,Arts & Entertainment,chsx,Circus announcer
 Botanist,Science & Tech,hsx,Plant scientist
-Wrestler,Sports & Outdoors,chsx,Mat grappler
+Wrestler,Sports & Outdoors,chsx,Athlete who pins opponents
 Air traffic controller,Transportation,h,
 Judge,Office & Business,chwsx,Courtroom decider
 Samurai,Fantasy Jobs,chwsx,Japanese warrior
 Orthodontist,Medical,hsx,Braces expert
-Blackboard,School,hsx,Dark writing surface
-Whistle,Emergency Services,chwsx,Referee's blower
+Blackboard,School,hsx,Classroom slate for chalk
+Whistle,Emergency Services,chwsx,Blown by a referee
 Blacksmith,Trades,chs,
 Food truck,Food Service,h,
 Conductor,Arts & Entertainment,chsx,Orchestra leader
@@ -187,7 +187,7 @@ Seamstress,Trades,hs,
 Pizza maker,Food Service,ch,
 Guitarist,Arts & Entertainment,chsx,Strummer
 Astronomer,Science & Tech,chsx,Studies stars
-Skater,Sports & Outdoors,chwsx,Ice glider
+Skater,Sports & Outdoors,chwsx,Glides on ice or wheels
 Motorcycle rider,Transportation,ch,
 News anchor,Office & Business,ch,
 Cowgirl,Fantasy Jobs,chwsx,Female ranch hand
@@ -208,9 +208,9 @@ Fire extinguisher,Emergency Services,ch,
 Plasterer,Trades,hs,
 Caterer,Food Service,hwsx,Party food provider
 Violinist,Arts & Entertainment,chsx,Fiddler
-Diver,Sports & Outdoors,chwsx,Plunges off a board
+Diver,Sports & Outdoors,chwsx,Jumps into the pool from a board
 Subway,Transportation,chwsx,Underground train
-Editor,Office & Business,hwsx,Fixes copy
+Editor,Office & Business,hwsx,Fixes mistakes in writing
 Secret agent,Fantasy Jobs,ch,
 Thermometer,Medical,chsx,Fever checker
 Lunch tray,School,h,
@@ -238,10 +238,10 @@ Homework,School,hsx,Done after school
 Dispatcher,Emergency Services,hsx,Sends help to callers
 Machinist,Trades,hs,
 Rock star,Arts & Entertainment,ch,
-Spaceship,Science & Tech,hsx,Interstellar craft
+Spaceship,Science & Tech,hsx,Vehicle for traveling to other planets
 Camper,Sports & Outdoors,chwsx,Tent sleeper
 Helicopter,Transportation,chsx,Chopper
-Designer,Office & Business,hsx,Creates looks
+Designer,Office & Business,hsx,Plans how things look
 Jester,Fantasy Jobs,chwsx,Court fool
 Hospital,Medical,hsx,Place for the sick
 Desk,School,hwsx,Where students sit
@@ -252,7 +252,7 @@ Director,Arts & Entertainment,chsx,Movie boss
 Space suit,Science & Tech,h,
 Park ranger,Sports & Outdoors,h,
 Airport,Transportation,hwsx,Flight hub
-Interpreter,Office & Business,hsx,Language bridge
+Interpreter,Office & Business,hsx,Translates speech out loud
 Court jester,Fantasy Jobs,h,
 Clinic,Medical,hwsx,Small medical office
 Globe,School,chwsx,Round map of Earth
@@ -268,20 +268,20 @@ Archer,Fantasy Jobs,chwsx,Bow user
 Map,School,hs,
 Coast guard,Emergency Services,h,
 Handyman,Trades,chs,
-Chocolatier,Food Service,hsx,Candy artisan
+Chocolatier,Food Service,hsx,Maker of fine truffles and bonbons
 Camera operator,Arts & Entertainment,ch,
 Microscope,Science & Tech,chsx,Shows tiny things
 Tour guide,Sports & Outdoors,h,
 Steering wheel,Transportation,ch,
 Travel agent,Office & Business,h,
-Alchemist,Fantasy Jobs,hsx,Lead-to-gold dreamer
+Alchemist,Fantasy Jobs,hsx,Tried to turn lead into gold
 Medicine,Medical,hsx,Taken when sick
 Bell,School,chwsx,School's ring
 Pest control,Trades,h,
 Menu,Food Service,hwsx,List of dishes
 Cameraman,Arts & Entertainment,hs,
 Test tube,Science & Tech,h,
-Zookeeper,Sports & Outdoors,chsx,Cares for lions
+Zookeeper,Sports & Outdoors,chsx,Feeds lions and monkeys
 Seat belt,Transportation,h,
 Insurance agent,Office & Business,h,
 Sorcerer,Fantasy Jobs,chsx,Magic user
@@ -340,7 +340,7 @@ Assistant,Office & Business,hs,
 Ghost hunter,Fantasy Jobs,ch,
 Blood pressure cuff,Medical,h,
 Gown,School,hws,
-Flashlight,Emergency Services,chsx,Battery torch
+Flashlight,Emergency Services,chsx,Handheld battery light
 Logger,Trades,hws,
 Tip jar,Food Service,h,
 Mime,Arts & Entertainment,chwsx,Silent performer
@@ -355,7 +355,7 @@ Flare,Emergency Services,hwsx,Bright signal
 Bulldozer,Trades,chsx,Dirt pusher
 Name tag,Food Service,h,
 Author,Arts & Entertainment,hwsx,Book writer
-Keyboard,Science & Tech,chsx,Typing board
+Keyboard,Science & Tech,chsx,Where the letter keys are
 Gas station,Transportation,ch,
 Customer service,Office & Business,h,
 Time traveler,Fantasy Jobs,ch,
@@ -363,7 +363,7 @@ Sling,Medical,hws,
 Recess,School,hwsx,Break for play
 Life jacket,Emergency Services,h,
 Crane,Trades,chwsx,Tall lifting machine
-Oven,Food Service,hwsx,Baking box
+Oven,Food Service,hwsx,Appliance that bakes dinner
 Poet,Arts & Entertainment,hwsx,Verse writer
 Mouse,Science & Tech,chws,
 Trophy,Sports & Outdoors,chwsx,Winner's prize
@@ -374,8 +374,8 @@ Eye chart,Medical,h,
 Cafeteria,School,hsx,School lunchroom
 Life preserver,Emergency Services,h,
 Cement mixer,Trades,h,
-Grill,Food Service,hwsx,Cookout device
-Writer,Arts & Entertainment,chwsx,Penman
+Grill,Food Service,hwsx,Backyard burger cooker
+Writer,Arts & Entertainment,chwsx,Person who pens stories
 Circuit board,Science & Tech,h,
 Medal,Sports & Outdoors,chwsx,Olympic award
 Road sign,Transportation,ch,
@@ -384,7 +384,7 @@ Pill bottle,Medical,h,
 Playground,School,hsx,Swings and slides spot
 Rescue boat,Emergency Services,h,
 Jackhammer,Trades,chsx,Pavement breaker
-Spatula,Food Service,chwsx,Pancake flipper
+Spatula,Food Service,chwsx,Tool for flipping pancakes
 Cartoonist,Arts & Entertainment,hs,
 Satellite,Science & Tech,hsx,Orbits Earth
 Jersey,Sports & Outdoors,hwsx,Team shirt
@@ -409,7 +409,7 @@ Whisk,Food Service,chwsx,Egg beater
 Illustrator,Arts & Entertainment,hs,
 Rover,Science & Tech,hwsx,Mars explorer
 Dock,Transportation,hws,
-Necktie,Office & Business,chwsx,Knotted neckwear
+Necktie,Office & Business,chwsx,Tied around a collar
 Royal guard,Fantasy Jobs,h,
 Reflex hammer,Medical,h,
 Magnifying glass,Emergency Services,h,
@@ -422,7 +422,7 @@ Harbor,Transportation,hwsx,Port
 Suit,Office & Business,chwsx,Formal wear
 Squire,Fantasy Jobs,hws,
 Tongue depressor,Medical,ch,
-Flashcards,School,hsx,Study cards
+Flashcards,School,hsx,Quick-quiz study aids
 Fingerprints,Emergency Services,hs,
 Blueprint,Trades,hsx,Building plan
 Restaurant,Food Service,hsx,Place to dine

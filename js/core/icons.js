@@ -1,5 +1,5 @@
 // Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com (icons: CC BY 4.0). Brands (share buttons only): facebook, instagram, whatsapp.
-// Hand-drawn on a 24x24 grid (no Font Awesome source copied): calendar, chevronUp, circleInfo, dice, copy, eye, eyeSlash, gear, house, image, key, print, qrcode, rotateLeft, shuffle, stamp, tv, users
+// Hand-drawn on a 24x24 grid (no Font Awesome source copied): calendar, chevronUp, film, circleInfo, dice, copy, eye, eyeSlash, gear, house, image, key, print, qrcode, rotateLeft, shuffle, stamp, tv, users
 import { svg } from './svg.js';
 
 export const iconId = Object.freeze({
@@ -7,6 +7,7 @@ export const iconId = Object.freeze({
   backwardStep: 'backward-step',
   bookOpen: 'book-open',
   calendar: 'calendar',
+  film: 'film',
   camera: 'camera',
   chartPie: 'chart-pie',
   check: 'check',
@@ -111,6 +112,8 @@ const ICONS = {
   [iconId.qrcode]: ['0 0 24 24', 'M3 3h8v8H3zM5 5v4h4V5zM6 6h2v2H6zM13 3h8v8h-8zM15 5v4h4V5zM16 6h2v2h-2zM3 13h8v8H3zM5 15v4h4v-4zM6 16h2v2H6zM13 13h3v3h-3zM18 13h3v3h-3zM16 16h2v2h-2zM13 18h3v3h-3zM18 18h3v3h-3z', 'evenodd'],
   [iconId.rotateLeft]: ['0 0 24 24', 'M12 4a8 8 0 1 1-7.4 11h2.2A6 6 0 1 0 12 6v3L7 5l5-4z'],
   [iconId.shuffle]: ['0 0 24 24', 'M2 6h4l9 12h3v-3l4 4-4 4v-3h-4L5 8H2zM2 18h3l3-4 1.3 1.7L6 20H2zM14 6h4V3l4 4-4 4V8h-3l-2.3 3-1.3-1.7z'],
+  // A film strip: sprocket holes down both sides and two frames.
+  [iconId.film]: ['0 0 24 24', 'M3 2.5h18v19H3zM4.6 4.5v2h2v-2zM4.6 8.5v2h2v-2zM4.6 13.5v2h2v-2zM4.6 17.5v2h2v-2zM17.4 4.5v2h2v-2zM17.4 8.5v2h2v-2zM17.4 13.5v2h2v-2zM17.4 17.5v2h2v-2zM8.4 4.5v6.5h7.2V4.5zM8.4 13v6.5h7.2V13z', 'evenodd'],
   // A rubber stamp: knob, neck, flared head and base.
   [iconId.stamp]: ['0 0 24 24', 'M12 2.5a3.2 3.2 0 0 0-1.4 6.1V12H7a3 3 0 0 0-3 3v1.5h16V15a3 3 0 0 0-3-3h-3.6V8.6A3.2 3.2 0 0 0 12 2.5zM4 18.5h16v2.5H4z'],
   [iconId.stop]: ['0 0 384 512', 'M0 128C0 92.7 28.7 64 64 64l256 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z'],

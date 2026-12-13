@@ -1,20 +1,20 @@
 word,category,games,clue
-Guitar,Instruments,chwsx,Six-string strummer
-Melody,Music words,hwsx,Tune you can hum
-Rock,Genres,hwsx,Guitar-driven genre
-Waltz,Dances,chwsx,Three-count ballroom dance
-Happy Birthday,Songs,ch,Candle-blowing song
+Guitar,Instruments,chwsx,Six-string instrument you strum
+Melody,Music words,hwsx,The main line of a song
+Rock,Genres,hwsx,Music genre of Led Zeppelin
+Waltz,Dances,chwsx,Ballroom dance in three-four time
+Happy Birthday,Songs,ch,Song sung before blowing out candles
 The Beatles,Bands & musicians,h,Fab Four from Liverpool
 Stage,Concert & stage,hwsx,Where performers stand
 Hamilton,Musical theater,chsx,Hit musical about a founding father
 Piano,Instruments,chwsx,Keyboard with 88 keys
 Rhythm,Music words,hwsx,Pattern of beats
-Pop,Genres,hsx,Chart-topping genre
+Pop,Genres,hsx,Music genre of Taylor Swift
 Tango,Dances,chwsx,Argentine partner dance
-Jingle Bells,Songs,ch,Sleigh-riding carol
+Jingle Bells,Songs,ch,Holiday song about a one-horse open sleigh
 Rolling Stones,Bands & musicians,h,Band led by Mick Jagger
-Microphone,Concert & stage,hsx,Singer's tool
-Wicked,Musical theater,chwsx,Musical about Oz witches
+Microphone,Concert & stage,hsx,Singers hold it to be heard
+Wicked,Musical theater,chwsx,Broadway hit about Elphaba and Glinda
 Drums,Instruments,chwsx,Kit played with sticks
 Harmony,Music words,hwsx,Notes sounding well together
 Jazz,Genres,hwsx,Improvised music born in New Orleans
@@ -77,7 +77,7 @@ Classical,Genres,hsx,Mozart's genre
 Twist,Dances,chwsx,Chubby Checker dance
 London Bridge,Songs,h,
 Adele,Bands & musicians,hwsx,Singer of Hello
-Crowd,Concert & stage,hwsx,Audience mass
+Crowd,Concert & stage,hwsx,Big group at a show
 Hairspray,Musical theater,chs,
 Trombone,Instruments,chsx,Brass instrument with a slide
 Pitch,Music words,hwsx,How high or low a sound is
@@ -88,22 +88,22 @@ Bruno Mars,Bands & musicians,h,
 Roadie,Concert & stage,hwsx,Band's equipment hauler
 Oklahoma,Musical theater,chs,
 Tuba,Instruments,chwsx,Largest brass horn
-Tune,Music words,hwsx,Catchy melody
-Funk,Genres,hwsx,Groovy bass-heavy genre
+Tune,Music words,hwsx,Catchy song snippet
+Funk,Genres,hwsx,Genre of James Brown
 Electric slide,Dances,ch,
 Amazing Grace,Songs,h,
 Ed Sheeran,Bands & musicians,h,
 Setlist,Concert & stage,hwsx,Order of songs for a show
 West Side Story,Musical theater,ch,
-Banjo,Instruments,chwsx,Bluegrass twanger
+Banjo,Instruments,chwsx,Twangy string instrument in bluegrass
 Lyrics,Music words,hwsx,Words of a song
 Soul,Genres,hwsx,Genre of Aretha Franklin
 Cha cha slide,Dances,ch,
 Silent Night,Songs,ch,
 Justin Bieber,Bands & musicians,h,
-Soundcheck,Concert & stage,hsx,Pre-show test
+Soundcheck,Concert & stage,hsx,Test of the sound before a show
 The Sound of Music,Musical theater,ch,
-Ukulele,Instruments,chwsx,Small Hawaiian strummer
+Ukulele,Instruments,chwsx,Small Hawaiian string instrument
 Bridge,Music words,hwsx,Contrasting part near the end of a song
 Gospel,Genres,hwsx,Spiritual choir music
 Square dance,Dances,ch,Do-si-do with a caller
@@ -112,7 +112,7 @@ Katy Perry,Bands & musicians,h,
 Headliner,Concert & stage,hsx,Top-billed act
 Mary Poppins,Musical theater,ch,
 Harmonica,Instruments,chsx,Mouth organ
-Treble,Music words,hwsx,High clef
+Treble,Music words,hwsx,Clef for high notes
 Punk,Genres,hwsx,"Fast, loud, rebellious rock"
 Line dance,Dances,ch,
 Rudolph the Red-Nosed Reindeer,Songs,ch,
@@ -130,7 +130,7 @@ Frozen,Musical theater,chws,
 Xylophone,Instruments,chsx,Wooden bars struck with mallets
 Octave,Music words,hwsx,Eight notes apart
 Heavy metal,Genres,h,
-Moonwalk,Dances,chsx,Michael Jackson glide
+Moonwalk,Dances,chsx,Michael Jackson's famous backward glide
 Joy to the World,Songs,h,
 Billy Joel,Bands & musicians,h,
 Standing ovation,Concert & stage,ch,
@@ -138,7 +138,7 @@ Aladdin,Musical theater,chws,
 Triangle,Instruments,chsx,Three-sided metal percussion
 Solo,Music words,hwsx,Performance by one
 Bluegrass,Genres,hsx,Appalachian string music
-Robot,Dances,chwsx,Mechanical dance
+Robot,Dances,chwsx,Stiff dance move
 Auld Lang Syne,Songs,h,
 Stevie Wonder,Bands & musicians,h,
 Curtain call,Concert & stage,ch,
@@ -146,7 +146,7 @@ Beauty and the Beast,Musical theater,ch,
 Tambourine,Instruments,chsx,Jingly hand drum
 Duet,Music words,hwsx,Song for two
 Salsa,Genres,hwsx,Latin dance music
-Floss,Dances,chwsx,Swinging arms and hips dance
+Floss,Dances,chwsx,Dance move with swinging arms and hips
 Take Me Out to the Ball Game,Songs,ch,
 Bob Marley,Bands & musicians,h,Reggae legend
 Mic drop,Concert & stage,ch,
@@ -154,7 +154,7 @@ The Little Mermaid,Musical theater,ch,
 Maracas,Instruments,chwsx,Shaken Latin rattles
 Trio,Music words,hwsx,Group of three
 Swing,Genres,hwsx,Big band style
-Dab,Dances,chsx,Arm-in-elbow pose
+Dab,Dances,chsx,Dance move with your face in your elbow
 The Star-Spangled Banner,Songs,h,
 Louis Armstrong,Bands & musicians,h,Satchmo
 Crowd surfing,Concert & stage,ch,
@@ -185,7 +185,7 @@ Guitar pick,Concert & stage,h,Plectrum
 Cabaret,Musical theater,chws,
 Bassoon,Instruments,chwsx,Low double-reed woodwind
 Staccato,Music words,hsx,Short and detached
-Latin,Genres,hwsx,Music of Spain and Mexico
+Latin,Genres,hwsx,Genre including salsa and mambo
 Charleston,Dances,chsx,Roaring Twenties dance
 Let It Go,Songs,ch,
 Willie Nelson,Bands & musicians,h,
@@ -220,7 +220,7 @@ Tenor,Music words,hwsx,High male voice
 Indie,Genres,hwsx,Independent music
 Circle of Life,Songs,ch,
 Prince,Bands & musicians,hwsx,Purple Rain singer
-Earbuds,Concert & stage,hwsx,Tiny listening devices
+Earbuds,Concert & stage,hwsx,Tiny speakers worn in your ears
 Guys and Dolls,Musical theater,ch,
 Organ,Instruments,chwsx,Church instrument with pipes
 Baritone,Music words,hsx,Middle male voice
@@ -238,8 +238,8 @@ My Favorite Things,Songs,h,
 Mariah Carey,Bands & musicians,h,
 Vinyl record,Concert & stage,h,
 Evita,Musical theater,chws,
-Kazoo,Instruments,chwsx,Hum-through toy instrument
-Vibrato,Music words,hwsx,Wavering of pitch
+Kazoo,Instruments,chwsx,Toy instrument you hum into
+Vibrato,Music words,hwsx,Wobble in a singer's voice
 Calypso,Genres,hwsx,Caribbean genre
 Pirouette,Dances,chsx,Spin on one foot
 Zip-a-Dee-Doo-Dah,Songs,h,
@@ -294,7 +294,7 @@ Uptown Funk,Songs,ch,
 Jimi Hendrix,Bands & musicians,h,
 Pop star,Concert & stage,ch,
 Footloose,Musical theater,chs,
-Cowbell,Instruments,chwsx,Clanging farm bell used in bands
+Cowbell,Instruments,chwsx,"Bell worn by cattle, or hit in a band"
 Groove,Music words,hwsx,Rhythmic feel
 Dixieland,Genres,hs,
 Chicken dance,Dances,ch,
@@ -321,7 +321,7 @@ Peter Pan,Musical theater,ch,
 Didgeridoo,Instruments,chsx,Long Australian wind instrument
 Anthem,Music words,hwsx,National song
 Electronic,Genres,hs,
-Shuffle,Dances,chwsx,Dragging feet dance
+Shuffle,Dances,chwsx,Slide your feet along the floor
 Let It Be,Songs,h,
 Beethoven,Bands & musicians,hsx,Deaf composer of the Ninth Symphony
 Guitarist,Concert & stage,chs,
@@ -344,7 +344,7 @@ Violinist,Concert & stage,chs,
 Shrek the Musical,Musical theater,ch,
 Snare drum,Instruments,ch,
 Carol,Music words,hwsx,Christmas song
-Lo-fi,Genres,h,Chill beats genre
+Lo-fi,Genres,h,"Relaxing, low-key study music"
 Maypole,Dances,chws,
 Dont Stop Believin,Songs,h,
 Chopin,Bands & musicians,hwsx,Polish piano composer
@@ -386,11 +386,11 @@ We Are the Champions,Songs,h,
 Haydn,Bands & musicians,hws,
 Light show,Concert & stage,h,
 42nd Street,Musical theater,ch,
-Whistle,Instruments,chwsx,Referee's tool
+Whistle,Instruments,chwsx,Referee blows it
 Remix,Music words,hwsx,Reworked version of a song
 Bohemian Rhapsody,Songs,h,
 Strauss,Bands & musicians,hws,
-Glow stick,Concert & stage,h,Concert wand that glows
+Glow stick,Concert & stage,h,Neon tube you crack to light up
 A Chorus Line,Musical theater,ch,
 Ocarina,Instruments,chwsx,Egg-shaped flute
 Metronome,Music words,hsx,Ticking tempo keeper
@@ -420,7 +420,7 @@ Music box,Instruments,ch,Wind-up tinkling toy
 Band,Music words,hwsx,Group of musicians
 Lean on Me,Songs,h,
 Ella Fitzgerald,Bands & musicians,h,
-Tuxedo,Concert & stage,hwsx,Orchestra formal wear
+Tuxedo,Concert & stage,hwsx,Formal wear for a conductor
 Hadestown,Musical theater,chs,
 Washboard,Instruments,chs,
 Symphony,Music words,hsx,Long orchestral work

@@ -2,10 +2,10 @@ word,category,games,clue
 Frozen,Animated Movies,chwsx,Disney tale of Elsa and Anna
 The Lion King,Disney Classics,ch,
 Home Alone,Family Films,ch,
-Batman,Superheroes,chwsx,Dark Knight of Gotham
+Batman,Superheroes,chwsx,Caped crusader of Gotham City
 Star Wars,Sci-Fi & Fantasy,ch,
 Friends,TV Shows,chsx,Sitcom set in a New York coffee shop
-Comedy,Genres,chwsx,Funny film type
+Comedy,Genres,chwsx,Funny kind of movie
 Director,Movie-Making,chsx,"Person who calls ""Action!"""
 Tom Hanks,Awards & Stars,ch,
 Toy Story,Animated Movies,ch,
@@ -15,7 +15,7 @@ Superman,Superheroes,chsx,Man of Steel
 Harry Potter,Sci-Fi & Fantasy,ch,
 The Simpsons,TV Shows,ch,
 Elsa,Characters,chwsx,Ice queen
-Drama,Genres,chwsx,Serious film type
+Drama,Genres,chwsx,Serious kind of movie
 Actor,Movie-Making,chwsx,Person who plays a role
 Dwayne Johnson,Awards & Stars,ch,
 Finding Nemo,Animated Movies,ch,
@@ -45,7 +45,7 @@ Iron Man,Superheroes,ch,
 Narnia,Sci-Fi & Fantasy,chsx,Land through a wardrobe
 Bluey,TV Shows,chwsx,Aussie cartoon about a blue heeler pup
 Simba,Characters,chwsx,Lion cub who becomes king
-Horror,Genres,chwsx,Scary film type
+Horror,Genres,chwsx,Scary kind of movie
 Sequel,Movie-Making,chwsx,Follow-up film
 Ryan Reynolds,Awards & Stars,ch,
 Coco,Animated Movies,chwsx,Pixar film about Día de los Muertos
@@ -64,18 +64,18 @@ Elf,Family Films,chsx,Will Ferrell in green tights
 Thor,Superheroes,chwsx,God of thunder with a hammer
 Jurassic Park,Sci-Fi & Fantasy,ch,
 Peppa Pig,TV Shows,ch,
-Nala,Characters,chwsx,Simba's friend
+Nala,Characters,chwsx,Simba's childhood friend
 Musical,Genres,chwsx,Film with song and dance
 Screenplay,Movie-Making,chsx,Film's written story
 Julia Roberts,Awards & Stars,ch,
 Cars,Animated Movies,chwsx,Pixar film starring Lightning McQueen
 Pinocchio,Disney Classics,chsx,Wooden puppet whose nose grows
 The Goonies,Family Films,ch,
-Hulk,Superheroes,chwsx,Green rage monster
+Hulk,Superheroes,chwsx,Big green Avenger
 Star Trek,Sci-Fi & Fantasy,ch,
 Scooby-Doo,TV Shows,ch,
 Timon,Characters,chwsx,Meerkat who sings Hakuna Matata
-Western,Genres,chwsx,Cowboy film genre
+Western,Genres,chwsx,Cowboys-and-outlaws genre
 Camera,Movie-Making,chwsx,Device that films scenes
 Jim Carrey,Awards & Stars,ch,
 Encanto,Animated Movies,chsx,Disney film about the Madrigal family
@@ -94,7 +94,7 @@ Paddington,Family Films,chsx,Bear from Peru who loves marmalade
 Aquaman,Superheroes,chs,
 The Matrix,Sci-Fi & Fantasy,ch,
 Full House,TV Shows,ch,
-Woody,Characters,chwsx,Cowboy toy
+Woody,Characters,chwsx,Cowboy doll in Toy Story
 Thriller,Genres,chsx,Suspenseful genre
 Studio,Movie-Making,chwsx,Company that makes films
 Tom Cruise,Awards & Stars,ch,
@@ -106,7 +106,7 @@ Wall-E,Sci-Fi & Fantasy,ch,
 Seinfeld,TV Shows,chsx,Sitcom about nothing
 Buzz Lightyear,Characters,ch,
 Fantasy,Genres,chwsx,Genre of magic and dragons
-Set,Movie-Making,chsx,Constructed scene location
+Set,Movie-Making,chsx,Built stage for a scene
 Emma Watson,Awards & Stars,ch,
 Minions,Animated Movies,chsx,Yellow goggle-wearing sidekicks
 Alice in Wonderland,Disney Classics,ch,
@@ -169,7 +169,7 @@ Walt Disney,Awards & Stars,ch,
 The Incredibles,Animated Movies,ch,
 Hercules,Disney Classics,chsx,Disney demigod hero
 The Sound of Music,Family Films,ch,
-Hawkeye,Superheroes,chwsx,Archer Avenger
+Hawkeye,Superheroes,chwsx,Avenger who shoots arrows
 Twilight,Sci-Fi & Fantasy,chs,
 Wheel of Fortune,TV Shows,ch,
 Mickey,Characters,chwsx,Famous Disney mouse
@@ -202,7 +202,7 @@ Wolverine,Superheroes,chs,
 The NeverEnding Story,Sci-Fi & Fantasy,ch,
 Charlie Brown,Characters,ch,
 Silent film,Genres,ch,
-Clapboard,Movie-Making,chsx,Slate snapped before a take
+Clapboard,Movie-Making,chsx,Slate held up before each take
 Turning Red,Animated Movies,ch,
 The Rescuers,Disney Classics,ch,
 Freaky Friday,Family Films,ch,
@@ -219,7 +219,7 @@ Mrs. Doubtfire,Family Films,ch,
 Robin,Superheroes,chwsx,Batman's sidekick
 Labyrinth,Sci-Fi & Fantasy,chs,
 Barney,TV Shows,chwsx,Purple dinosaur
-Tigger,Characters,chwsx,Bouncy stripy pal
+Tigger,Characters,chwsx,Bouncy striped pal of Pooh
 Soap opera,Genres,ch,
 Cut,Movie-Making,chsx,Director's word to stop filming
 Emmy,Awards & Stars,chwsx,TV's top trophy
@@ -264,17 +264,17 @@ Hollywood,Awards & Stars,chsx,Home of the film industry
 Sing,Animated Movies,chws,
 Treasure Planet,Disney Classics,ch,
 The Karate Kid,Family Films,ch,
-Thanos,Superheroes,chwsx,Snap-happy villain with a gauntlet
+Thanos,Superheroes,chwsx,Villain with an Infinity Gauntlet
 Gravity,Sci-Fi & Fantasy,chwsx,Space film with Sandra Bullock
 Gravity Falls,TV Shows,ch,
 Elmo,Characters,chwsx,Red furry Sesame Street monster
 Road trip,Genres,ch,
 Award,Movie-Making,chwsx,Prize for a performance
 Walk of Fame,Awards & Stars,ch,
-Trolls,Animated Movies,chwsx,"Colorful, hair-raising singers"
+Trolls,Animated Movies,chwsx,Colorful singing dolls with wild hair
 Oliver & Company,Disney Classics,ch,
 Rookie of the Year,Family Films,ch,
-Venom,Superheroes,chwsx,Symbiote antihero
+Venom,Superheroes,chwsx,Black alien-suit foe of Spider-Man
 Hugo,Sci-Fi & Fantasy,chwsx,Boy in a Paris train station
 Phineas and Ferb,TV Shows,ch,
 Big Bird,Characters,ch,
@@ -297,7 +297,7 @@ Batgirl,Superheroes,chs,
 Fantastic Beasts,Sci-Fi & Fantasy,ch,
 Teen Wolf,TV Shows,ch,
 Grover,Characters,chwsx,Blue Sesame Street monster
-Parody,Genres,chwsx,Spoof genre
+Parody,Genres,chwsx,Funny imitation of a famous film
 Paparazzi,Movie-Making,chsx,Celebrity-chasing photographers
 Universal Studios,Awards & Stars,ch,
 Spirited Away,Animated Movies,ch,
@@ -306,15 +306,15 @@ Remember the Titans,Family Films,ch,
 Wizard,Sci-Fi & Fantasy,chwsx,Spell caster
 Happy Days,TV Shows,ch,
 Bert,Characters,chwsx,Ernie's roommate
-Satire,Genres,chwsx,Mocking humor genre
+Satire,Genres,chwsx,Comedy that pokes fun at society
 Celebrity,Movie-Making,chsx,Famous person
-Netflix,Awards & Stars,chwsx,Streaming red-logo giant
+Netflix,Awards & Stars,chwsx,Streaming service with a red logo
 My Neighbor Totoro,Animated Movies,ch,
 The Sword in the Stone,Disney Classics,ch,
 Space Jam,Family Films,ch,
 Dragon,Sci-Fi & Fantasy,chwsx,Fire-breathing beast
 Cheers,TV Shows,chwsx,Bar where everybody knows your name
-Ernie,Characters,chwsx,Bert's rubber-duck-loving roommate
+Ernie,Characters,chwsx,Bert's roommate on Sesame Street
 Prequel,Genres,chwsx,Story that comes before the original
 Star,Movie-Making,chwsx,Famous performer
 Hulu,Awards & Stars,chwsx,Streaming service with a green logo
@@ -342,7 +342,7 @@ Kubo,Animated Movies,chs,
 Home on the Range,Disney Classics,ch,
 Mannequin,Family Films,chs,
 X-Men,Superheroes,ch,
-Spaceship,Sci-Fi & Fantasy,chsx,Vessel for galaxy travel
+Spaceship,Sci-Fi & Fantasy,chsx,Ship that flies through space
 The Addams Family,TV Shows,ch,
 Luke Skywalker,Characters,ch,
 Spin-off,Genres,ch,
@@ -386,7 +386,7 @@ Blockbuster,Genres,chsx,Huge summer hit
 Subtitles,Movie-Making,chsx,Words along the bottom of the screen
 Warner Bros,Awards & Stars,ch,
 Open Season,Animated Movies,ch,
-Cruella,Disney Classics,chwsx,Spotted-coat villain origin story
+Cruella,Disney Classics,chwsx,Dalmatian-hating fashion villain
 Forrest Gump,Family Films,ch,
 Cape,Superheroes,chwsx,Hero's flowing garment
 Fairy,Sci-Fi & Fantasy,chwsx,Winged sprite
@@ -414,7 +414,7 @@ Hagrid,Characters,chwsx,Giant Hogwarts groundskeeper
 Binge-watch,Genres,ch,
 Marvel Studios,Awards & Stars,ch,
 Antz,Animated Movies,chwsx,Ant colony animated film
-Goofy,Disney Classics,chwsx,Dopey Disney dog
+Goofy,Disney Classics,chwsx,Disney dog who says gawrsh
 The Greatest Showman,Family Films,ch,
 Villain,Superheroes,chwsx,The bad guy
 Dinosaur,Sci-Fi & Fantasy,chsx,Prehistoric giant
@@ -429,12 +429,12 @@ Wormhole,Sci-Fi & Fantasy,chs,
 Downton Abbey,TV Shows,ch,
 Frodo,Characters,chwsx,Ring bearer
 Lighting,Movie-Making,chs,
-Muppets,Awards & Stars,chsx,Jim Henson's felt crew
+Muppets,Awards & Stars,chsx,Kermit and Miss Piggy's gang
 Abominable,Animated Movies,chs,
 Minnie,Disney Classics,chwsx,Mickey's sweetheart
 Barbie,Family Films,chwsx,Doll-based hit with Ken
 Superpower,Superheroes,chs,
-Hobbit,Sci-Fi & Fantasy,chwsx,Short furry-footed fantasy folk
+Hobbit,Sci-Fi & Fantasy,chwsx,Small Middle-earth hero like Bilbo
 The Crown,TV Shows,ch,
 Boom mic,Movie-Making,ch,
 Sonic the Hedgehog,Animated Movies,ch,
@@ -442,7 +442,7 @@ Disneyland,Disney Classics,chs,
 Dolittle,Family Films,chs,
 Secret identity,Superheroes,ch,
 Bob the Builder,TV Shows,ch,
-Donkey,Characters,chwsx,Talkative sidekick
+Donkey,Characters,chwsx,Shrek's talkative sidekick
 Film reel,Movie-Making,ch,
 Hogwarts,Awards & Stars,chsx,Wizard school
 The Bad Guys,Animated Movies,ch,

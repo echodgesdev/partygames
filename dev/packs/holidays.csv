@@ -14,14 +14,14 @@ Wreath,Christmas,chwsx,Round door decoration
 Mistletoe,Christmas,hsx,Kiss under it
 Carols,Christmas,chwsx,Songs sung door to door
 Jingle bells,Christmas,ch,
-Angel,Christmas,chwsx,Tree topper
+Angel,Christmas,chwsx,Winged figure atop the tree
 North Pole,Christmas,h,Where Santa lives
 Christmas Eve,Christmas,h,Night before the big day
 Christmas morning,Christmas,h,
 Eggnog,Christmas,hwsx,Creamy holiday drink
 Fruitcake,Christmas,hsx,Dense dessert with candied fruit
 Tinsel,Christmas,hwsx,Shiny strands on a tree
-Star,Christmas,hwsx,Top of the tree
+Star,Christmas,hwsx,Shines at the top of the tree
 Lights,Christmas,chwsx,Twinkly strings on the house
 Chimney,Christmas,chwsx,Santa's entrance
 Fireplace,Christmas,hsx,Where stockings hang
@@ -116,11 +116,11 @@ Plymouth,Thanksgiving,hsx,Massachusetts landing spot
 Harvest,Thanksgiving,hwsx,Time to gather crops
 Cornucopia,Thanksgiving,hsx,Horn of plenty
 Feast,Thanksgiving,chwsx,Big holiday meal
-Parade,Thanksgiving,chwsx,Marching spectacle
+Parade,Thanksgiving,chwsx,Floats and marching bands
 Football,Thanksgiving,chsx,Game on TV after dinner
 Gratitude,Thanksgiving,hsx,Being thankful
 Thankful,Thanksgiving,chsx,Feeling grateful
-Scarecrow,Thanksgiving,chsx,Stands in a field
+Scarecrow,Thanksgiving,chsx,Keeps crows out of the field
 Pecan pie,Thanksgiving,h,
 Sweet potato,Thanksgiving,h,
 Dinner rolls,Thanksgiving,h,
@@ -197,7 +197,7 @@ Teddy bear,Valentine's Day,h,
 Be mine,Valentine's Day,h,
 Arrow,Valentine's Day,hwsx,Cupid's weapon
 Red,Valentine's Day,hsx,Color of roses
-Pink,Valentine's Day,hwsx,Color of a card
+Pink,Valentine's Day,hwsx,Color of cotton candy
 Crush,Valentine's Day,hwsx,Secret admiration
 Admirer,Valentine's Day,hwsx,Secret sender
 Romantic dinner,Valentine's Day,h,
@@ -224,7 +224,7 @@ Bonnet,Easter,chwsx,Fancy spring hat
 Chocolate bunny,Easter,h,
 Dye,Easter,chsx,Color the eggs
 Egg roll,Easter,h,
-Sunday,Easter,hwsx,Day of Easter
+Sunday,Easter,hwsx,Day Easter always falls on
 Spring,Easter,hwsx,Easter season
 Lamb,Easter,chwsx,Baby sheep
 Tulips,Easter,hwsx,Dutch spring flowers
@@ -263,7 +263,7 @@ Statue of Liberty,Fourth of July,ch,
 Bald eagle,Fourth of July,h,National bird
 Declaration,Fourth of July,hsx,Document signed in 1776
 Patriotic,Fourth of July,hsx,Loving your country
-America,Fourth of July,hwsx,USA
+America,Fourth of July,hwsx,Land of the free
 Freedom,Fourth of July,hwsx,Liberty
 Picnic,Fourth of July,chwsx,Meal on a blanket outdoors
 Watermelon,Fourth of July,hsx,Summer picnic fruit
@@ -306,7 +306,7 @@ Bagpipes,St. Patrick's Day,chsx,Scottish and Irish wind instrument
 Corned beef,St. Patrick's Day,h,
 Cabbage,St. Patrick's Day,hwsx,Served with corned beef
 Emerald,St. Patrick's Day,hwsx,Green gem
-Beard,St. Patrick's Day,chwsx,Leprechaun facial hair
+Beard,St. Patrick's Day,chwsx,Leprechaun's red whiskers
 Top hat,St. Patrick's Day,h,
 March,St. Patrick's Day,hwsx,Month of St. Patrick's Day
 Irish,St. Patrick's Day,hwsx,From Dublin
@@ -315,17 +315,17 @@ Harp,St. Patrick's Day,hwsx,Irish symbol
 Blarney stone,St. Patrick's Day,h,
 Snakes,St. Patrick's Day,hwsx,Banished by St. Patrick
 Saint Patrick,St. Patrick's Day,h,
-Dance,St. Patrick's Day,chwsx,Move to the beat
+Dance,St. Patrick's Day,chwsx,"Irish jig, for one"
 Green beer,St. Patrick's Day,h,
 Soda bread,St. Patrick's Day,h,
 Gold,St. Patrick's Day,hwsx,Leprechaun's treasure
-Hat,St. Patrick's Day,hsx,Head covering
-Pot,St. Patrick's Day,hsx,Where the gold is kept
+Hat,St. Patrick's Day,hsx,Leprechaun's green topper
+Pot,St. Patrick's Day,hsx,Holds the gold at the rainbow's end
 Birthday,Birthdays,hsx,Yearly celebration of your birth
 Birthday cake,Birthdays,ch,
 Blow out candles,Birthdays,ch,
 Make a wish,Birthdays,ch,
-Balloon,Birthdays,chwsx,Latex party float
+Balloon,Birthdays,chwsx,Filled with air at a party
 Pinata,Birthdays,chwsx,Hit it to release candy
 Cupcake,Birthdays,chwsx,Mini cake
 Frosting,Birthdays,hsx,Icing on a cake
@@ -338,7 +338,7 @@ Surprise party,Birthdays,ch,
 Surprise,Birthdays,chsx,Shout it when the lights come on
 Cake,Birthdays,chwsx,Frosted dessert with candles
 Slice,Birthdays,chwsx,Piece of cake
-Blindfold,Birthdays,chsx,Worn in pin-the-tail
+Blindfold,Birthdays,chsx,Covers your eyes in a party game
 Pin the tail,Birthdays,ch,
 Musical chairs,Birthdays,ch,
 Piñata,Birthdays,ch,
@@ -366,7 +366,7 @@ Treat bag,Birthdays,h,
 Noise maker,Birthdays,h,
 Banner,Birthdays,hwsx,Hung across the wall
 Wrapping,Birthdays,chs,
-Snowball,Winter Fun,chsx,Packed winter missile
+Snowball,Winter Fun,chsx,Packed snow you throw
 Snowball fight,Winter Fun,ch,
 Snow angel,Winter Fun,ch,
 Sledding,Winter Fun,chsx,Riding down a snowy hill
@@ -399,11 +399,11 @@ Frozen pond,Winter Fun,h,
 Snowflakes,Winter Fun,chsx,Falling white crystals
 Winter,Winter Fun,hwsx,Coldest season
 Cold,Winter Fun,chwsx,Opposite of hot
-Freezing,Winter Fun,chsx,Below zero
+Freezing,Winter Fun,chsx,Cold enough for ice
 Shiver,Winter Fun,chwsx,Shake from the cold
 Chilly,Winter Fun,hwsx,Rather cold
 Fleece,Winter Fun,hwsx,Soft warm jacket material
-Wool,Winter Fun,hwsx,Sheep's coat
+Wool,Winter Fun,hwsx,Yarn from sheep
 Long johns,Winter Fun,h,
 Snowsuit,Winter Fun,hs,
 Snowplow,Winter Fun,hs,
@@ -461,7 +461,7 @@ Flag day,Other Holidays,h,
 Arbor Day,Other Holidays,h,
 Flowers for Mom,Other Holidays,h,
 Breakfast in bed,Other Holidays,ch,
-Tie,Other Holidays,chsx,Dad's gift
+Tie,Other Holidays,chsx,Classic Father's Day gift
 World Cup,Other Holidays,h,
 Pancake Day,Other Holidays,h,
 Pancakes,Other Holidays,chsx,Flapjacks

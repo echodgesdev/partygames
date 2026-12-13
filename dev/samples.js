@@ -19,9 +19,9 @@ export const SAMPLES = {
   trivia: {
     q: [
       ['What year did the host move to this city?', ['2015', '2017', '2019', '2021'], 1, 10],
-      ['Which is the host\'s favorite cake?', ['Carrot', 'Chocolate', 'Lemon drizzle'], 2, 10],
+      ['Which is the host\'s favorite cake?', ['Carrot', 'Chocolate', 'Lemon'], 2, 10],
       ['How many countries has the host visited?', ['5', '12', '20', '31'], 2, 20],
-      ['Which of these long-winded, rather wordy answers describes what the host said at their own wedding speech?', ['Absolutely nothing at all, because they forgot the cue cards at home', 'A heartfelt thank you to everyone who traveled so far to be there', 'An extremely long story about a goat'], 1, 30],
+      ['What did the host say in their wedding speech?', ['Nothing, they forgot their notes at home', 'A heartfelt thank you to everyone who traveled to be there', 'An extremely long story about a goat'], 1, 30],
     ],
   },
   // b: briefing shown to every agent; each guest's mission is a secret (guest.secrets[gameId])
@@ -39,7 +39,7 @@ export const SAMPLES = {
   // i: "find someone who..." prompts; n: card size 3|4|5 (omitted = 5)
   bingo: { i: ['Has been to Japan', 'Plays an instrument', 'Has a pet', 'Was born in winter', 'Speaks three languages', 'Has run a marathon', 'Hates chocolate', 'Can juggle', 'Has met a celebrity'], n: 3 },
   // p: prizes in draw order; n: names in the hat
-  draw: { p: ['Grand prize: gift card', 'Bottle of bubbly', 'Box of chocolates'], n: GUESTS.map((g) => g.name) },
+  draw: { p: ['Grand prize: gift card', 'Bottle of champagne', 'Box of chocolates'], n: GUESTS.map((g) => g.name) },
   crossword: { w: [['CANDLE', 'It glows on a cake'], ['PARTY', 'A celebration'], ['BALLOON', 'Fill it with air'], ['DANCE', 'Move to the music'], ['GIFT', 'Wrapped surprise'], ['CAKE', 'Sweet treat with layers']] },
   wordsearch: { w: ['PARTY', 'CAKE', 'BALLOON', 'MUSIC', 'DANCE', 'GIFT', 'CANDLE', 'CONFETTI'] },
   headbands: { w: ['Elephant', 'Pizza', 'Taylor Swift', 'Penguin', 'Batman', 'Eiffel Tower', 'Toothbrush', 'Harry Potter', 'Volcano', 'Snowman'], t: 45 },

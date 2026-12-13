@@ -7,15 +7,15 @@ Cell,Biology,hwsx,Basic unit of life
 Volcano,Earth science,chwsx,Mountain that erupts
 Microscope,Lab equipment,chsx,Makes tiny things look big
 Telephone,Inventions,chsx,Bell's invention
-Computer,Technology & computers,chsx,Desktop or laptop device
+Computer,Technology & computers,chsx,Machine you type on
 Tyrannosaurus rex,Dinosaurs & fossils,ch,King of the dinosaurs
 Scientist,Scientists & experiments,chsx,Person who studies nature
 Moon,Space,hwsx,Earth's natural satellite
 Molecule,Chemistry,hsx,Atoms bonded together
 Gravity,Physics,chwsx,What keeps us on the ground
-Wind turbine,Energy,ch,Spinning blades making power
+Wind turbine,Energy,ch,Tall spinning blades that make electricity
 DNA,Biology,hsx,Genetic code
-Earthquake,Earth science,chsx,Ground shaking
+Earthquake,Earth science,chsx,Sudden shaking of the ground
 Beaker,Lab equipment,hwsx,Glass cup for liquids
 Airplane,Inventions,chsx,Wright brothers' flying machine
 Laptop,Technology & computers,chwsx,Portable computer
@@ -29,7 +29,7 @@ Gene,Biology,hwsx,Unit of heredity
 Tsunami,Earth science,chwsx,Giant ocean wave
 Test tube,Lab equipment,h,Narrow glass tube
 Steam engine,Inventions,h,
-Tablet,Technology & computers,hwsx,Touchscreen slab
+Tablet,Technology & computers,hwsx,Flat touchscreen device like an iPad
 Triceratops,Dinosaurs & fossils,chsx,Three-horned dinosaur
 Hypothesis,Scientists & experiments,hsx,Educated guess
 Mars,Space,hwsx,The Red Planet
@@ -49,10 +49,10 @@ Velocity,Physics,hsx,Speed with direction
 Dam,Energy,chsx,Wall that holds back a river
 Bacteria,Biology,hsx,Tiny single-celled germs
 Hurricane,Earth science,chsx,Tropical storm
-Bunsen burner,Lab equipment,h,Lab flame
+Bunsen burner,Lab equipment,h,Gas flame used in labs
 Wheel,Inventions,chwsx,Round invention
 Keyboard,Technology & computers,chsx,Typing device
-Velociraptor,Dinosaurs & fossils,chsx,Small clever hunter
+Velociraptor,Dinosaurs & fossils,chsx,"Clever, fast dinosaur from Jurassic Park"
 Observation,Scientists & experiments,hs,
 Jupiter,Space,hwsx,Largest planet
 Solution,Chemistry,hsx,Liquid with something dissolved in it
@@ -62,8 +62,8 @@ Virus,Biology,hwsx,Causes colds
 Thunderstorm,Earth science,chs,
 Petri dish,Lab equipment,h,Dish for growing cultures
 Camera,Inventions,chwsx,Takes pictures
-Mouse,Technology & computers,chwsx,Clickable pointer tool
-Brontosaurus,Dinosaurs & fossils,chsx,Long-necked thunder lizard
+Mouse,Technology & computers,chwsx,Handheld tool you click with
+Brontosaurus,Dinosaurs & fossils,chsx,Long-necked dinosaur
 Data,Scientists & experiments,hws,
 Saturn,Space,hwsx,Planet with prominent rings
 Acid,Chemistry,hwsx,Sour chemical
@@ -87,7 +87,7 @@ Phonograph,Inventions,hs,
 Printer,Technology & computers,chwsx,Makes paper copies
 Diplodocus,Dinosaurs & fossils,chs,
 Control group,Scientists & experiments,h,
-Neptune,Space,hwsx,Windy blue ice giant
+Neptune,Space,hwsx,Blue planet farthest from the Sun
 Salt,Chemistry,hwsx,Sodium chloride
 Weight,Physics,hwsx,Pull of gravity on an object
 Oil,Energy,hsx,Black gold
@@ -141,7 +141,7 @@ Stopwatch,Lab equipment,chsx,Times a race
 Penicillin,Inventions,hsx,First antibiotic
 Website,Technology & computers,hwsx,Page on the web
 Apatosaurus,Dinosaurs & fossils,chs,
-Newton,Scientists & experiments,hwsx,Apple and gravity man
+Newton,Scientists & experiments,hwsx,Scientist famous for the falling apple
 Star,Space,hwsx,Twinkling point of light
 Helium,Chemistry,hwsx,Gas in party balloons
 Magnet,Physics,chwsx,Attracts iron
@@ -171,10 +171,10 @@ Solar panel,Energy,h,
 Food web,Biology,h,
 Fog,Earth science,chsx,Low cloud
 Tweezers,Lab equipment,chs,
-Velcro,Inventions,hwsx,Hook-and-loop fastener
+Velcro,Inventions,hwsx,Sticky fastener on kids' shoes
 App,Technology & computers,hsx,Phone program
 Pachycephalosaurus,Dinosaurs & fossils,ch,
-Curie,Scientists & experiments,hwsx,Radioactivity researcher
+Curie,Scientists & experiments,hwsx,"Marie ___, who discovered radium"
 Milky Way,Space,h,Our home galaxy
 Iron,Chemistry,hwsx,Magnetic metal
 Light,Physics,hwsx,Travels at the fastest speed
@@ -185,7 +185,7 @@ Hot plate,Lab equipment,h,
 Parachute,Inventions,chs,
 Software,Technology & computers,hsx,Programs
 Dilophosaurus,Dinosaurs & fossils,ch,
-Tesla,Scientists & experiments,hwsx,Alternating current pioneer
+Tesla,Scientists & experiments,hwsx,Inventor Nikola ___
 Comet,Space,chwsx,Icy visitor with a glowing tail
 Copper,Chemistry,hwsx,Reddish metal in pennies
 Sound,Physics,hwsx,Vibrations you hear
@@ -204,21 +204,21 @@ Renewable,Energy,hsx,Never runs out
 Herbivore,Biology,chsx,Plant eater
 Tide,Earth science,hwsx,Rising and falling sea
 Stirring rod,Lab equipment,h,
-Helicopter,Inventions,chsx,Rotating blades aircraft
+Helicopter,Inventions,chsx,Aircraft with spinning blades on top
 Program,Technology & computers,hws,
 Megalodon,Dinosaurs & fossils,chsx,Giant prehistoric shark
-Pasteur,Scientists & experiments,hwsx,Germ theory scientist
+Pasteur,Scientists & experiments,hwsx,French chemist behind germ theory
 Meteor,Space,chwsx,Shooting star
 Chlorine,Chemistry,hsx,Pool chemical
 Frequency,Physics,hsx,Waves per second
 Fuel,Energy,hwsx,What engines burn
 Carnivore,Biology,chsx,Meat eater
-Ocean,Earth science,hwsx,Salt water expanse
+Ocean,Earth science,hwsx,Pacific or Atlantic
 Dropper,Lab equipment,chws,
 Hot air balloon,Inventions,ch,
 Code,Technology & computers,hwsx,Instructions for a computer
 Mammoth,Dinosaurs & fossils,chwsx,Shaggy Ice Age elephant
-Copernicus,Scientists & experiments,hsx,Sun-centered solar system thinker
+Copernicus,Scientists & experiments,hsx,Astronomer who put the Sun at the center
 Orbit,Space,chwsx,Path around a planet
 Calcium,Chemistry,hwsx,Mineral in bones
 Wavelength,Physics,hs,
@@ -229,7 +229,7 @@ Slide,Lab equipment,hwsx,Glass plate under a microscope
 Robot,Inventions,chwsx,Mechanical helper
 Coding,Technology & computers,hws,
 Woolly mammoth,Dinosaurs & fossils,ch,
-Hawking,Scientists & experiments,hwsx,Black hole physicist
+Hawking,Scientists & experiments,hwsx,Physicist Stephen ___
 Eclipse,Space,chwsx,When one body hides another
 Neon,Chemistry,hwsx,Glowing sign gas
 Prism,Physics,hwsx,Splits white light into colors
@@ -240,14 +240,14 @@ Clipboard,Lab equipment,hs,
 Microwave oven,Inventions,h,
 Algorithm,Technology & computers,hsx,Step-by-step instructions
 Saber-toothed tiger,Dinosaurs & fossils,ch,
-Franklin,Scientists & experiments,hsx,Kite and key
+Franklin,Scientists & experiments,hsx,"Ben ___, who flew a kite in a storm"
 Black hole,Space,ch,Space region with extreme gravity
 Periodic table,Chemistry,h,
 Lens,Physics,hwsx,Curved glass that bends light
 Heat,Energy,hwsx,Thermal energy
 Reptile,Biology,hwsx,Snake or lizard
 Iceberg,Earth science,chwsx,Floating ice mass
-Centrifuge,Lab equipment,hsx,Spins samples
+Centrifuge,Lab equipment,hsx,Lab machine that spins samples
 Dynamite,Inventions,hs,
 Bug,Technology & computers,hsx,Software glitch
 Mastodon,Dinosaurs & fossils,chs,
@@ -264,9 +264,9 @@ Password,Technology & computers,hsx,Secret login word
 Dodo,Dinosaurs & fossils,chwsx,Extinct flightless bird
 Eureka,Scientists & experiments,chwsx,I found it!
 Nebula,Space,hwsx,Cloud of gas and dust in space
-Neutron,Chemistry,hwsx,Neutral particle
+Neutron,Chemistry,hwsx,Particle with no charge
 Reflection,Physics,hsx,Light bouncing back
-Turbine,Energy,hwsx,Spinning energy machine
+Turbine,Energy,hwsx,Spinning machine that makes power
 Insect,Biology,hwsx,Six-legged creature
 Mountain,Earth science,hsx,Very tall landform
 Lab notebook,Lab equipment,h,
@@ -379,7 +379,7 @@ Volt,Energy,hwsx,Unit of electric potential
 Nerve,Biology,hwsx,Carries signals
 Sand,Earth science,hwsx,Beach grains
 Mortar and pestle,Lab equipment,h,
-Sundial,Inventions,chwsx,Shadow timepiece
+Sundial,Inventions,chwsx,Old clock that uses a shadow
 Bluetooth,Technology & computers,hsx,Wireless short-range connection
 Paleontologist,Dinosaurs & fossils,chx,Dinosaur scientist
 Plant experiment,Scientists & experiments,h,
@@ -404,7 +404,7 @@ Safety shower,Lab equipment,h,
 Contact lens,Inventions,h,
 Hard drive,Technology & computers,h,
 Excavation,Dinosaurs & fossils,chsx,Careful digging
-Mendel,Scientists & experiments,hwsx,Pea plant monk
+Mendel,Scientists & experiments,hwsx,Monk who experimented on pea plants
 Countdown,Space,chsx,"Ten, nine, eight..."
 Plasma,Chemistry,hwsx,Fourth state of matter
 Laser,Physics,chwsx,Focused beam of light
@@ -434,7 +434,7 @@ Caterpillar,Biology,chsx,Butterfly larva
 Sedimentary,Earth science,hsx,Layered rock type
 Band-Aid,Inventions,h,
 Chip,Technology & computers,hwsx,Tiny circuit
-Jurassic,Dinosaurs & fossils,chsx,Park era
+Jurassic,Dinosaurs & fossils,chsx,Dinosaur era of the Park movies
 Jenner,Scientists & experiments,hwsx,Smallpox vaccine pioneer
 Crater,Space,hwsx,Bowl-shaped hole on the Moon
 Boiling,Chemistry,chwsx,Bubbling at a high temperature
@@ -448,7 +448,7 @@ Triassic,Dinosaurs & fossils,chs,
 Mendeleev,Scientists & experiments,hsx,Periodic table creator
 Aurora,Space,hwsx,Northern lights
 Evaporation,Chemistry,chsx,Liquid turning to vapor
-Quantum,Physics,hwsx,Tiny physics realm
+Quantum,Physics,hwsx,Physics of the very tiny
 Candle,Energy,chws,
 Pollen,Biology,hwsx,Yellow flower dust
 Diamond,Earth science,hwsx,Hardest gemstone
@@ -474,9 +474,9 @@ Root,Biology,hwsx,Underground plant part
 Granite,Earth science,hwsx,Hard speckled rock
 Odometer,Inventions,hs,
 Emoji,Technology & computers,chwsx,Smiley picture in a text
-Trilobite,Dinosaurs & fossils,chsx,Ancient armored sea bug
+Trilobite,Dinosaurs & fossils,chsx,Ancient sea creature with a hard shell
 Buzz Aldrin,Scientists & experiments,ch,
-Light year,Space,h,Distance light travels in twelve months
+Light year,Space,h,Huge distance measure used for stars
 Fizz,Chemistry,chwsx,Bubbly sound
 Buoyancy,Physics,hsx,Why boats float
 Thermal,Energy,hws,
@@ -488,7 +488,7 @@ Ammonite,Dinosaurs & fossils,chs,
 Sally Ride,Scientists & experiments,ch,
 Sunspot,Space,hws,
 Bubble,Chemistry,chwsx,Soap sphere
-Static electricity,Physics,h,Balloon-on-hair effect
+Static electricity,Physics,h,What makes a balloon stick to your hair
 Nuclear,Energy,hws,
 Leaf,Biology,hwsx,Green food factory
 Atmosphere,Earth science,hsx,Air around Earth

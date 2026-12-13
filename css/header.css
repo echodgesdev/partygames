@@ -214,13 +214,15 @@
 }
 
 /* Sparkling party tools (party-bar.js): two glints twinkle on the Photo Booth camera until this phone has filled the reel
-   once, then on the passport until it is complete. */
+   once, then on the passport until it is complete; in Quick Play four glints circle the QR code instead. */
 .hdr .hdr-booth,
-.hdr .passport-btn {
+.hdr .passport-btn,
+.hdr .hdr-qr {
   position: relative;
 }
 
 .hdr-booth.sparkle .fa,
+.hdr-qr.sparkle .fa,
 .passport-btn.sparkle .passport-icon {
   animation: hdr-booth-glow 2.4s ease-in-out infinite;
 }
@@ -237,6 +239,15 @@
 
 .hdr-glint:nth-of-type(1) { top: 6px; right: 6px; }
 .hdr-glint:nth-of-type(2) { bottom: 7px; left: 6px; font-size: 8px; animation-delay: 1.2s; }
+.hdr-glint:nth-of-type(3) { top: 5px; left: 5px; font-size: 7px; animation-delay: 0.6s; }
+.hdr-glint:nth-of-type(4) { bottom: 5px; right: 5px; font-size: 9px; animation-delay: 1.8s; }
+
+/* Quick Play's QR: bigger glints at its four corners. */
+.hdr-qr .hdr-glint { font-size: 12px; }
+.hdr-qr .hdr-glint:nth-of-type(1) { top: 2px; right: 2px; }
+.hdr-qr .hdr-glint:nth-of-type(2) { bottom: 2px; left: 2px; font-size: 10px; }
+.hdr-qr .hdr-glint:nth-of-type(3) { top: 2px; left: 3px; font-size: 9px; }
+.hdr-qr .hdr-glint:nth-of-type(4) { bottom: 2px; right: 3px; font-size: 11px; }
 
 @keyframes hdr-booth-glow {
   0%,
@@ -244,8 +255,7 @@
   50% { filter: drop-shadow(0 0 4px var(--accent-2)); }
 }
 
-/* Bars fixed to the bottom of party screens (party-bar.js partyHeader): the host's bar, then the demo's bar under it.
-   #app gets room for each one that is there. */
+/* The host's bar fixed to the bottom of party screens (party-bar.js partyHeader); #app gets room for it. */
 .bottom-docks {
   position: fixed;
   left: calc(env(safe-area-inset-left) + var(--dock-gap));
@@ -263,12 +273,8 @@
   --dock-host: 58px;
 }
 
-:root:has(.demo-dock) {
-  --dock-demo: 58px;
-}
-
 :root:has(.bottom-docks) #app {
-  padding-bottom: calc(var(--dock-host, 0px) + var(--dock-demo, 0px) + var(--dock-gap) * 2);
+  padding-bottom: calc(var(--dock-host, 0px) + var(--dock-gap) * 2);
 }
 
 .host-dock {

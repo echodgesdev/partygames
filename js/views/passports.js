@@ -1,22 +1,13 @@
 // My Passport: the passport of every party this phone joined, each in its own theme, as a keepsake (nothing is
 // playable), with the Photo Booth prints when there are any. Several parties are pages you swipe through.
 import { emptyState, screenHeader } from '../ui/parts.js';
-import { openModal } from '../ui/modal.js';
-import { modalRow } from '../ui/rows.js';
 import { passportPage } from '../components/passport.js';
-import { passportParties } from '../components/passport-logic.js';
-import { formatPartyDate } from '../components/parties-logic.js';
-import { a, article, classes, div, iconButton, img, labeledButton, plainButton, span } from '../core/dom.js';
+import { joinedSessions, printThumb } from '../components/prints.js';
+import { a, article, classes, div, iconButton, plainButton, span } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { reducedMotion } from '../core/feel.js';
 import { icon, iconId } from '../core/icons.js';
-import { saveFile, safeFileName } from '../core/files.js';
-import { getGuestKey, getHostPin, isPlusOne, listParties } from '../data/party-store.js';
-import { gameState, readSession } from '../data/session.js';
 import { applyTheme, paintTheme } from '../data/theme.js';
-import { boothCaption, boothGame } from '../games/index.js';
-import { photosOf } from '../games/photobooth-logic.js';
-import { renderKeepsake } from '../games/photobooth-share.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
@@ -26,10 +17,6 @@ const STR = {
   empty: 'No passports yet. Join a party and play a game to start one.',
   join: 'Join A Party',
   prints: 'Prints',
-  viewPrints: (name) => `View prints from ${name}`,
-  printAlt: (name) => `Photo strip from ${name}`,
-  save: 'Save Image',
-  fileName: (name) => `${name} photo strip`,
   pages: 'Passports',
   page: (n, total) => `${n} of ${total}`,
   pageLabel: (n, total, name) => `${n} of ${total}: ${name}`,
@@ -39,65 +26,26 @@ const STR = {
 };
 const PAGE_KEYS = { [keys.arrowLeft]: -1, [keys.arrowRight]: 1 };
 
-// This phone has a role in the party (host PIN, guest key or plus-one).
-function joinedHere(id) {
-  return Boolean(getHostPin(id) || getGuestKey(id) || isPlusOne(id));
-}
-
-function boothPhotos(session) {
-  return photosOf(gameState(session, boothGame(session.party)));
-}
-
 export function mount(root) {
   let disposed = false;
   const urls = [];
-  let viewer = null;
+  const viewers = [];
   applyTheme(0);
 
   const page = div(classes('page', 'stack', 'passports'));
   page.append(div('status', strings.loading));
   root.replaceChildren(screenHeader(strings.myPassport, routes.home), page);
 
-  function openPrint(party, file, url) {
-    const name = party.name || party.id;
-    const picture = img({ class: 'passport-print-full', src: url, alt: STR.printAlt(name) });
-    const save = labeledButton(iconId.download, STR.save, 'primary passport-print-save');
-    save.addEventListener(evt.click, () => saveFile(file, name));
-    viewer = openModal(STR.prints, modalRow(null, picture), modalRow(null, save));
-    viewer.classList.add('passport-print-modal');
-  }
-
   // Draws the film strip in the card's own theme and shows it as a thumbnail that opens the viewer.
-  async function addPrints(card, session, photos) {
-    const { party } = session;
-    const name = party.name || party.id;
-    const row = div('passport-prints');
-    row.append(div('section-label', STR.prints));
-    card.append(row);
-    let blob;
-    try {
-      blob = await renderKeepsake({
-        photos,
-        title: name,
-        caption: boothCaption(party),
-        date: formatPartyDate(party.date),
-        tokensFrom: card,
-        theme: party.theme,
-        style: party.style,
-      });
-    } catch {
-      row.remove();
-      return;
-    }
+  async function addPrints(card, session) {
+    const print = await printThumb(session, card);
+    if (!print) return;
+    urls.push(print.url);
+    viewers.push(print.close);
     if (disposed) return;
-    const url = URL.createObjectURL(blob);
-    urls.push(url);
-    const file = new File([blob], `${safeFileName(STR.fileName(name)) || 'photos'}.jpg`, { type: blob.type || 'image/jpeg' });
-    const thumb = plainButton(img({ src: url, alt: '' }), 'passport-print');
-    thumb.setAttribute('aria-label', STR.viewPrints(name));
-    thumb.setAttribute('aria-haspopup', 'dialog');
-    thumb.addEventListener(evt.click, () => openPrint(party, file, url));
-    row.append(thumb);
+    const row = div('passport-prints');
+    row.append(div('section-label', STR.prints), print.thumb);
+    card.append(row);
   }
 
   function passportCard(session) {
@@ -186,12 +134,8 @@ export function mount(root) {
   }
 
   async function load() {
-    const sessions = [];
-    for (const entry of passportParties(listParties(), joinedHere)) {
-      const session = await readSession(entry.id);
-      if (disposed) return;
-      if (session?.role) sessions.push(session);
-    }
+    const sessions = await joinedSessions(() => disposed);
+    if (!sessions) return;
     if (!sessions.length) {
       renderEmpty();
       return;
@@ -200,8 +144,7 @@ export function mount(root) {
     page.replaceChildren(...(cards.length > 1 ? swipePages(cards) : cards.map(([, card]) => card)));
     // One at a time: each strip is a big canvas.
     for (const [session, card] of cards) {
-      const photos = boothPhotos(session);
-      if (photos.length) await addPrints(card, session, photos);
+      await addPrints(card, session);
       if (disposed) return;
     }
   }
@@ -209,7 +152,7 @@ export function mount(root) {
   load();
   return () => {
     disposed = true;
-    viewer?.close();
+    viewers.forEach((close) => close());
     urls.forEach((url) => URL.revokeObjectURL(url));
   };
 }

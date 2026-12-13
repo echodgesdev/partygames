@@ -15,7 +15,7 @@ const STR = {
   storageMore: 'Your parties, keys and game progress are saved in this browser, on this phone only. Nothing is uploaded anywhere. Clearing your browser data, using a private window, or switching to another browser or phone starts you fresh. Tap "Back Up My Parties" on My Parties and keep the text somewhere safe (Notes, email); paste it into Join A Party to get them all back.',
   start: 'Start A Party',
   join: 'Join A Party',
-  demo: 'Try A Demo Party',
+  demo: 'Quick Play',
   resume: 'Pick Up Where You Left Off',
   continueTitle: (name) => `Continue Setting Up ${name}`,
   continueEdit: (name) => `Continue Editing ${name}`,
@@ -42,7 +42,7 @@ export function mount(root) {
 
   const page = div(classes('page', 'stack', 'home'));
   const top = div('home-top');
-  top.append(iconLink(iconId.stamp, strings.myPassport, routes.passports), iconLink(iconId.calendar, strings.myParties, routes.parties));
+  top.append(iconLink(iconId.film, strings.myPrints, routes.prints), iconLink(iconId.stamp, strings.myPassport, routes.passports), iconLink(iconId.calendar, strings.myParties, routes.parties));
   const intro = div('stack tight home-intro');
   const note = div('tip-label home-note');
   note.append(p('muted', STR.tagline), infoTip(STR.storageMore));

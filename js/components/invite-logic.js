@@ -2,8 +2,8 @@
 import { formatPartyDate } from './parties-logic.js';
 
 const STR = {
-  invited: (party, link) => `You're invited to ${party}! Tap to see tonight's games: ${link}.`,
-  askKey: 'You need your own guest key to join: get it from the host.',
+  invited: (party, link) => `You're invited to ${party}! Tap to see the games: ${link}`,
+  invitedKey: (party, link) => `You're invited to ${party}! Ask the host for your own guest key, then tap to join: ${link}`,
   personal: (name, party, link) => `Hi ${name}! Here are the games for ${party}. Tap to join: ${link}`,
 };
 
@@ -16,8 +16,7 @@ export function partyLabel(party) {
 
 // The message "Copy link" copies for the party QR. Open parties have no keys, so no key sentence.
 export function partyMessage(party, link) {
-  const text = STR.invited(partyLabel(party), link);
-  return party?.open ? text : `${text} ${STR.askKey}`;
+  return (party?.open ? STR.invited : STR.invitedKey)(partyLabel(party), link);
 }
 
 // A guest's personal invite message. `link` is their invite link (inviteUrl): it opens the party as them, so no key to type.

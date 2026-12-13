@@ -1,5 +1,5 @@
 word,category,games,clue
-Balloon,Supplies,chwsx,Helium-filled party float
+Balloon,Supplies,chwsx,Helium-filled party decoration
 Cake,Food and Drinks,chwsx,Birthday dessert with candles
 Musical chairs,Games,ch,
 Birthday,Occasions,chsx,"Day you were born, celebrated yearly"
@@ -13,8 +13,8 @@ Confetti,Supplies,chsx,Tiny paper bits thrown in the air
 Cupcakes,Food and Drinks,chsx,Individual frosted cakes
 Charades,Games,hsx,Silent acting game
 Anniversary,Occasions,hsx,Yearly marriage celebration
-Macarena,Dance,chsx,Spanish-titled 90s dance hit
-Playlist,Music,hsx,Your queue of songs
+Macarena,Dance,chsx,90s dance craze with a Spanish name
+Playlist,Music,hsx,List of songs to play
 Gift,Gifts,chwsx,Present
 Hostess,People,hwsx,Woman who throws the party
 Mask,Costumes,chwsx,Face cover for a masquerade
@@ -34,7 +34,7 @@ Punch,Food and Drinks,hwsx,Fruity drink in a big bowl
 Limbo,Games,chwsx,Dance under a lowered bar
 Graduation,Occasions,chsx,Cap-tossing ceremony
 Conga line,Dance,ch,
-Speakers,Music,hsx,Blast the sound at a party
+Speakers,Music,hsx,Boxes that blast the music
 Ribbon,Gifts,hwsx,Silky strip around a present
 Guest of honor,People,h,
 Tiara,Costumes,chwsx,Small sparkly crown
@@ -74,7 +74,7 @@ Popcorn,Food and Drinks,chwsx,Buttery movie snack
 Bingo,Games,chwsx,Game where you shout when your card is full
 Retirement,Occasions,hsx,Party for leaving the workforce
 Chicken dance,Dance,ch,
-Headphones,Music,chsx,Earcups for private listening
+Headphones,Music,chsx,Worn over your ears for music
 Gift card,Gifts,h,
 Groom,People,hwsx,Man waiting at the altar
 Pirate,Costumes,chwsx,Eye-patched sea robber
@@ -83,7 +83,7 @@ Goodie bag,Supplies,h,
 Chips,Food and Drinks,chwsx,Crunchy bagged snack
 Piñata game,Games,ch,
 Housewarming,Occasions,hsx,Party for a new home
-Floss,Dance,chwsx,Hip-swinging dance named for dental care
+Floss,Dance,chwsx,Trendy dance move with swinging arms
 Microphone stand,Music,h,
 Gift box,Gifts,h,
 Best man,People,h,
@@ -128,12 +128,12 @@ Subwoofer,Music,hsx,Speaker for the lowest notes
 Greeting card,Gifts,h,
 Flower girl,People,h,
 Zombie,Costumes,chwsx,Shuffling undead costume
-Laughing,Actions,chsx,Ha-ha-ing
+Laughing,Actions,chsx,Cracking up
 Fairy lights,Supplies,h,
 Cookies,Food and Drinks,hwsx,Chocolate chip treats
 Treasure hunt,Games,ch,
 Fourth of July,Occasions,h,
-Sprinkler,Dance,chsx,Dance move like a lawn watering device
+Sprinkler,Dance,chsx,Dance move like a garden water spinner
 Bass,Music,hwsx,Low thumping sound
 Thank-you note,Gifts,h,
 Ring bearer,People,h,
@@ -149,7 +149,7 @@ Gift wrap,Gifts,h,
 Graduate,People,hsx,Person getting a diploma
 Ninja,Costumes,chwsx,Black-clad silent warrior
 Taking a selfie,Actions,ch,
-Tablecloth,Supplies,hsx,Fabric spread over the dining surface
+Tablecloth,Supplies,hsx,Cloth that protects the dining surface
 Ice cream,Food and Drinks,ch,
 Relay race,Games,ch,
 Valentine's Day,Occasions,h,
@@ -175,7 +175,7 @@ Egg toss,Games,ch,
 Father's Day,Occasions,h,
 Disco,Dance,chwsx,Seventies dance music and mirror balls
 Chorus,Music,hwsx,Repeated part of a song
-Registry,Gifts,hsx,List of wedding wishes
+Registry,Gifts,hsx,List of gifts a couple wants
 Life of the party,People,ch,
 Angel,Costumes,chwsx,Winged halo-wearer
 Eating cake,Actions,ch,
@@ -207,7 +207,7 @@ Salsa dance,Dance,ch,
 Remix,Music,hwsx,New version of a song
 Balloons bouquet,Gifts,h,
 Emcee,People,hwsx,Master of ceremonies
-Mummy,Costumes,chwsx,Costume of toilet paper wrapping
+Mummy,Costumes,chwsx,Costume wrapped in toilet paper
 Raising a glass,Actions,ch,
 Bunting,Supplies,hwsx,Flags strung in a row
 Frosting,Food and Drinks,hsx,Sweet topping on cake
@@ -229,7 +229,7 @@ Chocolates,Gifts,hsx,Boxed candies
 Caterer,People,hwsx,Food supplier for an event
 Wizard,Costumes,chwsx,Pointy-hatted spell caster
 Blowing a horn,Actions,ch,
-Backdrop,Supplies,hsx,Scene behind a photo booth
+Backdrop,Supplies,hsx,Decorated wall behind photo posers
 Veggie tray,Food and Drinks,h,
 Pass the parcel,Games,h,
 Prom,Occasions,hwsx,High school formal dance
@@ -391,7 +391,7 @@ Fake mustache,Costumes,ch,
 Serving food,Actions,ch,
 Tent,Supplies,hwsx,Shelter for an outdoor bash
 Finger food,Food and Drinks,h,
-Cards,Games,hwsx,Deck for poker
+Cards,Games,hwsx,A deck of these has 52
 Open house,Occasions,h,
 Hand jive,Dance,ch,
 Tambourine,Music,chsx,Jingly handheld percussion

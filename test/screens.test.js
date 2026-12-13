@@ -596,8 +596,8 @@ function register() {
     await app.click('Show party QR code');
     await app.waitText('Share This Party');
     await app.click('Copy Link');
-    await app.waitFor(() => copied().startsWith("You're invited to Small Party (Sat 19 Dec)! Tap to see tonight's games: "), 'the party message');
-    eq(copied().endsWith('You need your own guest key to join: get it from the host.'), true);
+    await app.waitFor(() => copied().startsWith("You're invited to Small Party (Sat 19 Dec)! "), 'the party message');
+    eq(copied().includes('Ask the host for your own guest key, then tap to join: '), true);
     app.query('dialog[open] .modal-close').click();
 
     await app.click('Host Tools');

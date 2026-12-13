@@ -1,7 +1,7 @@
 word,category,games,clue
 George Washington,Presidents,h,
-Cleopatra,Historical Figures,hsx,Last pharaoh of Egypt's Ptolemaic line
-Einstein,Scientists & Inventors,hsx,Relativity physicist with wild hair
+Cleopatra,Historical Figures,hsx,Famous queen of ancient Egypt
+Einstein,Scientists & Inventors,hsx,Scientist famous for E = mc²
 Shakespeare,Artists & Writers,hsx,Bard of Avon
 Madonna,Musicians,chwsx,Queen of Pop
 Zendaya,Actors & Comedians,chwsx,Spider-Man and Euphoria actress
@@ -11,21 +11,21 @@ Columbus,Explorers,hsx,Sailed the ocean blue in 1492
 Santa Claus,Legendary & Folk Figures,ch,
 Batman,Fictional Characters,chwsx,Caped Crusader of Gotham
 Abraham Lincoln,Presidents,h,
-Napoleon,Historical Figures,hsx,Short French emperor of legend
+Napoleon,Historical Figures,hsx,French emperor defeated at Waterloo
 Galileo,Scientists & Inventors,hwsx,Italian astronomer with a telescope
 Picasso,Artists & Writers,hwsx,Cubist painter of Guernica
 Beyonce,Musicians,chwsx,Singer of Halo and Single Ladies
 Tom Hanks,Actors & Comedians,ch,
 Oprah Winfrey,TV Personalities,ch,
 Michael Jordan,Athletes,ch,
-Magellan,Explorers,hsx,First to lead a trip around the globe
+Magellan,Explorers,hsx,Explorer whose crew sailed around the world
 Robin Hood,Legendary & Folk Figures,ch,
 Superman,Fictional Characters,chsx,Man of Steel
 Thomas Jefferson,Presidents,h,
 Gandhi,Historical Figures,hwsx,Leader of India's peaceful independence movement
 Albert Einstein,Scientists & Inventors,h,
 Rembrandt,Artists & Writers,hsx,Dutch master of The Night Watch
-Shakira,Musicians,chwsx,Colombian star famed for hip shaking
+Shakira,Musicians,chwsx,Colombian star who sings Hips Don't Lie
 Julia Roberts,Actors & Comedians,ch,
 Ellen DeGeneres,TV Personalities,ch,
 LeBron James,Athletes,ch,
@@ -35,7 +35,7 @@ Hulk,Fictional Characters,chwsx,Big green Avenger
 Theodore Roosevelt,Presidents,h,
 Julius Caesar,Historical Figures,h,
 Isaac Newton,Scientists & Inventors,h,
-Michelangelo,Artists & Writers,hsx,Sculptor of David and Sistine Chapel painter
+Michelangelo,Artists & Writers,hsx,Painted the Sistine Chapel ceiling
 Rihanna,Musicians,chwsx,Singer of Umbrella
 Will Smith,Actors & Comedians,ch,
 Jimmy Fallon,TV Personalities,ch,
@@ -102,7 +102,7 @@ Harry Truman,Presidents,h,
 Paul Revere,Historical Figures,h,
 Alexander Graham Bell,Scientists & Inventors,h,
 Frida Kahlo,Artists & Writers,h,
-Mozart,Musicians,chwsx,Child prodigy composer of Eine kleine Nachtmusik
+Mozart,Musicians,chwsx,Child prodigy who composed The Magic Flute
 Meryl Streep,Actors & Comedians,ch,
 Jon Stewart,TV Personalities,ch,
 Babe Ruth,Athletes,ch,
@@ -129,7 +129,7 @@ Morgan Freeman,Actors & Comedians,ch,
 Fred Rogers,TV Personalities,ch,
 Derek Jeter,Athletes,ch,
 Vasco da Gama,Explorers,h,
-Hercules,Legendary & Folk Figures,chsx,Strongman of twelve labors
+Hercules,Legendary & Folk Figures,chsx,Greek hero of twelve labors
 Pinocchio,Fictional Characters,chsx,Puppet whose nose grew
 Andrew Jackson,Presidents,h,
 Daniel Boone,Historical Figures,h,
@@ -152,7 +152,7 @@ Julia Child,TV Personalities,ch,
 Willie Mays,Athletes,ch,
 Roald Amundsen,Explorers,h,
 Merlin,Legendary & Folk Figures,chwsx,Wizard of Camelot
-Pikachu,Fictional Characters,chwsx,Electric Pokemon
+Pikachu,Fictional Characters,chwsx,Yellow Pokemon with a lightning-bolt tail
 Jimmy Carter,Presidents,h,
 Queen Elizabeth,Historical Figures,h,
 Steve Jobs,Scientists & Inventors,h,
@@ -283,7 +283,7 @@ Simon Cowell,TV Personalities,ch,
 Novak Djokovic,Athletes,ch,
 Robert Peary,Explorers,h,
 Bigfoot,Legendary & Folk Figures,chwsx,Elusive hairy forest creature
-Moana,Fictional Characters,chwsx,Pacific voyager with a boat
+Moana,Fictional Characters,chwsx,Disney heroine who sails with Maui
 Benjamin Franklin,Historical Figures,h,
 Samuel Morse,Scientists & Inventors,h,
 Hans Christian Andersen,Artists & Writers,h,
@@ -292,7 +292,7 @@ Jackie Chan,Actors & Comedians,ch,
 Ryan Seacrest,TV Personalities,ch,
 Tiger Woods,Athletes,ch,
 Zebulon Pike,Explorers,h,
-Sasquatch,Legendary & Folk Figures,chsx,Another name for a Pacific Northwest legend
+Sasquatch,Legendary & Folk Figures,chsx,Another name for Bigfoot
 Maui,Fictional Characters,chwsx,Demigod with a fish hook
 Confucius,Historical Figures,hsx,Ancient Chinese philosopher
 Guglielmo Marconi,Scientists & Inventors,h,
@@ -333,7 +333,7 @@ Simone Biles,Athletes,ch,
 Jim Lovell,Explorers,h,
 Hermes,Legendary & Folk Figures,chwsx,Winged-sandal messenger god
 Matilda,Fictional Characters,chwsx,Girl with telekinesis in a Dahl tale
-Pocahontas,Historical Figures,hsx,Powhatan woman tied to Jamestown
+Pocahontas,Historical Figures,hsx,Native American princess linked to Jamestown
 Katherine Johnson,Scientists & Inventors,h,
 Agatha Christie,Artists & Writers,h,
 Celine Dion,Musicians,ch,

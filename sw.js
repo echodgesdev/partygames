@@ -1,4 +1,4 @@
-const CACHE = 'party-v78';
+const CACHE = 'party-v81';
 
 const ASSETS = [
   './',
@@ -57,6 +57,7 @@ const ASSETS = [
   './js/components/party-bar.js',
   './js/components/passport-logic.js',
   './js/components/passport.js',
+  './js/components/prints.js',
   './js/components/party-logo.js',
   './js/components/party-templates.js',
   './js/components/print-pack.js',
@@ -107,6 +108,7 @@ const ASSETS = [
   './js/data/packs/love.js',
   './js/data/packs/kids.js',
   './js/data/packs/party.js',
+  './js/data/packs/christmas.js',
   './js/data/packs/index.js',
   './js/data/party-store.js',
   './js/data/prefs.js',
@@ -188,6 +190,7 @@ const ASSETS = [
   './js/views/join.js',
   './js/views/parties.js',
   './js/views/passports.js',
+  './js/views/prints.js',
   './js/views/party.js',
   './js/views/tv.js',
   './js/views/wizard.js',

@@ -16,7 +16,7 @@ const STR = {
   codesHint: 'Read a code out when you want a locked game to start.',
   noCodes: 'No game is locked.',
   keys: 'Answer Keys',
-  keysHint: 'Closed until you open one, so answers are not on show.',
+  keysHint: 'Closed until you open one, so the answers stay hidden.',
   noKey: 'No answer key for this game',
   print: 'Print',
 };

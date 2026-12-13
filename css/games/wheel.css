@@ -90,7 +90,8 @@
 
 .wheel-result {
   display: grid;
-  justify-items: center;
+  place-items: center;
+  align-content: center;
   gap: 4px;
   min-height: 96px;
   padding: 16px;
@@ -105,7 +106,6 @@
   background: var(--surface-2);
   color: var(--muted);
   box-shadow: none;
-  align-content: center;
 }
 
 .wheel-result-text {

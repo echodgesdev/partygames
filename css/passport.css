@@ -456,3 +456,50 @@ a.passport-stamp:active .passport-stamp-ring {
     transition: none;
   }
 }
+
+/* My Prints (views/prints.js): every party's film strip in a two-column grid, each tile in its party's theme. */
+.prints-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.prints-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  background-image: var(--texture);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  font-family: var(--font);
+  text-align: center;
+}
+
+.prints-item .passport-print {
+  margin-bottom: 6px;
+}
+
+.prints-item .passport-print img {
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+}
+
+.prints-name {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.prints-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}

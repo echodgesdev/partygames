@@ -280,5 +280,19 @@ export const PACKS = [
       "s": 263,
       "x": 264
     }
+  },
+  {
+    "id": 21,
+    "slug": "christmas",
+    "name": "Christmas",
+    "glyph": "🎄",
+    "size": 500,
+    "counts": {
+      "c": 246,
+      "h": 500,
+      "w": 154,
+      "s": 249,
+      "x": 247
+    }
   }
 ];

@@ -10,7 +10,7 @@ Kayaking,Water Sports,chsx,Paddling a small covered boat
 Chess,Games & Pastimes,chwsx,Board game with kings and queens
 Yoga,Fitness,chwsx,Practice with downward dog
 Baseball,Sports,chsx,Pastime with innings and a diamond
-Bat,Equipment,hsx,Slugger's wooden stick
+Bat,Equipment,hsx,Baseball hitter's wooden club
 Referee,Positions & Roles,chsx,Official who enforces the rules
 Home run,Moves & Actions,ch,
 Arena,Venues,hwsx,Indoor venue for games
@@ -18,12 +18,12 @@ Marathon,Olympic Events,chsx,26.2-mile race
 Camping,Outdoor & Extreme,chsx,Sleeping in a tent
 Canoeing,Water Sports,chsx,Paddling an open boat
 Checkers,Games & Pastimes,chsx,Board game of jumping discs
-Pilates,Fitness,chsx,Core-strengthening exercise system
+Pilates,Fitness,chsx,Low-impact core workout
 Basketball,Sports,chsx,Game of hoops and dribbling
-Racket,Equipment,hwsx,Strung frame used in tennis
+Racket,Equipment,hwsx,Swung to hit a tennis ball
 Umpire,Positions & Roles,chsx,Baseball's rule enforcer
 Touchdown,Moves & Actions,chsx,Six-point score in football
-Gym,Venues,hsx,Place with weights and a court
+Gym,Venues,hsx,Place to work out
 Sprint,Olympic Events,chwsx,"Short, fast dash"
 Fishing,Outdoor & Extreme,chsx,Casting a line
 Rafting,Water Sports,chsx,Floating down rapids
@@ -50,7 +50,7 @@ Scuba diving,Water Sports,h,
 Poker,Games & Pastimes,hwsx,Card game with chips and bluffs
 Weightlifting,Fitness,chx,Raising heavy barbells
 Tennis,Sports,chwsx,Racket sport with love and deuce
-Net,Equipment,hsx,Mesh that goals and volleys go over
+Net,Equipment,hsx,Mesh across a tennis court
 Catcher,Positions & Roles,chsx,Player who crouches behind home plate
 Free throw,Moves & Actions,ch,
 Pitch,Venues,hwsx,British word for a soccer field
@@ -67,7 +67,7 @@ Diamond,Venues,hwsx,Baseball infield shape
 High jump,Olympic Events,ch,
 Zip line,Outdoor & Extreme,ch,
 Wakeboarding,Water Sports,chs,
-Darts,Games & Pastimes,chwsx,Throwing pointed missiles at a board
+Darts,Games & Pastimes,chwsx,Pub game with a bullseye board
 Pull-up,Fitness,ch,
 Volleyball,Sports,chsx,Net sport with spikes and digs
 Puck,Equipment,hwsx,Black rubber disk
@@ -79,8 +79,8 @@ Paragliding,Outdoor & Extreme,chsx,Soaring under a wing canopy
 Windsurfing,Water Sports,chs,
 Billiards,Games & Pastimes,chsx,Cue sport on a felt table
 Sit-up,Fitness,ch,
-Softball,Sports,chsx,"Pitching game like baseball, but bigger"
-Whistle,Equipment,chwsx,Referee's noisemaker
+Softball,Sports,chsx,Baseball's cousin with a bigger ball
+Whistle,Equipment,chwsx,Referee blows it
 Striker,Positions & Roles,hwsx,Soccer forward who scores
 Hat trick,Moves & Actions,ch,
 Track,Venues,hwsx,Oval for runners
@@ -139,17 +139,17 @@ Rowing machine,Water Sports,h,
 Cornhole,Games & Pastimes,chsx,Bean bag toss game
 Crunch,Fitness,chwsx,Ab exercise
 Lacrosse,Sports,chsx,Sport played with netted sticks
-Paddle,Equipment,hwsx,Ping-pong tool
+Paddle,Equipment,hwsx,Table tennis bat
 Outfielder,Positions & Roles,hsx,Player who chases fly balls
 Tackle,Moves & Actions,chwsx,Bring down a ball carrier
 Bleachers,Venues,hsx,Outdoor spectator benches
-Pentathlon,Olympic Events,chsx,Five-event contest
+Pentathlon,Olympic Events,chsx,Five-event athletic contest
 Motocross,Outdoor & Extreme,chsx,Dirt-bike racing
-Sailboat,Water Sports,hsx,Vessel with a mainsheet
+Sailboat,Water Sports,hsx,Boat with a mast and sails
 Horseshoes,Games & Pastimes,chsx,Tossing U-shaped metal at a stake
 Stretching,Fitness,chsx,Loosening up muscles
 Badminton,Sports,chsx,Shuttlecock sport
-Stick,Equipment,hwsx,Hockey player's tool
+Stick,Equipment,hwsx,What hockey players swing at pucks
 Infielder,Positions & Roles,hsx,Player near the bases
 Block,Moves & Actions,chwsx,Stop a shot or a rusher
 Locker room,Venues,h,
@@ -159,22 +159,22 @@ Surfer,Water Sports,hsx,Rider of waves
 Croquet,Games & Pastimes,chsx,Lawn game with mallets and hoops
 Jogging,Fitness,chsx,Slow running
 Karate,Sports,chwsx,Martial art with a black belt
-Mallet,Equipment,hwsx,Polo hitting tool
+Mallet,Equipment,hwsx,Wooden hammer used in croquet
 Batter,Positions & Roles,chwsx,Player at the plate
 Spike,Moves & Actions,chwsx,Slam the volleyball down
 Sideline,Venues,hsx,Boundary of a field
 Skeleton,Olympic Events,chsx,Head-first sled on ice
 Rollerblading,Outdoor & Extreme,ch,
-Wave,Water Sports,hwsx,Water swell for surfers
+Wave,Water Sports,hwsx,What surfers ride
 Bocce,Games & Pastimes,chsx,Italian lawn bowling game
 Judo,Sports,chsx,"Martial art meaning ""gentle way"""
-Shuttlecock,Equipment,hsx,Birdie in badminton
-Runner,Positions & Roles,chwsx,Player heading for the base
+Shuttlecock,Equipment,hsx,Badminton's feathered birdie
+Runner,Positions & Roles,chwsx,Player trying to reach a base
 Serve,Moves & Actions,chwsx,Start a point in tennis
 End zone,Venues,h,
 Slalom,Olympic Events,chwsx,Zigzag ski race
 Scooter,Outdoor & Extreme,hwsx,Stand-up ride with a handlebar
-Lifeguard,Water Sports,hsx,Pool watcher in red
+Lifeguard,Water Sports,hsx,Beach and pool safety watcher
 Frisbee golf,Games & Pastimes,ch,
 Spin class,Fitness,h,
 Archery,Sports,chsx,Sport of bows and bullseyes
@@ -182,7 +182,7 @@ Frisbee,Equipment,chsx,Flying disc
 Linebacker,Positions & Roles,hsx,Football defender behind the line
 Volley,Moves & Actions,chwsx,Hit before it bounces
 Penalty box,Venues,h,
-Downhill,Olympic Events,chsx,"Straight, fast ski race"
+Downhill,Olympic Events,chsx,Fastest ski race
 Belly flop,Water Sports,ch,
 Mini golf,Games & Pastimes,ch,
 CrossFit,Fitness,hs,
@@ -199,7 +199,7 @@ Boot camp,Fitness,h,
 Bowling,Sports,chsx,Rolling a ball at ten pins
 Medal,Equipment,hwsx,"Gold, silver or bronze prize"
 Running back,Positions & Roles,h,
-Strike,Moves & Actions,chwsx,Missed swing or a bowling clear
+Strike,Moves & Actions,chwsx,Knocking down all ten pins
 Bullpen,Venues,hsx,Where relief pitchers warm up
 Figure skating,Olympic Events,ch,
 Backpacking,Outdoor & Extreme,chsx,Hiking with gear on your back
@@ -218,7 +218,7 @@ Muscle,Fitness,hwsx,"Bicep, for one"
 Cycling,Sports,chsx,Racing on two wheels
 Stopwatch,Equipment,hsx,Timer used by coaches
 Tight end,Positions & Roles,h,
-Bunt,Moves & Actions,chwsx,Soft tap of a baseball
+Bunt,Moves & Actions,chwsx,Gentle tap of the ball with the bat
 Fairway,Venues,hsx,Short-grass golf path
 Snowboarding,Olympic Events,chs,
 Hunting,Outdoor & Extreme,hsx,Tracking game in the woods
@@ -241,15 +241,15 @@ Center fielder,Positions & Roles,h,
 Slide,Moves & Actions,chwsx,Dive feet-first into a base
 Bunker,Venues,hsx,Sand hazard on the course
 Synchronized swimming,Olympic Events,ch,
-Wetsuit,Water Sports,hsx,Neoprene swim outfit
+Wetsuit,Water Sports,hsx,Rubber suit for divers and surfers
 Jump rope game,Games & Pastimes,ch,
 Workout,Fitness,hsx,Exercise session
 Sailing,Sports,chsx,Sport powered by wind and canvas
 Jump rope,Equipment,ch,
 First baseman,Positions & Roles,h,
 Driving range,Venues,h,
-Trampoline,Olympic Events,chsx,Bouncy gymnastics apparatus
-Snowmobile,Outdoor & Extreme,hsx,Motorized sled
+Trampoline,Olympic Events,chsx,Bouncy mat gymnasts flip on
+Snowmobile,Outdoor & Extreme,hsx,Motor-powered snow vehicle
 Life jacket,Water Sports,h,
 Jacks,Games & Pastimes,hwsx,Game with a small rubber ball and metal stars
 Polo,Sports,chwsx,Sport played on horseback with mallets
@@ -259,7 +259,7 @@ Throw,Moves & Actions,chwsx,Toss with your arm
 Batting cage,Venues,h,
 Vault,Olympic Events,hwsx,Gymnastics event with a horse
 Dogsledding,Outdoor & Extreme,chsx,Mushing a team of huskies
-Lap,Water Sports,hsx,One length or circuit
+Lap,Water Sports,hsx,One trip around the track
 Marbles,Games & Pastimes,chsx,Glass spheres for rolling games
 Sweat,Fitness,hwsx,What you do when exercising
 Handball,Sports,chsx,Indoor team sport thrown at a goal
@@ -282,7 +282,7 @@ Sledding,Outdoor & Extreme,chsx,Sliding down a snowy hill
 Water slide,Water Sports,h,
 Musical chairs,Games & Pastimes,ch,
 Personal trainer,Fitness,h,
-Pickleball,Sports,chsx,Paddle sport like a mini tennis
+Pickleball,Sports,chsx,Mini tennis with paddles
 Bike,Equipment,hwsx,Two-wheeled ride
 Rookie,Positions & Roles,chwsx,First-year player
 Punt,Moves & Actions,chwsx,Kick the ball dropped from your hands
@@ -293,10 +293,10 @@ Pool noodle,Water Sports,h,
 Capture the flag,Games & Pastimes,ch,
 Protein shake,Fitness,h,
 Racquetball,Sports,chsx,Indoor sport in a four-walled court
-Skis,Equipment,chwsx,Long runners for snow
+Skis,Equipment,chwsx,Long boards you wear on snowy slopes
 Veteran,Positions & Roles,hsx,Experienced player
 Sack,Moves & Actions,chwsx,Take down the quarterback
-Ballpark,Venues,hsx,Baseball venue
+Ballpark,Venues,hsx,Where baseball is played
 Rings,Olympic Events,hwsx,Gymnastics event with hanging hoops
 Cross-country,Outdoor & Extreme,h,
 Cliff diving,Water Sports,ch,
@@ -314,7 +314,7 @@ Charades,Games & Pastimes,chsx,Silent acting game
 Yoga mat,Fitness,h,
 Table tennis,Sports,ch,
 Surfboard,Equipment,hsx,Wave-riding plank
-Cheerleader,Positions & Roles,chsx,Sideline pom-pom shaker
+Cheerleader,Positions & Roles,chsx,Squad member with pom-poms
 Interception,Moves & Actions,chsx,Defender grabs a pass
 Home plate,Venues,h,
 Floor exercise,Olympic Events,ch,
@@ -349,7 +349,7 @@ Tip-off,Moves & Actions,h,
 Crease,Venues,hwsx,Hockey goalie's area
 Skateboarding,Olympic Events,ch,
 Canyoning,Outdoor & Extreme,hs,
-Kayak,Water Sports,hwsx,Enclosed paddle boat
+Kayak,Water Sports,hwsx,Small boat paddled while seated
 Connect Four,Games & Pastimes,h,
 Elliptical,Fitness,hsx,Machine with gliding pedals
 Flag football,Sports,ch,
@@ -375,7 +375,7 @@ Roller derby,Sports,h,
 Kettlebell,Equipment,hsx,Cannonball-shaped weight with a handle
 Sub,Positions & Roles,hsx,Bench player coming in
 Assist,Moves & Actions,hsx,Pass leading to a score
-Boathouse,Venues,hsx,Rowing team's storage
+Boathouse,Venues,hsx,Shed for rowing boats
 Medley,Olympic Events,hwsx,Swimming race with all four strokes
 Wingsuit,Outdoor & Extreme,chsx,Flying suit for skydivers
 Tide,Water Sports,hwsx,Ocean's rise and fall
@@ -413,7 +413,7 @@ Solitaire,Games & Pastimes,hsx,Card game played alone
 Balance,Fitness,hwsx,Staying steady on one foot
 Triathlon,Sports,chsx,"Swim, bike and run event"
 Javelin,Equipment,hsx,Spear for field events
-Scout,Positions & Roles,hwsx,Talent hunter
+Scout,Positions & Roles,hwsx,Person who looks for new talent
 Cartwheel,Moves & Actions,chsx,Sideways handspring
 World Cup,Venues,h,
 Opening ceremony,Olympic Events,h,
@@ -432,7 +432,7 @@ Dock,Water Sports,hwsx,Place where boats tie up
 Dominoes,Games & Pastimes,hsx,Tiles with dots
 Heartbeat,Fitness,hsx,Pulse
 Biathlon,Sports,chsx,Skiing plus rifle shooting
-Pole,Equipment,hwsx,Vaulter's tool
+Pole,Equipment,hwsx,What vaulters push off with
 Designated hitter,Positions & Roles,h,
 Backflip,Moves & Actions,chsx,Rotate backward in the air
 Stanley Cup,Venues,h,
@@ -483,19 +483,19 @@ Sprinter,Fitness,chsx,Fast short-distance runner
 Backstroke,Moves & Actions,chsx,Swim on your back
 Swimmer,Fitness,chsx,Pool athlete
 Butterfly,Moves & Actions,chsx,Swim with both arms rising together
-Skater,Fitness,chwsx,Rink or park glider
+Skater,Fitness,chwsx,Person gliding on ice or wheels
 Breaststroke,Moves & Actions,chsx,Swim style with a frog kick
-Skier,Fitness,chwsx,Slope glider
+Skier,Fitness,chwsx,Person on the slopes with poles
 Freestyle,Moves & Actions,chsx,Fastest swim stroke
 Boxer,Fitness,chwsx,Gloved fighter
 Checkmate,Moves & Actions,hsx,Final chess move
-Wrestler,Fitness,chsx,Mat grappler
+Wrestler,Fitness,chsx,Athlete who pins foes on a mat
 Gymnast,Fitness,chsx,Balance beam performer
 Golfer,Fitness,chsx,Player with irons and woods
 Pitching wedge,Fitness,ch,
-Bowler,Fitness,chwsx,Alley player
-Archer,Fitness,chwsx,Bow user
+Bowler,Fitness,chwsx,Person rolling at pins
+Archer,Fitness,chwsx,Person who shoots arrows
 Diver,Fitness,chwsx,Springboard athlete
-Rower,Fitness,chwsx,Oar user
+Rower,Fitness,chwsx,Person pulling the oars
 Cyclist,Fitness,chsx,Bike racer
-Climber,Fitness,chsx,Wall scaler
+Climber,Fitness,chsx,Person scaling a rock face

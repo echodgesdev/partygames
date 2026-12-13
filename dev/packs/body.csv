@@ -33,14 +33,14 @@ Blanket,Sleep & Bedtime,hwsx,Cozy bed cover
 Yawn,Sleep & Bedtime,chwsx,Open wide when tired
 Bed,Sleep & Bedtime,chsx,Where you sleep
 Soap,Hygiene,hwsx,Bubbly cleaner for hands
-Toothbrush,Hygiene,chsx,Cleans your teeth
+Toothbrush,Hygiene,chsx,Brush for morning and night
 Shower,Hygiene,chwsx,Wash under falling water
 Shampoo,Hygiene,hwsx,Hair wash
 Towel,Hygiene,hwsx,Dries you off
 Apple,Healthy Food,hwsx,"Keeps the doctor away, they say"
 Carrot,Healthy Food,hwsx,Orange crunchy veggie
 Broccoli,Healthy Food,chsx,Tiny green trees
-Banana,Healthy Food,hwsx,Yellow peel fruit
+Banana,Healthy Food,hwsx,Monkey's favorite yellow fruit
 Water,Healthy Food,hwsx,Drink it when thirsty
 Bandage,First Aid,chwsx,Wraps a cut
 Band-Aid,First Aid,ch,
@@ -49,7 +49,7 @@ Crutches,First Aid,chsx,Walk with these when your leg is hurt
 Sling,First Aid,chwsx,Holds an injured arm
 Doctor,Doctor Visits,chwsx,Gives checkups
 Nurse,Doctor Visits,chwsx,Helps the doctor
-Stethoscope,Doctor Visits,chsx,Doctor listens to your heart with it
+Stethoscope,Doctor Visits,chsx,Doctor's listening tool
 Thermometer,Doctor Visits,chsx,Measures a fever
 Shot,Doctor Visits,chwsx,Quick pinch at the doctor
 Checkup,Doctor Visits,hwsx,Routine doctor visit
@@ -65,7 +65,7 @@ Neck,Body Parts,chwsx,Holds up your head
 Back,Body Parts,chwsx,Behind your chest
 Stomach,Body Parts,chwsx,Rumbles when hungry
 Toe,Body Parts,chsx,Ten at the end of your feet
-Thumb,Body Parts,chwsx,Short stubby digit that hitchhikers stick out
+Thumb,Body Parts,chwsx,Hitchhikers stick it out
 Wrist,Body Parts,chwsx,Where a watch sits
 Ankle,Body Parts,chwsx,Joint above your foot
 Chin,Body Parts,chwsx,Below your mouth
@@ -90,39 +90,39 @@ Rib,Body Parts,hsx,Bone in your chest cage
 Skull,Body Parts,hwsx,Bone around your brain
 Jaw,Body Parts,chsx,Hinged chewing bone
 Nostril,Body Parts,hwsx,Hole in your nose
-Eyeball,Body Parts,hwsx,Round part of your eye
+Eyeball,Body Parts,hwsx,Round orb in the socket
 Knuckle,Body Parts,chwsx,Bend of a finger joint
 Fist,Body Parts,chwsx,Closed hand
 Calf,Body Parts,hwsx,Back of your lower leg
 Thigh,Body Parts,hwsx,Above your knee
 Shin,Body Parts,hwsx,Front of your lower leg
-Toenail,Body Parts,hwsx,Grows on a toe
-Fingertip,Body Parts,hsx,End of a finger
-Earlobe,Body Parts,hwsx,Soft bottom of the ear
-Throat,Body Parts,hwsx,Where a sore feeling occurs
+Toenail,Body Parts,hwsx,You clip it on your foot
+Fingertip,Body Parts,hsx,Part you press a button with
+Earlobe,Body Parts,hwsx,Soft spot where studs get pierced
+Throat,Body Parts,hwsx,Gets sore with strep
 Tooth,Body Parts,chwsx,Tiny white chewer
-Hairline,Body Parts,hsx,Where your forehead meets your hair
-Armpit,Body Parts,chwsx,Under the arm
-Bellybutton,Body Parts,chsx,Mark where you were once connected
+Hairline,Body Parts,hsx,Where your scalp starts above the forehead
+Armpit,Body Parts,chwsx,Where deodorant goes
+Bellybutton,Body Parts,chsx,Outie or innie
 Nape,Body Parts,hwsx,Back of the neck
 Pinky,Body Parts,chwsx,Smallest finger
 Index finger,Body Parts,ch,Pointer
 Ring finger,Body Parts,h,Where a wedding band goes
-Middle finger,Body Parts,h,Longest finger
+Middle finger,Body Parts,h,Longest digit on your hand
 Big toe,Body Parts,h,Largest foot digit
-Eyelid,Body Parts,chwsx,Closes over your eye
+Eyelid,Body Parts,chwsx,Skin that blinks shut
 Temple,Body Parts,hwsx,Side of your forehead
 Gum,Body Parts,hsx,Holds your teeth in place
 Tonsils,Body Parts,hwsx,Glands at the back of your throat
-Kneecap,Body Parts,hwsx,Round bone at the knee
+Kneecap,Body Parts,hwsx,Round bone at the front of your leg joint
 Collarbone,Body Parts,hsx,Bone near your shoulder
 Listen,Senses,chwsx,Pay attention with your ears
-Look,Senses,chwsx,Use your eyes
+Look,Senses,chwsx,Turn your eyes toward something
 Feel,Senses,chwsx,Use your fingers to sense
 Sniff,Senses,chwsx,Short smell breath
 Whisper,Senses,chwsx,Talk very softly
-Hear,Senses,chwsx,Use your ears
-See,Senses,chsx,Use your eyes
+Hear,Senses,chwsx,Pick up a sound
+See,Senses,chsx,Spot it with your eyes
 Sour,Senses,hwsx,Lemon flavor
 Sweet,Senses,hwsx,Sugar flavor
 Salty,Senses,hwsx,Pretzel flavor
@@ -166,7 +166,7 @@ Lonely,Feelings & Faces,hwsx,Missing company
 Jealous,Feelings & Faces,hwsx,Wishing for what another has
 Brave,Feelings & Faces,chwsx,Not afraid
 Curious,Feelings & Faces,chwsx,Wanting to know
-Confused,Feelings & Faces,chsx,Head scratch moment
+Confused,Feelings & Faces,chsx,Puzzled and unsure
 Embarrassed,Feelings & Faces,chsx,Cheeks turn red
 Worried,Feelings & Faces,chwsx,Biting your nails
 Cheerful,Feelings & Faces,hsx,Bright and upbeat
@@ -186,9 +186,9 @@ Tremble,Feelings & Faces,chwsx,Shake with fear
 Blush,Feelings & Faces,chwsx,Cheeks turn pink
 Sneeze,Feelings & Faces,chwsx,Achoo
 Hiccup,Feelings & Faces,chwsx,Hic
-Cough,Feelings & Faces,chwsx,Clear your throat
+Cough,Feelings & Faces,chwsx,Sound of a cold
 Snore,Feelings & Faces,chwsx,Loud sleeping noise
-Burp,Feelings & Faces,chwsx,Gas from your tummy
+Burp,Feelings & Faces,chwsx,Rude noise after a soda
 Groan,Feelings & Faces,chwsx,Unhappy moan
 Shrug,Feelings & Faces,chwsx,"Shoulders up, I don't know"
 Nod,Feelings & Faces,chsx,Head moves up and down to say yes
@@ -243,18 +243,18 @@ Barbell,Exercise & Fitness,hwsx,Long bar with weights
 Kettlebell,Exercise & Fitness,chsx,Round weight with a handle
 Yoga mat,Exercise & Fitness,h,Where you stretch
 Hula hoop,Exercise & Fitness,ch,
-Bicycle,Exercise & Fitness,chwsx,Pedal power
+Bicycle,Exercise & Fitness,chwsx,Two-wheeler you pedal
 Spin class,Exercise & Fitness,ch,
 Pilates,Exercise & Fitness,hwsx,Core strengthening workout
 Aerobics,Exercise & Fitness,chsx,Dance workout
 Jog,Exercise & Fitness,chsx,Slow run
 Sprint,Exercise & Fitness,chwsx,Run super fast
 Marathon,Exercise & Fitness,hsx,Long race of 26 miles
-Race,Exercise & Fitness,chwsx,Go fastest to the finish
+Race,Exercise & Fitness,chwsx,Contest of speed
 Laps,Exercise & Fitness,hwsx,Rounds around a track
 Heartbeat,Exercise & Fitness,hsx,Thump thump
 Pulse,Exercise & Fitness,hwsx,Felt at your wrist
-Sweat,Exercise & Fitness,chwsx,Body's cooling drops
+Sweat,Exercise & Fitness,chwsx,Drips when you work hard
 Exercise,Exercise & Fitness,chsx,Move to stay fit
 Workout,Exercise & Fitness,chwsx,Fitness session
 Fitness,Exercise & Fitness,hwsx,Being in good shape
@@ -281,7 +281,7 @@ Skating,Exercise & Fitness,chws,
 Rowing,Exercise & Fitness,chws,
 Water bottle,Exercise & Fitness,h,Sip during a workout
 Sneakers,Exercise & Fitness,hsx,Running shoes
-Sweatband,Exercise & Fitness,hsx,Wipes forehead sweat
+Sweatband,Exercise & Fitness,hsx,Headband for the gym
 Pedometer,Exercise & Fitness,hsx,Counts your steps
 Step count,Exercise & Fitness,h,
 Stopwatch,Exercise & Fitness,hsx,Times a race
@@ -307,7 +307,7 @@ Celery,Healthy Food,hwsx,Crunchy green stick
 Cucumber,Healthy Food,hsx,Cool green veggie
 Tomato,Healthy Food,hwsx,Red salad fruit
 Corn,Healthy Food,hwsx,Grows on a cob
-Peas,Healthy Food,hwsx,Little green pod balls
+Peas,Healthy Food,hwsx,Little green pod veggies
 Yogurt,Healthy Food,hwsx,Creamy cultured dairy
 Milk,Healthy Food,hwsx,Dairy drink
 Oatmeal,Healthy Food,hwsx,Warm breakfast cereal
@@ -368,7 +368,7 @@ Nap,Sleep & Bedtime,chsx,Short daytime snooze
 Snooze,Sleep & Bedtime,chwsx,Sleep lightly
 Slumber,Sleep & Bedtime,hwsx,Sleep
 Insomnia,Sleep & Bedtime,hsx,Trouble sleeping
-Sleepwalk,Sleep & Bedtime,chsx,Walk while asleep
+Sleepwalk,Sleep & Bedtime,chsx,"Wander the house at night, unaware"
 Teddy bear,Sleep & Bedtime,ch,
 Night light,Sleep & Bedtime,h,Little glow in the dark
 Alarm clock,Sleep & Bedtime,ch,
@@ -393,14 +393,14 @@ Midnight,Sleep & Bedtime,hsx,12 AM
 Moon,Sleep & Bedtime,hwsx,Glows at night
 Stars,Sleep & Bedtime,hwsx,Twinkle in the night sky
 Pillowcase,Sleep & Bedtime,hsx,Covers your pillow
-Bunk bed,Sleep & Bedtime,h,Beds stacked on each other
+Bunk bed,Sleep & Bedtime,h,Two-level sleeping set for kids
 Crib,Sleep & Bedtime,hwsx,Baby's bed
 Nightgown,Sleep & Bedtime,hsx,Long sleeping dress
 Dozing,Sleep & Bedtime,hws,
 Sleepyhead,Sleep & Bedtime,hs,
 Early bird,Sleep & Bedtime,h,
 Night owl,Sleep & Bedtime,h,
-Toothpaste,Hygiene,hsx,Minty paste for brushing
+Toothpaste,Hygiene,hsx,Squeezed onto a brush
 Floss,Hygiene,chwsx,String for between teeth
 Mouthwash,Hygiene,chsx,Swish and spit
 Comb,Hygiene,chwsx,Fixes tangled hair

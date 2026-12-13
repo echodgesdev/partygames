@@ -79,12 +79,12 @@ const STR = {
   codeWrong: 'That code is not right.',
   unlock: 'Unlock',
   stamped: 'stamped',
-  demoLine: 'Welcome to the demo. Have a play!',
-  openingDemo: 'Opening the demo party…',
-  demoFailed: 'The demo party would not open.',
+  demoLine: 'Let the games begin!',
+  openingDemo: 'Setting up Quick Play…',
+  demoFailed: 'Quick Play would not open.',
 };
 
-// #/demo: puts the built-in demo party on this phone, enters it as its guest and lands in its lobby with the splash.
+// #/play (Quick Play): puts the built-in sample party on this phone, enters it as its guest and lands in its lobby with the splash.
 export function mountDemo(root, params = {}) {
   let disposed = false;
   root.replaceChildren(div('status', STR.openingDemo));

@@ -86,6 +86,7 @@
 
 .guest-share-actions {
   display: flex;
+  flex: 1 1 100%;
   gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
@@ -218,52 +219,20 @@
   }
 }
 
-/* Try A Demo Party (components/demo.js): its row in the bottom stack (.bottom-docks, header.css), and the access-code tip
-   beside the locked Trivia card's lock. */
-.demo-dock {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 6px;
-  min-height: 52px;
-  padding: 6px;
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--r-lg);
-  background: var(--glass-nav);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: var(--shadow-lg);
-  color: var(--nav-fg);
+/* Quick Play (components/demo.js): the share sheet's made-up guests warning and Make It Your Own, and the access-code
+   tip beside the locked Trivia card's lock. */
+.demo-qr {
+  --qr-max: min(220px, 30dvh);
 }
 
-.demo-dock .seg-toggle,
-.demo-dock .demo-start {
-  min-width: 0;
-  min-height: 38px;
+.demo-warning {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
 }
 
-.demo-dock .seg-toggle {
-  display: flex;
-  background: color-mix(in srgb, var(--nav-fg) 10%, transparent);
-}
-
-.demo-dock .seg-toggle .btn {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 32px;
-  padding: 0 6px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.demo-dock .demo-start {
-  gap: 5px;
-  padding: 0 8px;
-  border-radius: var(--r-pill);
-  background: var(--accent-grad);
-  color: var(--on-accent);
-  font-size: 13px;
-  white-space: nowrap;
+.demo-own {
+  width: 100%;
 }
 
 .demo-locked {

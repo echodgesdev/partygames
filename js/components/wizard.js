@@ -53,7 +53,7 @@ const STR = {
   partyDate: 'Party date',
   dateHint: 'Shows the party under Coming up until the day has passed.',
   wait: 'Lock Games Until The Party Day',
-  waitHint: 'Send the link early: guests can join now and see a countdown, and the games open on the day. You can always play them.',
+  waitHint: 'Send the link early. Guests can join now and see a countdown, and the games open on party day. You can always play them yourself.',
   madeOne: 'Already made one?',
   editParty: 'Edit A Party',
   theme: 'Theme',

@@ -5,18 +5,18 @@ Wedding Cake,Cake & Food,h,Tiered dessert for the couple
 Wedding Dress,Attire & Rings,ch,White bridal gown
 Bouquet,Flowers & Decor,chwsx,Bunch of flowers
 Best Man,Wedding People,ch,Groom's top buddy
-Romance,Romance & Dates,chwsx,Love story stuff
+Romance,Romance & Dates,chwsx,Candlelit dinners and flowers
 Romeo and Juliet,Famous Couples,ch,Star-crossed Verona lovers
 Love Song,Songs & Dances,ch,Romantic tune
 Honeymoon,Honeymoon & Travel,hsx,Trip after the wedding
-Valentine,Valentine's & Anniversaries,chsx,February sweetheart
+Valentine,Valentine's & Anniversaries,chsx,Sweetheart on February 14
 Proposal,Proposals,chsx,Asking someone to marry you
 Bride,Ceremony,chwsx,She walks down the aisle
 Dance Floor,Reception,h,Where guests boogie
 Cake,Cake & Food,chwsx,Sweet baked dessert
 Wedding Gown,Attire & Rings,h,
-Flowers,Flowers & Decor,hwsx,Bloomers in a bouquet
-Maid of Honor,Wedding People,ch,Bride's top friend
+Flowers,Flowers & Decor,hwsx,"Roses and tulips, for example"
+Maid of Honor,Wedding People,ch,Bride's chief attendant
 Love,Romance & Dates,chwsx,Deep affection
 Anthony and Cleopatra,Famous Couples,ch,
 Wedding Song,Songs & Dances,ch,
@@ -29,7 +29,7 @@ Cake Topper,Cake & Food,h,
 Gown,Attire & Rings,hwsx,Long formal dress
 Rose Bouquet,Flowers & Decor,h,
 Bridesmaid,Wedding People,chsx,Bride's attendant
-Kiss,Romance & Dates,chwsx,Lip-to-lip greeting
+Kiss,Romance & Dates,chwsx,Touch with the lips
 Antony and Cleopatra,Famous Couples,ch,
 Our Song,Songs & Dances,ch,
 Getaway,Honeymoon & Travel,hwsx,Short escape trip
@@ -47,10 +47,10 @@ Slow Jam,Songs & Dances,ch,
 Vacation,Honeymoon & Travel,hsx,Time off from work
 Valentine's Card,Valentine's & Anniversaries,ch,
 Engaged,Proposals,chwsx,Promised to wed
-Ceremony,Ceremony,chsx,The vows happen here
+Ceremony,Ceremony,chsx,Where the vows are exchanged
 Mother Son Dance,Reception,h,
 Cake Cutting,Cake & Food,ch,
-Tux,Attire & Rings,hsx,Short for a formal black suit
+Tux,Attire & Rings,hsx,"Groom's formal outfit, for short"
 Red Rose,Flowers & Decor,h,
 Flower Girl,Wedding People,ch,Little girl who tosses petals
 Cuddle,Romance & Dates,chwsx,Snuggle up close
@@ -122,7 +122,7 @@ Ring Box,Proposals,ch,
 Minister,Ceremony,chsx,Clergy member who may officiate
 Champagne Toast,Reception,h,
 Sugar Flowers,Cake & Food,h,
-Corsage,Attire & Rings,hwsx,Wrist flower
+Corsage,Attire & Rings,hwsx,Flower worn on the wrist
 Daisy,Flowers & Decor,hwsx,White flower with yellow center
 Mother of the Bride,Wedding People,ch,
 Love Triangle,Romance & Dates,ch,
@@ -132,7 +132,7 @@ Bahamas,Honeymoon & Travel,hwsx,Caribbean island nation
 Cupid's Arrow,Valentine's & Anniversaries,ch,
 Velvet Box,Proposals,ch,
 Priest,Ceremony,chwsx,Clergy member
-Cheers,Reception,hwsx,Toast word
+Cheers,Reception,hwsx,Word said when glasses clink
 Cupcake Tower,Cake & Food,h,
 Wedding Ring,Attire & Rings,ch,Band on the finger
 Sunflower,Flowers & Decor,hsx,Tall yellow bloom
@@ -159,7 +159,7 @@ Chapel,Ceremony,chwsx,Small place of worship
 Place Card,Reception,h,
 Groom's Cake,Cake & Food,h,
 Diamond,Attire & Rings,chwsx,Sparkly gem
-Carnation,Flowers & Decor,hsx,Frilly boutonniere flower
+Carnation,Flowers & Decor,hsx,Frilly flower often worn on a lapel
 Brother-in-law,Wedding People,ch,
 Butterflies,Romance & Dates,chsx,Fluttering feeling in your stomach
 Pyramus and Thisbe,Famous Couples,ch,
@@ -206,13 +206,13 @@ Beach Proposal,Proposals,ch,
 Veil,Ceremony,chwsx,Bridal face covering
 Table Number,Reception,h,
 Dessert Table,Cake & Food,h,
-Ring,Attire & Rings,chwsx,Finger circle
+Ring,Attire & Rings,chwsx,Circle of gold on a finger
 Gardenia,Flowers & Decor,hsx,Fragrant white blossom
 Husband,Wedding People,chwsx,Married man
 Heart,Romance & Dates,chwsx,Symbol of love
 Hades and Persephone,Famous Couples,ch,
 Dip,Songs & Dances,chsx,Dramatic dance lean
-Mexico,Honeymoon & Travel,hwsx,Land of Cancun
+Mexico,Honeymoon & Travel,hwsx,Country with Cancun
 Heart Balloon,Valentine's & Anniversaries,ch,
 Mountain Proposal,Proposals,ch,
 Processional,Ceremony,chsx,Entry march of the wedding party
@@ -278,19 +278,19 @@ Ring in the Cake,Proposals,ch,
 Exchange Rings,Ceremony,ch,
 Ballroom,Reception,hsx,Large hall for dancing
 Petit Fours,Cake & Food,h,
-Pearl,Attire & Rings,hwsx,Oyster gem
+Pearl,Attire & Rings,hwsx,Gem from an oyster
 Greenery,Flowers & Decor,hsx,Leafy decoration
 Sweetheart,Wedding People,chsx,Dear one
 Candlelit Dinner,Romance & Dates,ch,
 Mr Darcy,Famous Couples,ch,
 Wedding Bells Song,Songs & Dances,ch,
 Niagara Falls,Honeymoon & Travel,h,
-Anniversary,Valentine's & Anniversaries,chsx,Yearly wedding remembrance
+Anniversary,Valentine's & Anniversaries,chsx,Yearly celebration of a wedding
 Ring in Champagne,Proposals,ch,
 Say I Do,Ceremony,ch,
 Tent,Reception,hwsx,Outdoor reception cover
 Cookies,Cake & Food,hwsx,Sweet baked bites
-Pearls,Attire & Rings,hwsx,Oyster gems
+Pearls,Attire & Rings,hwsx,Gems from oysters
 Ivy,Flowers & Decor,hsx,Climbing green vine
 Partner,Wedding People,chwsx,Significant other
 Romantic Dinner,Romance & Dates,ch,
@@ -312,7 +312,7 @@ Vegas,Honeymoon & Travel,hwsx,Sin City
 First Anniversary,Valentine's & Anniversaries,ch,
 Yes,Proposals,chsx,Answer to a proposal
 Give Away the Bride,Ceremony,ch,
-Photo Booth,Reception,ch,Silly picture box
+Photo Booth,Reception,ch,Booth for silly snapshots
 Ice Cream Cart,Cake & Food,h,
 Necklace,Attire & Rings,hsx,Neck jewelry
 Flower Crown,Flowers & Decor,h,
@@ -411,7 +411,7 @@ Rehearsal Dinner,Ceremony,ch,
 Cash Dance,Reception,h,
 Entree,Cake & Food,hwsx,Main course
 Cathedral Train,Attire & Rings,h,
-Petals,Flowers & Decor,hwsx,Flower girl's throwables
+Petals,Flowers & Decor,hwsx,What flower girls toss
 Godparent,Wedding People,chsx,Baptism sponsor
 Walk on the Beach,Romance & Dates,ch,
 Juliet,Famous Couples,chwsx,Romeo's lover
@@ -432,7 +432,7 @@ Snorkeling,Honeymoon & Travel,chsx,Swimming with a breathing tube
 Ruby Anniversary,Valentine's & Anniversaries,ch,
 Announcement,Proposals,chsx,Engagement news
 Elope,Ceremony,chwsx,Run off to marry in secret
-Bouquet Toss,Reception,ch,Throwing flowers at singles
+Bouquet Toss,Reception,ch,Single guests try to catch it
 Chicken,Cake & Food,hwsx,Popular dinner choice
 Satin,Attire & Rings,hwsx,Shiny smooth fabric
 Flower Wall,Flowers & Decor,h,
@@ -447,7 +447,7 @@ Courthouse Wedding,Ceremony,ch,
 Garter Toss,Reception,ch,
 Salmon,Cake & Food,hwsx,Pink fish entree
 Silk,Attire & Rings,hwsx,Smooth luxurious fabric
-Ribbon,Flowers & Decor,hwsx,Satin bow strip
+Ribbon,Flowers & Decor,hwsx,Strip of fabric for tying a bow
 Florist,Wedding People,chwsx,Arranges the bouquets
 Boat Ride,Romance & Dates,ch,
 Guinevere,Famous Couples,chsx,Arthur's queen
@@ -471,7 +471,7 @@ Wedding Date,Ceremony,ch,
 Conga Line,Reception,ch,
 Vegetarian,Cake & Food,hsx,Meatless meal option
 Bodice,Attire & Rings,hwsx,Fitted top of a gown
-Candle,Flowers & Decor,hwsx,Romantic flame
+Candle,Flowers & Decor,hwsx,Wax stick that sets a mood
 Bartender,Wedding People,chsx,Mixes the drinks
 Ferris Wheel,Romance & Dates,ch,
 Psyche,Famous Couples,chwsx,Cupid's bride

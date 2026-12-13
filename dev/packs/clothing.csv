@@ -1,72 +1,72 @@
 word,category,games,clue
 Shirt,Clothes,chwsx,Buttoned top
-Shoes,Shoes,hwsx,Footwear pair
+Shoes,Shoes,hwsx,"Sneakers or loafers, say"
 Hat,Hats and Headwear,chsx,Worn on your head
 Belt,Accessories,chwsx,Holds up pants
 Ring,Jewelry,chwsx,Worn on a finger
 Costume,Costumes and Uniforms,chwsx,Halloween outfit
-Cotton,Fabrics and Patterns,hwsx,Soft plant fiber
+Cotton,Fabrics and Patterns,hwsx,Fluffy fiber from a plant
 Needle,Sewing and Laundry,chwsx,Sewing tool
-Comb,Beauty and Grooming,chwsx,Tames hair
+Comb,Beauty and Grooming,chwsx,Tames messy hair
 Backpack,Bags,chsx,Carried on both shoulders
 T-shirt,Clothes,ch,
-Sneakers,Shoes,chsx,Gym footwear
-Cap,Hats and Headwear,chsx,Baseball topper
-Tie,Accessories,chsx,Dad's neckwear
+Sneakers,Shoes,chsx,Gym shoes
+Cap,Hats and Headwear,chsx,Baseball player's headwear
+Tie,Accessories,chsx,Knotted at the neck with a suit
 Necklace,Jewelry,chsx,Worn around the neck
 Uniform,Costumes and Uniforms,hwsx,School or team outfit
-Wool,Fabrics and Patterns,hwsx,Sheep's coat
+Wool,Fabrics and Patterns,hwsx,Yarn from sheep
 Thread,Sewing and Laundry,hwsx,Pulled through a needle
-Brush,Beauty and Grooming,chwsx,Hairdresser's tool
-Purse,Bags,chwsx,Handbag
+Brush,Beauty and Grooming,chwsx,Smooths your hair
+Purse,Bags,chwsx,Small bag for your wallet
 Pants,Clothes,chwsx,Covers both legs
-Boots,Shoes,chwsx,Tall footwear
+Boots,Shoes,chwsx,Cowboy footwear
 Baseball cap,Hats and Headwear,h,
 Necktie,Accessories,hws,
 Bracelet,Jewelry,chsx,Wrist jewelry
 Mask,Costumes and Uniforms,chwsx,Face cover
-Silk,Fabrics and Patterns,hwsx,Worm-made luxury fabric
+Silk,Fabrics and Patterns,hwsx,Fabric spun by worms
 Thimble,Sewing and Laundry,hwsx,Finger protector for sewing
 Toothbrush,Beauty and Grooming,chsx,Dental cleaner
-Handbag,Bags,chwsx,Fashionable carrier
-Jeans,Clothes,hwsx,Blue denim bottoms
+Handbag,Bags,chwsx,"Designer purse, say"
+Jeans,Clothes,hwsx,Blue denim pants
 Sandals,Shoes,chwsx,Open-toed summer shoes
 Beanie,Hats and Headwear,chwsx,Knit winter cap
 Bow tie,Accessories,ch,Formal neckwear
-Earrings,Jewelry,chsx,Ear jewelry
+Earrings,Jewelry,chsx,Studs and hoops
 Cape,Costumes and Uniforms,chws,
 Denim,Fabrics and Patterns,hwsx,Jeans fabric
 Scissors,Sewing and Laundry,chsx,Cutting tool
-Toothpaste,Beauty and Grooming,chsx,Minty paste
-Briefcase,Bags,chsx,Business bag
-Dress,Clothes,chwsx,One-piece for a party
+Toothpaste,Beauty and Grooming,chsx,Squeezed onto a brush
+Briefcase,Bags,chsx,Bag carried to the office
+Dress,Clothes,chwsx,One-piece outfit with a skirt
 Slippers,Shoes,chsx,Worn around the house
 Cowboy hat,Hats and Headwear,ch,
-Gloves,Accessories,chwsx,Hand warmers
+Gloves,Accessories,chwsx,Keep your fingers warm
 Watch,Jewelry,chws,
-Wings,Costumes and Uniforms,chwsx,Fairy accessory
+Wings,Costumes and Uniforms,chwsx,Fairy costume add-on
 Leather,Fabrics and Patterns,hwsx,Tanned hide
 Sewing machine,Sewing and Laundry,ch,
 Razor,Beauty and Grooming,chwsx,Shaving tool
 Suitcase,Bags,chsx,Trip luggage
 Skirt,Clothes,chwsx,Hangs from the waist
-Flip-flops,Shoes,ch,Beach footwear that slap
+Flip-flops,Shoes,ch,Beach sandals that slap
 Top hat,Hats and Headwear,ch,Magician's tall hat
-Mittens,Accessories,chwsx,Fingerless-hand warmers
+Mittens,Accessories,chwsx,Gloves without finger slots
 Pendant,Jewelry,hwsx,Hangs from a chain
 Wand,Costumes and Uniforms,chwsx,Wizard's tool
 Linen,Fabrics and Patterns,hwsx,Cool summer cloth
 Button,Sewing and Laundry,hwsx,Shirt fastener
-Shampoo,Beauty and Grooming,chwsx,Hair wash
+Shampoo,Beauty and Grooming,chwsx,Lathered in the shower
 Duffel bag,Bags,ch,
 Jacket,Clothes,chwsx,Light outer layer
-Heels,Shoes,chwsx,High-lifted shoes
+Heels,Shoes,chwsx,Shoes that add height
 Sombrero,Hats and Headwear,chsx,Wide Mexican hat
 Sunglasses,Accessories,chsx,Shades
 Locket,Jewelry,hwsx,Hinged keepsake charm
 Halo,Costumes and Uniforms,chwsx,Angel's ring
 Velvet,Fabrics and Patterns,hwsx,Soft plush cloth
-Zipper,Sewing and Laundry,chwsx,Zips shut
+Zipper,Sewing and Laundry,chwsx,Slides up to close a jacket
 Conditioner,Beauty and Grooming,hsx,Hair softener
 Tote bag,Bags,ch,
 Coat,Clothes,chwsx,Winter outer layer
@@ -82,7 +82,7 @@ Messenger bag,Bags,h,
 Sweater,Clothes,chwsx,Knit pullover
 Loafers,Shoes,hwsx,Slip-on shoes
 Fedora,Hats and Headwear,hwsx,Detective's hat
-Anklet,Jewelry,hwsx,Ankle jewelry
+Anklet,Jewelry,hwsx,Chain worn near your foot
 Superhero costume,Costumes and Uniforms,ch,
 Lace,Fabrics and Patterns,hwsx,Delicate open weave
 Seam,Sewing and Laundry,hwsx,Where fabrics join
@@ -95,7 +95,7 @@ Suspenders,Accessories,chsx,Straps that hold up pants
 Brooch,Jewelry,hwsx,Pin on a lapel
 Pirate costume,Costumes and Uniforms,ch,
 Fleece,Fabrics and Patterns,hwsx,Soft warm polyester
-Stitch,Sewing and Laundry,hwsx,One thread loop
+Stitch,Sewing and Laundry,hwsx,One pass of the needle
 Perfume,Beauty and Grooming,chwsx,Fragrance
 Satchel,Bags,hwsx,Shoulder bag
 Socks,Clothes,chwsx,Worn inside shoes
@@ -108,10 +108,10 @@ Corduroy,Fabrics and Patterns,hsx,Ribbed fabric
 Pattern,Sewing and Laundry,hws,
 Cologne,Beauty and Grooming,hwsx,Men's scent
 Clutch,Bags,hwsx,Small evening bag
-Underwear,Clothes,hsx,Undergarments
+Underwear,Clothes,hsx,Worn beneath your clothes
 Snow boots,Shoes,h,
 Straw hat,Hats and Headwear,h,
-Umbrella,Accessories,chsx,Rainy day cover
+Umbrella,Accessories,chsx,Opens up in the rain
 Chain,Jewelry,hwsx,Linked jewelry
 Cowboy costume,Costumes and Uniforms,ch,
 Flannel,Fabrics and Patterns,hwsx,Cozy plaid cloth
@@ -155,16 +155,16 @@ Emerald,Jewelry,hwsx,Green gem
 Witch costume,Costumes and Uniforms,ch,
 Rayon,Fabrics and Patterns,hwsx,Artificial silk
 Washer,Sewing and Laundry,chwsx,Cleans your clothes
-Eyeliner,Beauty and Grooming,hsx,Eye outliner
+Eyeliner,Beauty and Grooming,hsx,Draws a line on the lid
 Sports bag,Bags,h,
-Cardigan,Clothes,chsx,Buttoned knit
+Cardigan,Clothes,chsx,Button-up knit sweater
 Moccasins,Shoes,hsx,Soft leather shoes
 Crown,Hats and Headwear,chwsx,King's headwear
 Tie clip,Accessories,h,
 Sapphire,Jewelry,hsx,Blue gem
 Vampire cape,Costumes and Uniforms,ch,
 Cashmere,Fabrics and Patterns,hsx,Luxury goat wool
-Dryer,Sewing and Laundry,chwsx,Heated tumbler
+Dryer,Sewing and Laundry,chwsx,Tumbles your wet laundry
 Eye shadow,Beauty and Grooming,h,
 Diaper bag,Bags,h,
 Leggings,Clothes,hsx,Stretchy pants
@@ -254,7 +254,7 @@ Burlap,Fabrics and Patterns,hwsx,Potato sack cloth
 Fabric softener,Sewing and Laundry,h,
 Tweezers,Beauty and Grooming,chsx,Pluck with these
 Cooler bag,Bags,h,
-Raincoat,Clothes,chsx,Keeps you dry
+Raincoat,Clothes,chsx,Keeps you dry in a storm
 Stilettos,Shoes,hs,
 Ski mask,Hats and Headwear,ch,
 Hair tie,Accessories,h,
@@ -292,7 +292,7 @@ Engagement ring,Jewelry,h,
 Doctor coat,Costumes and Uniforms,h,
 Taffeta,Fabrics and Patterns,hwsx,Crisp silk-like fabric
 Lint roller,Sewing and Laundry,h,
-Hairspray,Beauty and Grooming,chsx,Hold in a can
+Hairspray,Beauty and Grooming,chsx,Aerosol that holds your style
 Coin purse,Bags,h,
 Oxfords,Shoes,hwsx,Lace-up dress shoes
 Hairnet,Hats and Headwear,chws,
@@ -310,7 +310,7 @@ Cummerbund,Accessories,hs,
 Signet ring,Jewelry,h,
 Scrubs,Costumes and Uniforms,hwsx,Surgeon's clothes
 Fur,Fabrics and Patterns,hsx,Animal coat
-Laundromat,Sewing and Laundry,hsx,Coin washing place
+Laundromat,Sewing and Laundry,hsx,Coin-operated laundry shop
 Hair clip,Beauty and Grooming,h,
 Book bag,Bags,h,
 Robe,Clothes,chwsx,Worn after a shower
@@ -348,7 +348,7 @@ Pin,Accessories,hs,
 Hoop earrings,Jewelry,h,
 Flight suit,Costumes and Uniforms,ch,
 Polka dots,Fabrics and Patterns,h,Spotty pattern
-Drawer,Sewing and Laundry,hwsx,Sliding box
+Drawer,Sewing and Laundry,hwsx,Slides out of a dresser
 Deodorant,Beauty and Grooming,chsx,Underarm freshener
 Carry-on,Bags,h,Plane cabin bag
 Swimsuit,Clothes,chsx,Beach wear
@@ -359,7 +359,7 @@ Clip-on earrings,Jewelry,h,
 Spacesuit,Costumes and Uniforms,chs,
 Checkered,Fabrics and Patterns,hsx,Chessboard pattern
 Folded,Sewing and Laundry,hws,
-Sunscreen,Beauty and Grooming,chsx,Burn protector
+Sunscreen,Beauty and Grooming,chsx,Lotion that blocks UV rays
 Garment bag,Bags,h,
 Bikini,Clothes,chwsx,Two-piece swimsuit
 Running shoes,Shoes,h,
@@ -393,7 +393,7 @@ Slip-ons,Shoes,h,
 Wristband,Accessories,hs,
 Crown jewels,Jewelry,ch,
 Judo gi,Costumes and Uniforms,ch,
-Camouflage,Fabrics and Patterns,hsx,Hidden-in-the-woods print
+Camouflage,Fabrics and Patterns,hsx,Green-and-brown hunting print
 Spin cycle,Sewing and Laundry,ch,
 Cotton swab,Beauty and Grooming,h,
 Bag of tricks,Bags,h,
@@ -464,7 +464,7 @@ Marching band uniform,Costumes and Uniforms,ch,
 Zebra stripes,Fabrics and Patterns,h,
 Shrink,Sewing and Laundry,chwsx,Get smaller in the wash
 Loofah,Beauty and Grooming,hwsx,Scrubbing sponge
-Mailbag,Bags,hwsx,Postal carrier
+Mailbag,Bags,hwsx,Mail carrier's sack
 Tights,Clothes,hwsx,Dancer's leg wear
 Shoelace,Shoes,chsx,Ties your sneaker
 Tricorn,Hats and Headwear,hws,

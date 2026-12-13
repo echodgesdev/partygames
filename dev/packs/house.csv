@@ -4,7 +4,7 @@ Couch,Furniture,chwsx,Sofa
 Refrigerator,Appliances,hsx,Keeps food cold
 Hammer,Tools,chwsx,Pounds nails
 Sweeping,Chores,chsx,Using a broom
-Toilet,Bathroom,chwsx,Flushable fixture
+Toilet,Bathroom,chwsx,Bathroom fixture you flush
 Lawn mower,Garden & Yard,ch,
 Teddy bear,Toys & Games,ch,
 Pencil,Office Supplies,chwsx,Has an eraser
@@ -13,35 +13,35 @@ Bedroom,Rooms,chwsx,Place to sleep
 Bed,Furniture,chsx,Where you sleep
 Microwave,Appliances,chsx,Heats leftovers fast
 Screwdriver,Tools,chsx,Turns screws
-Mopping,Chores,chwsx,Wet floor cleaning
-Bathtub,Bathroom,chwsx,Soak in it
+Mopping,Chores,chwsx,Floor-cleaning chore with a bucket
+Bathtub,Bathroom,chwsx,Where you soak with bubbles
 Garden hose,Garden & Yard,ch,
-Doll,Toys & Games,chwsx,Child's figure
+Doll,Toys & Games,chwsx,"Barbie, for one"
 Pen,Office Supplies,chsx,Writes in ink
 Whisk,Kitchen Gadgets,chwsx,Beats eggs
-Bathroom,Rooms,chsx,Room with a tub
-Table,Furniture,chwsx,Dining furniture
+Bathroom,Rooms,chsx,Room with a toilet and sink
+Table,Furniture,chwsx,Where dinner is served
 Oven,Appliances,chwsx,Bakes cookies
-Wrench,Tools,chwsx,Bolt turner
-Vacuuming,Chores,chsx,Suction cleaning
-Shower,Bathroom,chwsx,Overhead spray
+Wrench,Tools,chwsx,Tool for turning bolts
+Vacuuming,Chores,chsx,Cleaning the carpet with a machine
+Shower,Bathroom,chwsx,Stand under it to get clean
 Sprinkler,Garden & Yard,chsx,Waters the grass
 Action figure,Toys & Games,ch,
 Eraser,Office Supplies,chwsx,Removes pencil marks
-Ladle,Kitchen Gadgets,chwsx,Soup server
+Ladle,Kitchen Gadgets,chwsx,Scoop for serving soup
 Living room,Rooms,h,
-Chair,Furniture,chwsx,Seat
-Stove,Appliances,hwsx,Cooking range
+Chair,Furniture,chwsx,Seat with a back
+Stove,Appliances,hwsx,Kitchen burners
 Pliers,Tools,hwsx,Grips and bends wire
-Dusting,Chores,chwsx,Feather duster job
+Dusting,Chores,chwsx,Chore of wiping off shelves
 Sink,Bathroom,chwsx,Wash hands here
 Rake,Garden & Yard,chwsx,Gathers leaves
 Building blocks,Toys & Games,ch,
-Stapler,Office Supplies,chwsx,Binds pages
+Stapler,Office Supplies,chwsx,Clips papers together
 Colander,Kitchen Gadgets,hsx,Drains pasta
 Garage,Rooms,chwsx,Home for the car
 Desk,Furniture,chwsx,Office furniture
-Dishwasher,Appliances,hsx,Plate cleaner
+Dishwasher,Appliances,hsx,Machine that cleans plates and cups
 Saw,Tools,chsx,Cuts wood
 Washing dishes,Chores,ch,
 Faucet,Bathroom,chwsx,Tap
@@ -56,8 +56,8 @@ Drill,Tools,chwsx,Makes holes
 Doing laundry,Chores,ch,
 Towel,Bathroom,chwsx,Dry off with it
 Wheelbarrow,Garden & Yard,chsx,One-wheeled cart
-Puzzle,Toys & Games,chwsx,Jigsaw piece set
-Scissors,Office Supplies,chsx,Cut paper
+Puzzle,Toys & Games,chwsx,"Jigsaw, for one"
+Scissors,Office Supplies,chsx,Snip paper with these
 Cutting board,Kitchen Gadgets,h,
 Attic,Rooms,chwsx,Space under the roof
 Dresser,Furniture,chwsx,Drawers for clothes
@@ -71,17 +71,17 @@ Tape,Office Supplies,chwsx,Sticky roll
 Can opener,Kitchen Gadgets,ch,
 Hallway,Rooms,hwsx,Narrow passage inside
 Nightstand,Furniture,chsx,Bedside table
-Toaster,Appliances,chwsx,Pops up bread
+Toaster,Appliances,chwsx,Kitchen gadget that browns bread slices
 Screw,Tools,chwsx,Threaded fastener
 Making the bed,Chores,ch,
 Toothpaste,Bathroom,chsx,Minty paste
 Watering can,Garden & Yard,ch,
-Checkers,Toys & Games,chsx,Jumping game
+Checkers,Toys & Games,chsx,Red and black board game with jumps
 Ruler,Office Supplies,chwsx,Measures inches
 Bottle opener,Kitchen Gadgets,h,
 Closet,Rooms,chwsx,Small room for clothes
-Armchair,Furniture,hsx,Single seat
-Blender,Appliances,chwsx,Makes smoothies
+Armchair,Furniture,hsx,Cozy seat for one
+Blender,Appliances,chwsx,Kitchen gadget for making smoothies
 Tape measure,Tools,ch,Retractable ruler
 Taking out the trash,Chores,ch,
 Soap,Bathroom,chwsx,Lathers up
@@ -90,24 +90,24 @@ Chess,Toys & Games,chwsx,Kings and queens game
 Notebook,Office Supplies,hsx,Spiral pad
 Corkscrew,Kitchen Gadgets,chs,
 Pantry,Rooms,hwsx,Food storage nook
-Recliner,Furniture,chsx,Lounger
+Recliner,Furniture,chsx,Chair that tilts back
 Vacuum cleaner,Appliances,ch,
-Level,Tools,hwsx,Bubble tool
+Level,Tools,hwsx,Builder's tool with a bubble
 Cooking dinner,Chores,ch,
-Shampoo,Bathroom,chwsx,Hair wash
+Shampoo,Bathroom,chwsx,Lather for your hair
 Lawn,Garden & Yard,hwsx,Mowed grass
-Dominoes,Toys & Games,chsx,Tile game
+Dominoes,Toys & Games,chsx,Tiles with dots that you line up
 Highlighter,Office Supplies,hsx,Neon underliner
 Peeler,Kitchen Gadgets,chwsx,Strips potato skins
 Dining room,Rooms,h,
 Rocking chair,Furniture,ch,
-Television,Appliances,chsx,TV
+Television,Appliances,chsx,Set for watching shows
 Ladder,Tools,chwsx,Climb to reach high spots
 Setting the table,Chores,ch,
 Conditioner,Bathroom,hsx,Hair softener
 Grass,Garden & Yard,hwsx,Green blades
 Playing cards,Toys & Games,ch,
-Marker,Office Supplies,hwsx,Felt-tip
+Marker,Office Supplies,hwsx,Felt-tip pen for drawing
 Grater,Kitchen Gadgets,chwsx,Shreds cheese
 Laundry room,Rooms,h,
 Bunk bed,Furniture,ch,
@@ -118,11 +118,11 @@ Mirror,Bathroom,chwsx,Glass that reflects
 Flowerbed,Garden & Yard,hs,
 Dice,Toys & Games,chwsx,Rolled for numbers
 Calculator,Office Supplies,chsx,Number cruncher
-Tongs,Kitchen Gadgets,chwsx,Grabbing utensil
+Tongs,Kitchen Gadgets,chwsx,Kitchen grabber for hot food
 Porch,Rooms,chwsx,Covered entrance
 Ottoman,Furniture,chwsx,Footrest
 Air conditioner,Appliances,h,
-Paintbrush,Tools,chsx,Bristled tool
+Paintbrush,Tools,chsx,Tool with bristles for a wall or canvas
 Mowing the lawn,Chores,ch,
 Hairbrush,Bathroom,chsx,Tangle remover
 Hedge,Garden & Yard,hwsx,Trimmed bush
@@ -135,9 +135,9 @@ Heater,Appliances,chwsx,Warms a room
 Paint roller,Tools,ch,
 Raking leaves,Chores,ch,
 Comb,Bathroom,chwsx,Hair tool
-Tree,Garden & Yard,chwsx,Leafy plant
+Tree,Garden & Yard,chwsx,Tall plant with a trunk
 Jump rope,Toys & Games,ch,
-Binder,Office Supplies,hwsx,Ring holder
+Binder,Office Supplies,hwsx,Three-ring school holder
 Measuring spoon,Kitchen Gadgets,h,
 Nursery,Rooms,hwsx,Baby's room
 Bench,Furniture,chwsx,Park seat
@@ -155,9 +155,9 @@ Kettle,Appliances,chwsx,Boils water for tea
 Sandpaper,Tools,chsx,Smooths wood
 Watering plants,Chores,ch,
 Shaving cream,Bathroom,h,
-Compost,Garden & Yard,hwsx,Rotting garden mix
+Compost,Garden & Yard,hwsx,Rotting scraps that feed a garden
 Yo-yo,Toys & Games,ch,
-Stamp,Office Supplies,hwsx,Postage
+Stamp,Office Supplies,hwsx,Put it on a letter
 Frying pan,Kitchen Gadgets,h,
 Study,Rooms,hwsx,Reading room
 Dining table,Furniture,h,
@@ -172,7 +172,7 @@ Saucepan,Kitchen Gadgets,hs,
 Playroom,Rooms,hs,
 Wardrobe,Furniture,chsx,Clothes cabinet
 Iron,Appliances,chwsx,Presses wrinkles out
-Chisel,Tools,chwsx,Wood carver
+Chisel,Tools,chwsx,Tool for carving wood
 Feeding the cat,Chores,ch,
 Bath mat,Bathroom,h,
 Seeds,Garden & Yard,chwsx,Planted to grow
@@ -204,7 +204,7 @@ Hammock,Furniture,chwsx,Hanging bed
 Telephone,Appliances,chs,
 Cleaning windows,Chores,ch,
 Loofah,Bathroom,chws,
-Scarecrow,Garden & Yard,chsx,Field guard
+Scarecrow,Garden & Yard,chsx,Straw figure guarding a cornfield
 Toy car,Toys & Games,ch,
 Index cards,Office Supplies,h,
 Cookie cutter,Kitchen Gadgets,h,
@@ -225,17 +225,17 @@ Organizing the closet,Chores,ch,
 Rubber duck,Bathroom,ch,Floating bath toy
 Trellis,Garden & Yard,hwsx,Climbing plant frame
 Rocking horse,Toys & Games,ch,
-Printer,Office Supplies,chwsx,Paper outputter
+Printer,Office Supplies,chwsx,Office machine that spits out pages
 Potholder,Kitchen Gadgets,hs,
 Cellar,Rooms,hwsx,Wine storage spot
-Mattress,Furniture,chsx,Bed's soft layer
+Mattress,Furniture,chsx,Soft pad you sleep on
 Smoke detector,Appliances,h,
 Glue,Tools,chwsx,Adhesive
 Washing the car,Chores,ch,
 Scale,Bathroom,chwsx,Weighs you
 Swing set,Garden & Yard,ch,
-Slinky,Toys & Games,chwsx,Stair-walking spring
-Scanner,Office Supplies,hwsx,Copies images
+Slinky,Toys & Games,chwsx,Toy spring that walks down stairs
+Scanner,Office Supplies,hwsx,Digitizes paper documents
 Apron,Kitchen Gadgets,chwsx,Cook's cover
 Loft,Rooms,hwsx,Space above
 Pillow,Furniture,chwsx,Head rest
@@ -254,18 +254,18 @@ Hanging clothes,Chores,ch,
 Cotton balls,Bathroom,h,
 Trampoline,Garden & Yard,chsx,Bouncy surface
 Etch A Sketch,Toys & Games,h,
-Keyboard,Office Supplies,chsx,Typing board
-Knife,Kitchen Gadgets,chwsx,Slicer
+Keyboard,Office Supplies,chsx,Where the letter keys are
+Knife,Kitchen Gadgets,chwsx,Sharp tool for slicing
 Mudroom,Rooms,hws,
 Quilt,Furniture,chwsx,Patchwork cover
 Garbage disposal,Appliances,h,
-Flashlight,Tools,chsx,Battery torch
+Flashlight,Tools,chsx,Handheld battery light
 Putting away toys,Chores,ch,
 Tissues,Bathroom,chwsx,Sneeze catchers
 Slide,Garden & Yard,chwsx,Playground ramp
 Crayons,Toys & Games,chwsx,Waxy coloring sticks
 Monitor,Office Supplies,hwsx,Computer screen
-Fork,Kitchen Gadgets,chwsx,Tined utensil
+Fork,Kitchen Gadgets,chwsx,Eating tool with tines
 Library,Rooms,hwsx,Book room
 Curtains,Furniture,chsx,Window drapes
 Stand mixer,Appliances,h,
@@ -322,9 +322,9 @@ Socket set,Tools,h,
 Polishing silverware,Chores,ch,
 Toilet brush,Bathroom,h,
 Fire pit,Garden & Yard,h,
-Scooter,Toys & Games,chwsx,Kick ride
+Scooter,Toys & Games,chwsx,Two-wheeled ride you push with one foot
 Whiteboard,Office Supplies,hsx,Dry-erase surface
-Teapot,Kitchen Gadgets,chwsx,Tea server
+Teapot,Kitchen Gadgets,chwsx,"I'm a little ___, short and stout"
 Floor,Rooms,hwsx,What you walk on
 Clock,Furniture,chwsx,Tells time
 Popcorn maker,Appliances,h,
@@ -332,7 +332,7 @@ Hacksaw,Tools,chws,
 Sewing a button,Chores,ch,
 Hamper,Bathroom,hwsx,Dirty clothes basket
 Fountain,Garden & Yard,chsx,Spouting water feature
-Skateboard,Toys & Games,chsx,Board with wheels
+Skateboard,Toys & Games,chsx,Ride with four wheels for tricks
 Chalkboard,Office Supplies,hsx,Teacher's writing surface
 Pitcher,Kitchen Gadgets,chwsx,Lemonade container
 Wall,Rooms,hwsx,Room divider
@@ -350,8 +350,8 @@ Vase,Furniture,chwsx,Flower holder
 Hair dryer,Appliances,ch,
 Power drill,Tools,h,
 Pulling weeds,Chores,ch,
-Tweezers,Bathroom,chsx,Pluckers
-Mailbox,Garden & Yard,chwsx,Postal box
+Tweezers,Bathroom,chsx,Tiny tool for plucking splinters
+Mailbox,Garden & Yard,chwsx,Where letters are delivered
 Wagon,Toys & Games,chwsx,Red Flyer
 Hole punch,Office Supplies,h,
 Sifter,Kitchen Gadgets,hws,
@@ -361,7 +361,7 @@ Doorbell camera,Appliances,h,
 Sander,Tools,chws,
 Trimming hedges,Chores,ch,
 Lotion,Bathroom,chwsx,Skin moisturizer
-Doghouse,Garden & Yard,hsx,Pup's home
+Doghouse,Garden & Yard,hsx,Snoopy's rooftop bed
 Sled,Toys & Games,chwsx,Snow rider
 Push pin,Office Supplies,h,
 Masher,Kitchen Gadgets,hws,
@@ -371,7 +371,7 @@ Speaker,Appliances,hws,
 Vise,Tools,hws,
 Planting flowers,Chores,ch,
 Sunscreen,Bathroom,chsx,Sunburn protection
-Clothesline,Garden & Yard,chsx,Outdoor dryer
+Clothesline,Garden & Yard,chsx,Rope where wet laundry hangs
 Pogo stick,Toys & Games,ch,
 Thumbtack,Office Supplies,hsx,Bulletin board pin
 Zester,Kitchen Gadgets,hws,
@@ -381,7 +381,7 @@ Light switch,Appliances,h,
 Clamp,Tools,chwsx,Holds things tight
 Painting a wall,Chores,ch,
 Deodorant,Bathroom,chsx,Underarm freshener
-Snowman,Garden & Yard,chwsx,Frosty
+Snowman,Garden & Yard,chwsx,"Frosty, for one"
 Piggy bank,Toys & Games,ch,
 Bulletin board,Office Supplies,h,
 Garlic press,Kitchen Gadgets,h,
@@ -428,7 +428,7 @@ Workbench,Tools,hs,
 Packing lunches,Chores,ch,
 Thermometer,Bathroom,chsx,Fever checker
 Hoe,Garden & Yard,chs,
-Puppet,Toys & Games,chwsx,Hand toy
+Puppet,Toys & Games,chwsx,Toy you move with your hand
 Desk chair,Office Supplies,h,
 Thermos,Kitchen Gadgets,hws,
 Gazebo,Rooms,hws,
@@ -447,7 +447,7 @@ Space heater,Appliances,h,
 Washer,Tools,hwsx,Laundry machine
 Sweeping the porch,Chores,ch,
 Showerhead,Bathroom,hs,
-Greenhouse,Garden & Yard,hsx,Glass plant house
+Greenhouse,Garden & Yard,hsx,Glass building for growing plants
 Video game,Toys & Games,ch,
 Staples,Office Supplies,hws,
 Placemat,Kitchen Gadgets,hs,

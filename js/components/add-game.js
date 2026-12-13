@@ -72,7 +72,7 @@ const STR = {
   gameNameHint: 'Guests see this name on the game card.',
   lock: 'Lock Behind An Access Key',
   lockHint: 'Guests need this key to open the game. Say it out loud when it is time to play.',
-  lockForced: (label) => `${label} is always locked. You say the key out loud so everyone starts together.`,
+  lockForced: (label) => `${label} is always locked. Say the key out loud so everyone starts together.`,
   lockCode: 'Access Key',
   lockPlaceholder: '3-6 characters',
   newCode: 'Suggest Another Key',

@@ -38,14 +38,14 @@ Dallas,US Cities,hwsx,Texas city with Cowboys
 Big Ben,Famous Landmarks,h,
 Yosemite,Natural Wonders,hsx,California park with El Capitan
 Hospital,Types of Places,chsx,Where doctors work
-Oceania,Continents & Oceans,hwsx,Region of the Pacific islands
+Oceania,Continents & Oceans,hwsx,Pacific region that includes Australia
 Brazil,Countries,hwsx,Samba and Carnival nation
 Nevada,US States,hwsx,Home of Las Vegas
 Cairo,World Cities,hwsx,Egypt's capital
 Atlanta,US Cities,hwsx,Georgia's capital
 Leaning Tower of Pisa,Famous Landmarks,ch,
 Old Faithful,Natural Wonders,h,
-Zoo,Types of Places,chsx,Home to caged animals
+Zoo,Types of Places,chsx,Place to see lions and giraffes
 North America,Continents & Oceans,h,
 Egypt,Countries,hwsx,Land of the pyramids
 Arizona,US States,hwsx,Grand Canyon State
@@ -364,12 +364,12 @@ Samoa,Countries,hwsx,Pacific island nation
 Auckland,World Cities,hsx,Biggest city in New Zealand
 Broadway,Famous Landmarks,hsx,New York theater district
 Reef,Natural Wonders,hwsx,Underwater coral ridge
-Igloo,Types of Places,chwsx,Ice house
+Igloo,Types of Places,chwsx,Home built of ice blocks
 Croatia,Countries,hwsx,Adriatic coast nation
 Cancun,World Cities,hwsx,Mexican resort city
 Route 66,Famous Landmarks,h,
 Lagoon,Natural Wonders,hwsx,"Shallow, sheltered waters"
-Treehouse,Types of Places,chsx,Kid's hideout in a branch
+Treehouse,Types of Places,chsx,Kids' hideout up in the branches
 Hungary,Countries,hwsx,Budapest's country
 Bogota,World Cities,hwsx,Colombia's capital
 Panama Canal,Famous Landmarks,h,
@@ -379,7 +379,7 @@ Ukraine,Countries,hwsx,Kyiv's country
 Santiago,World Cities,hsx,Chile's capital
 Forbidden City,Famous Landmarks,h,
 Dune,Natural Wonders,hwsx,Sand hill
-Windmill,Types of Places,chsx,Wind-powered mill
+Windmill,Types of Places,chsx,Tall building with spinning blades
 Romania,Countries,hwsx,Transylvania's country
 Nassau,World Cities,hwsx,Bahamas' capital
 Neuschwanstein,Famous Landmarks,h,
@@ -393,7 +393,7 @@ Train Station,Types of Places,ch,
 Ecuador,Countries,hwsx,Nation on the equator
 Rio de Janeiro,World Cities,h,
 Sagrada Familia,Famous Landmarks,h,
-Delta,Natural Wonders,hwsx,River mouth landform
+Delta,Natural Wonders,hwsx,Fan of land where a river meets the sea
 Bus Stop,Types of Places,ch,
 Uruguay,Countries,hwsx,Montevideo's country
 Buenos Aires,World Cities,h,
@@ -414,7 +414,7 @@ Indonesia,Countries,hsx,Bali's country
 Hong Kong,World Cities,h,
 London Eye,Famous Landmarks,h,
 Rapids,Natural Wonders,hwsx,"Fast, rough river stretch"
-Ranch,Types of Places,chwsx,Cattle spread
+Ranch,Types of Places,chwsx,Big farm for cattle and horses
 Philippines,Countries,hsx,Manila's country
 Monte Carlo,World Cities,h,
 Tower of London,Famous Landmarks,h,
@@ -433,7 +433,7 @@ Libya,Countries,hwsx,North African nation
 Fort Knox,Famous Landmarks,h,
 Hot Spring,Natural Wonders,h,
 Diner,Types of Places,chwsx,Casual restaurant with booths
-Tunisia,Countries,hwsx,Carthage was here
+Tunisia,Countries,hwsx,North African country with ancient Carthage
 Pentagon,Famous Landmarks,hsx,Five-sided U.S. building
 Sierra Nevada,Natural Wonders,h,
 Cafe,Types of Places,chwsx,Coffee spot
@@ -467,9 +467,9 @@ Resort,Types of Places,chwsx,Fancy vacation spot
 Estonia,Countries,hwsx,Tallinn's country
 Cruise Ship,Types of Places,ch,
 Latvia,Countries,hwsx,Riga's country
-Submarine,Types of Places,chsx,Underwater vessel
+Submarine,Types of Places,chsx,Boat that travels underwater
 Lithuania,Countries,hsx,Vilnius's country
-Spaceship,Types of Places,chsx,Rocket craft
+Spaceship,Types of Places,chsx,Vehicle that travels to space
 Serbia,Countries,hwsx,Belgrade's country
 Space Station,Types of Places,ch,
 Bulgaria,Countries,hsx,Sofia's country
@@ -493,7 +493,7 @@ Auditorium,Types of Places,chsx,Large hall for assemblies
 Cameroon,Countries,hsx,Central African nation
 Office,Types of Places,chwsx,Workplace with desks
 Honduras,Countries,hsx,Central American nation
-Elevator,Types of Places,chsx,Moving box between floors
+Elevator,Types of Places,chsx,Ride between floors
 Guatemala,Countries,hsx,Mayan homeland in Central America
 Laboratory,Types of Places,chsx,Scientist's workplace
 Belize,Countries,hwsx,Central American nation on the Caribbean

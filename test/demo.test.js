@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { DEMO_ID, DEMO_KEY, DEMO_LOCK, DEMO_PIN, SEED_CHARS, SEED_LENGTH, cleanSeed, demoParty, demoSeed, newDemoSeed, sameDemo, storeDemo } from '../js/components/demo-logic.js';
+import { DEMO_ID, DEMO_KEY, DEMO_LOCK, DEMO_PIN, SEED_CHARS, SEED_LENGTH, cleanSeed, demoParty, demoSeed, newDemoSeed, ownDraft, sameDemo, storeDemo } from '../js/components/demo-logic.js';
 import { packRef, packCount, packInfo } from '../js/data/packs.js';
 import { todayKey } from '../js/components/parties-logic.js';
 import { openParty } from '../js/data/codec.js';
@@ -25,7 +25,7 @@ test('demo: id, theme, date and guests', () => {
   const party = demoParty('2026-12-10');
   eq(/^[0-9a-f]{6}$/.test(DEMO_ID), true, 'a valid party id');
   eq(party.id, DEMO_ID);
-  eq(party.name, 'Demo Party');
+  eq(party.name, 'Quick Play');
   eq(party.date, '2026-12-10');
   eq(demoParty().date, todayKey(), 'today by default');
   eq(party.caption.length <= 40, true, 'caption fits the keepsake');
@@ -61,7 +61,7 @@ test('demo: encodes and opens with the codec', async () => {
   eq(getPartyCode(DEMO_ID), code);
   const opened = await openParty(code);
   eq(opened.party.id, DEMO_ID);
-  eq(opened.party.name, 'Demo Party');
+  eq(opened.party.name, 'Quick Play');
   eq(opened.party.date, '2026-12-10');
   eq(opened.party.theme, demoParty().theme);
   const quiz = opened.party.games.find((g) => g.type === 'trivia');
@@ -139,4 +139,13 @@ test('demo: seeds', async () => {
   eq(demoSeed(), 'K7QM', 'the seed is remembered');
   eq((await openParty(getPartyCode(DEMO_ID))).party.games[0].id, 'wk7qm');
   clean();
+});
+
+test('demo: Make It Your Own drafts a new party from Quick Play', () => {
+  const draft = ownDraft('abc123', '2026-12-13', 'K7QM');
+  const party = demoParty('2026-12-13', 'K7QM');
+  eq([draft.editing, draft.step, draft.pin], [false, 'name', '']);
+  eq([draft.party.id, draft.party.name, draft.party.date, draft.party.guests], ['abc123', '', '', []]);
+  eq([draft.party.theme, draft.party.caption], [party.theme, party.caption]);
+  eq(draft.party.games.map((g) => [g.id, g.type, g.def]), party.games.map((g) => [g.id, g.type, g.def]), 'same games and words');
 });

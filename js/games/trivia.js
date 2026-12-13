@@ -40,7 +40,7 @@ const STR = {
   progress: (n, total) => `Question ${n} of ${total}`,
   points: (n) => `${n} ${n === 1 ? 'point' : 'points'}`,
   lockIn: 'Lock In',
-  lockTitle: 'Lock in this answer. You cannot change it afterwards.',
+  lockTitle: 'Lock in this answer. You cannot change it afterward.',
   doneTitle: 'All Done',
   doneScore: (n, max) => `${n} of ${max} points`,
   doneNote: 'The host will reveal the answers.',

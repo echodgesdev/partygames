@@ -1,39 +1,39 @@
 word,category,games,clue
-Witch,Costumes,chwsx,Pointy-hatted broom rider
+Witch,Costumes,chwsx,Wicked woman on a broom
 Monster,Monsters & Creatures,chwsx,Scary creature under the bed
 Candy,Candy & Treats,hwsx,Sweet treat in a wrapper
 Pumpkin,Decorations,chwsx,Orange gourd to carve
-Haunted House,Haunted House,ch,Spooky creaky mansion
+Haunted House,Haunted House,ch,Spooky house full of ghosts
 Broomstick,Witches & Magic,chsx,Witch's ride
 Autumn,Autumn & Harvest,hwsx,Season of falling leaves
-Trick or Treat,Trick-or-Treating,ch,Neighborhood candy cry
-Boo,Spooky Sounds & Actions,chsx,Scare shout
+Trick or Treat,Trick-or-Treating,ch,Halloween cry at the door
+Boo,Spooky Sounds & Actions,chsx,What a ghost yells
 Dracula,Story Characters,chwsx,Count from Transylvania
-Ghost,Costumes,chwsx,Sheet-wearing spook
+Ghost,Costumes,chwsx,Spooky figure in a white sheet
 Werewolf,Monsters & Creatures,chsx,Howls at the full moon
-Chocolate,Candy & Treats,hsx,Sweet brown bar
-Jack-o'-lantern,Decorations,ch,Carved glowing gourd
+Chocolate,Candy & Treats,hsx,Sweet treat made from cocoa
+Jack-o'-lantern,Decorations,ch,Carved pumpkin with a candle inside
 Mansion,Haunted House,hwsx,"Large, grand house"
 Cauldron Bubble,Witches & Magic,ch,
 Fall,Autumn & Harvest,hwsx,Autumn
-Doorbell,Trick-or-Treating,chsx,Ring it on the porch
-Scream,Spooky Sounds & Actions,chwsx,Loud scared yell
-Frankenstein,Story Characters,chsx,Stitched-up monster
-Vampire,Costumes,chwsx,Caped night biter
-Bigfoot,Monsters & Creatures,chwsx,Hairy forest legend
-Lollipop,Candy & Treats,chsx,Sticky treat on a stick
-Cobweb,Decorations,chwsx,Spider's silky decoration
-Attic,Haunted House,chwsx,Dusty top-floor storage
+Doorbell,Trick-or-Treating,chsx,Ring it at the front door
+Scream,Spooky Sounds & Actions,chwsx,Loud cry of fear
+Frankenstein,Story Characters,chsx,Monster built from stitched parts
+Vampire,Costumes,chwsx,"Count Dracula, for one"
+Bigfoot,Monsters & Creatures,chwsx,Hairy legend of the woods
+Lollipop,Candy & Treats,chsx,Candy on a stick
+Cobweb,Decorations,chwsx,Spider's trap in the corner
+Attic,Haunted House,chwsx,Dusty space under the roof
 Potion,Witches & Magic,chwsx,Magic brew
-Harvest,Autumn & Harvest,hwsx,Gathering the crops
-Porch,Trick-or-Treating,chwsx,Front-door platform
-Shriek,Spooky Sounds & Actions,chwsx,High-pitched yell
+Harvest,Autumn & Harvest,hwsx,Gather the crops
+Porch,Trick-or-Treating,chwsx,Where you stand at the front door
+Shriek,Spooky Sounds & Actions,chwsx,"Loud, piercing scream"
 Wolf Man,Story Characters,ch,
-Skeleton,Costumes,chsx,Bony figure
+Skeleton,Costumes,chsx,Bag of bones
 Yeti,Monsters & Creatures,chwsx,Abominable snowman
-Gumdrop,Candy & Treats,hwsx,Chewy sugar-coated sweet
+Gumdrop,Candy & Treats,hwsx,"Chewy, sugary candy drop"
 Spider Web,Decorations,h,
-Basement,Haunted House,hsx,Dark room below
+Basement,Haunted House,hsx,Room below the house
 Spell,Witches & Magic,chwsx,Magic words
 Leaves,Autumn & Harvest,hwsx,Fall off trees in autumn
 Porch Light,Trick-or-Treating,ch,
@@ -41,17 +41,17 @@ Howl,Spooky Sounds & Actions,chwsx,Wolf's cry
 Mummy Pharaoh,Story Characters,ch,
 Pirate,Costumes,chwsx,Sails with a parrot
 Goblin,Monsters & Creatures,chwsx,Green mischief maker
-Jelly Bean,Candy & Treats,h,Small chewy bean-shaped candy
+Jelly Bean,Candy & Treats,h,Small chewy candy in many flavors
 Skeleton Decoration,Decorations,ch,
 Cellar,Haunted House,hwsx,Underground storage room
 Wand,Witches & Magic,chwsx,Magic stick
 Leaf Pile,Autumn & Harvest,ch,
 Neighborhood,Trick-or-Treating,chs,
 Moan,Spooky Sounds & Actions,chwsx,Low ghostly sound
-Headless Horseman,Story Characters,ch,Rides without a head
+Headless Horseman,Story Characters,ch,Sleepy Hollow's rider with no head
 Superhero,Costumes,chsx,Caped crime fighter
 Troll,Monsters & Creatures,chwsx,Lives under a bridge
-Candy Corn,Candy & Treats,h,Tri-colored fall sweet
+Candy Corn,Candy & Treats,h,"Yellow, orange and white Halloween candy"
 Tombstone,Decorations,hsx,Grave marker
 Dungeon,Haunted House,hwsx,Castle prison
 Magic Wand,Witches & Magic,ch,
@@ -61,7 +61,7 @@ Groan,Spooky Sounds & Actions,chws,
 Ichabod Crane,Story Characters,ch,
 Princess,Costumes,chsx,Wears a tiara
 Ogre,Monsters & Creatures,chwsx,Big green swamp dweller
-Caramel,Candy & Treats,hwsx,Sticky gold-brown sweet
+Caramel,Candy & Treats,hwsx,Gooey golden candy
 Gravestone,Decorations,hsx,Marker at a burial site
 Crypt,Haunted House,hwsx,Underground tomb
 Crystal Ball,Witches & Magic,ch,Fortune teller's sphere
@@ -69,18 +69,18 @@ Acorn,Autumn & Harvest,hwsx,Oak tree nut
 Treat Bag,Trick-or-Treating,ch,
 Cackle Laugh,Spooky Sounds & Actions,ch,
 Sleepy Hollow,Story Characters,ch,
-Zombie,Costumes,chwsx,Shuffling undead walker
+Zombie,Costumes,chwsx,Walking dead creature
 Gargoyle,Monsters & Creatures,chsx,Stone rooftop creature
-Taffy,Candy & Treats,hwsx,Pulled chewy candy
+Taffy,Candy & Treats,hwsx,Chewy candy that gets stretched
 Graveyard,Decorations,hsx,Cemetery
 Tomb,Haunted House,hwsx,Burial chamber
 Spell Book,Witches & Magic,ch,
-Squirrel,Autumn & Harvest,chsx,Nut-hoarding rodent
-Pillowcase,Trick-or-Treating,chsx,Bedding bag used to collect candy
-Creak,Spooky Sounds & Actions,chwsx,Door hinge noise
+Squirrel,Autumn & Harvest,chsx,Bushy-tailed nut gatherer
+Pillowcase,Trick-or-Treating,chsx,Bed linen that holds trick-or-treat candy
+Creak,Spooky Sounds & Actions,chwsx,Squeaky sound from an old door
 Boogeyman,Story Characters,chs,
 Mummy,Costumes,chwsx,Wrapped in bandages
-Gremlin,Monsters & Creatures,chwsx,Mischievous machine wrecker
+Gremlin,Monsters & Creatures,chwsx,Tiny troublemaker that breaks machines
 Licorice,Candy & Treats,hsx,Black or red twisted candy
 Cemetery,Decorations,hsx,Place with many graves
 Castle,Haunted House,hwsx,Fortress with towers
@@ -89,7 +89,7 @@ Chestnut,Autumn & Harvest,hsx,"Roasted nut, or a horse color"
 Plastic Pumpkin,Trick-or-Treating,ch,
 Squeak,Spooky Sounds & Actions,chws,
 Grim Reaper Story,Story Characters,ch,
-Scarecrow,Costumes,chsx,Straw-stuffed field guard
+Scarecrow,Costumes,chsx,Straw figure that scares crows
 Banshee,Monsters & Creatures,chwsx,Wailing spirit
 Gummy Bear,Candy & Treats,h,Chewy bear-shaped candy
 Black Candle,Decorations,h,
@@ -100,9 +100,9 @@ Costume Parade,Trick-or-Treating,ch,
 Screech,Spooky Sounds & Actions,chws,
 Invisible Man,Story Characters,ch,
 Costume,Costumes,chwsx,Dress-up outfit
-Poltergeist,Monsters & Creatures,chsx,Noisy furniture-moving ghost
+Poltergeist,Monsters & Creatures,chsx,Noisy ghost that throws things around
 Bubble Gum,Candy & Treats,ch,Chew it and blow bubbles
-Candle,Decorations,chwsx,Waxy flame holder
+Candle,Decorations,chwsx,Wax stick with a flame
 Secret Passage,Haunted House,h,
 Pointy Hat,Witches & Magic,ch,
 Scarecrow Field,Autumn & Harvest,h,
@@ -115,7 +115,7 @@ Peppermint,Candy & Treats,hsx,Minty swirl candy
 Lantern,Decorations,hwsx,Portable light
 Trap Door,Haunted House,h,
 Black Cat Familiar,Witches & Magic,ch,
-Corn,Autumn & Harvest,hwsx,Yellow cob crop
+Corn,Autumn & Harvest,hwsx,Yellow kernels on a cob
 Costume Party,Trick-or-Treating,ch,
 Shiver,Spooky Sounds & Actions,chwsx,Shake from fright
 Phantom of the Opera,Story Characters,ch,
@@ -125,7 +125,7 @@ Toffee,Candy & Treats,hwsx,Hard buttery candy
 String Lights,Decorations,h,
 Creaky Floor,Haunted House,h,
 Toad Familiar,Witches & Magic,h,
-Cornfield,Autumn & Harvest,hsx,Where a maze may be cut
+Cornfield,Autumn & Harvest,hsx,Where a fall maze may be cut
 Costume Contest,Trick-or-Treating,ch,
 Tremble,Spooky Sounds & Actions,chwsx,Shake with fear
 Hunchback,Story Characters,chs,
@@ -149,7 +149,7 @@ Pumpkin Pie Spice,Autumn & Harvest,h,
 Halloween,Trick-or-Treating,chsx,October 31st
 Gasp,Spooky Sounds & Actions,chwsx,Sharp breath of surprise
 Count Dracula,Story Characters,ch,
-Fairy,Costumes,chwsx,Tiny winged wand waver
+Fairy,Costumes,chwsx,Tiny winged creature with a wand
 Cyclops,Monsters & Creatures,chwsx,One-eyed giant
 Popcorn Ball,Candy & Treats,h,
 Paper Ghost,Decorations,h,
@@ -169,7 +169,7 @@ Apple Picking,Autumn & Harvest,ch,
 Spooky Season,Trick-or-Treating,ch,
 Sneak,Spooky Sounds & Actions,chwsx,Move quietly
 Mad Doctor,Story Characters,ch,
-Robot,Costumes,chwsx,Metal machine man
+Robot,Costumes,chwsx,Mechanical man
 Sea Serpent,Monsters & Creatures,ch,
 Caramel Apple,Candy & Treats,h,
 Fake Spider,Decorations,h,
@@ -187,7 +187,7 @@ Old Portrait,Haunted House,h,
 Hex,Witches & Magic,chsx,Magic curse
 Cider,Autumn & Harvest,chwsx,Pressed apple drink
 Sidewalk,Trick-or-Treating,chsx,Path beside the street
-Creep,Spooky Sounds & Actions,chwsx,Slowly crawl along
+Creep,Spooky Sounds & Actions,chwsx,Move slowly and quietly
 Baba Yaga,Story Characters,ch,
 Mermaid,Costumes,chwsx,"Half girl, half fish"
 Sasquatch,Monsters & Creatures,chsx,Another name for Bigfoot
@@ -202,17 +202,17 @@ Pied Piper,Story Characters,ch,
 Knight,Costumes,chwsx,Armored medieval warrior
 Alien,Monsters & Creatures,chwsx,Visitor from outer space
 Trick or Treat Bag,Candy & Treats,h,
-Wreath,Decorations,hwsx,Ring on the door
+Wreath,Decorations,hwsx,Circle of greenery on a door
 Chandelier,Haunted House,hsx,Hanging crystal light
 Charm,Witches & Magic,chws,
 Pumpkin Soup,Autumn & Harvest,h,
 Glow Necklace,Trick-or-Treating,ch,
-Haunt,Spooky Sounds & Actions,chwsx,Visit as a ghost
+Haunt,Spooky Sounds & Actions,chwsx,What ghosts do to a house
 Hansel and Gretel,Story Characters,ch,
 Firefighter,Costumes,chsx,Hose-wielding hero
 Slime Monster,Monsters & Creatures,ch,
 Sour Worm,Candy & Treats,h,
-Garland,Decorations,hwsx,Strung decorative greenery
+Garland,Decorations,hwsx,Decorative string of greenery
 Fireplace,Haunted House,hsx,Cozy hearth
 Enchantment,Witches & Magic,chs,
 Sweater,Autumn & Harvest,hwsx,Knitted pullover
@@ -232,17 +232,17 @@ Wicked Stepmother,Story Characters,ch,
 Ladybug,Costumes,chwsx,Red beetle with spots
 Giant Spider,Monsters & Creatures,ch,
 Chewing Gum,Candy & Treats,ch,
-Balloon,Decorations,hwsx,Inflated rubber party item
+Balloon,Decorations,hwsx,Rubber bag filled with air
 Music Box,Haunted House,h,
-Sorceress,Witches & Magic,chsx,Female magic user
-Boots,Autumn & Harvest,hwsx,Footwear for puddles
+Sorceress,Witches & Magic,chsx,Woman who casts spells
+Boots,Autumn & Harvest,hwsx,Footwear for rain and mud
 Knock Knock,Trick-or-Treating,ch,
 Terrify,Spooky Sounds & Actions,chws,
 Snow White,Story Characters,ch,
 Wizard,Costumes,chwsx,Casts spells with a staff
 Tarantula,Monsters & Creatures,chsx,Large hairy spider
 Pumpkin Pie,Candy & Treats,h,Orange holiday dessert
-Streamer,Decorations,hsx,Paper party ribbon
+Streamer,Decorations,hsx,Paper strip hung at a party
 Doll,Haunted House,hwsx,Plaything
 Warlock,Witches & Magic,chwsx,Male witch
 Flannel,Autumn & Harvest,hwsx,Soft plaid shirt fabric
@@ -261,7 +261,7 @@ Chase,Spooky Sounds & Actions,chws,
 Poison Apple,Story Characters,ch,
 Unicorn,Costumes,chwsx,Horned mythical horse
 Raven,Monsters & Creatures,chwsx,Large black bird
-Sugar Cookie,Candy & Treats,h,Cut-out sweet
+Sugar Cookie,Candy & Treats,h,Simple sweet baked in fun shapes
 Straw,Decorations,hwsx,Dried stalks in a scarecrow
 Grandfather Clock,Haunted House,h,
 Magic Trick,Witches & Magic,ch,
@@ -291,9 +291,9 @@ Peek,Spooky Sounds & Actions,chws,
 Sleeping Beauty,Story Characters,ch,
 Pharaoh,Costumes,chwsx,Ancient Egyptian ruler
 Vulture,Monsters & Creatures,chwsx,Bald scavenger bird
-Brownie,Candy & Treats,hwsx,Fudgy square
+Brownie,Candy & Treats,hwsx,Chewy chocolate square
 Gourd,Decorations,hwsx,Hard-shelled squash
-Full Moon,Haunted House,h,Round night light
+Full Moon,Haunted House,h,Complete circle in the night sky
 Bewitched,Witches & Magic,chs,
 Hot Cider,Autumn & Harvest,h,
 Sugar Rush,Trick-or-Treating,ch,
@@ -383,7 +383,7 @@ Football Player,Costumes,ch,
 Black Widow,Monsters & Creatures,ch,
 Raisin,Candy & Treats,hwsx,Dried grape
 Bubbling Potion,Decorations,h,
-Flashlight,Haunted House,chsx,Handheld torch
+Flashlight,Haunted House,chsx,Battery-powered light you hold
 Wishing Well,Witches & Magic,ch,
 Maple Leaf,Autumn & Harvest,h,
 Dog Costume,Trick-or-Treating,ch,
@@ -488,7 +488,7 @@ Witch Doctor,Witches & Magic,ch,
 Farm Stand,Autumn & Harvest,h,
 Spooky Yard,Trick-or-Treating,ch,
 Monster Mash,Spooky Sounds & Actions,ch,
-Sandman,Story Characters,chwsx,Sprinkles sleep-dust
+Sandman,Story Characters,chwsx,Folklore figure who brings sleep
 Wig,Costumes,chsx,Fake hair
 Hydra,Monsters & Creatures,chwsx,Multi-headed serpent
 Frosting,Candy & Treats,hsx,Cake topping

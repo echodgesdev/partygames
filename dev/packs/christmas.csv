@@ -1,0 +1,501 @@
+word,category,games,clue
+Santa,Santa & North Pole,chwsx,Jolly man in a red suit
+Ornament,Decorations & tree,hsx,Tree decoration
+Presents,Gifts & wrapping,hsx,Wrapped gifts under the tree
+Gingerbread,Food & treats,hsx,Spiced holiday cookie
+Carol,Carols & songs,hwsx,Holiday song
+Grinch,"Movies, stories & characters",chwsx,Green grouch of Whoville
+Snowman,Winter fun & snow,chwsx,Frosty's kind
+Manger,Church & nativity,hwsx,Baby Jesus's bed
+Caroling door to door,Traditions & activities,ch,
+Tiptoe past the tree,Christmas Eve & morning,ch,
+Sip hot cocoa,Cozy winter,ch,
+Santa Claus,Santa & North Pole,ch,
+Christmas tree,Decorations & tree,ch,
+Present,Gifts & wrapping,chwsx,Wrapped surprise
+Christmas cookies,Food & treats,h,
+Jingle Bells,Carols & songs,ch,
+Home Alone,"Movies, stories & characters",ch,
+Snowflake,Winter fun & snow,hsx,Six-sided ice crystal
+Follow the star,Church & nativity,ch,
+Hang stockings,Traditions & activities,ch,
+Stay up for Santa,Christmas Eve & morning,ch,
+Roasting chestnuts,Cozy winter,ch,
+Santa's sleigh,Santa & North Pole,ch,
+Tree topper,Decorations & tree,h,
+Wrapping paper,Gifts & wrapping,h,
+Eggnog,Food & treats,hwsx,Creamy holiday drink
+Carols,Carols & songs,hwsx,Holiday songs
+Be Scrooge,"Movies, stories & characters",ch,
+Throw a snowball,Winter fun & snow,ch,
+Mary,Church & nativity,chwsx,Mother of Jesus
+Baking,Traditions & activities,chwsx,Making cookies in the oven
+Sugarplums,Christmas Eve & morning,hsx,Danced in children's heads
+Roasting marshmallows,Cozy winter,ch,
+Claus,Santa & North Pole,hwsx,Santa's last name
+Tinsel,Decorations & tree,hwsx,Shiny tree strands
+Gift,Gifts & wrapping,hwsx,Something you give
+Gingerbread man,Food & treats,ch,
+Silent Night,Carols & songs,ch,
+Scrooge,"Movies, stories & characters",chwsx,Miserly Dickens character
+Snowball,Winter fun & snow,chsx,Packed and thrown
+Mangers,Church & nativity,hwsx,Baby Jesus slept in one
+Kiss under the mistletoe,Traditions & activities,ch,
+Fall asleep waiting for Santa,Christmas Eve & morning,ch,
+Wear an ugly sweater,Cozy winter,ch,
+Reindeer,Santa & North Pole,chsx,Santa's flying team
+Hang a wreath,Decorations & tree,ch,
+Tie a bow,Gifts & wrapping,ch,
+Dunk a cookie,Food & treats,ch,
+Sing in the choir,Carols & songs,ch,
+The Polar Express,"Movies, stories & characters",ch,
+Snowballs,Winter fun & snow,chsx,Packed and thrown
+Joseph,Church & nativity,chwsx,Mary's husband
+Decorating,Traditions & activities,chsx,Adding ornaments and lights
+Rush to the tree,Christmas Eve & morning,ch,
+Sit by the fire,Cozy winter,ch,
+Slide down a chimney,Santa & North Pole,ch,
+Garland,Decorations & tree,hwsx,Strand of greenery
+Gifts,Gifts & wrapping,hwsx,Things under the tree
+Cocoa,Food & treats,hwsx,Hot chocolate powder
+Caroling,Carols & songs,chsx,Singing door to door
+Messiah,"Movies, stories & characters",hwsx,Handel's famous oratorio
+Snowball fight,Winter fun & snow,ch,
+Jesus,Church & nativity,hwsx,Baby in a manger
+Hang the stockings,Traditions & activities,ch,
+Peek at the presents,Christmas Eve & morning,ch,
+Knitting,Cozy winter,chsx,Making a scarf with needles
+Elves,Santa & North Pole,chwsx,Santa's small helpers
+Poinsettias,Decorations & tree,hsx,Red holiday flowers
+Giftwrap,Gifts & wrapping,hsx,Paper for presents
+Gingerbread house,Food & treats,ch,
+Deck the Halls,Carols & songs,ch,
+Marley,"Movies, stories & characters",chwsx,Scrooge's ghostly partner
+Sledding,Winter fun & snow,chsx,Riding down a snowy hill
+Baby,Church & nativity,chwsx,Newborn
+Crackers,Traditions & activities,hsx,Popped at the Christmas table
+Tear open paper,Christmas Eve & morning,ch,
+Knit a scarf,Cozy winter,ch,
+Rudolph,Santa & North Pole,chwsx,Reindeer with a glowing nose
+Wreath,Decorations & tree,hwsx,Door decoration
+Surprise,Gifts & wrapping,chsx,Unexpected treat
+Marzipan,Food & treats,hsx,Sweet almond candy shaped like fruit
+Wassailing,Carols & songs,chsx,Singing door to door for drink
+How the Grinch Stole Christmas,"Movies, stories & characters",ch,
+Snow angel,Winter fun & snow,ch,
+Shepherd,Church & nativity,chsx,Watches the sheep
+Bake cookies together,Traditions & activities,ch,
+Wake up on Christmas morning,Christmas Eve & morning,ch,
+Marshmallows,Cozy winter,chsx,Roasted on a stick
+Sleighing,Santa & North Pole,hsx,Riding in a horse-drawn sled
+Star,Decorations & tree,chwsx,Tree topper
+Wrapping,Gifts & wrapping,chsx,Paper around a gift
+Marshmallow,Food & treats,hsx,Floats in cocoa
+Carolers,Carols & songs,chsx,Door-to-door singers
+Cratchit,"Movies, stories & characters",chsx,Tiny Tim's family name
+Roll a snowball,Winter fun & snow,ch,
+Ride a camel to Bethlehem,Church & nativity,ch,
+Trim the tree,Traditions & activities,ch,
+Holiday,Christmas Eve & morning,hwsx,Day of celebration
+Roasting,Cozy winter,chsx,Cooking over a fire
+Workshop,Santa & North Pole,hsx,Where toys are built
+Holly,Decorations & tree,hwsx,Spiky green leaves with red berries
+Gift card,Gifts & wrapping,h,
+Fruitcake,Food & treats,hsx,Dense holiday cake
+Joy to the World,Carols & songs,ch,
+The Grinch,"Movies, stories & characters",ch,
+Toboggan,Winter fun & snow,hsx,Long sled
+Crib,Church & nativity,hwsx,Baby Jesus's bed
+Decorate the tree,Traditions & activities,ch,
+Joyful,Christmas Eve & morning,hwsx,Full of happiness
+Reindeer antlers,Cozy winter,ch,
+Sleigh,Santa & North Pole,chwsx,Santa's ride
+Angel,Decorations & tree,chwsx,Tree topper with wings
+Unwrap,Gifts & wrapping,chwsx,Take the paper off
+Hot cocoa,Food & treats,h,
+Choir,Carols & songs,hwsx,Group of singers
+Tiny Tim,"Movies, stories & characters",ch,
+Skating,Winter fun & snow,chwsx,Gliding on ice
+Shepherds,Church & nativity,chsx,Sheep watchers
+Pull a Christmas cracker,Traditions & activities,ch,
+Santa down the chimney,Christmas Eve & morning,ch,
+Elf,Santa & North Pole,chsx,Toy-making helper
+Tree skirt,Decorations & tree,h,
+Hide a present,Gifts & wrapping,ch,
+Cookies,Food & treats,hwsx,Baked sweets
+Jingle Bell Rock,Carols & songs,ch,
+Cindy Lou Who,"Movies, stories & characters",ch,
+Skiing,Winter fun & snow,chwsx,Sliding downhill on boards
+Sheep,Church & nativity,chwsx,Wool animals
+Hang lights,Traditions & activities,ch,
+Tear open presents,Christmas Eve & morning,ch,
+Kris Kringle,Santa & North Pole,h,
+Mistletoe,Decorations & tree,hsx,Kissing plant
+Krampus,Santa & North Pole,hsx,Santa's spooky Alpine sidekick
+Frost a cookie,Food & treats,ch,
+Hymn,Carols & songs,hwsx,Church song
+Be the Grinch,"Movies, stories & characters",ch,
+Ice skating,Winter fun & snow,ch,
+Magi,Church & nativity,hwsx,Wise men
+Yuletide,Traditions & activities,hsx,Christmas season
+Run to the tree,Christmas Eve & morning,ch,
+Chimney,Santa & North Pole,chwsx,Santa slides down it
+Untangle the lights,Decorations & tree,ch,
+Scissors,Gifts & wrapping,chsx,Cuts wrapping paper
+Cookie,Food & treats,hwsx,Baked sweet
+Frosty the Snowman,Carols & songs,ch,
+Dickens,"Movies, stories & characters",hwsx,Author of A Christmas Carol
+Ride a sled,Winter fun & snow,ch,
+Lamb,Church & nativity,chwsx,Young sheep
+Hang ornaments,Traditions & activities,ch,
+North Pole,Santa & North Pole,ch,Santa's home
+Poinsettia,Decorations & tree,hsx,Red holiday plant
+Tape up a present,Gifts & wrapping,ch,
+Goose,Food & treats,hwsx,Traditional Christmas roast bird
+Conduct the choir,Carols & songs,ch,
+A Christmas Story,"Movies, stories & characters",ch,
+Build a snowman,Winter fun & snow,ch,
+Be a shepherd,Church & nativity,ch,
+String lights,Traditions & activities,ch,
+Ride in Santa's sleigh,Santa & North Pole,ch,
+Nutcrackers,Decorations & tree,hsx,Wooden toy soldiers
+Stocking stuffer,Gifts & wrapping,h,
+Peppermint,Food & treats,hsx,Minty candy flavor
+Noel,Carols & songs,hwsx,Carol word for Christmas
+Ugly sweater,Traditions & activities,ch,
+Make a snow fort,Winter fun & snow,ch,
+Donkey,Church & nativity,chwsx,Carried Mary
+Put up the star,Traditions & activities,ch,
+Beard,Santa & North Pole,hwsx,Santa's white facial hair
+Bauble,Decorations & tree,hwsx,Round glass ornament
+Wrap a present,Gifts & wrapping,ch,
+Pudding,Food & treats,hwsx,Holiday dessert
+Rudolph the Red-Nosed Reindeer,Carols & songs,ch,
+Nutcracker,"Movies, stories & characters",chsx,Soldier toy that cracks nuts
+Skate on a frozen pond,Winter fun & snow,ch,
+Bethlehem,Church & nativity,hsx,Town of the birth
+Sing Christmas carols,Traditions & activities,ch,
+Mrs. Claus,Santa & North Pole,h,
+Lights,Decorations & tree,hwsx,Strings of twinkling bulbs
+Stuff a stocking,Gifts & wrapping,ch,
+Turkey,Food & treats,hwsx,Big roast bird
+Noelle,Carols & songs,hwsx,Girl's name from a carol word
+It's a Wonderful Life,"Movies, stories & characters",ch,
+Warm hands by the fire,Winter fun & snow,ch,
+Swaddling,Church & nativity,hsx,___ clothes
+Open presents,Traditions & activities,ch,
+Chimneys,Santa & North Pole,hsx,Santa slides down these
+Fairy lights,Decorations & tree,h,
+Open a gift,Gifts & wrapping,ch,
+Cut out cookies,Food & treats,ch,
+Santa Claus Is Coming to Town,Carols & songs,ch,
+Clara,"Movies, stories & characters",hwsx,Girl in The Nutcracker
+Mittens,Winter fun & snow,hwsx,Warm hand covers
+Camel,Church & nativity,chwsx,Desert ride of the wise men
+Opening gifts,Traditions & activities,ch,
+Naughty,Santa & North Pole,hwsx,Opposite of nice
+Candy cane,Decorations & tree,h,
+Bows,Gifts & wrapping,hwsx,Stick-on gift toppers
+Ham,Food & treats,hsx,Glazed meat
+Tidings,Carols & songs,hwsx,News in a carol
+Buddy the Elf,"Movies, stories & characters",ch,
+Shoveling snow,Winter fun & snow,ch,
+Stable,Church & nativity,hwsx,Barn for animals
+Yule,Traditions & activities,hwsx,Old word for Christmas
+Naughty list,Santa & North Pole,h,
+Plug in the lights,Decorations & tree,ch,
+Toys,Gifts & wrapping,hwsx,Playthings
+Figgy,Food & treats,hsx,___ pudding
+White Christmas,Carols & songs,ch,
+A Charlie Brown Christmas,"Movies, stories & characters",ch,
+Polar bear,Winter fun & snow,ch,
+Be an angel,Church & nativity,ch,
+Wrap gifts,Traditions & activities,ch,
+Saint Nick,Santa & North Pole,h,Another name for Santa
+Tree,Decorations & tree,hwsx,Where presents are placed
+Doll,Gifts & wrapping,hwsx,Child's toy figure
+Stuffing,Food & treats,chsx,Bread side dish
+Let It Snow,Carols & songs,ch,
+Be a snowman,"Movies, stories & characters",ch,
+Catch a snowflake,Winter fun & snow,ch,
+Immanuel,Church & nativity,hsx,Name meaning God with us
+Write a letter to Santa,Traditions & activities,ch,
+Nice,Santa & North Pole,hwsx,Opposite of naughty
+Candle,Decorations & tree,hwsx,Flickers on the table
+Secret Santa,Gifts & wrapping,h,
+Gravy,Food & treats,hwsx,Sauce for turkey
+Play the little drummer boy,Carols & songs,ch,
+Frosty,"Movies, stories & characters",chwsx,Magic snowman with a hat
+Shake a snow globe,Winter fun & snow,ch,
+Frankincense,Church & nativity,hsx,Gift of fragrant resin
+Mail a Christmas card,Traditions & activities,ch,
+Nice list,Santa & North Pole,h,
+Stocking,Decorations & tree,hsx,Hung by the chimney
+White elephant,Gifts & wrapping,h,
+Carve the turkey,Food & treats,ch,
+Winter Wonderland,Carols & songs,ch,
+Charlie Brown,"Movies, stories & characters",ch,
+Wonderland,Winter fun & snow,hsx,Winter ___
+Myrrh,Church & nativity,hwsx,Gift of perfumed resin
+Mail a letter,Traditions & activities,ch,
+Fly like a reindeer,Santa & North Pole,ch,
+Christmas lights,Decorations & tree,h,
+Fill the stockings,Gifts & wrapping,ch,
+Cinnamon,Food & treats,hsx,Spice in holiday baking
+Sleigh Ride,Carols & songs,ch,
+Snow day,Winter fun & snow,ch,
+Catch snowflakes,Winter fun & snow,ch,
+Nazareth,Church & nativity,hsx,Mary and Joseph's hometown
+Visit Santa,Traditions & activities,ch,
+Antlers,Santa & North Pole,hwsx,Reindeer headgear
+Mantel,Decorations & tree,hwsx,Where stockings hang
+Wishlist,Gifts & wrapping,hsx,Letter of hoped-for gifts
+Walnuts,Food & treats,hwsx,Nuts cracked at Christmas
+Drummer,Carols & songs,chwsx,Little boy in a carol
+Snoopy,"Movies, stories & characters",chwsx,Charlie Brown's beagle
+Gabriel,Church & nativity,chwsx,Angel who spoke to Mary
+Take a photo with Santa,Traditions & activities,ch,
+Toy workshop,Santa & North Pole,h,
+Tree stand,Decorations & tree,h,
+Under the tree,Gifts & wrapping,h,
+Nutmeg,Food & treats,hwsx,Spice in eggnog
+Carol of the Bells,Carols & songs,ch,
+Linus,"Movies, stories & characters",hwsx,Charlie Brown's blanket carrier
+Kings,Church & nativity,hwsx,Three wise ones
+Leave cookies for Santa,Traditions & activities,ch,
+Christmas,Santa & North Pole,hsx,Holiday on December 25
+Put the angel on top,Decorations & tree,ch,
+Wrap a gift badly,Gifts & wrapping,ch,
+Ginger,Food & treats,hws,
+Partridge,Carols & songs,hsx,Bird in a pear tree
+Buddy,"Movies, stories & characters",chwsx,Will Ferrell's elf
+Halo,Church & nativity,hwsx,Ring above an angel
+Leave out carrots,Traditions & activities,ch,
+Ho ho ho,Santa & North Pole,ch,
+Hearth,Decorations & tree,hwsx,Fireplace floor
+Teddy bear,Gifts & wrapping,h,
+Chestnuts,Food & treats,hsx,Roasted on an open fire
+Hark the Herald Angels Sing,Carols & songs,ch,
+Jack Frost,"Movies, stories & characters",ch,Winter sprite who nips noses
+Saint,Church & nativity,hwsx,"Holy person, like Nicholas"
+Festive,Traditions & activities,hwsx,Full of holiday cheer
+Toymaker,Santa & North Pole,hsx,Job at the workshop
+Trees,Decorations & tree,hwsx,Lot full of Christmas ___
+Scarf,Gifts & wrapping,hwsx,Neck warmer
+Pour eggnog,Food & treats,ch,
+O Come All Ye Faithful,Carols & songs,ch,
+Be a nutcracker,"Movies, stories & characters",ch,
+Angels,Church & nativity,chwsx,Heavenly messengers
+Wait for Santa,Traditions & activities,ch,
+Santa hat,Santa & North Pole,ch,
+Fir,Decorations & tree,hsx,Evergreen tree
+Rip open presents,Gifts & wrapping,ch,
+Fudge,Food & treats,hwsx,Chocolate candy square
+O Holy Night,Carols & songs,ch,
+Ralphie,"Movies, stories & characters",chwsx,Boy in A Christmas Story
+Advent,Church & nativity,hwsx,Season before Christmas
+Listen for sleigh bells,Traditions & activities,ch,
+Father Christmas,Santa & North Pole,h,British Santa
+Spruce,Decorations & tree,hwsx,Common tree type
+Coal,Gifts & wrapping,hwsx,Naughty list stocking stuffer
+Pecans,Food & treats,hwsx,Nuts in holiday pie
+O Christmas Tree,Carols & songs,ch,
+Snowmen,"Movies, stories & characters",hwsx,Frosty's friends
+Church,Church & nativity,hwsx,House of worship
+Decorate a gingerbread house,Traditions & activities,ch,
+Kringle,Santa & North Pole,hwsx,Kris ___
+Pine,Decorations & tree,hwsx,Needle-covered evergreen
+Unwrapping,Gifts & wrapping,chsx,Tearing the paper off
+Toffee,Food & treats,hwsx,Buttery brittle candy
+The First Noel,Carols & songs,ch,
+A Christmas Carol,"Movies, stories & characters",ch,
+Christmas pageant,Church & nativity,ch,
+Look at the lights,Traditions & activities,ch,
+Dasher,Santa & North Pole,hwsx,Fast reindeer who leads the team
+Carry a Christmas tree,Decorations & tree,ch,
+Toy soldier,Gifts & wrapping,h,
+Caramel,Food & treats,hwsx,Gooey sweet sauce
+Away in a Manger,Carols & songs,ch,
+Yeti,"Movies, stories & characters",chwsx,Abominable snowman
+Pageant,Church & nativity,chwsx,Children's nativity show
+Parade,Traditions & activities,hwsx,Santa's float is in one
+Act like an elf,Santa & North Pole,ch,
+Bow,Decorations & tree,hsx,Tied on top of a present
+Rocking horse,Gifts & wrapping,h,
+Sneak a cookie,Food & treats,ch,
+We Three Kings,Carols & songs,ch,
+Bumble,"Movies, stories & characters",chwsx,Abominable snowman in Rudolph
+Steeple,Church & nativity,hwsx,Church tower
+Count down the days,Traditions & activities,ch,
+Nicholas,Santa & North Pole,hsx,Saint ___
+Snow globe,Decorations & tree,h,
+Wish,Gifts & wrapping,hwsx,What you make on a star
+Gumdrop,Food & treats,hwsx,Chewy candy
+Cheerful,Carols & songs,hsx,Full of holiday spirit
+Hermey,"Movies, stories & characters",hwsx,Elf who wants to be a dentist
+Nativity play,Church & nativity,ch,
+Open an advent door,Traditions & activities,ch,
+Dancer,Santa & North Pole,chwsx,Reindeer who moves gracefully
+Tannenbaum,Decorations & tree,hsx,German word in O ___
+Regift,Gifts & wrapping,hwsx,Pass an unwanted present along
+Peppermints,Food & treats,hsx,Minty striped candies
+Little Drummer Boy,Carols & songs,ch,
+Ebenezer,"Movies, stories & characters",hs,
+Epiphany,Church & nativity,hsx,Twelfth Night holiday
+Send cards,Traditions & activities,ch,
+Xmas,Santa & North Pole,hwsx,Short for Christmas
+Ribbon,Decorations & tree,hwsx,Tied around a gift
+Stuffer,Gifts & wrapping,hwsx,Stocking ___
+Cider,Food & treats,hwsx,Warm apple drink
+Do You Hear What I Hear,Carols & songs,ch,
+Whoville,"Movies, stories & characters",hsx,Grinch's town
+Candlelight,Church & nativity,hsx,Soft glow of flames
+Light the tree,Traditions & activities,ch,
+Jolly,Santa & North Pole,chwsx,Merry and cheerful
+Advent calendar,Decorations & tree,h,
+Shake a box,Gifts & wrapping,ch,
+Wassail,Food & treats,hwsx,Spiced holiday drink
+Here Comes Santa Claus,Carols & songs,ch,
+Griswold,"Movies, stories & characters",hsx,Clark of Christmas Vacation
+Light a candle,Church & nativity,ch,
+Pick a tree,Traditions & activities,ch,
+Prancer,Santa & North Pole,chwsx,Reindeer who struts
+Bells,Decorations & tree,hwsx,Jingle makers
+Guess the gift,Gifts & wrapping,ch,
+Punch,Food & treats,hwsx,Fruity party drink
+God Rest Ye Merry Gentlemen,Carols & songs,ch,
+Skellington,"Movies, stories & characters",hsx,Jack in Nightmare Before Christmas
+Innkeeper,Church & nativity,chsx,Man with no room in Bethlehem
+Cut down a tree,Traditions & activities,ch,
+Vixen,Santa & North Pole,hwsx,Reindeer named for a female fox
+Nativity set,Decorations & tree,h,
+Nutcracker doll,Gifts & wrapping,h,
+Clementine,Food & treats,hsx,Small orange in stockings
+We Wish You a Merry Christmas,Carols & songs,ch,
+The Nutcracker,"Movies, stories & characters",ch,
+Inn,Church & nativity,hsx,Place with no room
+Candlelight caroling,Traditions & activities,ch,
+Comet,Santa & North Pole,hwsx,Reindeer named for a space object
+Christmas card,Decorations & tree,h,
+Gift exchange,Gifts & wrapping,h,
+Frosting,Food & treats,hsx,Cake topping
+Herald,Carols & songs,hwsx,Announcer in a carol
+Sugar Plum Fairy,"Movies, stories & characters",ch,
+Lullaby,Church & nativity,hwsx,Soothing baby song
+Pull Santa's sleigh,Santa & North Pole,ch,
+Jingle,Decorations & tree,hwsx,Bell sound
+Last-minute shopping,Gifts & wrapping,ch,
+Sprinkles,Food & treats,hsx,Colorful cookie topping
+Twelve Days of Christmas,Carols & songs,ch,
+The Night Before Christmas,"Movies, stories & characters",ch,
+Cupid,Santa & North Pole,hwsx,Reindeer named for a love god
+Water the tree,Decorations & tree,ch,
+Shopping,Gifts & wrapping,chsx,Buying gifts
+Icing,Food & treats,hwsx,Cookie topping
+Harp,Carols & songs,chwsx,Angel's instrument
+Bailey,"Movies, stories & characters",hwsx,George in It's a Wonderful Life
+Nick,Santa & North Pole,hwsx,"Saint ___, Santa's other name"
+Candles,Decorations & tree,hwsx,Flickering holiday lights
+Christmas shopping,Gifts & wrapping,ch,
+Tangerine,Food & treats,hsx,Small orange in stockings
+Angels We Have Heard on High,Carols & songs,ch,
+Clarence,"Movies, stories & characters",chsx,Angel who gets his wings
+Donner,Santa & North Pole,hwsx,Reindeer meaning thunder
+Pine cone,Decorations & tree,h,
+Christmas wish,Gifts & wrapping,h,
+Shortbread,Food & treats,hsx,Buttery Scottish cookie
+Faithful,Carols & songs,hsx,"O Come, All Ye ___"
+Kevin McCallister,"Movies, stories & characters",ch,
+Blitzen,Santa & North Pole,hwsx,Reindeer meaning lightning
+Nativity,Decorations & tree,hsx,Scene of the manger
+Christmas present,Gifts & wrapping,h,
+Mulled,Food & treats,hwsx,___ cider or wine
+Hallelujah,Carols & songs,hsx,Joyful shout
+Cindy,"Movies, stories & characters",hws,
+Elf on the Shelf,Santa & North Pole,ch,
+Evergreen,Decorations & tree,hsx,Tree that stays green
+Santa's gift,Gifts & wrapping,h,
+Snickerdoodle,Food & treats,hx,Cinnamon sugar cookie
+Silver Bells,Carols & songs,ch,
+Abominable Snowman,"Movies, stories & characters",ch,
+Ring sleigh bells,Santa & North Pole,ch,
+Ornaments,Decorations & tree,hsx,Hang on the tree
+Gingersnap,Food & treats,hsx,Crispy spiced cookie
+Hosanna,Carols & songs,hwsx,Cry of praise
+Rooftop,Santa & North Pole,hwsx,Where Santa's sleigh lands
+Cranberry,Decorations & tree,hsx,Tart red berry
+Spiced,Food & treats,hwsx,___ cider
+Up on the Housetop,Carols & songs,ch,
+Saint Nicholas,Santa & North Pole,h,
+Fir tree,Decorations & tree,h,
+Candied,Food & treats,hwsx,___ yams
+Glory,Carols & songs,hwsx,Praise
+Lapland,Santa & North Pole,hwsx,Arctic region where Finns say Santa lives
+Berries,Decorations & tree,hwsx,Red holly fruit
+Sugarplum,Food & treats,hsx,Candy in the Nutcracker's dance
+Gloria,Carols & songs,hwsx,Latin angel song
+Sleigh bells,Santa & North Pole,h,
+Pine tree,Decorations & tree,h,
+Panettone,Food & treats,hsx,Italian holiday bread
+Rockin' Around the Christmas Tree,Carols & songs,ch,
+Christmastime,Santa & North Pole,hx,The holiday season
+Stockings,Decorations & tree,hsx,Hung by the chimney with care
+Stollen,Food & treats,hwsx,German holiday bread
+Peace,Carols & songs,hwsx,Calm on earth
+Mall Santa,Santa & North Pole,ch,
+Snowglobe,Decorations & tree,hsx,Shake it to make flakes fall
+Trifle,Food & treats,hwsx,Layered dessert
+Joy,Carols & songs,hsx,Feeling of great happiness
+Santa's lap,Santa & North Pole,ch,
+Inflatable Santa,Decorations & tree,h,
+Mincemeat,Food & treats,hsx,Spiced fruit filling
+Silent,Carols & songs,hwsx,___ Night
+Letter to Santa,Santa & North Pole,ch,
+Ivy,Decorations & tree,hsx,Climbing green vine
+Decorate cookies,Food & treats,ch,
+All I Want for Christmas Is You,Carols & songs,ch,
+Wish list,Santa & North Pole,h,
+Fireplace,Decorations & tree,chsx,Place to hang stockings
+Bake cookies,Food & treats,ch,
+Navidad,Carols & songs,hwsx,Feliz ___
+Elf shoes,Santa & North Pole,h,
+Wreaths,Decorations & tree,hwsx,Hung on doors
+Feliz Navidad,Carols & songs,ch,
+Red nose,Santa & North Pole,ch,
+Jingle bell,Decorations & tree,h,
+Sing along,Carols & songs,ch,
+Reindeer games,Santa & North Pole,h,
+Evergreens,Decorations & tree,hsx,Green trees for Christmas
+The Twelve Days of Christmas,Carols & songs,ch,
+Santa's reindeer,Santa & North Pole,h,
+Paper chain,Decorations & tree,h,
+Merry,Carols & songs,hwsx,Joyful
+Santa's workshop,Santa & North Pole,h,
+Paper snowflake,Decorations & tree,ch,
+Bells ring,Carols & songs,ch,
+Red suit,Santa & North Pole,h,
+Popcorn garland,Decorations & tree,h,
+Ringing bells,Carols & songs,ch,
+Santa Clause,Santa & North Pole,h,
+Cranberry garland,Decorations & tree,h,
+Sing carols,Carols & songs,ch,
+Magic sleigh,Santa & North Pole,h,
+Fake snow,Decorations & tree,h,
+Snow Miser,Santa & North Pole,h,
+Sleighs,Decorations & tree,hwsx,Horse-drawn winter rides
+Heat Miser,Santa & North Pole,h,
+Nativity scene,Decorations & tree,h,
+Icicles,Decorations & tree,hws,
+Table runner,Decorations & tree,h,
+Needles,Decorations & tree,hwsx,Fall from a dry tree
+Artificial tree,Decorations & tree,h,
+Icicle,Decorations & tree,hwsx,Dripping ice on a roof
+Yard inflatables,Decorations & tree,h,
+Light display,Decorations & tree,h,
+Glass ornament,Decorations & tree,h,
+Door wreath,Decorations & tree,h,
+Gold star,Decorations & tree,h,
+Pinecone,Decorations & tree,hsx,Natural tree decoration
+Christmas candle,Decorations & tree,h,
+Red ribbon,Decorations & tree,h,
+Gift tag,Decorations & tree,h,

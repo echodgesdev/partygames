@@ -23,7 +23,7 @@ Being angry,Emotions,ch,
 Being a dentist,Jobs,ch,
 Chasing your tail,Silly,ch,
 Paddling a canoe,Outdoors & Play,ch,
-Swim,Everyday,chwsx,Move through a pool
+Swim,Everyday,chwsx,Do laps in a pool
 Washing dishes,Chores,ch,
 Shooting a basketball,Sports,ch,
 Doing the macarena,Dance,ch,
@@ -281,20 +281,20 @@ Boxing,Sports,chws,
 Spin,Dance,chwsx,Turn round and round
 Cringing,Emotions,chs,
 Bowing,Everyday,chws,
-Mop,Chores,chsx,Clean a floor with a wet head
+Mop,Chores,chsx,Wash the floor with a long handle
 Wrestling,Sports,chs,
-Twist,Dance,chwsx,Wring and turn
+Twist,Dance,chwsx,Turn a jar lid
 Smirking,Emotions,chs,
 Coughing,Everyday,chs,
-Dust,Chores,chwsx,Wipe away the tiny particles
-Shake,Dance,chwsx,Wiggle all over
+Dust,Chores,chwsx,Wipe off the shelves
+Shake,Dance,chwsx,Move back and forth quickly
 Grinning,Emotions,chs,
 Hiccuping,Everyday,chs,
 Scrub,Chores,chwsx,Rub hard to clean
 Fencing,Sports,chws,
-Wiggle,Dance,chwsx,Move back and forth
+Wiggle,Dance,chwsx,Squirm like a worm
 Sleepwalking,Everyday,chs,
-Vacuum,Chores,chwsx,Use a suction cleaner
+Vacuum,Chores,chwsx,Clean the carpet with a machine
 Shimmy,Dance,chwsx,Shake your shoulders
 Sleep,Everyday,chwsx,What you do at night
 Wash,Chores,chwsx,Clean with water
@@ -312,30 +312,30 @@ Run,Everyday,chsx,Move fast on foot
 Mow,Chores,chsx,Cut the grass
 Fainting,Emotions,chs,
 Jump,Everyday,chwsx,Leap into the air
-Fold,Chores,chwsx,Make a crease and lay flat
+Fold,Chores,chwsx,Bend paper in half
 Bop,Dance,chs,
 Giggle,Emotions,chwsx,Laugh softly
-Wave,Everyday,chwsx,Greet with a hand
+Wave,Everyday,chwsx,Say hi or bye with your hand
 Sew,Chores,chsx,Stitch with a needle
 Prance,Dance,chwsx,Move with high steps
 Chuckle,Emotions,chwsx,Quiet laugh
 Wink,Everyday,chwsx,Close one eye
-Knit,Chores,chwsx,Make a scarf with yarn
+Knit,Chores,chwsx,Make a scarf with needles and yarn
 Strut,Dance,chwsx,Walk proudly
 Cry,Emotions,chsx,Shed tears
-Smile,Everyday,chwsx,Show your teeth happily
+Smile,Everyday,chwsx,Look happy
 Hammer,Chores,chwsx,Pound a nail
 Sway,Dance,chwsx,Move gently side to side
 Sob,Emotions,chsx,Cry loudly
-Stretch,Everyday,chwsx,Reach out long
+Stretch,Everyday,chwsx,Reach out and loosen up
 Paint,Chores,chwsx,Cover with color
 Bounce,Dance,chwsx,Spring up and down
 Sigh,Emotions,chwsx,Breathe out sadly
 Hug,Everyday,chsx,Squeeze with affection
 Polish,Chores,chwsx,Make shiny
 Flail,Dance,chws,
-Frown,Emotions,chwsx,Turn the corners of your mouth down
-Cough,Everyday,chwsx,Clear your throat loudly
+Frown,Emotions,chwsx,Turn your mouth down
+Cough,Everyday,chwsx,Make a hacking sound with your throat
 Wipe,Chores,chwsx,Clean with a cloth
 Refereeing,Sports,chs,
 Stomp,Dance,chwsx,Step heavily
@@ -343,13 +343,13 @@ Pout,Emotions,chwsx,Stick out your lower lip
 Sneeze,Everyday,chwsx,Achoo!
 Tackle,Sports,chwsx,Take down a ball carrier
 Glare,Emotions,chwsx,Stare angrily
-Yawn,Everyday,chwsx,Sleepy mouth opening
+Yawn,Everyday,chwsx,Open wide when you're tired
 Dribble,Sports,chwsx,Bounce a basketball
 Gasp,Emotions,chwsx,Sharp breath of surprise
-Snore,Everyday,chwsx,Noisy sleep
+Snore,Everyday,chwsx,Make noise while sleeping
 Pitch,Sports,chwsx,Throw to the batter
 Scream,Emotions,chwsx,Shriek loudly
-Whistle,Everyday,chwsx,Make a tune through pursed lips
+Whistle,Everyday,chwsx,Blow a tune without words
 Swing,Sports,chwsx,Hit with a bat
 Shout,Emotions,chwsx,Yell
 Shrug,Everyday,chwsx,Raise your shoulders
@@ -362,16 +362,16 @@ Blink,Everyday,chwsx,Close and open your eyes
 Throw,Sports,chwsx,Toss through the air
 Shiver,Emotions,chwsx,Shake from the cold
 Point,Everyday,chwsx,Show with a finger
-Catch,Sports,chwsx,Grab a toss
+Catch,Sports,chwsx,Grab a ball in midair
 Tremble,Emotions,chwsx,Shake with fear
-Fishing,Jobs,chwsx,Catching fish with a rod
+Fishing,Jobs,chwsx,Sport with a rod and bait
 Kneel,Everyday,chwsx,Get down on your knees
 Dive,Sports,chwsx,Plunge headfirst
 Blush,Emotions,chwsx,Turn red with embarrassment
 Cook,Jobs,chwsx,Make dinner
 Crawl,Everyday,chwsx,Move on hands and knees
 Surf,Sports,chwsx,Ride the waves
-Cringe,Emotions,chwsx,Wince
+Cringe,Emotions,chwsx,Wince at something embarrassing
 Teach,Jobs,chwsx,Educate a class
 Hop,Everyday,chsx,Jump on one foot
 Ski,Sports,chsx,Glide on snow
@@ -384,13 +384,13 @@ Fly,Jobs,chsx,Soar through the air
 March,Everyday,chwsx,Walk in step
 Box,Sports,chsx,Throw punches
 Faint,Emotions,chwsx,Pass out
-Sail,Jobs,chwsx,Travel by wind and canvas
+Sail,Jobs,chwsx,Travel on a boat with a mast
 Stumble,Everyday,chwsx,Trip over your feet
 Wrestle,Sports,chwsx,Grapple on a mat
 Sulk,Emotions,chws,
 Farm,Jobs,chws,
-Tiptoe,Everyday,chwsx,Walk on your toes
-Bowl,Sports,chwsx,Roll at ten pins
+Tiptoe,Everyday,chwsx,"Walk quietly, up on the balls of your feet"
+Bowl,Sports,chwsx,Roll a ball at ten pins
 Worry,Emotions,chws,
 Build,Jobs,chws,
 Row,Sports,chsx,Pull the oars
@@ -495,7 +495,7 @@ Wade,Outdoors & Play,chwsx,Walk through water
 Soak,Outdoors & Play,chws,
 Shower,Outdoors & Play,chws,
 Bathe,Outdoors & Play,chws,
-Brush,Outdoors & Play,chwsx,Use bristles
+Brush,Outdoors & Play,chwsx,Fix your hair or clean your teeth
 Comb,Outdoors & Play,chws,
 Braid,Outdoors & Play,chws,
 Style,Outdoors & Play,chws,

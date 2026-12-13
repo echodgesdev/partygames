@@ -10,7 +10,7 @@ import { boothGame } from '../games/index.js';
 import { reelDone } from '../games/photobooth-logic.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
-import { demoBanner, demoShare, isDemo } from './demo.js';
+import { demoShare, isDemo } from './demo.js';
 import { partyMessage } from './invite-logic.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
 import { card, headerBar } from '../ui/parts.js';
@@ -60,6 +60,7 @@ const STR = {
 
 const STEP_GAMES = 'games';
 const GLINTS = 2;
+const QR_GLINTS = 4;
 
 // A dialog opened from a screen closes when the screen changes (back button, a link inside it).
 function closeOnNavigate(modal) {
@@ -74,7 +75,7 @@ export function openPartyShare(session) {
   const demo = isDemo(session) ? demoShare() : null;
   const url = demo?.url ?? partyUrl(session.code);
   const message = demo?.message ?? partyMessage(session.party, url);
-  const qr = div('qr-box guest-share-qr');
+  const qr = div(demo ? 'qr-box guest-share-qr demo-qr' : 'qr-box guest-share-qr');
   qr.append(renderQr(url));
   const copyBtn = labeledButton(iconId.copy, strings.copyLink);
   const sendBtn = labeledButton(iconId.arrowUpFromBracket, STR.shareSend, 'primary');
@@ -84,7 +85,12 @@ export function openPartyShare(session) {
   actions.append(sendBtn, copyBtn);
   if (demo) actions.append(demo.fresh);
   const note = demo?.note ?? (session.party.open ? STR.shareNoteOpen : STR.shareNote);
-  return closeOnNavigate(openModal(demo?.title ?? STR.shareTitle, modalRow(null, qr), modalRow(null, p('muted guest-share-note', note)), modalRow(null, actions)));
+  const rows = [modalRow(null, qr), modalRow(null, p('muted guest-share-note', note))];
+  // Quick Play: the made-up guests warning sits right above the link buttons, and Make It Your Own comes last.
+  if (demo) rows.push(modalRow(null, demo.warning));
+  rows.push(modalRow(null, actions));
+  if (demo) rows.push(modalRow(null, demo.own));
+  return closeOnNavigate(openModal(demo?.title ?? STR.shareTitle, ...rows));
 }
 
 function isEditOf(draft, id) {
@@ -121,7 +127,7 @@ async function leaveHost(session, onLeft) {
 }
 
 // Every host tool as card options ({ glyph, title, sub, href | onClick }): the Host tools screen and the ⋯ menu.
-// The demo cannot be edited or left: its banner switches between the guest and the host instead.
+// Quick Play cannot be edited or left (Make It Your Own copies it into a new party instead).
 export function hostToolList(session, { onLeft } = {}) {
   const { id, party } = session;
   const demo = isDemo(session);
@@ -154,9 +160,9 @@ export function openHostMenu(session, options = {}) {
   return closeOnNavigate(modal);
 }
 
-function addGlints(btn) {
+function addGlints(btn, count = GLINTS) {
   btn.classList.add(cls.sparkle);
-  for (let i = 0; i < GLINTS; i++) btn.append(span({ class: 'hdr-glint', 'aria-hidden': 'true' }, '✦'));
+  for (let i = 0; i < count; i++) btn.append(span({ class: 'hdr-glint', 'aria-hidden': 'true' }, '✦'));
 }
 
 // The built-in Photo Booth: a camera that sparkles until this phone has filled the whole reel once.
@@ -167,14 +173,17 @@ function boothButton(session, sparkle) {
 }
 
 function toolButtons(session, { compact, booth, onLeft }) {
-  const qr = iconButton(iconId.qrcode, STR.qr);
+  const qr = iconButton(iconId.qrcode, STR.qr, 'hdr-qr');
   qr.addEventListener(evt.click, () => openPartyShare(session));
   // Every party screen with a role gets the passport and camera (the booth screen leaves out its own camera).
   const inParty = Boolean(session.role);
-  // One thing sparkles at a time: the camera until the reel was filled once, then the passport until it is complete.
-  const boothSparkles = !reelDone(gameState(session, boothGame(session.party)));
+  // One thing sparkles at a time: in Quick Play the QR (its share sheet has Make It Your Own); otherwise the camera
+  // until the reel was filled once, then the passport until it is complete.
+  const demo = isDemo(session);
+  if (demo) addGlints(qr, QR_GLINTS);
+  const boothSparkles = !demo && !reelDone(gameState(session, boothGame(session.party)));
   const stamps = inParty ? passportButton(session) : null;
-  if (stamps && !boothSparkles && !passport(passportGames(session)).complete) addGlints(stamps);
+  if (stamps && !demo && !boothSparkles && !passport(passportGames(session)).complete) addGlints(stamps);
   // The lobby and host screens have the speaker right after the QR code (game screens put it at the far end instead).
   const shared = [stamps, inParty && !booth ? boothButton(session, boothSparkles) : null, qr, inParty && !compact ? soundButton() : null].filter(Boolean);
   if (!session.isHost) return { shared, host: [] };
@@ -217,15 +226,13 @@ function partyBar(session, { title, back, actions, end, lobby, compact, shared, 
 
 // The header for a party screen. lobby: the party logo is the title. compact: one row (game screens, QR only).
 // booth: the Photo Booth screen itself (no camera button). end: buttons after the party tools (sound toggle). onLeft: called after "Leave host mode" instead of going to the lobby (the lobby itself re-renders).
-// The header also carries the bars fixed to the bottom of the screen (.bottom-docks): the host's bar (not on game
-// screens), and under it the demo's bar in the demo party.
+// The header also carries the host's bar fixed to the bottom of the screen (.bottom-docks; not on game screens).
 export function partyHeader(session, { title, back = null, actions = [], end = [], lobby = false, compact = false, booth = false, onLeft = null }) {
   const { shared, host } = toolButtons(session, { compact, booth, onLeft });
   const wrap = partyBar(session, { title, back, actions, end, lobby, compact, shared, tools: host });
-  const docks = [session.isHost && !compact ? hostDock(session, onLeft) : null, isDemo(session) ? demoBanner(session) : null].filter(Boolean);
-  if (docks.length) {
+  if (session.isHost && !compact) {
     const stack = div('bottom-docks');
-    stack.append(...docks);
+    stack.append(hostDock(session, onLeft));
     wrap.append(stack);
   }
   return wrap;

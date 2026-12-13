@@ -15,7 +15,7 @@ import {
 const STR = {
   round: (n, total) => `Round ${n} of ${total}`,
   tooShort: 'Not enough letters',
-  won: ['Genius!', 'Magnificent!', 'Impressive!', 'Splendid!', 'Great!', 'Phew!'],
+  won: ['Genius!', 'Magnificent!', 'Impressive!', 'Awesome!', 'Great!', 'Phew!'],
   lost: 'Out of guesses. The word was',
   next: 'Next Round',
   seeResults: 'See Results',

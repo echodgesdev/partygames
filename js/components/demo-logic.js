@@ -1,4 +1,4 @@
-// DOM-free Try A Demo Party data: a built-in sample party a visitor can play as a guest (or peek at as the host).
+// DOM-free Quick Play data: a built-in sample party a visitor plays as a guest, and the wizard draft that makes it their own.
 import { hashSeed, mulberry32, randomInt, seededShuffle } from '../core/math.js';
 import { encodeParty, openParty } from '../data/codec.js';
 import { PACKS, packCount } from '../data/packs.js';
@@ -6,6 +6,7 @@ import { DEMO_ID, getPartyCode, putParty } from '../data/party-store.js';
 import { readPref, writePref } from '../data/prefs.js';
 import { partyGlyph } from '../data/theme.js';
 import { todayKey } from './parties-logic.js';
+import { draftFromParty } from './wizard-logic.js';
 
 export { DEMO_ID };
 
@@ -15,8 +16,8 @@ export const DEMO_LOCK = 'DEMO';
 export const DEMO_THEME = 1; // Confetti
 
 const STR = {
-  name: 'Demo Party',
-  caption: 'Having a blast at the demo!',
+  name: 'Quick Play',
+  caption: 'Game on!',
   you: 'You',
   guests: ['Maya', 'Leo', 'Priya'],
   wordle: (pack) => `${pack} Wordle`,
@@ -75,9 +76,9 @@ export function demoPackGames(seed) {
 
 const TRIVIA = {
   q: [
-    ['How many candles are on a cake for a 10th birthday?', ['8', '10', '12', '100'], 1, 10],
-    ['Which of these is a popular party game?', ['Musical Chairs', 'Musical Tables', 'Musical Doors'], 0, 10],
-    ['What do you shout when a surprise party guest walks in?', ['Hello!', 'Surprise!', 'Goodbye!', 'Oops!'], 1, 10],
+    ['How many candles go on the cake for a 10th birthday?', ['8', '10', '12', '100'], 1, 10],
+    ['In musical chairs, what happens when the music stops?', ['Everyone sits down', 'Everyone sings', 'Everyone swaps shoes'], 0, 10],
+    ['What does everyone shout at a surprise party?', ['Hello!', 'Surprise!', 'Goodbye!', 'Oops!'], 1, 10],
   ],
   r: 1,
 };
@@ -166,4 +167,11 @@ export async function storeDemo(today = todayKey(), seed = demoSeed() ?? newDemo
   const code = await encodeParty(wanted, DEMO_PIN);
   putParty(DEMO_ID, code, wanted.name, wanted.date, partyGlyph(wanted));
   return getPartyCode(DEMO_ID);
+}
+
+// The wizard draft for Make It Your Own: Quick Play's games, theme and tagline as a new party with its own id, no name,
+// date or made-up guests yet, opened on the first step.
+export function ownDraft(id, today = todayKey(), seed = demoSeed() ?? 'DEMO') {
+  const draft = draftFromParty({ ...demoParty(today, seed), id, name: '', date: '', guests: [] }, '', 'name');
+  return { ...draft, editing: false };
 }

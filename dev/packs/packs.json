@@ -18,5 +18,6 @@
   { "id": 17, "slug": "halloween", "name": "Halloween", "glyph": "🎃" },
   { "id": 18, "slug": "love", "name": "Weddings & Love", "glyph": "💕" },
   { "id": 19, "slug": "kids", "name": "Baby & Kids", "glyph": "🧸" },
-  { "id": 20, "slug": "party", "name": "Party Time", "glyph": "🎉" }
+  { "id": 20, "slug": "party", "name": "Party Time", "glyph": "🎉" },
+  { "id": 21, "slug": "christmas", "name": "Christmas", "glyph": "🎄" }
 ]
