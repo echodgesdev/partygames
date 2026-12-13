@@ -1,7 +1,11 @@
 /* Home and party wizard (task 13). Tokens only. */
 
+/* Home fits one screen: every gap below scales with --home-fit (set by views/home.js: 1 = roomy, 0 = tightest), so
+   More Parties is never pushed below the fold. */
 .home {
-  gap: 16px;
+  --home-fit: 1;
+  gap: calc(8px + 8px * var(--home-fit));
+  padding-bottom: calc(12px + 20px * var(--home-fit));
 }
 
 .home-top {
@@ -19,13 +23,13 @@
 
 .home-intro {
   align-items: center;
-  padding: 16px 0 8px;
+  padding: calc(16px * var(--home-fit)) 0 calc(8px * var(--home-fit));
   text-align: center;
 }
 
 .home-title-wrap {
   position: relative;
-  padding: 10px 26px;
+  padding: calc(4px + 6px * var(--home-fit)) 26px;
   animation: home-breathe 4s ease-in-out infinite alternate;
 }
 
@@ -84,7 +88,7 @@
 }
 
 .home-action {
-  min-height: 56px;
+  min-height: calc(48px + 8px * var(--home-fit));
   font-size: 17px;
 }
 
@@ -95,8 +99,8 @@
 /* Quick Play: a small pill of its own under Start and Join. */
 .home .home-demo {
   align-self: center;
-  min-height: 56px;
-  margin-top: 6px;
+  min-height: calc(48px + 8px * var(--home-fit));
+  margin-top: calc(6px * var(--home-fit));
   padding: 0 24px;
   font-size: 17px;
 }
@@ -136,7 +140,7 @@
 }
 
 .home-section {
-  margin-top: 12px;
+  margin-top: calc(12px * var(--home-fit));
 }
 
 .home-more {

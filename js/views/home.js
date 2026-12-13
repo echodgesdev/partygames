@@ -2,6 +2,8 @@ import { card, infoTip } from '../ui/parts.js';
 import { formatPartyDate, splitParties, todayKey } from '../components/parties-logic.js';
 import { reviveDraft } from '../components/wizard-logic.js';
 import { a, classes, div, h1, iconLink, newId, p, span } from '../core/dom.js';
+import { evt } from '../core/events.js';
+import { clamp } from '../core/math.js';
 import { icon, iconId } from '../core/icons.js';
 import { getDraft, listParties } from '../data/party-store.js';
 import { fillPartyGlyphs } from '../data/session.js';
@@ -27,6 +29,23 @@ const STR = {
 };
 
 const COMING_MAX = 3;
+
+// Squeezes Home's spacing (CSS --home-fit, 1 = roomy, 0 = tightest) just enough that everything, More Parties included,
+// fits the screen with no scrolling; a tall phone keeps the roomy spacing. Returns the px still over at the tightest.
+function fitHome(page) {
+  const app = page.parentElement;
+  if (!page.isConnected || !app) return 0;
+  const box = getComputedStyle(app);
+  const room = innerHeight - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom);
+  page.style.setProperty('--home-fit', '1');
+  const roomy = page.offsetHeight;
+  if (roomy <= room) return 0;
+  page.style.setProperty('--home-fit', '0');
+  const tight = page.offsetHeight;
+  const fit = roomy > tight ? clamp((room - tight) / (roomy - tight), 0, 1) : 0;
+  page.style.setProperty('--home-fit', fit.toFixed(3));
+  return Math.max(0, tight - room);
+}
 const DEFAULT_GLYPH = '🎉'; // until a party saved before glyphs were kept is filled in
 const SPARKLES = 4;
 
@@ -74,9 +93,10 @@ export function mount(root) {
     }));
   }
 
-  function renderComing() {
+  // limit: how many Coming Up cards fit (fewer on a short phone; More Parties then lists the rest).
+  function renderComing(limit = COMING_MAX) {
     const { upcoming, past } = splitParties(listParties(), todayKey());
-    const shown = upcoming.slice(0, COMING_MAX);
+    const shown = upcoming.slice(0, limit);
     const more = upcoming.length > shown.length || past.length > 0;
     comingBox.replaceChildren();
     comingBox.hidden = !shown.length && !more;
@@ -103,13 +123,23 @@ export function mount(root) {
   }
 
   renderDraft();
-  renderComing();
   root.replaceChildren(page);
   let disposed = false;
+  const watch = new AbortController();
+  // Roomy spacing first, then tighter, then fewer Coming Up cards (never fewer than one).
+  const fit = () => {
+    let limit = COMING_MAX;
+    renderComing(limit);
+    while (fitHome(page) > 0 && limit > 1) renderComing(--limit);
+  };
+  fit();
+  document.fonts?.ready.then(() => !disposed && fit());
+  window.addEventListener(evt.resize, fit, { signal: watch.signal });
   fillPartyGlyphs(listParties()).then((changed) => {
-    if (changed && !disposed) renderComing();
+    if (changed && !disposed) fit();
   });
   return () => {
     disposed = true;
+    watch.abort();
   };
 }

@@ -47,6 +47,7 @@ const FROM_POOL = {
   checklist: (items) => ({ i: items.map((line) => [...line]) }),
   crossword: (items) => ({ w: items.map(([answer, clue]) => [answer, clue]) }),
   wordle: (items) => ({ w: [...items] }),
+  wordsearch: (items) => ({ w: [...items] }),
   charades: (items) => ({ w: [...items] }),
   headbands: (items) => ({ w: [...items] }),
 };
@@ -80,6 +81,11 @@ export function newDemoSeed(pick = randomInt, today = todayKey()) {
   for (let tries = 0; tries < 60; tries++) {
     const seed = rawSeed(pick);
     if (pick(SEASON_WEIGHT) < weightIn(recipeFor(seed), month)) return seed;
+  }
+  // Rarely reached; still never out of season.
+  for (let tries = 0; tries < 1000; tries++) {
+    const seed = rawSeed(pick);
+    if (weightIn(recipeFor(seed), month) > 0) return seed;
   }
   return rawSeed(pick);
 }

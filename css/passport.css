@@ -275,40 +275,8 @@ a.passport-stamp:active .passport-stamp-ring {
   gap: 20px;
 }
 
-.passport-book {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 18px 16px 20px 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background-color: var(--bg);
-  background-image: var(--texture, none);
-  box-shadow:
-    inset 10px 0 0 color-mix(in srgb, var(--accent) 85%, transparent),
-    var(--shadow);
-  color: var(--fg);
-  font-family: var(--font);
-}
-
 .passport-book .passport-page {
   --stamp-bg: var(--bg);
-}
-
-.passport-prints-btn {
-  align-self: center;
-  min-width: 200px;
-  gap: 8px;
-}
-
-/* View Prints' pop-up: the strip as tall as the screen allows. */
-.prints-modal .prints-image {
-  margin: 0 auto;
-  max-height: 66dvh;
-}
-
-.prints-modal .prints-save {
-  width: 100%;
 }
 
 @keyframes stamp-thud {
@@ -327,8 +295,8 @@ a.passport-stamp:active .passport-stamp-ring {
   100% { opacity: 1; transform: none; }
 }
 
-/* The keepsake carousel (components/swipe-pages.js), My Passport and My Prints: one card per page, swiped sideways, and
-   a nav pill pinned to the bottom of the screen. */
+/* The keepsake carousel (components/swipe-pages.js), My Passport and Party Album: one card per page, swiped sideways,
+   one action button under it, and a nav pill pinned to the bottom of the screen. */
 .swipe-pages {
   position: relative;
   display: flex;
@@ -433,22 +401,32 @@ a.passport-stamp:active .passport-stamp-ring {
   padding-bottom: calc(env(safe-area-inset-bottom) + 76px);
 }
 
-/* Party Album (views/prints.js): one page per party, painted in its theme, holding its film strip; Save Image under it. */
-.prints-item {
+/* A carousel page (keepsakeCard): the party's own paper and texture with an accent spine down the left, like a booklet. */
+.keepsake-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 16px;
+  gap: 16px;
+  padding: 18px 16px 20px 26px;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background-color: var(--bg);
   background-image: var(--texture, none);
-  box-shadow: var(--shadow);
+  box-shadow:
+    inset 10px 0 0 color-mix(in srgb, var(--accent) 85%, transparent),
+    var(--shadow);
   color: var(--fg);
   font-family: var(--font);
-  text-align: center;
+}
+
+.keepsake-action {
+  align-self: center;
+  min-width: 200px;
+  gap: 8px;
+}
+
+/* Party Album (views/prints.js): each page holds its film strip in a stitched frame, like the passport's cover. */
+.prints-item {
+  justify-content: center;
 }
 
 .prints-strip {
@@ -456,18 +434,30 @@ a.passport-stamp:active .passport-stamp-ring {
   flex: 1 1 auto;
   place-items: center;
   min-height: 200px;
+  padding: 10px;
+  border: 2px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  box-shadow:
+    inset 0 0 0 5px var(--bg),
+    inset 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .prints-image {
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: calc(var(--fill-h, 70dvh) - 34px);
+  max-height: calc(var(--fill-h, 70dvh) - 84px);
   border-radius: var(--r-md);
   box-shadow: var(--shadow);
 }
 
-.prints-save {
-  align-self: center;
-  min-width: 200px;
+/* View Prints' pop-up: the strip as tall as the screen allows. */
+.prints-modal .prints-image {
+  margin: 0 auto;
+  max-height: 66dvh;
+}
+
+.prints-modal .prints-save {
+  width: 100%;
 }

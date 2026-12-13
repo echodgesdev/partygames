@@ -92,9 +92,12 @@ body {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/* Clip sideways (not scroll): a pop, shake or slide that pokes past the edge for a moment never adds a horizontal
+   scrollbar. clip keeps sticky headers working. */
 #app {
   min-height: 100%;
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow-x: clip;
 }
 
 button:focus-visible,

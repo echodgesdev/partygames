@@ -4,11 +4,12 @@
 import { emptyState, screenHeader } from '../ui/parts.js';
 import { passportPage } from '../components/passport.js';
 import { boothPhotos, drawPrint, joinedSessions, savePrint } from '../components/prints.js';
-import { fillScreen, swipePages } from '../components/swipe-pages.js';
-import { a, article, classes, div, img, labeledButton } from '../core/dom.js';
+import { keepsakeCard, showKeepsakes } from '../components/swipe-pages.js';
+import { clamp } from '../core/math.js';
+import { a, classes, div, img, labeledButton } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { applyTheme, paintTheme } from '../data/theme.js';
+import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 import { openModal } from '../ui/modal.js';
@@ -23,6 +24,21 @@ const STR = {
   carousel: { label: 'Passports', prev: 'Previous passport', next: 'Next passport', goTo: (n, name) => `Go to passport ${n}, ${name}` },
 };
 
+const MIN_STAMP_ZOOM = 0.55;
+
+// Shrinks a passport's stamps when the card would be taller than room (px), so it fits one screen with no scrolling.
+function fitBook(card, room) {
+  const stamps = card.querySelector('.passport-stamps');
+  if (!stamps) return;
+  stamps.style.zoom = '';
+  const box = getComputedStyle(card);
+  const edges = parseFloat(box.paddingTop) + parseFloat(box.paddingBottom) + card.offsetHeight - card.clientHeight;
+  const over = Math.ceil(card.firstElementChild.getBoundingClientRect().height + edges - room);
+  if (over <= 0) return;
+  const tall = stamps.offsetHeight;
+  stamps.style.zoom = String(clamp((tall - over) / tall, MIN_STAMP_ZOOM, 1));
+}
+
 export function mount(root) {
   let disposed = false;
   const watch = new AbortController();
@@ -35,9 +51,7 @@ export function mount(root) {
   root.replaceChildren(screenHeader(strings.myPassport, routes.home), page);
 
   function passportCard(session) {
-    const { party } = session;
-    const card = article({ class: 'passport-book', 'aria-label': party.name || party.id });
-    paintTheme(card, party.theme, party.style);
+    const card = keepsakeCard(session.party, 'passport-book');
     card.append(passportPage(session, { live: false }));
     return card;
   }
@@ -59,7 +73,7 @@ export function mount(root) {
     // View Prints pops up the strip of the passport in view, drawn in its theme the first time (off without photos).
     const prints = new Map();
     let at = 0;
-    const view = labeledButton(iconId.film, STR.prints, 'passport-prints-btn');
+    const view = labeledButton(iconId.film, STR.prints, 'primary passport-prints-btn');
     view.setAttribute('aria-haspopup', 'dialog');
     const onShow = (i) => {
       at = i;
@@ -82,10 +96,8 @@ export function mount(root) {
       viewer = openModal(print.name, modalRow(null, img({ class: 'prints-image', src: print.url, alt: STR.alt(print.name) })), modalRow(null, save));
       viewer.classList.add('prints-modal');
     });
-    const parts = slides.length > 1 ? swipePages(slides, STR.carousel, { onShow }) : [slides[0].node];
-    onShow(0);
-    page.replaceChildren(...parts, view);
-    fillScreen(parts[0], watch.signal);
+    const onFit = (room) => slides.forEach((s) => fitBook(s.node, room));
+    showKeepsakes(page, slides, STR.carousel, { action: view, onShow, onFit, signal: watch.signal });
   }
 
   load();

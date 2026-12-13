@@ -108,11 +108,10 @@ function stampNode(game, index, live) {
   return node;
 }
 
-// The title row: "Party Passport", a slim bar and "3/5".
-// The title row: "Party Passport" (live only; My Passport's page title says it), a progress bar and '3/10'.
-function passportHead(book, live) {
+// The lobby sheet's title row: "Party Passport", a slim progress bar and '3/10'. A keepsake has none, so it fits one screen.
+function passportHead(book) {
   const head = div('passport-head');
-  if (live) head.append(h2({ class: 'passport-title', id: newId('passport') }, STR.title));
+  head.append(h2({ class: 'passport-title', id: newId('passport') }, STR.title));
   const bar = div({
     class: 'passport-bar',
     role: 'progressbar',
@@ -140,8 +139,8 @@ function passportCover(party) {
   return cover;
 }
 
-// The passport page for a session. live (the lobby sheet): each stamp links to its game. Not live (a keepsake on
-// My Passport): nothing is a link or focusable.
+// The passport page for a session. live (the lobby sheet): a title row with the progress bar, and each stamp links to
+// its game. Not live (a keepsake on My Passport): no title row, nothing is a link or focusable.
 export function passportPage(session, { live = false } = {}) {
   const games = passportGames(session);
   const book = passport(games);
@@ -149,7 +148,8 @@ export function passportPage(session, { live = false } = {}) {
   page.classList.toggle(cls.done, book.complete);
   const stamps = div('passport-stamps');
   stamps.append(...games.map((game, i) => stampNode(game, i, live)));
-  page.append(passportHead(book, live), passportCover(session.party), stamps);
+  if (live) page.append(passportHead(book));
+  page.append(passportCover(session.party), stamps);
   if (book.complete) {
     const done = div('passport-complete', STR.complete);
     if (live) done.setAttribute('role', 'status');

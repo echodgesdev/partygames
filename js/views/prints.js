@@ -2,11 +2,11 @@
 // the same carousel as My Passport (swipe-pages.js), and one Save Image under it for the strip in view. #/prints/<id>
 // opens on that party's strip.
 import { boothPhotos, drawPrint, joinedSessions, savePrint } from '../components/prints.js';
-import { fillScreen, swipePages } from '../components/swipe-pages.js';
-import { a, article, classes, div, img, labeledButton } from '../core/dom.js';
+import { keepsakeCard, showKeepsakes } from '../components/swipe-pages.js';
+import { a, classes, div, img, labeledButton } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { applyTheme, paintTheme } from '../data/theme.js';
+import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 import { emptyState, screenHeader } from '../ui/parts.js';
@@ -37,9 +37,7 @@ export function mount(root, params = {}) {
 
   // A party's page, painted in its theme; its film strip (which carries the party's name and date) arrives once drawn.
   function printCard(session) {
-    const { party } = session;
-    const card = article({ class: 'prints-item', 'aria-label': party.name || party.id });
-    paintTheme(card, party.theme, party.style);
+    const card = keepsakeCard(session.party, 'prints-item');
     const strip = div('prints-strip');
     strip.append(div('status', strings.loading));
     card.append(strip);
@@ -71,10 +69,7 @@ export function mount(root, params = {}) {
       sync();
     };
     const slides = cards.map(({ session, card }) => ({ node: card, name: session.party.name || session.party.id }));
-    const parts = slides.length > 1 ? swipePages(slides, STR.carousel, { start, onShow }) : [slides[0].node];
-    page.replaceChildren(...parts, save);
-    fillScreen(parts[0], watch.signal);
-    sync();
+    showKeepsakes(page, slides, STR.carousel, { action: save, start, onShow, signal: watch.signal });
     // The chosen strip first, then the rest one at a time: each strip is a big canvas.
     const order = [start, ...cards.map((_, i) => i).filter((i) => i !== start)];
     for (const i of order) {

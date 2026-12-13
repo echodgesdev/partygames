@@ -1,6 +1,8 @@
 // The keepsake carousel shared by My Passport and Party Album: one card per page, swiped sideways (CSS scroll snap), with a
-// nav pill pinned to the bottom of the screen (‹, one dot per page, "2 of 5", ›); arrow keys turn pages too.
-import { div, iconButton, plainButton, span } from '../core/dom.js';
+// nav pill pinned to the bottom of the screen (‹, one dot per page, "2 of 5", ›); arrow keys turn pages too. Both screens
+// build it the same way: keepsakeCard per party, then showKeepsakes with one action button under it.
+import { article, classes, div, iconButton, plainButton, span } from '../core/dom.js';
+import { paintTheme } from '../data/theme.js';
 import { evt, keys } from '../core/events.js';
 import { reducedMotion } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
@@ -91,8 +93,9 @@ export function swipePages(slides, text, { start = 0, onShow = () => {} } = {}) 
 }
 
 // Stretches target (the carousel, or a lone card) to fill the screen from where it starts down to the bottom nav, leaving
-// room for whatever follows it on the page; also sets --fill-h (that height) for content sized to it. Refits on resize.
-export function fillScreen(target, signal) {
+// room for whatever follows it on the page; also sets --fill-h (that height) for content sized to it. Refits on resize,
+// then calls onFit(height) so cards can shrink what does not fit.
+export function fillScreen(target, signal, onFit = () => {}) {
   const fit = () => {
     const page = target.parentElement;
     const app = document.getElementById('app');
@@ -101,10 +104,32 @@ export function fillScreen(target, signal) {
     const box = target.getBoundingClientRect();
     const below = page.getBoundingClientRect().bottom - box.bottom;
     const pad = parseFloat(getComputedStyle(app).paddingBottom) || 0;
-    const height = Math.max(MIN_FILL, Math.floor(innerHeight - (box.top + scrollY) - below - pad));
+    const height = Math.max(MIN_FILL, Math.floor(innerHeight - (box.top + scrollY) - below - pad) - 1);
     target.style.setProperty('--fill-h', `${height}px`);
     target.style.minHeight = `${height}px`;
+    onFit(height);
   };
   requestAnimationFrame(fit);
   window.addEventListener(evt.resize, fit, { signal });
+}
+
+// One page of the carousel: a card painted in its party's theme (paper texture, accent spine, shadow).
+export function keepsakeCard(party, extra) {
+  const card = article({ class: classes('keepsake-card', extra), 'aria-label': party.name || party.id });
+  paintTheme(card, party.theme, party.style);
+  return card;
+}
+
+// Puts the cards on page (the carousel when there are several, else the lone card) with action (the one button under
+// them) and fills the screen down to the nav. onShow(i) hears the page in view (also called once for the first);
+// onFit(room) gets the inner height a card has, on every refit.
+export function showKeepsakes(page, slides, text, { action, start = 0, onShow = () => {}, onFit = () => {}, signal } = {}) {
+  const many = slides.length > 1;
+  const parts = many ? swipePages(slides, text, { start, onShow }) : [slides[0].node];
+  action.classList.add('keepsake-action');
+  page.replaceChildren(...parts, action);
+  onShow(many ? start : 0);
+  const box = getComputedStyle(parts[0]);
+  const inset = many ? parseFloat(box.paddingTop) + parseFloat(box.paddingBottom) : 0;
+  fillScreen(parts[0], signal, (height) => onFit(height - inset));
 }

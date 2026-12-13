@@ -33,7 +33,7 @@
 //   wheel     'option' (≤ 30)                            at most 24
 //   checklist [time or '', 'line']
 //   crossword [ANSWER, clue]                             A-Z, 2-15 letters; the clue never contains the answer
-//   wordle    'WORD' (4-7 letters); charades / headbands 'word or phrase' (≤ 60)
+//   wordle    'WORD' (4-7 letters); wordsearch 'WORD' (3-12, fits the grid); charades / headbands 'word or phrase' (≤ 60)
 import { CHRISTMAS_RECIPES } from './quickplay-christmas.js';
 import { EVERYDAY_RECIPES } from './quickplay-everyday.js';
 import { SEASONAL_RECIPES } from './quickplay-seasonal.js';

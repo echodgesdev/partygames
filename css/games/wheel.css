@@ -15,7 +15,9 @@
   margin: 12px auto 0;
 }
 
+/* Clipped to its circle: the spinning square SVG's corners would otherwise poke out and make the page scroll sideways. */
 .wheel-disc {
+  overflow: clip;
   cursor: pointer;
   border-radius: 50%;
   box-shadow: var(--shadow);

@@ -479,6 +479,776 @@ const HEADBANDS = { type: 'headbands', name: 'Who Am I? Holiday Headbands', pool
 const BINGO_GAME = { type: 'bingo', name: 'Jingle Mingle Bingo', pool: BINGO, count: 16, def: { n: 4 } };
 const WHEEL_GAME = { type: 'wheel', name: 'Wheel of Merriment', pool: WHEEL, count: 12 };
 
+// Winter (snow, cold and cozy; no Christmas needed): also for January and February.
+const WINTER_TRIVIA = [
+  ['Animals that sleep through the winter are said to do what?', ['Migrate', 'Hibernate', 'Molt', 'Burrow'], 1],
+  ["In the Northern Hemisphere, the winter solstice brings the year's what?", ['Coldest day', 'Shortest night', 'Longest night', 'First snow'], 2],
+  ['At what temperature do Fahrenheit and Celsius read the same?', ['0°', '32°', '-32°', '-40°'], 3],
+  ['At what Fahrenheit temperature does water freeze?', ['0°', '32°', '40°', '100°'], 1],
+  ['What is the largest species of penguin?', ['Emperor', 'King', 'Adélie', 'Gentoo'], 0],
+  ['Wild penguins live almost entirely in which hemisphere?', ['Northern', 'Eastern', 'Southern', 'Western'], 2],
+  ["What color is a polar bear's skin under its fur?", ['White', 'Pink', 'Gray', 'Black'], 3],
+  ['Which sport slides "stones" across the ice while teammates sweep?', ['Curling', 'Bobsled', 'Luge', 'Biathlon'], 0],
+  ['Which Winter Olympic sport combines cross-country skiing and rifle shooting?', ['Skeleton', 'Biathlon', 'Nordic combined', 'Slalom'], 1],
+  ['In which sled sport do racers lie on their stomachs and go headfirst?', ['Luge', 'Bobsled', 'Skeleton', 'Toboggan'], 2],
+  ['The first Winter Olympics were held in 1924 in which country?', ['Norway', 'Switzerland', 'Canada', 'France'], 3],
+  ['Which country has won the most Winter Olympic medals of all time?', ['Norway', 'United States', 'Canada', 'Germany'], 0],
+  ['What is a dome-shaped shelter built from blocks of snow called?', ['A yurt', 'An igloo', 'A chalet', 'A tepee'], 1],
+  ['Which Disney movie features the song "Let It Go"?', ['Moana', 'Tangled', 'Frozen', 'Brave'], 2],
+  ['In "Frozen," what is the name of Kristoff\'s reindeer?', ['Olaf', 'Hans', 'Marshmallow', 'Sven'], 3],
+  ['In "Frozen," which sister has the icy powers?', ['Anna', 'Elsa', 'Both', 'Neither'], 1],
+  ['Who wrote the poem "Stopping by Woods on a Snowy Evening"?', ['Robert Frost', 'Emily Dickinson', 'Walt Whitman', 'Edgar Allan Poe'], 0],
+  ["In Narnia, the White Witch made it always winter but never what?", ['Spring', 'Christmas', 'Morning', 'Summer'], 1],
+  ['What do the Pevensie children first walk through to reach Narnia?', ['A mirror', 'A door', 'A wardrobe', 'A painting'], 2],
+  ['Groundhog Day falls on which date?', ['January 1', 'February 14', 'March 1', 'February 2'], 3],
+  ['If the groundhog sees its shadow, how many more weeks of winter?', ['Six', 'Two', 'Four', 'Ten'], 0],
+  ["What is the name of Pennsylvania's famous weather-predicting groundhog?", ['Chuck', 'Punxsutawney Phil', 'Gus', 'Wiarton Willie'], 1],
+  ['Which animal grows a white coat to blend in with winter snow?', ['Raccoon', 'Gray squirrel', 'Snowshoe hare', 'Black bear'], 2],
+  ['Which penguin dads keep their eggs warm through the Antarctic winter?', ['Adélie', 'Gentoo', 'Rockhopper', 'Emperor'], 3],
+  ['Which is the coldest continent on Earth?', ['Antarctica', 'Asia', 'North America', 'Europe'], 0],
+  ['A snowstorm with strong winds and almost no visibility for hours is a what?', ['Flurry', 'Blizzard', 'Squall', 'Dusting'], 1],
+  ['Snow looks white, but a single ice crystal is actually what?', ['Blue', 'Silver', 'Clear', 'White'], 2],
+  ['Chocolate drinks go back to the ancient peoples of which present-day country?', ['Switzerland', 'Belgium', 'France', 'Mexico'], 3],
+  ['The first marshmallows were made from the root of which plant?', ['The mallow plant', 'Licorice', 'Ginger', 'Sugar beet'], 0],
+  ['In "The Christmas Song," who is "nipping at your nose"?', ['Old Man Winter', 'Jack Frost', 'The Snow Queen', 'Frosty'], 1],
+  ['The Iditarod is a famous what?', ['Ski race in Norway', 'Ice festival in Canada', 'Sled dog race in Alaska', 'Skating race in Holland'], 2],
+  ['Which dog breed is famous for pulling sleds?', ['Beagle', 'Poodle', 'Dachshund', 'Siberian Husky'], 3],
+  ['Which Chinese city is famous for its giant Ice and Snow Festival?', ['Harbin', 'Shanghai', 'Hong Kong', 'Guangzhou'], 0],
+  ['In the U.S., rain that freezes into tiny ice pellets before landing is called what?', ['Hail', 'Frost', 'Sleet', 'Dew'], 2],
+  ['The oldest known ice skates were made from what?', ['Wood', 'Animal bones', 'Iron', 'Stone'], 1],
+];
+
+const NYE_TRIVIA = [
+  ['In which city does the famous Times Square ball drop?', ['Chicago', 'New York City', 'Las Vegas', 'Boston'], 1],
+  ['The first Times Square ball drop was held on New Year\'s Eve of which year?', ['1907', '1925', '1950', '1969'], 0],
+  ['How long does the Times Square ball take to drop?', ['10 seconds', '30 seconds', '60 seconds', '5 minutes'], 2],
+  ['What is the Times Square ball covered with?', ['Mirrors', 'Gold leaf', 'Glass marbles', 'Waterford crystal'], 3],
+  ['About how much confetti falls on Times Square at midnight?', ['3 pounds', '30 pounds', '300 pounds', '3,000 pounds'], 3],
+  ['The Times Square ball drops from the roof of which building?', ['One Times Square', 'The Empire State Building', 'Rockefeller Center', 'The Chrysler Building'], 0],
+  ['Which song is traditionally sung right after midnight?', ['Auld Lang Syne', 'Silent Night', 'Jingle Bells', 'We Are the Champions'], 0],
+  ['Which Scottish poet wrote down "Auld Lang Syne" in 1788?', ['Walter Scott', 'Robert Burns', 'Lord Byron', 'William Wordsworth'], 1],
+  ['"Auld Lang Syne" roughly means what?', ['Happy new year', 'Raise a glass', 'Days gone by', 'Long live the king'], 2],
+  ['In Spain, how many grapes do people eat at midnight?', ['Three', 'Seven', 'Ten', 'Twelve'], 3],
+  ["What is Scotland's New Year's Eve celebration called?", ['Hogmanay', 'Burns Night', 'Ceilidh', 'Beltane'], 0],
+  ['In Scotland, what is the first visitor after midnight called?', ['The night owl', 'The first-footer', 'The lucky caller', 'The door-knocker'], 1],
+  ['January is named after Janus, the Roman god of what?', ['War', 'The harvest', 'Beginnings', 'The sea'], 2],
+  ['Janus, the god January is named for, has how many faces?', ['Three', 'Four', 'One', 'Two'], 3],
+  ['Which island nation is the first to ring in the new year?', ['Kiribati', 'Fiji', 'Japan', 'New Zealand'], 0],
+  ['Which sparkling wine is named for a region of France?', ['Prosecco', 'Champagne', 'Cava', 'Asti'], 1],
+  ['In the Philippines, many people wear which pattern at New Year for luck?', ['Stripes', 'Plaid', 'Polka dots', 'Stars'], 2],
+  ["Which dish do many Southerners eat on New Year's Day for luck?", ['Corn dogs', 'Pumpkin pie', 'Clam chowder', 'Black-eyed peas'], 3],
+  ["Which famous parade rolls through Pasadena on New Year's Day?", ['Rose Parade', "Macy's Parade", 'Mummers Parade', 'Orange Parade'], 0],
+  ["Philadelphia's costumed New Year's Day parade is called the what?", ['Liberty Parade', 'Mummers Parade', 'Bell Parade', 'Rocky Parade'], 1],
+  ['Which college football bowl game is nicknamed "The Granddaddy of Them All"?', ['Sugar Bowl', 'Orange Bowl', 'Rose Bowl', 'Cotton Bowl'], 2],
+  ["In Denmark, what do people smash on friends' doors for luck at New Year?", ['Eggs', 'Pumpkins', 'Snowballs', 'Old plates'], 3],
+  ['In Denmark, people "leap" into the new year by jumping off what?', ['Chairs', 'Bridges', 'Beds', 'Boats'], 0],
+  ["In Brazil, which color do many people wear on New Year's Eve for peace?", ['Red', 'White', 'Green', 'Gold'], 1],
+  ['In Japan, temple bells ring how many times to welcome the new year?', ['12', '100', '108', '365'], 2],
+  ['Lunar New Year falls on a different date each year because it follows what?', ['The tides', 'The harvest', 'The solstice', 'The moon'], 3],
+  ['How many animals are in the Chinese zodiac?', ['Twelve', 'Eight', 'Ten', 'Fourteen'], 0],
+  ['In the Chinese zodiac, 2027 is the Year of the what?', ['Horse', 'Goat', 'Monkey', 'Dragon'], 1],
+  ["Sydney's New Year's fireworks famously light up which bridge?", ['Golden Gate Bridge', 'Tower Bridge', 'Harbour Bridge', 'Brooklyn Bridge'], 2],
+  ['Who hosted "New Year\'s Rockin\' Eve" for more than 30 years?', ['Ryan Seacrest', 'Johnny Carson', 'Jay Leno', 'Dick Clark'], 3],
+  ['At their new year, ancient Babylonians promised the gods they would do what?', ['Pay their debts', 'Lose weight', 'Learn a skill', 'Wake up early'], 0],
+  ['The Gregorian calendar we use today is named after a what?', ['King', 'Pope', 'Scientist', 'Emperor'], 1],
+  ['Which imaginary line marks where each new calendar day begins?', ['The Equator', 'The Prime Meridian', 'The International Date Line', 'The Tropic of Cancer'], 2],
+  ['In Ecuador, people burn dolls called "años viejos." What does that mean?', ['Bad luck', 'Old men', 'Fire friends', 'Old years'], 3],
+  ['In parts of Latin America, why do people carry an empty suitcase around the block?', ['For a year of travel', 'To pack away bad luck', 'To find money', 'To meet true love'], 0],
+  ['Which of these years is a leap year?', ['2027', '2028', '2029', '2030'], 1],
+];
+
+// Christmas traditions around the world (none repeat TRIVIA).
+const WORLD_TRIVIA = [
+  ['How do you say "Merry Christmas" in Spanish?', ['Joyeux Noël', 'Feliz Navidad', 'Buon Natale', 'God Jul'], 1],
+  ['"Joyeux Noël" means Merry Christmas in which language?', ['Italian', 'Portuguese', 'French', 'Dutch'], 2],
+  ['"Buon Natale" means Merry Christmas in which language?', ['Spanish', 'Greek', 'Romanian', 'Italian'], 3],
+  ['"Frohe Weihnachten" means Merry Christmas in which language?', ['German', 'Dutch', 'Swedish', 'Danish'], 0],
+  ['"Mele Kalikimaka" means Merry Christmas in which language?', ['Maori', 'Hawaiian', 'Samoan', 'Tagalog'], 1],
+  ['In Poland, Christmas Eve supper begins when what appears?', ['The moon', 'Santa', 'The first star', 'Snowflakes'], 2],
+  ['In Poland, an extra place is set at the Christmas Eve table for whom?', ['Santa', 'The family pet', 'The oldest child', 'An unexpected guest'], 3],
+  ['In Ukraine, which lucky tree decoration comes from an old legend?', ['A spider web', 'A pickle', 'A bell', 'A pinecone'], 0],
+  ['What is the star-shaped lantern that lights up homes in the Philippines?', ['Piñata', 'Parol', 'Farolito', 'Diya'], 1],
+  ['The Philippines is famous for a Christmas season that starts in which month?', ['November', 'October', 'September', 'August'], 2],
+  ['In Caracas, Venezuela, how do many people get to Christmas morning Mass?', ['By boat', 'On horseback', 'On sleds', 'On roller skates'], 3],
+  ['Which Swedish town builds a giant straw Yule goat every year?', ['Gävle', 'Stockholm', 'Malmö', 'Uppsala'], 0],
+  ['What is the straw Yule goat called in Swedish?', ['Tomte', 'Julbock', 'Lussekatt', 'Glögg'], 1],
+  ['In Scandinavian folklore, which gnome-like figure guards the farm?', ['A leprechaun', 'A Yule Lad', 'The tomte', 'Krampus'], 2],
+  ['What is the hot spiced wine sold at German Christmas markets?', ['Glühwein', 'Eggnog', 'Sangria', 'Cider'], 0],
+  ['What is Stollen?', ['A Swedish cookie', 'A German fruit bread', 'A Dutch cheese', 'A French candy'], 1],
+  ['Panettone, the tall Christmas sweet bread, comes from which Italian city?', ['Rome', 'Naples', 'Milan', 'Venice'], 2],
+  ['Which Italian city is famous for its handmade nativity scenes?', ['Milan', 'Turin', 'Florence', 'Naples'], 3],
+  ['Turrón, a Christmas treat in Spain, is a kind of what?', ['Nougat', 'Fried dough', 'Fruitcake', 'Hot drink'], 0],
+  ['In Mexico, the Rosca de Reyes cake is shared on which day?', ['Christmas Eve', 'Three Kings Day', "New Year's Day", 'Candlemas'], 1],
+  ['In Mexico, what is hidden inside a Rosca de Reyes?', ['A coin', 'A ring', 'A tiny baby figurine', 'A key'], 2],
+  ['In France, the Three Kings cake with a hidden charm is called what?', ['Bûche de Noël', 'Crème brûlée', 'Macaron', 'Galette des rois'], 3],
+  ['Russian Orthodox Christians celebrate Christmas on which date?', ['January 7', 'December 6', 'December 25', 'January 19'], 0],
+  ["Who travels with Ded Moroz, Russia's Grandfather Frost?", ['Jack Frost', 'The Snow Maiden', 'A polar bear', 'Krampus'], 1],
+  ['What do people in Britain traditionally call Santa?', ['Saint Nick', 'Kris Kringle', 'Father Christmas', 'Papa Noel'], 2],
+  ['In Greece, which saint brings children gifts on January 1?', ['Saint Nicholas', 'Saint Lucia', 'Saint Stephen', 'Saint Basil'], 3],
+  ['In Catalonia, Spain, a smiling log called Caga Tió gives treats after kids do what?', ['Tap it with sticks and sing', 'Paint it gold', 'Hide it', 'Make a wish'], 0],
+  ['In Norway, why do some families hide their brooms on Christmas Eve?', ['To keep the house tidy', "So witches can't ride them", 'For a scavenger hunt', 'To make room for Santa'], 1],
+  ['What do many Finns enjoy on Christmas Eve, before dinner?', ['A swim in the sea', 'Fireworks', 'A sauna', 'A parade'], 2],
+  ['In Japan, what is the classic Christmas cake?', ['Fruitcake', 'Cheesecake', 'Mochi', 'Strawberry shortcake'], 3],
+  ["Iceland's tradition of giving books before Christmas is called the Christmas Book what?", ['Flood', 'Feast', 'Fair', 'Fire'], 0],
+  ['Halifax sends Boston a Christmas tree every year to thank it for help after what?', ['A shipwreck', 'A 1917 explosion', 'A blizzard', 'A great fire'], 1],
+  ['In Ireland, a candle is placed where on Christmas Eve to welcome Mary and Joseph?', ['On the doorstep', 'In the chimney', 'In the window', 'On the roof'], 2],
+  ["What is Santa's postal code in Canada?", ['N0R 7H1', 'S4N 7A1', 'X0X 0X0', 'H0H 0H0'], 3],
+  ['In the Netherlands, how does Sinterklaas arrive in mid-November?', ['By steamboat', 'By sleigh', 'By train', 'By hot air balloon'], 0],
+  ['Where does Sinterklaas traditionally sail from?', ['Turkey', 'Spain', 'Norway', 'Iceland'], 1],
+];
+
+// Christmas music (none repeat TRIVIA).
+const MUSIC_TRIVIA = [
+  ['"Jingle Bells" was first published under which title?', ['Dashing Through the Snow', 'One Horse Open Sleigh', 'Sleigh Ride', 'Winter Bells'], 1],
+  ['Who wrote "Jingle Bells"?', ['Irving Berlin', 'Stephen Foster', 'James Lord Pierpont', 'John Philip Sousa'], 2],
+  ['Which singer released the Christmas album "Under the Mistletoe"?', ['Michael Bublé', 'Ariana Grande', 'Harry Styles', 'Justin Bieber'], 3],
+  ['Who sang the holiday hit "Santa Tell Me"?', ['Ariana Grande', 'Taylor Swift', 'Kelly Clarkson', 'Sabrina Carpenter'], 0],
+  ['Which Kelly Clarkson song became a modern Christmas favorite?', ['Santa Tell Me', 'Underneath the Tree', 'Mistletoe', 'Last Christmas'], 1],
+  ['Taylor Swift grew up on what kind of farm, the title of her 2019 holiday song?', ['A pumpkin farm', 'A reindeer farm', 'A Christmas tree farm', 'A dairy farm'], 2],
+  ['Johnny Marks wrote "Rudolph the Red-Nosed Reindeer" and which other hit?', ['White Christmas', 'Sleigh Ride', 'Let It Snow!', 'A Holly Jolly Christmas'], 3],
+  ['Who sang "A Holly Jolly Christmas" as the snowman in the 1964 Rudolph special?', ['Burl Ives', 'Bing Crosby', 'Perry Como', 'Andy Williams'], 0],
+  ['Who first sang "It\'s the Most Wonderful Time of the Year"?', ['Dean Martin', 'Andy Williams', 'Frank Sinatra', 'Johnny Mathis'], 1],
+  ['Which singer, nicknamed "the Velvet Fog," co-wrote "The Christmas Song"?', ['Tony Bennett', 'Perry Como', 'Mel Tormé', 'Bing Crosby'], 2],
+  ['"Let It Snow! Let It Snow! Let It Snow!" was written during what weather?', ['A blizzard', 'A rainy spring', 'A hurricane', 'A summer heat wave'], 3],
+  ["Which Leroy Anderson tune ends with the trumpet whinnying like a horse?", ['Sleigh Ride', 'Jingle Bells', 'Silver Bells', 'Winter Wonderland'], 0],
+  ['"Silver Bells" was written for a movie starring which comedian?', ['Jerry Lewis', 'Danny Kaye', 'Bob Hope', 'Lucille Ball'], 2],
+  ['Which song did Judy Garland first sing in "Meet Me in St. Louis"?', ['White Christmas', 'Have Yourself a Merry Little Christmas', 'Silver Bells', 'The Christmas Waltz'], 1],
+  ['"White Christmas" was first heard in which 1942 movie?', ['White Christmas', 'Going My Way', 'Holiday Inn', 'Christmas in Connecticut'], 2],
+  ['Who composed "Messiah," with its famous "Hallelujah" chorus?', ['Bach', 'Mozart', 'Haydn', 'Handel'], 3],
+  ['What do audiences traditionally do during the "Hallelujah" chorus?', ['Stand up', 'Clap along', 'Hold candles', 'Close their eyes'], 0],
+  ['Who wrote the words to "Joy to the World"?', ['Charles Wesley', 'Isaac Watts', 'Martin Luther', 'John Newton'], 1],
+  ['"O Holy Night" began as a poem from which country?', ['Italy', 'England', 'France', 'Germany'], 2],
+  ['"O Tannenbaum" is a German carol about what?', ['A snowman', 'A star', 'A sleigh', 'A fir tree'], 3],
+  ['Who wrote the words to "Hark! The Herald Angels Sing"?', ['Charles Wesley', 'Isaac Watts', 'Charles Dickens', 'George Handel'], 0],
+  ['Which Beatle co-wrote "Happy Xmas (War Is Over)" with Yoko Ono?', ['Paul McCartney', 'John Lennon', 'George Harrison', 'Ringo Starr'], 1],
+  ['Which Beatle had a solo hit with "Wonderful Christmastime"?', ['John Lennon', 'Ringo Starr', 'Paul McCartney', 'George Harrison'], 2],
+  ['Which 1984 charity group asked "Do They Know It\'s Christmas?"', ['Live Aid', 'USA for Africa', 'Wham!', 'Band Aid'], 3],
+  ['Run-DMC\'s "Christmas in Hollis" is set in which New York City borough?', ['Queens', 'Brooklyn', 'The Bronx', 'Manhattan'], 0],
+  ['Who sang "Christmas (Baby Please Come Home)" in 1963?', ['Diana Ross', 'Darlene Love', 'Aretha Franklin', 'Tina Turner'], 1],
+  ['Which singing cowboy co-wrote and first recorded "Here Comes Santa Claus"?', ['Roy Rogers', 'Johnny Cash', 'Gene Autry', 'Willie Nelson'], 2],
+  ['In "The Chipmunk Song," what does Alvin want for Christmas?', ['A yo-yo', 'A bicycle', 'A puppy', 'A hula hoop'], 3],
+  ['"Carol of the Bells" comes from a folk song from which country?', ['Ukraine', 'Russia', 'Poland', 'Austria'], 0],
+  ['In "Winter Wonderland," who do we pretend the snowman is?', ['Frosty', 'Parson Brown', 'Mister Jones', 'Old Man Winter'], 1],
+  ['Who had a 1943 hit with "I\'ll Be Home for Christmas"?', ['Frank Sinatra', 'Perry Como', 'Bing Crosby', 'Nat King Cole'], 2],
+  ['"Santa Claus Is Comin\' to Town" says you better not cry and better not what?', ['Shout', 'Run', 'Doubt', 'Pout'], 3],
+  ['Who composed the jazzy music for "A Charlie Brown Christmas"?', ['Vince Guaraldi', 'Dave Brubeck', 'Duke Ellington', 'Miles Davis'], 0],
+  ['Which carol is about a boy who plays his drum for a newborn king?', ['Good King Wenceslas', 'The Little Drummer Boy', 'O Holy Night', 'Away in a Manger'], 1],
+  ['Which duo made "Grandma Got Run Over by a Reindeer" a hit?', ['Sonny & Cher', 'Hall & Oates', 'Elmo & Patsy', 'The Carpenters'], 2],
+  ['In "Rudolph the Red-Nosed Reindeer," what kind of Christmas Eve was it?', ['Snowy', 'Stormy', 'Moonless', 'Foggy'], 3],
+  ['Which crooner is jokingly said to "defrost" every November?', ['Michael Bublé', 'Josh Groban', 'Harry Connick Jr.', 'Tony Bennett'], 0],
+];
+
+// The Christmas story and carols: gentle and faith-friendly.
+const NATIVITY_TRIVIA = [
+  ["Which two Gospels tell the story of Jesus' birth?", ['Mark and John', 'Matthew and Luke', 'Luke and John', 'Mark and Matthew'], 1],
+  ['Why did Mary and Joseph travel to Bethlehem, according to Luke?', ['For a wedding', 'For a festival', 'For a census', 'To visit family'], 2],
+  ["Which Roman emperor ordered the census in Luke's Gospel?", ['Julius Caesar', 'Nero', 'Constantine', 'Caesar Augustus'], 3],
+  ['Where did Mary lay the newborn Jesus?', ['In a manger', 'In a cradle', 'In a basket', 'In a boat'], 0],
+  ['Why was the baby laid in a manger?', ['It was warmer', 'There was no room at the inn', 'An angel said to', 'The shepherds built it'], 1],
+  ['Which town were Mary and Joseph from?', ['Jerusalem', 'Jericho', 'Nazareth', 'Bethlehem'], 2],
+  ['In Luke, who first heard the news from angels in the fields?', ['Fishermen', 'Kings', 'Farmers', 'Shepherds'], 3],
+  ['What were the shepherds doing when the angel appeared?', ['Keeping watch over their flocks', 'Sleeping in a cave', 'Walking to town', 'Eating supper'], 0],
+  ["What were the angel's first words to the shepherds?", ['Follow the star', 'Fear not', 'Go to Bethlehem', 'Rejoice'], 1],
+  ['What led the Wise Men to the child?', ['An angel', 'A shepherd', 'A star', 'A dream'], 2],
+  ['Which king was troubled to hear about a newborn king?', ['David', 'Solomon', 'Saul', 'Herod'], 3],
+  ['Which Gospel tells the story of the Wise Men?', ['Matthew', 'Mark', 'Luke', 'John'], 0],
+  ['How many Wise Men does the Bible say there were?', ['Three', 'It does not say', 'Twelve', 'Two'], 1],
+  ['According to Matthew, where did the Wise Men come from?', ['The north', 'The sea', 'The east', 'The west'], 2],
+  ['Which name, meaning "God with us," does Matthew give the child?', ['Gabriel', 'Elijah', 'Samuel', 'Emmanuel'], 3],
+  ['How did an angel speak to Joseph?', ['In a dream', 'At the temple', 'In a letter', 'On a mountain'], 0],
+  ['Where did the family flee after the Wise Men left?', ['Rome', 'Egypt', 'Greece', 'Persia'], 1],
+  ["What was Joseph's trade?", ['Fisherman', 'Shepherd', 'Carpenter', 'Tax collector'], 2],
+  ['Who was the mother of John the Baptist and a relative of Mary?', ['Anna', 'Martha', 'Ruth', 'Elizabeth'], 3],
+  ['Which priest could not speak until his son John was born?', ['Zechariah', 'Simeon', 'Joseph', 'Elijah'], 0],
+  ['Which old man in the temple was promised he would see the Messiah?', ['Zechariah', 'Simeon', 'Moses', 'Abraham'], 1],
+  ['Bethlehem is called the city of which king?', ['Solomon', 'David', 'Saul', 'Herod'], 1],
+  ['"Bethlehem" means "house of" what in Hebrew?', ['Kings', 'Stars', 'Bread', 'Peace'], 2],
+  ['Who staged the first live nativity scene, in 1223?', ['Saint Nicholas', 'Saint Patrick', 'Saint Peter', 'Saint Francis of Assisi'], 3],
+  ['"Silent Night" was first played on which instrument?', ['Guitar', 'Organ', 'Violin', 'Harp'], 0],
+  ['Who wrote the words to "Silent Night"?', ['Franz Gruber', 'Joseph Mohr', 'Martin Luther', 'Isaac Watts'], 1],
+  ['Which carol says "the cattle are lowing"?', ['Silent Night', 'O Holy Night', 'Away in a Manger', 'Joy to the World'], 2],
+  ['Phillips Brooks wrote which carol after a visit to the Holy Land?', ['The First Noel', 'Silent Night', 'Angels We Have Heard on High', 'O Little Town of Bethlehem'], 3],
+  ['"Gloria in excelsis Deo" means what?', ['Glory to God in the highest', 'Peace on earth', 'Joy to the world', 'Come, let us adore him'], 0],
+  ['"O Come, All Ye Faithful" was first written in which language?', ['Greek', 'Latin', 'German', 'French'], 1],
+  ['What are the four weeks before Christmas called?', ['Lent', 'Epiphany', 'Advent', 'Pentecost'], 2],
+  ['How many candles circle a traditional Advent wreath?', ['Three', 'Five', 'Seven', 'Four'], 3],
+  ['The Bible never says, but which animal does Mary ride in most nativity plays?', ['A donkey', 'A camel', 'A horse', 'An ox'], 0],
+  ['The word "Advent" comes from Latin for what?', ['Waiting', 'Light', 'Coming', 'Praise'], 2],
+];
+
+const PAJAMA_WYR = [
+  ['Wear footie pajamas to work for a day', 'Wear a tuxedo to bed for a week'],
+  ['Have a pillow fight', 'Build a blanket fort'],
+  ['Stay up until sunrise', 'Fall asleep first and get your toes tickled'],
+  ['Wear matching family pajamas every year', 'Never wear matching pajamas again'],
+  ['Sleep in a reindeer onesie', 'Sleep in a candy-cane-striped nightshirt'],
+  ['Eat breakfast for dinner', 'Eat dessert for breakfast'],
+  ['Watch spooky movies all night', 'Watch cartoons all night'],
+  ['Have the comfiest slippers in the world', 'Have the comfiest blanket in the world'],
+  ['Sleep in a hammock', 'Sleep on a pile of pillows'],
+  ['Eat pancakes in bed', 'Eat waffles by the fire'],
+  ['Share a room with a loud snorer', 'Sleep on the floor all alone'],
+  ['Tell stories by flashlight', 'Play charades in the dark'],
+  ['Wear pajamas to the grocery store', 'Wear a ball gown to bed'],
+  ['Have a sleepover in a toy store', 'Have a sleepover in a bakery'],
+  ['Wake up to snow on Christmas morning', 'Wake up to pancakes on Christmas morning'],
+  ['Never have to make your bed again', 'Get warm fresh sheets every night'],
+  ['Sleep in until noon every weekend', 'Wake at dawn feeling totally rested'],
+  ['Hot cocoa with lots of tiny marshmallows', 'Hot cocoa with one giant marshmallow'],
+  ['Have a sleepover at the North Pole', 'Have a sleepover inside a snow globe'],
+  ['Always have cold feet', 'Always have bed head'],
+  ['Be the first one asleep', 'Be the last one awake'],
+  ['Watch the Christmas classics again', 'Watch brand-new Christmas movies'],
+  ['Sleep in a tree house', 'Sleep in an igloo'],
+  ['Get new pajamas every month', 'Get one perfect pair that lasts forever'],
+];
+
+const WINTER_WYR = [
+  ['Go skiing', 'Go snowboarding'],
+  ['Live where it snows all year', 'Live where it never snows'],
+  ['Build a snow fort', 'Build an army of snowmen'],
+  ['Go ice fishing', 'Go dog sledding'],
+  ['Get a snow day every Monday', 'Get a four-day weekend once a month'],
+  ['Ice skate on a frozen pond', 'Sled down a giant hill'],
+  ['Sip hot apple cider', 'Sip hot chocolate'],
+  ['Wear mittens', 'Wear gloves'],
+  ['Spend a night in an ice hotel', 'Spend a night in a snowy log cabin'],
+  ['See the northern lights', 'See a penguin colony'],
+  ['Be a polar bear for a day', 'Be a penguin for a day'],
+  ['Shovel the driveway', 'Scrape the ice off every car'],
+  ['Hibernate all winter like a bear', 'Never sleep but never feel cold'],
+  ['Have a fireplace in every room', 'Have heated floors in every room'],
+  ['Compete in the Winter Olympics', 'Win the neighborhood snowball fight'],
+  ['Host a soup party', 'Host a chili cook-off'],
+  ['Spend winter in Alaska', 'Spend winter in Florida'],
+  ['Catch snowflakes on your tongue', 'Make snow angels'],
+  ['Wear one giant puffy coat', 'Wear three sweaters at once'],
+  ['Read a book by the fire', 'Binge a whole show under a blanket'],
+  ['Have the power to stop snow', 'Have the power to make it snow'],
+  ['Have Jack Frost paint your windows', 'Have Old Man Winter shovel your walk'],
+];
+
+const NYE_WYR = [
+  ['Ring in the new year in Times Square', 'Ring it in on a quiet beach'],
+  ['Watch fireworks from a rooftop', 'Watch fireworks from a boat'],
+  ['Stay up until midnight', 'Go to bed at nine and wake up rested'],
+  ['Keep one resolution all year', 'Try a new resolution every month'],
+  ['Know one big thing about next year', 'Be totally surprised by next year'],
+  ['Relive your favorite day of this year', 'Skip ahead to a mystery day next year'],
+  ['Celebrate midnight in every time zone', 'Celebrate once with your favorite people'],
+  ['Wear a giant sparkly hat', 'Wear giant glittery glasses'],
+  ['Eat 12 grapes at midnight', "Eat black-eyed peas on New Year's Day"],
+  ['Throw confetti', 'Blow noisemakers'],
+  ['Learn a new language next year', 'Learn a new instrument next year'],
+  ['Travel somewhere new next year', 'Make a new best friend next year'],
+  ['Host the party', 'Be the guest who stays the latest'],
+  ['Give the big toast', 'Lead the countdown'],
+  ['Get a fresh start on everything', 'Keep everything exactly the same'],
+  ["Do a polar plunge on New Year's Day", "Run a 5K on New Year's Day"],
+  ['Dance until midnight', 'Play games until midnight'],
+  ['Tell everyone your resolution', 'Keep your resolution a secret'],
+  ['Open a time capsule from 10 years ago', 'Write one for 10 years from now'],
+  ["Spend New Year's in Sydney", "Spend New Year's in Rio"],
+  ['Sing "Auld Lang Syne" solo', 'Do the countdown solo, very dramatically'],
+  ['Be up at sunrise on January 1', 'Sleep until noon on January 1'],
+];
+
+const WORLD_WYR = [
+  ['Spend Christmas at a snowy German market', 'Spend Christmas on an Australian beach'],
+  ['Get a visit from Santa', 'Get a visit from La Befana'],
+  ['Leave out your shoes for Sinterklaas', 'Hang a stocking for Santa'],
+  ['Walk in Las Posadas in Mexico', 'Join a St. Lucia Day parade in Sweden'],
+  ['Get thirteen nights of Yule Lads', 'Get one big night of Santa'],
+  ['Roller-skate to morning Mass like in Caracas', 'Take a Christmas Eve sauna like in Finland'],
+  ['Eat a slice of panettone', 'Eat a slice of bûche de Noël'],
+  ['Sip German Glühwein', 'Sip Mexican hot chocolate'],
+  ['Get a book on Christmas Eve like in Iceland', 'Get a surprise toy on Christmas morning'],
+  ['Spend Christmas in Lapland with reindeer', 'Spend Christmas in Hawaii with a lei'],
+  ["See Sweden's giant straw goat", 'See the Rockefeller Center tree'],
+  ['Light a parol lantern in the Philippines', 'Light a candle in an Irish window'],
+  ['Pull a Christmas cracker at every meal', 'Find a sixpence in every pudding'],
+  ['Celebrate from September like the Philippines', 'Celebrate on December 25 only'],
+  ['Meet Krampus', 'Meet the Grinch'],
+  ['Feast on seven fishes like Italian-Americans', 'Feast on twelve dishes like in Poland'],
+  ['Learn "Merry Christmas" in ten languages', 'Learn one carol in another language perfectly'],
+  ['Visit Bethlehem at Christmas', 'Visit the North Pole at Christmas'],
+  ['Spend every Christmas in a new country', 'Spend every Christmas at home'],
+  ['Write to Santa at H0H 0H0', 'Write to Father Christmas in Lapland'],
+];
+
+const MUSIC_WYR = [
+  ['Sing a carol solo', 'Dance a solo to a carol'],
+  ['Hear only "Jingle Bells" all December', 'Hear only "Silent Night" all December'],
+  ['Go caroling in the snow', 'Sing karaoke by the fire'],
+  ['Sing in a choir', 'Play in a rock band'],
+  ['Have Mariah Carey sing at your party', 'Have Michael Bublé sing at your party'],
+  ['Shake the sleigh bells', 'Bang the drum like the Little Drummer Boy'],
+  ['Rewrite a carol about your family', 'Sing a carol in a silly voice'],
+  ['Star in a Christmas musical', 'Dance in The Nutcracker'],
+  ['Know every word of every carol', 'Play every carol on the piano'],
+  ['Have one carol stuck in your head all season', 'Never hear Christmas music again'],
+  ['Sing a duet with Bing Crosby', 'Sing a duet with Elvis'],
+  ['Wake up to sleigh bells every morning', 'Fall asleep to a carol every night'],
+  ['Sing "The Twelve Days of Christmas" in one breath', 'Sing "Jingle Bells" backward'],
+  ['Go to a Christmas concert', 'Go to a light show set to music'],
+  ['Lip-sync "All I Want for Christmas Is You"', 'Air-guitar "Jingle Bell Rock"'],
+  ['Be the lead singer', 'Be the one shaking the tambourine'],
+  ['Have a music box that plays carols', 'Have a doorbell that plays carols'],
+  ['Hear carolers at your door', 'Hear a brass band at your door'],
+  ['Only listen to the classic Christmas songs', 'Only listen to new Christmas songs'],
+  ['Write the next big Christmas hit', 'Star in a Christmas music video'],
+];
+
+const COZY_MIXER = [
+  'What do you put on to get cozy on a cold night?',
+  'What is your perfect lazy-day breakfast?',
+  "What's the best sleepover you've ever had?",
+  'Which movie do you watch when you need comfort?',
+  'What is your go-to hot drink, and how do you make it?',
+  'Are you a morning person or a night owl?',
+  'What was your favorite bedtime story growing up?',
+  'What does your dream snow day look like?',
+  'Fuzzy socks, slippers or bare feet?',
+  'Which board game always comes out at your house?',
+  'What is the coziest place you have ever stayed?',
+  'If you could hibernate for a month, what would you dream about?',
+  'Which snack is a must for movie night?',
+  "What's the best blanket fort you ever built?",
+  'Which winter memory always makes you smile?',
+  'Book or movie: which one wins, and for what story?',
+  "What's a comfort food your family makes best?",
+  'Which song gets stuck in your head this time of year?',
+  'If your pajamas could have any pattern, what would it be?',
+  "What's the funniest thing you've done while half asleep?",
+  'What would you do with a surprise snow day tomorrow?',
+  'Which cartoon did you watch on Saturday mornings?',
+  "What's one small thing that always makes your day better?",
+  'What is your favorite smell when it is cold outside?',
+];
+
+const RESOLUTION_MIXER = [
+  'What was the best moment of your year?',
+  'What is one thing you want to learn next year?',
+  'What is a resolution you actually kept?',
+  'Where would you love to travel in the new year?',
+  'Who made your year better, and how?',
+  'What small habit do you want to start?',
+  'What was the best thing you ate this year?',
+  'Which song will always remind you of this year?',
+  'What one word do you want for your next year?',
+  'What made you laugh hardest this year?',
+  'What is the bravest thing you did this year?',
+  'What would you put in a time capsule from this year?',
+  "What's the best New Year's Eve you remember?",
+  'If you could give your January self one tip, what would it be?',
+  'Which goal are you most excited about for next year?',
+  'What new thing did you try this year?',
+  'What is your favorite New Year tradition?',
+  'What did you get better at this year?',
+  'What was your favorite book, show or movie this year?',
+  'What adventure do you want to have next year?',
+  'If next year were a movie, what would its title be?',
+  'Who would you like to see more of next year?',
+  'What are you most grateful for this year?',
+  "What's something you're happy to leave behind in the old year?",
+  'Midnight on the dot, or asleep by ten?',
+];
+
+const WORLD_MIXER = [
+  'Which country would you most like to spend Christmas in?',
+  "What's a holiday tradition from your family's heritage?",
+  'Have you ever spent the holidays away from home? Where?',
+  'Which food from another country belongs on every holiday table?',
+  'What is the farthest you have ever traveled?',
+  'Can you say "Merry Christmas" in another language?',
+  'Which holiday tradition from another country would you adopt?',
+  "What's your dream winter trip?",
+  'If you could live in any city for a year, which would it be?',
+  'Which family dish do guests always ask about?',
+  "What's the best souvenir you've ever brought home?",
+  "Which country's holiday sweets would you most like to try?",
+  'Have you ever been somewhere where Christmas falls in summer?',
+  'Which language would you love to speak fluently?',
+  'What family tradition do you hope never ends?',
+  'Where did your grandparents grow up, and how did they celebrate?',
+  "If you rode along on Santa's sleigh, where would you hop off?",
+  'What is the most memorable meal you have had while traveling?',
+  'Beach Christmas or snowy Christmas?',
+  'What tradition did you start yourself?',
+];
+
+const MUSIC_MIXER = [
+  'Which Christmas song could you listen to all year?',
+  'Which holiday song do you skip every time?',
+  'What was the first concert you ever went to?',
+  'Which carol did you sing in a school concert?',
+  'Whose version of your favorite carol is the best?',
+  'What song is guaranteed to get you dancing?',
+  'Have you ever gone caroling? How did it go?',
+  'Which instrument do you wish you could play?',
+  'What is your go-to karaoke song?',
+  'Which Christmas lyric did you get wrong as a kid?',
+  'What is the best holiday concert or show you have seen?',
+  'Which song reminds you most of your family?',
+  'If your life had a theme song, what would it be?',
+  'Classic crooners or modern pop for the holidays?',
+  "What's the first Christmas song you play each year?",
+  'Which holiday movie has the best soundtrack?',
+  'Do you sing in the car? What song?',
+  'Which singer would you love to perform at this party?',
+  'What song would you pick to start a holiday dance party?',
+  'Which cheesy holiday song do you secretly love?',
+];
+
+const GRATITUDE_MIXER = [
+  'What are you most thankful for this year?',
+  'Who has shown you kindness this year?',
+  'What is your favorite carol, and why?',
+  'What Christmas memory do you treasure most?',
+  'What does "peace on earth" look like to you?',
+  'Which family tradition means the most to you?',
+  'What is the best gift you have ever given?',
+  'Who is someone you want to thank tonight?',
+  'What brings you hope this season?',
+  'What small moment from this year do you want to remember?',
+  'Who taught you what Christmas is all about?',
+  'How could we help someone in need this season?',
+  'What is your favorite part of a Christmas Eve service?',
+  'What blessing did you not expect this year?',
+  'Which nativity character would you like to have been?',
+  'What is your favorite Christmas Eve tradition?',
+  'What makes a house feel like home at Christmas?',
+  'What kindness will you never forget?',
+  'What is your favorite quiet moment of the season?',
+  'Which holiday recipe has been passed down in your family?',
+];
+
+// "Find someone who..."
+const WINTER_BINGO = [
+  'Has been skiing or snowboarding', 'Has built a snow fort', 'Has seen the northern lights', 'Has been ice fishing',
+  'Has gone sledding this winter', 'Owns a pair of ice skates', 'Has had a snow day off', 'Can name three Winter Olympic sports',
+  'Has slipped on ice this year', 'Has made a snow angel', 'Likes winter more than summer', 'Has shoveled snow this week',
+  'Has stayed at a ski lodge', 'Has a favorite soup recipe', 'Is wearing fuzzy socks', 'Has been in a snowball fight',
+  'Has seen a moose in the wild', 'Has had frozen eyelashes', 'Takes marshmallows in hot cocoa', 'Has lived somewhere with no snow',
+  'Has driven in a blizzard', 'Knits or crochets', 'Has watched "Frozen" more than twice', 'Owns a pair of earmuffs',
+  'Has gone dog sledding', 'Was born in winter', 'Has done a polar plunge',
+];
+
+const NYE_BINGO = [
+  "Has stayed up past midnight on New Year's", 'Kept a resolution all year', 'Broke a resolution by January 2',
+  'Has seen the ball drop in Times Square', "Has spent New Year's in another country", 'Has done a polar plunge',
+  'Has eaten 12 grapes at midnight', 'Knows all the words to "Auld Lang Syne"', 'Fell asleep before midnight last year',
+  'Has a birthday in January', "Has been to a New Year's Day parade", 'Learned a new skill this year', 'Traveled somewhere new this year',
+  'Ran a race this year', 'Read more than 10 books this year', 'Started a new job or school this year', 'Moved to a new home this year',
+  'Already has a goal for next year', 'Has written a letter to their future self', 'Is wearing something sparkly', 'Has given a toast at a party',
+  "Has hosted a New Year's party", 'Wants to learn a new language', 'Has watched the sunrise on January 1',
+  "Has eaten black-eyed peas on New Year's Day", 'Has a lucky charm', 'Tried a new food this year',
+];
+
+const MUSIC_BINGO = [
+  'Has sung in a choir', 'Plays a musical instrument', 'Has gone caroling', 'Was in a school holiday concert',
+  'Has seen The Nutcracker live', 'Can name three Mariah Carey songs', 'Has done karaoke this year', 'Has a holiday playlist ready',
+  'Played Christmas music before Thanksgiving', 'Can whistle a carol', 'Has played in a band', 'Can sing a carol in another language',
+  'Has been to a concert this year', 'Can play a carol on the piano', 'Owns a record player', 'Has sung "Silent Night" by candlelight',
+  'Has a favorite Christmas album', 'Has heard "Messiah" performed live', 'Has rung handbells', 'Can name all twelve days of gifts',
+  'Knows a holiday song by heart in full', 'Has a holiday song as a ringtone', 'Hums while cooking', 'Sang in the car today',
+];
+
+// Letter Categories
+const WINTER_SCATTER = [
+  'Things that are cold', 'Winter sports', 'Things you wear in the snow', 'Hot drinks', 'Soups and stews',
+  'Animals that live in snowy places', 'Cozy things', 'Things that melt', 'Names for a snowman', 'Places with lots of snow',
+  'Things in a ski lodge', 'Things to do on a snow day', 'Things that are white', 'Things that are fluffy', 'Board games',
+  'Indoor activities', 'Things that keep you warm', 'Things that slide', 'Comfort foods', 'Things with a hood',
+  'Things that are frozen', 'Reasons to stay in bed',
+];
+
+const NYE_SCATTER = [
+  "New Year's resolutions", 'Things that sparkle', 'Party foods', 'Things that go boom or pop', 'Things to toast to',
+  'Famous cities', 'Things you do at midnight', 'Things that come in twelves', 'Ways to celebrate', 'Things that are gold',
+  'Dance moves', 'Goals for next year', 'Things you can count down', 'Things with a clock or timer', 'Party songs',
+  'Things you wear on your head', 'Hobbies to start', 'Places to travel', 'Words that mean happy', 'Things that are new',
+];
+
+const WORLD_SCATTER = [
+  'Countries', 'Capital cities', 'Italian foods', 'Mexican foods', 'Languages', 'Things you pack for a trip',
+  'Famous landmarks', 'Things at an airport', 'Holiday desserts', 'Islands', 'Rivers', 'Souvenirs', 'Ways to say hello',
+  'Things you can ride', 'Things at a Christmas market', 'Cheeses', 'Breads', 'Mountains', 'Cities with snow at Christmas',
+  'Things on a world map',
+];
+
+// Spin the Wheel (≤ 30 characters)
+const WINTER_WHEEL = [
+  'Do your best penguin waddle', 'Shiver very dramatically', 'Name 3 winter sports', 'Mime building a snowman',
+  'Mime ice skating', 'Freeze like an icicle', 'Howl like a winter wolf', 'Tell a cold joke', 'Share a snow day memory',
+  'Hum a winter song', 'Mime a snowball fight', 'Pretend to slip on ice', 'Name 5 cold things, fast!', 'Act like a polar bear',
+  'Swap seats with someone', 'Spin again!', 'Strike a ski jump pose', 'Sing with chattering teeth', 'Describe your dream cabin',
+  'Toast the host!', 'Compliment the coziest outfit',
+];
+
+const NYE_WHEEL = [
+  'Lead a 10-second countdown', 'Give a toast', 'Share a resolution', 'Best moment of your year', 'Toot a party-horn fanfare',
+  'Throw pretend confetti', "Dance like it's midnight", 'Predict next year', 'Bust out a disco move', 'Shout "Happy New Year!"',
+  'Thank someone here', 'Hum "Auld Lang Syne"', 'Count down in another language', 'Pose for a group selfie',
+  'Name a goal for January', 'Do a slow-motion ball drop', 'Strike a fireworks pose', 'Spin again!', 'Swap seats with someone',
+  'Toast the host!', 'Best joke of the year, go!',
+];
+
+const WORLD_WHEEL = [
+  'Feliz Navidad! (Spanish)', 'Joyeux Noël! (French)', 'Buon Natale! (Italian)', 'Frohe Weihnachten! (German)',
+  'God Jul! (Swedish)', 'Mele Kalikimaka! (Hawaiian)', 'Vrolijk Kerstfeest! (Dutch)', 'Feliz Natal! (Portuguese)',
+  'Wesołych Świąt! (Polish)', 'Nollaig Shona! (Irish)', 'Glædelig Jul! (Danish)', 'Hyvää joulua! (Finnish)',
+  'Kala Christougenna! (Greek)', 'Shengdan Kuaile! (Mandarin)', 'Crăciun Fericit! (Romanian)', 'Nadolig Llawen! (Welsh)',
+];
+
+const MUSIC_WHEEL = [
+  'Sing: Jingle Bells', 'Sing: Deck the Halls', 'Sing: Jingle Bell Rock', 'Sing: Let It Snow!', 'Sing: Feliz Navidad',
+  'Sing: Frosty the Snowman', 'Sing: Rudolph', 'Sing: Joy to the World', 'Sing: Sleigh Ride', 'Sing: A Holly Jolly Christmas',
+  'Sing: Last Christmas', 'Sing: White Christmas', "Sing: Santa Claus Is Comin'", 'Sing: All I Want for Christmas',
+  "Sing: Rockin' Around the Tree", 'Sing: Winter Wonderland', 'Sing: Silver Bells', 'Hum it, others guess!',
+  'Pick someone to sing', 'Duet with the host', 'Everybody sings!',
+];
+
+const CAROL_WHEEL = [
+  'Silent Night', 'O Holy Night', 'Joy to the World', 'Away in a Manger', 'The First Noel', 'O Come, All Ye Faithful',
+  'Hark! The Herald Angels Sing', 'O Little Town of Bethlehem', 'Angels We Have Heard on High', 'Go, Tell It on the Mountain',
+  'We Three Kings', 'What Child Is This?', 'Good King Wenceslas', 'God Rest Ye Merry Gentlemen', 'Deck the Halls',
+  'O Christmas Tree', 'The Little Drummer Boy', 'Do You Hear What I Hear?',
+];
+
+// [ANSWER, clue] (9 drawn per game).
+const WINTER_CROSSWORD = [
+  ['BLIZZARD', 'Snowstorm with howling winds and no visibility'],
+  ['ICICLE', 'Frozen spike hanging from the gutter'],
+  ['IGLOO', 'Dome home built from snow blocks'],
+  ['SNOWFLAKE', 'Six-sided crystal that drifts from the sky'],
+  ['MITTENS', 'Hand warmers with a room just for the thumb'],
+  ['SLED', 'Ride down a snowy hill'],
+  ['AVALANCHE', 'Sudden slide of snow down a mountain'],
+  ['SOLSTICE', 'Day with the longest night of the year'],
+  ['FROSTBITE', 'Cold injury to fingers, toes or nose'],
+  ['HIBERNATE', 'Sleep through the winter, like a bear'],
+  ['PENGUIN', 'Tuxedoed bird that cannot fly'],
+  ['TOBOGGAN', 'Long flat sled with a curled-up front'],
+  ['CURLING', 'Olympic sport with stones and brooms'],
+  ['SNOWPLOW', 'Truck that clears the road after a storm'],
+  ['SLUSH', 'Half-melted snow at the curb'],
+  ['EARMUFFS', 'Fuzzy warmers on a headband'],
+  ['CHALET', 'Swiss-style mountain cabin'],
+  ['SKATES', 'Blades you lace up for the rink'],
+  ['THERMOS', 'Bottle that keeps the cocoa hot'],
+  ['GROUNDHOG', 'Furry February 2 weather forecaster'],
+  ['NARNIA', 'Land where it was always winter, never Christmas'],
+];
+
+const NYE_CROSSWORD = [
+  ['MIDNIGHT', 'When the clock strikes twelve'],
+  ['RESOLUTION', 'Promise made for the year ahead'],
+  ['CONFETTI', 'Paper bits thrown in celebration'],
+  ['CHAMPAGNE', 'French bubbly for the big toast'],
+  ['COUNTDOWN', 'Ten, nine, eight...'],
+  ['FIREWORKS', 'Booms and sparkles over the skyline'],
+  ['TOAST', 'Raise a glass and say a few words'],
+  ['JANUARY', 'Month named for a two-faced god'],
+  ['JANUS', 'Roman god of beginnings, with two faces'],
+  ['HOGMANAY', 'Scottish New Year celebration'],
+  ['SPARKLER', 'Handheld firework for writing in the air'],
+  ['NOISEMAKER', 'Party horn or rattle'],
+  ['CALENDAR', 'A fresh one goes up on January 1'],
+  ['TIMESSQUARE', 'Where the famous ball drops'],
+  ['GRAPES', 'Twelve are eaten at midnight in Spain'],
+  ['BURNS', 'Robert who wrote down "Auld Lang Syne"'],
+  ['CHEERS', 'What everyone says as the glasses clink'],
+  ['PARADE', "Rose ___, a New Year's Day tradition"],
+  ['ZODIAC', 'Chinese ___: twelve animals, one per year'],
+];
+
+const WORLD_CROSSWORD = [
+  ['NAVIDAD', 'Feliz ___ (Spanish holiday greeting)'],
+  ['NATALE', 'Buon ___ (Italian holiday greeting)'],
+  ['NOEL', 'Joyeux ___ (French holiday greeting)'],
+  ['PANETTONE', 'Tall Italian sweet bread'],
+  ['STOLLEN', 'German fruit loaf dusted with sugar'],
+  ['GLUHWEIN', 'Hot spiced wine at a German market'],
+  ['PAROL', 'Star lantern of the Philippines'],
+  ['JULBOCK', 'Swedish straw Yule goat'],
+  ['TOMTE', 'Scandinavian Christmas gnome'],
+  ['BEFANA', 'Italian witch who brings gifts in January'],
+  ['KRAMPUS', 'Horned Alpine figure who scares naughty kids'],
+  ['POSADAS', 'Mexican processions before Christmas'],
+  ['LUCIA', 'Swedish saint who wears a crown of candles'],
+  ['TURRON', 'Spanish Christmas nougat'],
+  ['SINTERKLAAS', 'Dutch gift-bringer who arrives by steamboat'],
+  ['WIGILIA', 'Polish Christmas Eve supper'],
+  ['BASIL', "Saint who brings Greek children gifts on New Year's"],
+  ['ROSCA', 'Ring-shaped Mexican Three Kings cake'],
+  ['LAPLAND', "Finnish region where Santa Claus Village stands"],
+  ['TAMALES', 'Corn-dough Christmas treat in Mexico'],
+  ['GALETTE', "French Kings' cake with a hidden charm"],
+];
+
+const MUSIC_CROSSWORD = [
+  ['CAROL', 'Christmas song sung door to door'],
+  ['CHOIR', 'Group of robed singers'],
+  ['MESSIAH', 'Handel work with a famous chorus'],
+  ['HALLELUJAH', 'Chorus that brings audiences to their feet'],
+  ['NUTCRACKER', 'Tchaikovsky ballet set on Christmas Eve'],
+  ['MARIAH', 'Carey who only wants you for Christmas'],
+  ['BUBLE', 'Michael, the crooner who "defrosts" each November'],
+  ['CROSBY', 'Bing who dreamed of a white one'],
+  ['BERLIN', 'Irving who wrote "White Christmas"'],
+  ['SOPRANO', 'Highest voice in the choir'],
+  ['JINGLE', 'Kind of bell that rocks'],
+  ['SLEIGHRIDE', 'Song whose trumpet whinnies like a horse'],
+  ['TENOR', 'High male voice in a choir'],
+  ['GLORIA', '"___ in excelsis Deo"'],
+  ['TCHAIKOVSKY', 'Composer of the Sugar Plum Fairy dance'],
+  ['ELVIS', 'King who had a "Blue Christmas"'],
+  ['DRUMMER', 'Little boy with a pa-rum-pum-pum-pum'],
+  ['PIERPONT', 'James who wrote "Jingle Bells"'],
+  ['GUARALDI', 'Vince who scored "A Charlie Brown Christmas"'],
+  ['ANDERSON', 'Leroy who composed a famous sleigh tune'],
+  ['SILENTNIGHT', 'Carol first played on a guitar in Austria'],
+];
+
+const NATIVITY_CROSSWORD = [
+  ['BETHLEHEM', 'Little town where Jesus was born'],
+  ['MANGER', 'Feeding trough used as a cradle'],
+  ['SHEPHERDS', 'They kept watch over their flocks by night'],
+  ['MAGI', 'Wise men from the East'],
+  ['MYRRH', 'Fragrant gift that came with the gold'],
+  ['GABRIEL', 'Angel who visited Mary'],
+  ['NAZARETH', 'Hometown of Mary and Joseph'],
+  ['HEROD', 'King who feared a newborn rival'],
+  ['STAR', 'It guided travelers from the East'],
+  ['EMMANUEL', 'Name meaning "God with us"'],
+  ['FRANKINCENSE', 'Gift of fragrant resin'],
+  ['ADVENT', 'Four weeks of waiting before Christmas'],
+  ['STABLE', 'Animal shelter, and a famous birthplace'],
+  ['JOSEPH', 'Carpenter married to Mary'],
+  ['ANGELS', 'Heavenly host who sang "Glory to God"'],
+  ['CENSUS', 'Count of the people that sent travelers to Bethlehem'],
+  ['EGYPT', 'Where the family fled from Herod'],
+  ['GLORIA', '"___ in excelsis Deo"'],
+  ['DONKEY', 'Animal Mary rides in many nativity plays'],
+  ['TIDINGS', 'Good ___ of great joy'],
+  ['SWADDLING', "___ clothes, the newborn's wrap"],
+];
+
+// Word search words (3-10 letters, so they fit every grid).
+const WINTER_WORDS = [
+  'SNOWFLAKE', 'BLIZZARD', 'ICICLE', 'IGLOO', 'MITTENS', 'SCARF', 'SLED', 'SKATES', 'SNOWMAN', 'FROST', 'PENGUIN',
+  'POLARBEAR', 'COCOA', 'FIREPLACE', 'BLANKET', 'SKIING', 'CABIN', 'SNOWBALL', 'WINTER', 'CHILLY', 'FLURRY', 'PARKA',
+  'BOOTS', 'SHOVEL', 'AVALANCHE', 'HIBERNATE',
+];
+
+const NYE_WORDS = [
+  'MIDNIGHT', 'CONFETTI', 'COUNTDOWN', 'FIREWORKS', 'TOAST', 'CHEERS', 'SPARKLER', 'CHAMPAGNE', 'RESOLUTION', 'PARTY',
+  'DANCE', 'CLOCK', 'BALLDROP', 'GLITTER', 'STREAMERS', 'JANUARY', 'CALENDAR', 'BUBBLY', 'CELEBRATE', 'NEWYEAR',
+  'BALLOONS', 'SEQUINS', 'HOGMANAY', 'KAZOO',
+];
+
+const MUSIC_WORDS = [
+  'CAROL', 'CHOIR', 'JINGLE', 'BELLS', 'HYMN', 'SLEIGHRIDE', 'MELODY', 'HARMONY', 'CHORUS', 'SOPRANO', 'ALTO', 'TENOR',
+  'BASS', 'ORGAN', 'PIANO', 'HANDBELLS', 'DRUM', 'TRUMPET', 'NUTCRACKER', 'MESSIAH', 'KARAOKE', 'LYRICS', 'ENCORE',
+  'DUET', 'FALALA',
+];
+
+const NATIVITY_WORDS = [
+  'BETHLEHEM', 'MANGER', 'SHEPHERD', 'ANGEL', 'STAR', 'MAGI', 'GOLD', 'MYRRH', 'STABLE', 'DONKEY', 'JOSEPH', 'MARY',
+  'GABRIEL', 'HEROD', 'NAZARETH', 'CAMEL', 'LAMB', 'GLORIA', 'PEACE', 'NOEL', 'HOLY', 'CANDLE', 'ADVENT', 'INN',
+];
+
+const WORLD_WORDS = [
+  'NAVIDAD', 'NATALE', 'NOEL', 'PAROL', 'JULBOCK', 'TOMTE', 'BEFANA', 'KRAMPUS', 'STOLLEN', 'POSADAS', 'LUCIA', 'TURRON',
+  'WIGILIA', 'LAPLAND', 'TAMALES', 'GALETTE', 'PANETTONE', 'GLUHWEIN', 'NISSE', 'PINATA', 'SAUNA', 'NUTCRACKER',
+];
+
+// Wordle (4-7 letters)
+const WINTER_WORDLE = ['FROST', 'SNOWY', 'IGLOO', 'CHILL', 'SCARF', 'PARKA', 'COCOA', 'ICICLE', 'FLURRY', 'MITTEN', 'WINTER', 'SKATE', 'CABIN', 'BOOTS', 'FREEZE'];
+const NYE_WORDLE = ['CHEERS', 'TOAST', 'PARTY', 'DANCE', 'CLOCK', 'BUBBLY', 'GLITTER', 'SPARKLE', 'RESOLVE', 'BEGIN', 'TWELVE', 'FRESH', 'BALLOON', 'ZODIAC', 'JANUARY'];
+const MUSIC_WORDLE = ['CAROL', 'CHOIR', 'JINGLE', 'BELLS', 'MERRY', 'CHORUS', 'MELODY', 'ORGAN', 'PIANO', 'HYMN', 'TENOR', 'ENCORE', 'NOEL', 'GLORIA', 'TRUMPET'];
+const NATIVITY_WORDLE = ['ANGEL', 'MANGER', 'STAR', 'MAGI', 'MYRRH', 'GLORIA', 'PEACE', 'CAROL', 'CANDLE', 'STABLE', 'DONKEY', 'HALO', 'JOSEPH', 'HEROD', 'GABRIEL', 'ADVENT'];
+
+const PAJAMA_CHARADES = [
+  'Pillow fight', 'Building a blanket fort', 'Brushing your teeth half asleep', 'Sleepwalking', 'Making popcorn',
+  'Telling a spooky story', 'Painting your toenails', 'Snoring loudly', 'Hitting snooze', 'Flipping pancakes',
+  'Putting on fuzzy slippers', 'Reading under the covers with a flashlight', 'Tiptoeing past a sleeping parent',
+  'Making a midnight snack', 'Stretching and yawning', 'Getting tangled in a sleeping bag', 'Wearing a face mask',
+  'Fluffing a pillow', 'Counting sheep', 'Sipping cocoa that is too hot', 'Watching a scary movie',
+  'Hiding under a blanket', 'Playing a board game', 'Taking a sleepover selfie', 'Braiding hair', 'Losing a sock',
+  'Racing to the tree on Christmas morning', 'Opening a gift in footie pajamas', 'Falling asleep during a movie',
+  'Dancing in socks on a wooden floor', 'Toasting marshmallows', 'Making the bed',
+];
+
+const WINTER_CHARADES = [
+  'Building a snowman', 'Ice skating backward', 'Shoveling snow', 'Scraping ice off a windshield', 'Slipping on ice',
+  'Skiing down a mountain', 'Snowboarding', 'Making a snow angel', 'Throwing a snowball', 'Catching snowflakes on your tongue',
+  'Ice fishing', 'Dog sledding', 'Penguin waddle', 'Polar bear swimming', 'Bear hibernating', 'Putting on too many layers',
+  'Losing a mitten', 'Drinking hot cocoa', 'Sitting by the fire', 'Shivering at the bus stop', 'Building an igloo',
+  'Curling', 'Bobsled team', 'Figure skating spin', 'Sledding into a snowbank', 'Getting snow in your boots',
+  'Groundhog seeing its shadow', 'Snowball fight', 'Warming your hands by a fire', 'Pulling on snow pants',
+  'Polar plunge', 'Frozen (the movie)', 'Hockey slap shot', 'Walking into a blizzard',
+];
+
+const NYE_CHARADES = [
+  'Watching the ball drop', 'Popping a bottle of bubbly', 'Throwing confetti', 'Blowing a party horn', 'Making a toast',
+  'Waving a sparkler', 'Counting down from ten', 'Watching fireworks', 'Dancing at midnight', 'Writing a resolution',
+  'Breaking a resolution', 'Going to the gym on January 1', 'Falling asleep before midnight', 'Eating twelve grapes fast',
+  'Polar plunge', 'Wearing a giant party hat', 'Singing "Auld Lang Syne"', 'Taking a group photo', 'Hanging a new calendar',
+  'Cleaning up after the party', 'Blowing up balloons', 'Disco dancing', 'Doing a conga line', "Running a New Year's Day 5K",
+  'Waking up at noon on January 1', 'Throwing streamers', 'Opening a time capsule', 'Making a wish', 'Clinking glasses',
+  'Hugging everyone at midnight',
+];
+
+// Christmas song titles to act out
+const SONG_CHARADES = [
+  'Jingle Bells', 'Frosty the Snowman', 'Rudolph the Red-Nosed Reindeer', 'Deck the Halls', 'Silent Night', 'Let It Snow',
+  'Winter Wonderland', 'Sleigh Ride', 'Santa Claus Is Coming to Town', 'Here Comes Santa Claus', 'Jingle Bell Rock',
+  "Rockin' Around the Christmas Tree", 'All I Want for Christmas Is You', 'Last Christmas', 'Blue Christmas',
+  'White Christmas', 'The Little Drummer Boy', 'Feliz Navidad', 'Grandma Got Run Over by a Reindeer',
+  'I Saw Mommy Kissing Santa Claus', 'Up on the Housetop', 'O Christmas Tree', 'Joy to the World', 'We Three Kings',
+  'Away in a Manger', 'The Twelve Days of Christmas', 'Santa Baby', 'Run Rudolph Run', 'A Holly Jolly Christmas',
+  'Have Yourself a Merry Little Christmas', "It's Beginning to Look a Lot Like Christmas", 'Do You Hear What I Hear?',
+  'Here We Come A-Caroling', 'Good King Wenceslas', 'We Wish You a Merry Christmas', 'Silver Bells',
+  "I'll Be Home for Christmas", 'Carol of the Bells', 'Mele Kalikimaka', 'The Chipmunk Song',
+];
+
+const MUSIC_HEADBANDS = [
+  'Mariah Carey', 'Bing Crosby', 'Elvis Presley', 'Michael Bublé', 'Brenda Lee', 'Nat King Cole', 'Dolly Parton',
+  'Burl Ives', 'Gene Autry', 'Ariana Grande', 'Kelly Clarkson', 'Taylor Swift', 'Wham!', 'Frank Sinatra', 'Dean Martin',
+  'Andy Williams', 'José Feliciano', 'Paul McCartney', 'Alvin and the Chipmunks', 'Pentatonix', 'Trans-Siberian Orchestra',
+  'The Sugar Plum Fairy', 'The Little Drummer Boy', 'Frosty the Snowman', 'Rudolph', 'Jingle Bells', 'Silent Night',
+  'Deck the Halls', 'Sleigh bells', 'A church choir', 'Carolers', 'Handbells', 'A music box', 'A jukebox',
+  'Tchaikovsky', 'Handel', 'A karaoke machine', 'Last Christmas', 'Feliz Navidad', 'Jingle Bell Rock',
+];
+
+const NATIVITY_CHARADES = [
+  'Following the star', 'Shepherds watching their flocks', 'No room at the inn', 'Angels singing', 'Riding a donkey',
+  'Riding a camel', 'Rocking a baby to sleep', 'Knocking on the inn door', 'Wise Men bearing gifts', 'Lighting an Advent candle',
+  'Singing in a choir', 'Ringing church bells', 'Setting up a nativity scene', 'Wrapping a present', 'Putting a star on the tree',
+  'Caroling door to door', 'Holding a candle and singing', 'Baking cookies for a neighbor', 'Sheep sleeping in a field',
+  'Herding sheep', 'Dreaming of an angel', 'Kneeling at the manger', 'Sharing a meal with family', 'Playing a drum for a baby',
+  "Shoveling a neighbor's walk", 'Reading the Christmas story aloud', 'Hugging a grandparent',
+];
+
+const PAJAMA_CHECKLIST = [
+  ['', 'Change into your coziest pajamas'], ['', 'Build a blanket fort'], ['', 'Make cocoa with all the toppings'],
+  ['', 'Pop the popcorn'], ['', 'Vote on a Christmas movie'], ['', 'Snap a matching-pajamas photo'],
+  ['', 'Tell a story by flashlight'], ['', 'Play one more game'], ['', 'Lights out (maybe!)'], ['', 'Pancakes in pajamas for breakfast'],
+];
+
+const NYE_CHECKLIST = [
+  ['8:00 PM', 'Party hats on, first toast'], ['8:30 PM', 'Write down a resolution'], ['9:00 PM', 'Game time!'],
+  ['10:00 PM', 'Snack refill and photo booth'], ['11:00 PM', 'Share your best moment of the year'],
+  ['11:30 PM', 'Pour the bubbly or sparkling cider'], ['11:50 PM', 'Grab noisemakers and confetti'],
+  ['11:59 PM', 'Ten, nine, eight...'], ['12:00 AM', 'Happy New Year!'], ['12:05 AM', 'Sing "Auld Lang Syne"'],
+];
+
+// Own-word word search difficulty: 12 words (medium) or 15 (hard).
+const OWN_SEARCH_MEDIUM = { count: 12, vary: [{ n: 12 }, { n: 10, d: 1 }, { n: 12, d: 1 }] };
+const OWN_SEARCH_HARD = { count: 15, vary: [{ n: 15 }, { n: 15, d: 1 }, { n: 12, d: 1 }] };
+
 // Every recipe keeps an always-trivia slot second (test/demo.test.js opens slot 1 as the locked game).
 export const CHRISTMAS_RECIPES = Object.freeze([
   {
@@ -622,6 +1392,167 @@ export const CHRISTMAS_RECIPES = Object.freeze([
       { pick: [SEARCH_MEDIUM, SEARCH_HARD, HARD_CROSSWORD] },
       { type: 'wyr', name: 'Naughty or Nice: Would You…', pool: WYR, count: 10 },
       WHEEL_GAME,
+    ],
+  },
+  {
+    id: 'xmas-pajamas',
+    name: 'Holiday Pajama Party',
+    months: [11, 12],
+    themes: ['candy', 'lodge'],
+    captions: ['Jammies, Cocoa & Cheer', 'Flannel & Fa La La', 'Matching PJs Required', 'Cozy Mode: Activated'],
+    games: [
+      { pick: [WORDLE, SNOW_SLIDER, { type: 'wordle', name: 'Snow Day Wordle', pool: WINTER_WORDLE, count: 4 }] },
+      { pick: [
+        { type: 'trivia', name: 'Flannel Fireside Trivia', pool: TRIVIA, count: 10 },
+        { type: 'trivia', name: 'Movie Night in PJs Trivia', pool: MOVIE_TRIVIA, count: 10 },
+      ] },
+      { pick: [
+        { type: 'charades', name: 'Sleepover Charades', pool: PAJAMA_CHARADES, count: 30, def: { t: 45 } },
+        POOL_CHARADES,
+        HEADBANDS,
+      ] },
+      { type: 'wyr', name: 'Would You Rather: PJ Edition', pool: PAJAMA_WYR, count: 12 },
+      { type: 'mixer', name: 'Pillow Talk', pool: COZY_MIXER, count: 12 },
+      { pick: [SEARCH_MEDIUM, { type: 'crossword', name: 'Cozy Christmas Crossword', pack: 'christmas', count: 10 }] },
+      { type: 'checklist', name: 'Pajama Party Plan', pool: PAJAMA_CHECKLIST },
+    ],
+  },
+  {
+    id: 'winter-wonderland',
+    name: 'Winter Wonderland',
+    months: [12, 1, 2],
+    themes: ['lodge', 'midnight'],
+    captions: ['Snow Much Fun', 'Let It Snow!', 'Snowed In & Loving It', 'Chill Vibes Only'],
+    games: [
+      { pick: [
+        { type: 'wordsearch', name: 'Snowdrift Word Search', pool: WINTER_WORDS, ...OWN_SEARCH_MEDIUM },
+        { type: 'wordsearch', name: 'Whiteout Word Search', pool: WINTER_WORDS, ...OWN_SEARCH_HARD },
+      ] },
+      { type: 'trivia', name: 'Frosty Facts Trivia', pool: WINTER_TRIVIA, count: 10 },
+      { pick: [
+        { type: 'charades', name: 'Snow Day Charades', pool: WINTER_CHARADES, count: 30, def: { t: 45 } },
+        { type: 'scatter', name: 'Frozen Categories', pool: WINTER_SCATTER, count: 12 },
+      ] },
+      { pick: [
+        SNOW_SLIDER,
+        SNOW_SLIDER_HARD,
+        { type: 'crossword', name: 'Cold Snap Crossword', pool: WINTER_CROSSWORD, count: 9 },
+        { type: 'wordle', name: 'Snow Day Wordle', pool: WINTER_WORDLE, count: 4 },
+      ] },
+      { type: 'wyr', name: 'Would You Rather: Snow Day', pool: WINTER_WYR, count: 12 },
+      { pick: [
+        { type: 'bingo', name: 'Snowbound Bingo', pool: WINTER_BINGO, count: 16, def: { n: 4 } },
+        { type: 'mixer', name: 'Fireside Chats', pool: COZY_MIXER, count: 12 },
+      ] },
+      { type: 'wheel', name: 'Snowball Spinner', pool: WINTER_WHEEL, count: 12 },
+    ],
+  },
+  {
+    id: 'nye-countdown',
+    name: "New Year's Eve Countdown",
+    months: [12, 1],
+    themes: ['champagne', 'midnight', 'confetti', 'disco'],
+    captions: ['Cheers to the New Year!', 'Pop, Fizz, Clink!', 'Countdown Crew', 'Out With the Old, In With the New'],
+    games: [
+      { type: 'mixer', name: 'Resolution Mixer', pool: RESOLUTION_MIXER, count: 12 },
+      { type: 'trivia', name: 'Countdown Trivia', pool: NYE_TRIVIA, count: 10 },
+      { pick: [
+        { type: 'charades', name: 'Midnight Charades', pool: NYE_CHARADES, count: 30, def: { t: 45 } },
+        { type: 'scatter', name: 'New Year Categories', pool: NYE_SCATTER, count: 12, def: { t: 90 } },
+      ] },
+      { pick: [
+        { type: 'wordle', name: 'Midnight Wordle', pool: NYE_WORDLE, count: 4 },
+        { type: 'crossword', name: 'Ball Drop Crossword', pool: NYE_CROSSWORD, count: 9 },
+      ] },
+      { pick: [
+        { type: 'wordsearch', name: 'Confetti Word Search', pool: NYE_WORDS, ...OWN_SEARCH_MEDIUM },
+        { type: 'wordsearch', name: 'Glitter Bomb Word Search', pool: NYE_WORDS, ...OWN_SEARCH_HARD },
+      ] },
+      { pick: [
+        { type: 'bingo', name: 'Year in Review Bingo', pool: NYE_BINGO, count: 16, def: { n: 4 } },
+        { type: 'wyr', name: 'Would You Rather: New Year', pool: NYE_WYR, count: 12 },
+      ] },
+      { pick: [
+        { type: 'wheel', name: 'Countdown Wheel', pool: NYE_WHEEL, count: 12 },
+        { type: 'checklist', name: 'Countdown to Midnight', pool: NYE_CHECKLIST },
+      ] },
+    ],
+  },
+  {
+    id: 'xmas-world',
+    name: 'Christmas Around the World',
+    months: [11, 12],
+    themes: ['champagne', 'lodge', 'candy'],
+    captions: ['Merry Everything, Everywhere', 'Feliz Navidad & Joyeux Noël', "Season's Greetings, World!", 'One World, Many Merry'],
+    games: [
+      { pick: [
+        { type: 'crossword', name: 'Passport Crossword', pool: WORLD_CROSSWORD, count: 9 },
+        { type: 'wordsearch', name: 'Globe-Trotter Word Search', pool: WORLD_WORDS, ...OWN_SEARCH_MEDIUM },
+      ] },
+      { type: 'trivia', name: 'Globe-Trotting Trivia', pool: WORLD_TRIVIA, count: 10 },
+      { pick: [
+        { type: 'headbands', name: 'Passport Headbands', pack: 'places', count: 30 },
+        { type: 'scatter', name: 'Around the World Categories', pool: WORLD_SCATTER, count: 12 },
+      ] },
+      { type: 'wyr', name: 'Would You Rather: World Tour', pool: WORLD_WYR, count: 12 },
+      { type: 'mixer', name: 'Postcards From Home', pool: WORLD_MIXER, count: 12 },
+      { pick: [WORDLE, SNOW_SLIDER, SEARCH_HARD] },
+      { type: 'wheel', name: 'Spin a Merry Christmas', pool: WORLD_WHEEL, count: 12 },
+    ],
+  },
+  {
+    id: 'xmas-music',
+    name: 'Christmas Music Bash',
+    months: [11, 12],
+    themes: ['midnight', 'candy', 'champagne'],
+    captions: ["Rockin' Around the Party", 'Jingle Bell Rock On', 'Deck the Halls, Drop the Beat', 'Sing It Like You Mean It'],
+    games: [
+      { pick: [
+        { type: 'crossword', name: 'Carol Crossword', pool: MUSIC_CROSSWORD, count: 9 },
+        { type: 'wordsearch', name: 'Sheet Music Word Search', pool: MUSIC_WORDS, ...OWN_SEARCH_MEDIUM },
+        { type: 'wordsearch', name: 'Grand Finale Word Search', pool: MUSIC_WORDS, ...OWN_SEARCH_HARD },
+      ] },
+      { type: 'trivia', name: 'Jingle Bell Rock Trivia', pool: MUSIC_TRIVIA, count: 10 },
+      { pick: [
+        { type: 'charades', name: 'Act Out the Carol', pool: SONG_CHARADES, count: 30, def: { t: 60 } },
+        { type: 'headbands', name: 'Who Am I? Holiday Hits', pool: MUSIC_HEADBANDS, count: 30 },
+      ] },
+      { pick: [
+        { type: 'wyr', name: 'Would You Rather: Encore', pool: MUSIC_WYR, count: 12 },
+        { type: 'mixer', name: 'Songs & Stories', pool: MUSIC_MIXER, count: 12 },
+      ] },
+      { type: 'bingo', name: 'Carol Singer Bingo', pool: MUSIC_BINGO, count: 16, def: { n: 4 } },
+      { pick: [{ type: 'wordle', name: 'Jingle Wordle', pool: MUSIC_WORDLE, count: 4 }, SNOW_SLIDER] },
+      { pick: [
+        { type: 'wheel', name: 'Karaoke Wheel', pool: MUSIC_WHEEL, count: 12 },
+        { type: 'wheel', name: 'Carol Sing-Along Wheel', pool: CAROL_WHEEL, count: 12 },
+      ] },
+    ],
+  },
+  {
+    id: 'xmas-silent-night',
+    name: 'Silent Night Gathering',
+    months: [11, 12],
+    themes: ['champagne', 'lodge', 'midnight'],
+    captions: ['Peace on Earth', 'All Is Calm, All Is Bright', 'O Come, Let Us Gather', 'Joy to the World'],
+    games: [
+      { type: 'mixer', name: 'Gratitude Circle', pool: GRATITUDE_MIXER, count: 12 },
+      { type: 'trivia', name: 'Star of Wonder Trivia', pool: NATIVITY_TRIVIA, count: 10 },
+      { pick: [
+        { type: 'crossword', name: 'Little Town Crossword', pool: NATIVITY_CROSSWORD, count: 9 },
+        { type: 'wordsearch', name: 'Starlight Word Search', pool: NATIVITY_WORDS, ...OWN_SEARCH_MEDIUM },
+        { type: 'wordsearch', name: 'Wise Men Word Search', pool: NATIVITY_WORDS, ...OWN_SEARCH_HARD },
+      ] },
+      { pick: [
+        { type: 'charades', name: 'Nativity Charades', pool: NATIVITY_CHARADES, count: 25, def: { t: 60 } },
+        { type: 'charades', name: 'Act Out the Carol', pool: SONG_CHARADES, count: 30, def: { t: 60 } },
+      ] },
+      { pick: [
+        { type: 'wyr', name: 'Would You Rather: Yule Edition', pool: WYR, count: 10 },
+        { type: 'bingo', name: 'Jingle Mingle Bingo', pool: BINGO, count: 16, def: { n: 4 } },
+      ] },
+      { pick: [{ type: 'wordle', name: 'Glad Tidings Wordle', pool: NATIVITY_WORDLE, count: 4 }, SNOW_SLIDER] },
+      { type: 'wheel', name: 'Carol Sing-Along Wheel', pool: CAROL_WHEEL, count: 12 },
     ],
   },
 ]);

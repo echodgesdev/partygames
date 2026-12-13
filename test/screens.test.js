@@ -483,7 +483,7 @@ function register() {
     eq(app.all('a, button, [tabindex]', app.query('.passport-stamps', book)).length, 0, 'nothing to tap in the stamps');
     eq(app.all('.passport-stamp.done', book).some((el) => el.getAttribute('aria-label') === 'Hunt, stamped'), true, 'the played game is stamped');
     eq(app.find('Reset Passport'), null, 'no reset on a keepsake');
-    eq([app.query('.passport-title', book), Boolean(app.query('.passport-bar', book))], [null, true], 'no "Party Passport" title on a card, just the progress bar');
+    eq([app.query('.passport-title', book), app.query('.passport-bar', book)], [null, null], 'no title row or progress bar on a keepsake: it fits one screen');
     eq(app.query('.swipe-count')?.textContent, '1 of 2', 'one passport per page');
     eq([host.inert, book.inert, app.query('.swipe-turn[aria-label="Previous passport"]').disabled], [false, true, true], 'only the page in view is live');
     await app.click('Next passport');
