@@ -13,6 +13,7 @@ import { loadSession } from '../data/session.js';
 import { routes } from '../routes.js';
 import { mountNotFound } from '../ui/parts.js';
 import { renderQr } from '../ui/qr.js';
+import { strings } from '../strings.js';
 
 const STR = {
   scan: 'Scan To Join',
@@ -24,6 +25,7 @@ const STR = {
   games: 'Games',
   locked: 'Locked',
   tooBig: 'This party is too big for one QR code.',
+  loadFailed: 'TV Mode could not open. Go back to the start and try again.',
 };
 
 const IDLE_MS = 3000;
@@ -87,7 +89,7 @@ export function mount(root, params) {
   loadSession(id).then((session) => {
     if (disposed) return;
     if (!session) {
-      mountNotFound(root);
+      mountNotFound(root, strings.partyNotFound);
       return;
     }
     holdWakeLock(signal);
@@ -132,6 +134,9 @@ export function mount(root, params) {
       grid.classList.add(GENTLE_CLASS);
     };
     if (!reducedMotion()) replayTimer = setInterval(replay, REPLAY_MS);
+  }).catch((err) => {
+    console.error('TV Mode could not open', err);
+    if (!disposed) mountNotFound(root, STR.loadFailed);
   });
 
   return () => {

@@ -83,8 +83,7 @@ function play(root, ctx) {
       checked = toggleChecked(checked, index);
       ctx.save({ c: checked });
       const on = checked.includes(index);
-      const finished = allChecked({ c: checked }, all.length);
-      refresh(finished);
+      refresh();
       row.classList.remove(DRAW_CLASS);
       if (on) {
         void row.offsetWidth;
@@ -99,7 +98,7 @@ function play(root, ctx) {
     return row;
   });
 
-  function refresh(win = false) {
+  function refresh() {
     rows.forEach((row, i) => {
       const on = checked.includes(i);
       row.classList.toggle(cls.done, on);
@@ -113,7 +112,7 @@ function play(root, ctx) {
     }
     const finished = allChecked({ c: checked }, all.length);
     if (finished && !card) {
-      card = endGame({ win, glyph: '📋', title: STR.allDone, sub: ctx.partyName ?? '', stats: [{ label: STR.statDone, value: checked.length }] });
+      card = endGame({ glyph: '📋', title: STR.allDone, sub: ctx.partyName ?? '', stats: [{ label: STR.statDone, value: checked.length }] });
       list.after(card);
     } else if (!finished && card) {
       card.remove();

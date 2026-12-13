@@ -43,6 +43,14 @@ export function closeSmoothly(box) {
   return box;
 }
 
+// Closes every open app dialog (modals, sheets, popovers, the splash) at once, skipping the exit animation.
+// The close event still fires, so each dialog's own handlers remove it and settle their callers.
+export function closeDialogs() {
+  for (const box of document.querySelectorAll('dialog[open]')) {
+    HTMLDialogElement.prototype.close.call(box);
+  }
+}
+
 export function openModal(title, ...rows) {
   const titleId = `modal-title-${++modalCount}`;
   const modal = dialog(title ? { class: 'modal', 'aria-labelledby': titleId } : 'modal');

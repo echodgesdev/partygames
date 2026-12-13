@@ -19,7 +19,7 @@
 //   name,                // the lobby name (≤ 30 characters); '{pack}' becomes the drawn pack's name
 //   pack?,               // word games (wordle, crossword, wordsearch, charades, headbands): a pack slug, or '*' = any pack
 //   pool?,               // otherwise: the items the seed draws from (shapes below); a word game may use a pool too
-//   count?,              // how many to draw from the pack or pool (default: the whole pool)
+//   count?,              // how many to draw from the pack or pool (default: the whole pool); a word search is capped by grid size (8: 6, 10: 8, 12: 10, 15: 12)
 //   def?,                // def fields kept as they are (charades { t: 45 }, bingo { n: 4 }, slider { p: [['@snow', 4]] })
 //   vary?: [def fields], // the seed picks one and merges it in (word search difficulty: [{}, { n: 12 }, { n: 15, d: 1 }])
 // }

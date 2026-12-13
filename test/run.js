@@ -43,6 +43,7 @@ const files = [
   './invite.test.js',
   './juice.test.js',
   './layers.test.js',
+  './math.test.js',
   './game-feel.test.js',
   './install.test.js',
   './tv.test.js',

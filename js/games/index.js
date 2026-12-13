@@ -20,7 +20,16 @@ import elephant from './elephant.js';
 import draw from './draw.js';
 import checklist from './checklist.js';
 import { captionOf, cleanCaption, defFromCaption } from './photobooth-logic.js';
+import { a, div, p } from '../core/dom.js';
 import { BOOTH_ID, BOOTH_TYPE } from '../data/session.js';
+
+const STR = {
+  playFailed: 'This game could not open. Go back to the games.',
+  back: 'Back To Games',
+};
+
+// What a game's lobby, passport and answer-key helpers give when the module throws (bad saved state, a bug).
+const FALLBACKS = Object.freeze({ summary: '', done: false, progress: 0, answerKey: null });
 
 // Display order only. Never use an index into this list as a stored id.
 export const GAME_TYPES = Object.freeze([wordle, crossword, wordsearch, slider, trivia, charades, headbands, spy, werewolf, scatter, hunt, mixer, wyr, bingo, agent, santa, photobooth, wheel, elephant, draw, checklist]);
@@ -34,9 +43,53 @@ export const CATEGORIES = Object.freeze([
   { id: 'extra', label: 'Extras', icon: '✨', types: ['santa', 'wheel', 'elephant', 'draw', 'checklist'] },
 ]);
 
-const BY_TYPE = new Map(GAME_TYPES.map((g) => [g.type, g]));
+// A module whose play, summary, done, progress and answerKey never throw, so one game's bad state cannot blank
+// the game screen or break the lobby. Methods the module leaves off stay off; editor, validate and blank are untouched.
+export function guardGame(mod) {
+  const safe = { ...mod };
+  for (const [name, fallback] of Object.entries(FALLBACKS)) {
+    if (typeof mod[name] !== 'function') continue;
+    safe[name] = (...args) => {
+      try {
+        return mod[name](...args);
+      } catch (err) {
+        console.error(`${mod.type}.${name} failed`, err);
+        return fallback;
+      }
+    };
+  }
+  // back (optional): the lobby link shown when the game cannot open.
+  safe.play = (root, ctx, { back } = {}) => {
+    let stop;
+    try {
+      stop = mod.play(root, ctx);
+    } catch (err) {
+      console.error(`${mod.type}.play failed`, err);
+      return playFailed(root, back);
+    }
+    return () => {
+      try {
+        stop?.();
+      } catch (err) {
+        console.error(`${mod.type} cleanup failed`, err);
+      }
+    };
+  };
+  return Object.freeze(safe);
+}
+
+function playFailed(root, back) {
+  const box = div('status');
+  box.append(p(null, STR.playFailed));
+  if (back) box.append(a({ class: 'btn', href: back }, STR.back));
+  root.replaceChildren(box);
+  return () => {};
+}
+
+const BY_TYPE = new Map(GAME_TYPES.map((g) => [g.type, guardGame(g)]));
 const CATEGORY_OF = new Map(CATEGORIES.flatMap((c) => c.types.map((t) => [t, c])));
 
+// The guarded module for a type (see guardGame); GAME_TYPES holds the modules as written.
 export function gameType(type) {
   return BY_TYPE.get(type) ?? null;
 }

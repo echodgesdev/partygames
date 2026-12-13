@@ -221,3 +221,26 @@ test('session: readSession gives the same session without changing the last part
   eq(getLastPartyId(), 'abcdef', 'only on the first load, as before');
   eq(await readSession('ffffff'), null);
 });
+
+test('session: a full phone calls onFull once and save still says false', async () => {
+  const p = await stored();
+  const s = await loadSession(p.id);
+  await enterAsGuest(s, 'AAA');
+  let calls = 0;
+  const ctx = gameCtx(s, findGame(s, 'a'), { onFull: () => calls++ });
+  eq(ctx.save({ c: [0] }), true, 'saves while there is room');
+  const target = Object.hasOwn(localStorage, 'setItem') ? localStorage : Object.getPrototypeOf(localStorage);
+  const setItem = target.setItem;
+  target.setItem = () => {
+    throw new Error('QuotaExceededError');
+  };
+  let results;
+  try {
+    results = [ctx.save({ c: [0, 1] }), ctx.save({ c: [0, 1, 2] })];
+  } finally {
+    target.setItem = setItem;
+  }
+  eq(results, [false, false]);
+  eq(calls, 1, 'one warning per screen');
+  eq(gameCtx(s, findGame(s, 'a')).save({ c: [1] }), true, 'onFull is optional');
+});

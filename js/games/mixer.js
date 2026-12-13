@@ -205,15 +205,14 @@ function play(root, ctx) {
     render();
     if (asked.length > before) live.say(STR.announceAsked(STR.progress(asked.length, questions.length), current === null ? '' : questions[current]));
     if (asked.length > before && asked.length === questions.length) {
-      showResults(true);
+      showResults();
     }
   }
 
-  function showResults(win = false) {
+  function showResults() {
     const met = peopleMet(asked);
     cardSlot.replaceChildren(
       endGame({
-        win,
         glyph: '💬',
         title: STR.resultsTitle,
         stats: [

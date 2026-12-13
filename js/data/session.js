@@ -140,8 +140,13 @@ async function openSession(id) {
     return null;
   }
   const session = { id, code, opened };
-  await restore(session);
-  await preloadPacks(session.party.games);
+  try {
+    await restore(session);
+    await preloadPacks(session.party.games);
+  } catch (err) {
+    console.error('Party could not load', id, err);
+    return null;
+  }
   const entry = { code, session, seen: false };
   cache.set(id, entry);
   return entry;
@@ -261,12 +266,22 @@ export function playDefOf(game) {
   return game.def == null ? game.def : playDef(game.type, game.def, game.id);
 }
 
-export function gameCtx(session, game) {
+// onFull (optional) runs the first time a save fails because storage is full; save still returns false every time.
+export function gameCtx(session, game, { onFull } = {}) {
+  let full = false;
+  const save = (state) => {
+    const ok = setProgress(session.id, game.id, progressDef(game), state);
+    if (!ok && !full) {
+      full = true;
+      onFull?.();
+    }
+    return ok;
+  };
   return {
     gameId: game.id,
     def: playDefOf(game),
     state: gameState(session, game),
-    save: (state) => setProgress(session.id, game.id, progressDef(game), state), // false when storage is full
+    save, // false when storage is full
     guest: session.guest,
     isHost: session.isHost,
     guests: session.isHost ? session.party.guests : null,

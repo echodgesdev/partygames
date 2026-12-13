@@ -106,3 +106,7 @@ test('mixer: progress is 0 with no state, partial mid-game, 1 exactly when done'
   const all = { a: [[0, ''], [1, ''], [2, ''], [3, '']] };
   eq([game.progress(def, all), game.done(def, all)], [1, true]);
 });
+
+test('mixer: pinned order for one game id and guest', () => {
+  eq(orderFor(12, 'g1:ABC'), [2, 4, 3, 11, 5, 8, 0, 7, 9, 1, 6, 10]);
+});

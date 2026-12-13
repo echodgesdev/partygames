@@ -380,10 +380,10 @@ function play(root, ctx) {
     if (status() === 'won') spoken += `. ${STR.won[rowNo - 1] ?? STR.won[0]}`;
     else if (status() === 'lost') spoken += `. ${STR.lost} ${answer()}`;
     live.say(spoken);
-    reveal(def.w[state.r].length, status());
+    reveal(def.w[state.r].length, status(), state.r === def.w.length - 1);
   }
 
-  async function reveal(len, st) {
+  async function reveal(len, st, lastRound) {
     for (let c = 0; c < len; c++) {
       await wait(c ? FLIP_STEP_MS : FLIP_HALF_MS, abort.signal);
       if (disposed) return;
@@ -391,7 +391,10 @@ function play(root, ctx) {
     }
     await wait(FLIP_HALF_MS, abort.signal);
     if (disposed) return;
-    if (st === 'won') celebrate();
+    if (st === 'won') {
+      if (lastRound) celebrate();
+      else feel('good');
+    }
     else if (st === 'lost') feel('warn');
   }
 

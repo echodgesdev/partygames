@@ -2,7 +2,7 @@
 import { button, div, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { countUp, TIMING, wait } from '../core/feel.js';
-import { celebrate, feel } from '../data/juice.js';
+import { feel } from '../data/juice.js';
 import { shake } from '../ui/game-kit.js';
 import { choiceToggle } from '../ui/rows.js';
 import { listEditor } from '../ui/list-editor.js';
@@ -122,8 +122,5 @@ export async function rollScore(node, to, { format = String, signal, alive }) {
   });
   if (!alive()) return;
   node.textContent = format(to);
-  if (to > 0) {
-    feel('good');
-    celebrate();
-  }
+  if (to > 0) feel('good');
 }

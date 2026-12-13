@@ -42,6 +42,12 @@ test("game feel: a win is endGame or celebrate, never feel('win')", async () => 
   eq(failing(await gameScreens(), (s) => /feel\(\s*['"]win['"]\s*\)/.test(s)), []);
 });
 
+test('game feel: a charades or headbands turn gets feel(good), not confetti', async () => {
+  if (globalThis.document) return;
+  const all = await sources('js/games', '.js');
+  eq(/\bcelebrate\b/.test(all['word-turns']), false, 'word-turns.js uses celebrate');
+});
+
 test('game feel: countdowns use turnTimer, not setInterval', async () => {
   if (globalThis.document) return;
   const files = await gameScreens();

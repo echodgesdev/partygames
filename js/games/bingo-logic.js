@@ -1,4 +1,6 @@
-import { randomInt } from '../core/math.js';
+import { hashSeed, mulberry32, randomInt, seededShuffle } from '../core/math.js';
+
+export { hashSeed, mulberry32, seededShuffle } from '../core/math.js';
 
 export const SIZES = [3, 4, 5];
 export const DEFAULT_SIZE = 5;
@@ -48,26 +50,6 @@ export function validateDef(def) {
   return problems;
 }
 
-export function hashSeed(text) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return h >>> 0;
-}
-
-export function mulberry32(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 // A guest's card comes from their key; a plus-one (no key) from a random seed made on their phone and kept in the
 // saved state (state.s), so plus-ones don't all share the host's card; the host's from HOST_KEY.
 export function cardSeed(gameId, guest, phone = null) {
@@ -85,15 +67,6 @@ export function phoneSeed(state) {
 
 export function newPhoneSeed() {
   return Array.from({ length: 6 }, () => SEED_CHARS[randomInt(SEED_CHARS.length)]).join('');
-}
-
-export function seededShuffle(list, rand) {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
 }
 
 // One entry per cell: the prompt text, or null for the FREE square.

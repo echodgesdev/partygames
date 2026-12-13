@@ -29,6 +29,17 @@ Every feedback moment goes through `feel(kind)` from `js/data/juice.js`. It play
 | A reveal: a role, a secret, a score | `reveal` | After a `TIMING.beat` pause | The revealed text | `wait(TIMING.beat, signal)` |
 | A real win: solved, all found, game over with a win | `win` (by `celebrate`) | Theme confetti | The result | `endGame({ win: true })` |
 
+What gets confetti and what does not:
+
+| Celebrates (`celebrate()`, confetti) | `feel('good')` only (no confetti) |
+|---|---|
+| A puzzle fully solved: Crossword, Word Search, Slider, Wordle (only after the last round) | A charades or headbands turn |
+| Scavenger Hunt complete | Finishing Would You Rather, Mixer or the Party Checklist |
+| A bingo line or a full card | A single Wordle round that is not the last |
+| Trivia with half the possible points or more | Trivia below half the possible points |
+| A Werewolf team win | |
+| Letter Categories with a good score (`isGoodScore`) | |
+
 Rules:
 
 - Games call only `feel`. They never call `haptic` or `playSound` directly. **(tested)**

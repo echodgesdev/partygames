@@ -53,6 +53,12 @@ function createApp() {
   function watch(win) {
     win.addEventListener('error', (e) => errors.push(e.message || String(e.error)));
     win.addEventListener('unhandledrejection', (e) => errors.push(e.reason?.message ?? String(e.reason)));
+    // Screens and games catch their own failures and log them, so a logged error fails the test too.
+    const log = win.console.error.bind(win.console);
+    win.console.error = (...args) => {
+      errors.push(args.map((a) => a?.message ?? String(a)).join(' '));
+      log(...args);
+    };
   }
 
   async function waitFor(check, what, ms = WAIT_MS) {

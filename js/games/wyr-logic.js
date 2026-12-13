@@ -1,4 +1,4 @@
-import { hashSeed, mulberry32, seededShuffle } from './bingo-logic.js';
+import { hashSeed, mulberry32, seededShuffle } from '../core/math.js';
 
 export const MAX_SIDE = 70;
 export const MAX_QUESTIONS = 60;

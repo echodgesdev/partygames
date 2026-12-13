@@ -106,3 +106,28 @@ test('quick play: seasonal recipes', () => {
     eq(roll(today, 200).some((x) => x.months), false, `no seasonal recipe out of season (month ${offMonth})`);
   }
 });
+
+test('quick play: word searches respect the per-grid word cap and pool words stay apart', () => {
+  const CAP = { 8: 6, 10: 8, 12: 10, 15: 12 };
+  const squash = (w) => String(w).toUpperCase().replace(/\s+/g, '');
+  let searches = 0;
+  for (const recipe of RECIPES) {
+    for (const seed of ['AAAA', 'B2C3', 'XY7Z', 'KMNP', 'QRST', 'H8J9']) {
+      const party = demoParty('2026-12-13', seed);
+      if (party.name !== recipe.name) continue;
+      party.games.filter((g) => g.type === 'wordsearch').forEach((g) => {
+        searches++;
+        const cap = CAP[g.def.n ?? 10];
+        const own = g.def.k ? g.def.k[1] : g.def.w.length;
+        eq(own <= cap, true, `${recipe.id}: ${own} words in a ${g.def.n ?? 10} grid`);
+        if (!g.def.k) {
+          const words = g.def.w.map(squash);
+          words.forEach((a, i) => words.forEach((b, j) => {
+            if (i !== j) eq(a.includes(b), false, `${recipe.id}: ${a} contains ${b}`);
+          }));
+        }
+      });
+    }
+  }
+  eq(searches > 0, true, 'some word searches were checked');
+});

@@ -24,6 +24,8 @@ const STR = {
 const GUEST_KEYS = ['M4Y', 'L3B', 'P7Q'];
 const POINTS = 10;
 const SEARCH_GRID = 10; // word search's default grid size
+// Most words a Quick Play word search gets per grid size (more and the words crowd into one direction).
+const SEARCH_WORDS = { 8: 6, 10: 8, 12: 10, 15: 12 };
 // A seasonal recipe in its months is this many times as likely as an everyday one for a new seed (never out of season).
 const SEASON_WEIGHT = 4;
 
@@ -110,6 +112,26 @@ function pickPack(spec, rand, used) {
   return pack;
 }
 
+// A word search gets at most its grid size's word budget; other games keep the count.
+function capCount(spec, variant, count) {
+  if (spec.type !== 'wordsearch') return count;
+  const n = { ...spec.def, ...variant }.n || SEARCH_GRID;
+  return Math.min(count, SEARCH_WORDS[n] ?? SEARCH_WORDS[SEARCH_GRID]);
+}
+
+// The first `count` words that neither contain nor sit inside an earlier pick (a short word inside a long one reads as both).
+function apart(words, count) {
+  const squash = (word) => String(word).toUpperCase().replace(/\s+/g, '');
+  const out = [];
+  for (const word of words) {
+    if (out.length >= count) break;
+    const w = squash(word);
+    if (out.some((o) => squash(o).includes(w) || w.includes(squash(o)))) continue;
+    out.push(word);
+  }
+  return out;
+}
+
 // One game from a recipe slot: id = slot number + seed (so a new seed starts fresh and draws new words).
 function buildGame(slot, index, seed, used) {
   const rand = randFor(seed, `game${index}`);
@@ -119,13 +141,13 @@ function buildGame(slot, index, seed, used) {
   const variant = spec.vary ? pickFrom(spec.vary, rand) : {};
   if (spec.pack) {
     const pack = pickPack(spec, rand, used);
-    // A word search never gets more words than its grid holds comfortably (10×10: 10 words).
-    const count = spec.type === 'wordsearch' ? Math.min(spec.count, { ...spec.def, ...variant }.n || SEARCH_GRID) : spec.count;
+    const count = capCount(spec, variant, spec.count);
     def = { w: [], k: [pack.id, count, pack.size] };
     name = name.replace('{pack}', pack.name);
   } else if (spec.pool) {
-    const count = Math.min(spec.count ?? spec.pool.length, spec.pool.length);
-    def = FROM_POOL[spec.type](seededShuffle(spec.pool, rand).slice(0, count));
+    const count = capCount(spec, variant, Math.min(spec.count ?? spec.pool.length, spec.pool.length));
+    const drawn = seededShuffle(spec.pool, rand);
+    def = FROM_POOL[spec.type](spec.type === 'wordsearch' ? apart(drawn, count) : drawn.slice(0, count));
   } else {
     def = {};
   }

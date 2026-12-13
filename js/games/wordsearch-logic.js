@@ -1,4 +1,5 @@
 import { clockTime } from '../core/time.js';
+import { hashSeed, mulberry32 } from '../core/math.js';
 import { packTotal } from '../data/packs.js';
 
 export const SIZES = [8, 10, 12, 15];
@@ -13,6 +14,9 @@ const EASY_DIRS = [[0, 1], [1, 0]];
 const HARD_DIRS = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
 const ATTEMPTS = 60;
 const FILL_ATTEMPTS = 12;
+
+// Kept so existing importers of the seed helpers still work.
+export { hashSeed, mulberry32 };
 
 export function sizeOf(def) {
   return SIZES.includes(def?.n) ? def.n : DEFAULT_SIZE;
@@ -36,26 +40,6 @@ export function normWord(text) {
 
 export function wordsOf(def) {
   return (Array.isArray(def?.w) ? def.w : []).map(normWord).filter(Boolean);
-}
-
-export function hashSeed(text) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return h >>> 0;
-}
-
-export function mulberry32(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 export function gridSeed(gameId, words) {
@@ -86,7 +70,8 @@ function shuffled(list, rand) {
   return out;
 }
 
-function placeAll(words, n, dirs, rand) {
+// The original rule (first random legal spot); kept as the fallback for parties validated with it.
+function placeFirstFit(words, n, dirs, rand) {
   const cells = new Array(n * n).fill('');
   const placed = [];
   const unplaced = [];
@@ -113,6 +98,73 @@ function placeAll(words, n, dirs, rand) {
       break;
     }
     if (!done) unplaced.push(word);
+  }
+  placed.sort((x, y) => x.index - y.index);
+  return { cells, placed, unplaced };
+}
+
+// Direction and its reverse share an axis: 0 horizontal, 1 vertical, 2 and 3 the diagonals.
+function axisOf(dir) {
+  if (dir[0] === 0) return 0;
+  if (dir[1] === 0) return 1;
+  return dir[0] === dir[1] ? 2 : 3;
+}
+
+// Words cross only on different axes; among legal spots the least-used axis with the fewest side-by-side
+// same-axis neighbors wins (score = axisUse*3 + sideBySide*2), so grids mix directions and never stack words.
+function placeAll(words, n, dirs, rand) {
+  const cells = new Array(n * n).fill('');
+  const owners = Array.from({ length: n * n }, () => []);
+  const use = [0, 0, 0, 0];
+  const placed = [];
+  const unplaced = [];
+  const order = words.map((word, index) => ({ word, index })).sort((x, y) => y.word.length - x.word.length || x.index - y.index);
+  for (const { word, index } of order) {
+    const options = [];
+    for (const dir of dirs) {
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const er = r + dir[0] * (word.length - 1);
+          const ec = c + dir[1] * (word.length - 1);
+          if (er < 0 || er >= n || ec < 0 || ec >= n) continue;
+          options.push([r, c, dir]);
+        }
+      }
+    }
+    let best = null;
+    let bestScore = Infinity;
+    for (const [r, c, dir] of shuffled(options, rand)) {
+      const axis = axisOf(dir);
+      const path = [...word].map((_, k) => (r + dir[0] * k) * n + c + dir[1] * k);
+      if (!path.every((cell, k) => cells[cell] === '' || cells[cell] === word[k])) continue;
+      if (path.some((cell) => owners[cell].includes(axis))) continue;
+      let side = 0;
+      for (const cell of path) {
+        const row = Math.floor(cell / n);
+        const col = cell % n;
+        for (const [nr, nc] of [[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]]) {
+          if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;
+          const next = nr * n + nc;
+          if (!path.includes(next) && owners[next].includes(axis)) side++;
+        }
+      }
+      const score = use[axis] * 3 + side * 2;
+      if (score < bestScore) {
+        bestScore = score;
+        best = { path, dir, axis };
+        if (score === 0) break;
+      }
+    }
+    if (!best) {
+      unplaced.push(word);
+      continue;
+    }
+    best.path.forEach((cell, k) => {
+      cells[cell] = word[k];
+      owners[cell].push(best.axis);
+    });
+    use[best.axis]++;
+    placed.push({ word, index, start: best.path[0], dir: [...best.dir], cells: best.path });
   }
   placed.sort((x, y) => x.index - y.index);
   return { cells, placed, unplaced };
@@ -149,10 +201,14 @@ export function buildGrid(words, size, hard, seed) {
   const rand = mulberry32(hashSeed(String(seed ?? '')));
   const dirs = hard ? HARD_DIRS : EASY_DIRS;
   let best = null;
-  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
-    const result = placeAll(list, n, dirs, rand);
-    if (!best || result.unplaced.length < best.unplaced.length) best = result;
-    if (!result.unplaced.length) break;
+  // The new rule first; if it still leaves words out, the old rule gets its turn and the better result wins.
+  for (const place of [placeAll, placeFirstFit]) {
+    if (best && !best.unplaced.length) break;
+    for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+      const result = place(list, n, dirs, rand);
+      if (!best || result.unplaced.length < best.unplaced.length) best = result;
+      if (!result.unplaced.length) break;
+    }
   }
   const cells = fillBlanks(best.cells, n, best.placed.map((entry) => entry.word), rand);
   return { cells, placed: best.placed, unplaced: best.unplaced };

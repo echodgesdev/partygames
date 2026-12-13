@@ -14,6 +14,7 @@ import { mount as mountHostQr } from './views/host-qr.js';
 import { mount as mountTv } from './views/tv.js';
 import { mountNotFound } from './ui/parts.js';
 import { watchInstall } from './ui/install.js';
+import { closeDialogs } from './ui/modal.js';
 import { evt } from './core/events.js';
 import { reducedMotion } from './core/feel.js';
 import { views, parseRoute } from './routes.js';
@@ -49,8 +50,10 @@ let cleanup = null;
 let renders = 0;
 let swapped = 0;
 let shownHash = location.hash;
+let reloadPending = false;
 
 function swap() {
+  closeDialogs(); // also catches a dialog the old screen opened while the transition waited
   cleanup?.();
   cleanup = null;
   app.replaceChildren();
@@ -89,6 +92,11 @@ function nameCard(card, on) {
 }
 
 function render() {
+  if (reloadPending) {
+    location.reload();
+    return;
+  }
+  closeDialogs();
   const turn = ++renders;
   const from = shownHash;
   const to = location.hash;
@@ -146,7 +154,7 @@ function registerWorker() {
   if (!('serviceWorker' in navigator) || DEV_HOSTS.has(location.hostname)) return;
   const updating = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener(evt.controllerchange, () => {
-    if (updating) location.reload();
+    if (updating) reloadPending = true; // reload at the next screen change, not mid-turn or mid-round
   });
   navigator.serviceWorker.register('./sw.js').catch((err) => console.error(err));
 }

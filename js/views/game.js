@@ -2,6 +2,7 @@ import { div } from '../core/dom.js';
 import { holdWakeLock } from '../core/wakelock.js';
 import { mountNotFound } from '../ui/parts.js';
 import { soundButton } from '../ui/sound-button.js';
+import { toast } from '../ui/toast.js';
 import { partyHeader } from '../components/party-bar.js';
 import { findGame, gameCtx, isPlayable, loadSession, role } from '../data/session.js';
 import { boothGame, gameType, isListed, plusOnePlays } from '../games/index.js';
@@ -11,6 +12,8 @@ import { strings } from '../strings.js';
 
 const STR = {
   gameNotFound: 'That game is not in this party.',
+  loadFailed: 'This game could not open. Go back to the start and try again.',
+  storageFull: 'This phone is out of space, so your game progress is not being saved. Delete some Photo Booth photos or remove old parties in My Parties.',
 };
 
 
@@ -53,10 +56,14 @@ export function mount(root, params) {
     screen.append(hdr, body);
     root.replaceChildren(screen);
     holdWakeLock(abort.signal);
-    stopGame = type.play(body, gameCtx(session, game));
+    const onFull = () => toast(STR.storageFull);
+    stopGame = type.play(body, gameCtx(session, game, { onFull }), { back: routes.party(params.id) });
   }
 
-  open();
+  open().catch((err) => {
+    console.error('Game screen could not open', err);
+    if (!disposed) mountNotFound(root, STR.loadFailed);
+  });
   return () => {
     disposed = true;
     abort.abort();

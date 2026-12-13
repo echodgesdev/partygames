@@ -5,6 +5,10 @@ import { loadSession } from '../data/session.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
+const STR = {
+  loadFailed: 'This screen could not open. Go back to the start and try again.',
+};
+
 // Loads the session, bounces non-hosts to the guest flow, then renders build(session, onCleanup) -> nodes.
 export function mountHostScreen(root, id, build) {
   let disposed = false;
@@ -26,7 +30,10 @@ export function mountHostScreen(root, id, build) {
     root.replaceChildren(...build(session, (fn) => cleanups.push(fn)));
   }
 
-  start();
+  start().catch((err) => {
+    console.error('Host screen could not open', err);
+    if (!disposed) mountNotFound(root, STR.loadFailed);
+  });
   return () => {
     disposed = true;
     for (const fn of cleanups) fn();

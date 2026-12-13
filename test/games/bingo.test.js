@@ -143,3 +143,13 @@ test('bingo: plus-ones get their own card from a per-phone seed', () => {
   eq(JSON.stringify(a) === JSON.stringify(b), false, 'two plus-ones, two cards');
   eq(buildCard(PROMPTS, 5, cardSeed('g1', { key: '' }, 'AAAAAA')), a, 'the same phone keeps its card');
 });
+
+test('bingo: pinned card for one prompt list, size and seed', () => {
+  eq(buildCard(PROMPTS, 5, cardSeed('g1', { key: 'ABC' })), [
+    'Prompt 26', 'Prompt 29', 'Prompt 38', 'Prompt 8', 'Prompt 1',
+    'Prompt 9', 'Prompt 20', 'Prompt 19', 'Prompt 13', 'Prompt 37',
+    'Prompt 39', 'Prompt 18', null, 'Prompt 32', 'Prompt 34',
+    'Prompt 27', 'Prompt 17', 'Prompt 36', 'Prompt 25', 'Prompt 30',
+    'Prompt 31', 'Prompt 16', 'Prompt 21', 'Prompt 5', 'Prompt 28',
+  ]);
+});

@@ -101,3 +101,7 @@ test('wyr: progress is 0 with no state, partial mid-game, 1 exactly when done', 
   eq([game.progress(def, { c: [[0, 1]], i: 1 }), game.done(def, { c: [[0, 1]], i: 1 })], [0.5, false]);
   eq([game.progress(def, { c: [[0, 1], [1, 0]], i: 2 }), game.done(def, { c: [[0, 1], [1, 0]], i: 2 })], [1, true]);
 });
+
+test('wyr: pinned order for one seed', () => {
+  eq(orderFor(8, 'g1:XYZ'), [2, 0, 5, 1, 6, 7, 3, 4]);
+});

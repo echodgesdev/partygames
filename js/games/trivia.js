@@ -300,7 +300,7 @@ function play(root, ctx) {
     }
     done.append(title, div({ class: 'trivia-adding', 'aria-hidden': 'true' }, STR.adding, span('trivia-dots', '')));
     wait(ADDING_MS, life.signal).then(() => {
-      showCard(points > 0);
+      showCard(points * 2 >= total);
       feel('reveal');
     });
   }

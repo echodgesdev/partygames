@@ -1,6 +1,11 @@
 .wordle {
   --tile-gap: 6px;
-  --tile-max: 58px;
+  --key-h: clamp(38px, 6.5dvh, 50px);
+  /* Fixed height above the board: toolbar, game title row, .guest-game padding (16 + 24), safe areas. */
+  --chrome: calc(var(--hdr-h) + 34px + 40px + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  /* Round label 20, message 22, column gaps 3x8, grid gaps 5x6, keyboard gaps 16, slack 8. */
+  --rest: 120px;
+  --tile-max: clamp(30px, calc((100dvh - var(--chrome) - var(--rest) - 3 * var(--key-h)) / 6), 58px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -48,7 +53,7 @@
   border-radius: var(--r-sm);
   background: var(--tile-bg);
   color: var(--tile-fg);
-  font-size: clamp(20px, 7vw, 30px);
+  font-size: min(clamp(20px, 7vw, 30px), calc(var(--tile-max) * 0.55));
   font-weight: 800;
   line-height: 1;
   user-select: none;
@@ -149,7 +154,7 @@
 .wordle-key {
   flex: 1 1 0;
   min-width: 0;
-  height: 50px;
+  height: var(--key-h);
   padding: 0;
   border: 0;
   border-radius: var(--r-sm);
@@ -288,15 +293,4 @@
 .wordle-edit-tools {
   display: flex;
   gap: 4px;
-}
-
-@media (max-height: 640px) {
-  .wordle {
-    --tile-max: 44px;
-    gap: 4px;
-  }
-
-  .wordle-key {
-    height: 42px;
-  }
 }

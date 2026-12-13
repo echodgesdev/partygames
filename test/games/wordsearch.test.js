@@ -1,4 +1,5 @@
 import { test, eq } from '../harness.js';
+import { mulberry32 } from '../../js/core/math.js';
 import game from '../../js/games/wordsearch.js';
 import {
   addFound,
@@ -155,4 +156,67 @@ test('wordsearch: progress is 0 with no state, partial mid-game, 1 exactly when 
   eq(game.progress(def, null), 0);
   eq([game.progress(def, { f: [0, 1] }), game.done(def, { f: [0, 1] })], [0.5, false]);
   eq([game.progress(def, { f: [0, 1, 2, 3] }), game.done(def, { f: [0, 1, 2, 3] })], [1, true]);
+});
+
+// Axis of a placed word: its direction and the reverse share one (0 across, 1 down, 2 and 3 diagonals).
+function axisOf(entry) {
+  const [dr, dc] = entry.dir;
+  if (dr === 0) return 0;
+  if (dc === 0) return 1;
+  return dr === dc ? 2 : 3;
+}
+
+function wordsFor(rand, count, min, max) {
+  const out = new Set();
+  while (out.size < count) {
+    const len = min + Math.floor(rand() * (max - min + 1));
+    out.add(Array.from({ length: len }, () => String.fromCharCode(65 + Math.floor(rand() * 26))).join(''));
+  }
+  return [...out];
+}
+
+test('wordsearch: words on the same axis never share a cell (200 seeds)', () => {
+  const rand = mulberry32(7);
+  for (let i = 0; i < 200; i++) {
+    const hard = i % 2 === 1;
+    const grid = buildGrid(wordsFor(rand, 8, 4, 9), 10, hard, `seed${i}`);
+    eq(grid.unplaced, [], `seed ${i}: all placed`);
+    for (let a = 0; a < grid.placed.length; a++) {
+      for (let b = a + 1; b < grid.placed.length; b++) {
+        const x = grid.placed[a];
+        const y = grid.placed[b];
+        if (axisOf(x) === axisOf(y)) eq(x.cells.some((c) => y.cells.includes(c)), false, `seed ${i}: ${x.word} and ${y.word}`);
+      }
+    }
+  }
+});
+
+test('wordsearch: same seed, same grid; words keep their list index', () => {
+  const rand = mulberry32(3);
+  for (let i = 0; i < 20; i++) {
+    const words = wordsFor(rand, 8, 5, 9);
+    const grid = buildGrid(words, 10, false, `k${i}`);
+    eq(buildGrid(words, 10, false, `k${i}`), grid);
+    grid.placed.forEach((entry) => eq(entry.word, words[entry.index]));
+  }
+});
+
+test('wordsearch: easy grids of 8 words mix directions (under 10% are 80%+ one axis)', () => {
+  const rand = mulberry32(11);
+  let lopsided = 0;
+  for (let i = 0; i < 200; i++) {
+    const grid = buildGrid(wordsFor(rand, 8, 4, 9), 10, false, `mix${i}`);
+    const counts = [0, 0, 0, 0];
+    grid.placed.forEach((entry) => { counts[axisOf(entry)]++; });
+    if (Math.max(...counts) / grid.placed.length >= 0.8) lopsided++;
+  }
+  eq(lopsided < 20, true, `${lopsided} of 200 lopsided`);
+});
+
+test('wordsearch: a dense grid the new rule cannot fill falls back to the old rule', () => {
+  // 16 eight-letter words fill an 8x8 on both axes; the short word only fits by lying inside them on one axis.
+  const words = [...Array(16).fill('AAAAAAAA'), 'AAA'];
+  const grid = buildGrid(words, 8, false, 'dense');
+  eq(grid.unplaced, []);
+  eq(grid.placed.length, 17);
 });

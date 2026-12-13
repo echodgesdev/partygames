@@ -82,6 +82,7 @@ const STR = {
   demoLine: 'Let the games begin!',
   openingDemo: 'Setting up Quick Play…',
   demoFailed: 'Quick Play would not open.',
+  loadFailed: 'This party could not open. Go back to the start and try again.',
 };
 
 // #/play (Quick Play): puts the built-in sample party on this phone, enters it as its guest and lands in its lobby with the splash.
@@ -89,20 +90,27 @@ export function mountDemo(root, params = {}) {
   let disposed = false;
   root.replaceChildren(div('status', STR.openingDemo));
 
+  function showFailed() {
+    const box = div('status');
+    box.append(p(null, STR.demoFailed), a({ class: 'btn', href: routes.home }, strings.backHome));
+    root.replaceChildren(box);
+  }
+
   async function start() {
     const session = await openDemo(params.seed);
     if (disposed) return;
     if (!session) {
-      const box = div('status');
-      box.append(p(null, STR.demoFailed), a({ class: 'btn', href: routes.home }, strings.backHome));
-      root.replaceChildren(box);
+      showFailed();
       return;
     }
     location.replace(routes.party(DEMO_ID));
     showSplash(session.party, { line: STR.demoLine });
   }
 
-  start();
+  start().catch((err) => {
+    console.error('Quick Play could not open', err);
+    if (!disposed) showFailed();
+  });
   return () => {
     disposed = true;
   };
@@ -385,7 +393,10 @@ export function mount(root, params) {
     else renderWelcome();
   }
 
-  open();
+  open().catch((err) => {
+    console.error('Party could not open', err);
+    if (!disposed) mountNotFound(root, STR.loadFailed);
+  });
   return () => {
     disposed = true;
     clearTimeout(tipTimer);

@@ -189,14 +189,13 @@ function play(root, ctx) {
   finish.append(cardSlot, summaryHead, list, again);
 
   // Only this phone's picks exist (phones never talk), so the card counts picks and skips, nothing about the room.
-  function renderCard(win) {
+  function renderCard() {
     const picked = picks.length;
     const skipped = count - picked;
     const stats = [{ label: STR.statPicked, value: picked }];
     if (skipped > 0) stats.push({ label: STR.statSkipped, value: skipped });
     cardSlot.replaceChildren(
       endGame({
-        win,
         glyph: '🤷',
         title: STR.resultsTitle,
         sub: STR.resultsSub,
@@ -221,7 +220,7 @@ function play(root, ctx) {
     }
   }
 
-  function render(fresh, win = false) {
+  function render(fresh) {
     const finished = pos >= count;
     card.hidden = finished;
     finish.hidden = !finished;
@@ -229,7 +228,7 @@ function play(root, ctx) {
     bar.set(Math.min(pos + 1, count) / count, finished ? STR.progress(count, count) : STR.progress(pos + 1, count));
     if (finished) {
       renderSummary();
-      if (fresh) renderCard(win);
+      if (fresh) renderCard();
       return;
     }
     const q = order[pos];
@@ -258,7 +257,7 @@ function play(root, ctx) {
     picks = nextPicks;
     pos = nextPos;
     ctx.save(stateFor(picks, pos));
-    render(moved, moved && pos >= count);
+    render(moved);
     if (moved) live.say(pos >= count ? STR.allDone : STR.progress(pos + 1, count));
   }
 
