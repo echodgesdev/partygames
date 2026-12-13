@@ -458,7 +458,7 @@ function register() {
     await app.waitFor(() => app.query('.guest-game .photobooth') && app.query('html').ownerDocument.defaultView.location.hash === routes.photos(party.id), 'the old booth link to land on the built-in booth');
   });
 
-  screenTest('my passports: every joined party as a keepsake in its own theme, stamps are not links, booth prints', async (app) => {
+  screenTest('my passports: every joined party as a keepsake in its own theme, stamps are not links, View Prints pops up the strip', async (app) => {
     const played = { ...smallParty('Played Party'), date: '2026-01-02', caption: 'Best night ever' };
     const hosted = { ...smallParty('Hosted Party'), theme: 5, date: '2026-06-01' };
     const stranger = smallParty('Never Joined');
@@ -484,20 +484,23 @@ function register() {
     eq(app.all('.passport-stamp.done', book).some((el) => el.getAttribute('aria-label') === 'Hunt, stamped'), true, 'the played game is stamped');
     eq(app.find('Reset Passport'), null, 'no reset on a keepsake');
     eq([app.query('.passport-title', book), Boolean(app.query('.passport-bar', book))], [null, true], 'no "Party Passport" title on a card, just the progress bar');
-    eq(app.query('.passport-page-count')?.textContent, '1 of 2', 'one passport per page');
-    eq([host.inert, book.inert, app.query('.passport-turn[aria-label="Previous passport"]').disabled], [false, true, true], 'only the page in view is live');
+    eq(app.query('.swipe-count')?.textContent, '1 of 2', 'one passport per page');
+    eq([host.inert, book.inert, app.query('.swipe-turn[aria-label="Previous passport"]').disabled], [false, true, true], 'only the page in view is live');
     await app.click('Next passport');
-    await app.waitFor(() => app.query('.passport-page-count')?.textContent === '2 of 2', 'the next page');
-    eq([host.inert, book.inert, app.query('.passport-turn[aria-label="Next passport"]').disabled], [true, false, true], 'turned to the second passport');
-    eq(app.all('.passport-dot-btn').map((el) => el.getAttribute('aria-current')), ['false', 'true'], 'the second dot is current');
-    const thumb = await app.waitFor(() => app.query('.passport-print img[src^="blob:"]', book), 'the Prints thumbnail');
-    eq(Boolean(thumb), true);
-    eq(app.query('.passport-print', host), null, 'no prints without booth photos');
-    await app.click('View prints from Played Party');
-    await app.waitFor(() => app.query('dialog.passport-print-modal[open] .passport-print-full'), 'the print viewer');
+    await app.waitFor(() => app.query('.swipe-count')?.textContent === '2 of 2', 'the next page');
+    eq([host.inert, book.inert, app.query('.swipe-turn[aria-label="Next passport"]').disabled], [true, false, true], 'turned to the second passport');
+    eq(app.all('.swipe-dot-btn').map((el) => el.getAttribute('aria-current')), ['false', 'true'], 'the second dot is current');
+    eq(app.query('img', book), null, 'the strip itself is not in the passport');
+    const view = app.query('.passport-prints-btn');
+    eq(view.disabled, false, 'View Prints is on for a party with booth photos');
+    await app.click('View Prints');
+    await app.waitFor(() => app.query('dialog.prints-modal[open] .prints-image[src^="blob:"]'), 'the strip pops up');
     await app.seeButton('Save Image');
-    app.query('dialog.passport-print-modal .modal-close').click();
-    await app.waitGone('dialog.passport-print-modal[open]', 'the viewer to close');
+    app.query('dialog.prints-modal .modal-close').click();
+    await app.waitGone('dialog.prints-modal[open]', 'the pop-up to close');
+    await app.click('Previous passport');
+    await app.waitFor(() => app.query('.swipe-count')?.textContent === '1 of 2', 'back to the first page');
+    eq(view.disabled, true, 'greyed out for a party without booth photos');
   });
 
   screenTest('my passports: empty when this phone joined no party', async (app) => {

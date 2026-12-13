@@ -72,7 +72,7 @@ function closeOnNavigate(modal) {
 
 // The party QR and link, with "Copy link" copying a friendly invite message.
 export function openPartyShare(session) {
-  const demo = isDemo(session) ? demoShare() : null;
+  const demo = isDemo(session) ? demoShare(session) : null;
   const url = demo?.url ?? partyUrl(session.code);
   const message = demo?.message ?? partyMessage(session.party, url);
   const qr = div(demo ? 'qr-box guest-share-qr demo-qr' : 'qr-box guest-share-qr');

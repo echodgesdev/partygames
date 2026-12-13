@@ -10,17 +10,22 @@ import { enterAsGuest, leave, loadSession } from '../data/session.js';
 import { routes } from '../routes.js';
 import { confirmDialog } from '../ui/modal.js';
 import { infoTip } from '../ui/parts.js';
+import { joinNames } from './wizard-logic.js';
 import { DEMO_ID, DEMO_KEY, DEMO_LOCK, demoSeed, newDemoSeed, ownDraft, storeDemo } from './demo-logic.js';
 
 export { DEMO_ID };
+
+// Games that suggest the other guests' names (Who?), so made-up guests show in them.
+const NAME_GAMES = ['bingo', 'mixer'];
 
 const STR = {
   lockHint: (code) => `The access code is ${code}. At a real party, the host gives it out when it's time to play.`,
   lockHintLabel: 'Access code',
   shareTitle: 'Share Quick Play',
-  shareNote: (seed) => `Code ${seed}. Anyone who opens this link gets the same games and the same words.`,
+  shareNote: (seed) => `Code ${seed}. Anyone who opens this link gets this same party: the same games and the same words.`,
   shareMessage: (url) => `Play some party games with me: ${url}`,
-  guestWarning: 'People Bingo uses made-up guest names here. Make it your own and add your real guests before you share the link.',
+  guestWarning: (names, count) => `${names} ${count > 1 ? 'use' : 'uses'} made-up guest names here. Make it your own and add your real guests before you share the link.`,
+  guestWarningAll: 'The guests here are made up. Make it your own and add your real guests before you share the link.',
   fresh: 'New Words',
   own: 'Make It Your Own',
   replaceTitle: 'Replace Unfinished Draft?',
@@ -55,7 +60,7 @@ async function makeOwn() {
 
 // Quick Play's share sheet parts: its own seeded link (not the party code), New Words (a fresh seed), the made-up
 // guests warning and Make It Your Own.
-export function demoShare() {
+export function demoShare(session) {
   const seed = demoSeed() ?? newDemoSeed();
   const url = `${location.origin}${location.pathname}${routes.demoSeed(seed)}`;
   const fresh = labeledButton(iconId.shuffle, STR.fresh);
@@ -65,7 +70,8 @@ export function demoShare() {
   });
   const own = labeledButton(iconId.wandMagicSparkles, STR.own, 'primary demo-own');
   own.addEventListener(evt.click, makeOwn);
-  const warning = p('text-warn demo-warning', STR.guestWarning);
+  const named = (session?.party.games ?? []).filter((g) => NAME_GAMES.includes(g.type)).map((g) => g.name);
+  const warning = p('text-warn demo-warning', named.length ? STR.guestWarning(joinNames(named), named.length) : STR.guestWarningAll);
   return { url, title: STR.shareTitle, note: STR.shareNote(seed), message: STR.shareMessage(url), fresh, own, warning };
 }
 

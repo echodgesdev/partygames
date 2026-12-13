@@ -1,52 +1,87 @@
-// DOM-free Quick Play data: a built-in sample party a visitor plays as a guest, and the wizard draft that makes it their own.
+// DOM-free Quick Play: a seed picks one of the RECIPES (quickplay-recipes.js) and builds a party from it (theme, tagline,
+// games and their words), the same on every phone; a visitor plays it as a guest. Also the wizard draft that makes it theirs.
 import { hashSeed, mulberry32, randomInt, seededShuffle } from '../core/math.js';
 import { encodeParty, openParty } from '../data/codec.js';
 import { PACKS, packCount } from '../data/packs.js';
 import { DEMO_ID, getPartyCode, putParty } from '../data/party-store.js';
 import { readPref, writePref } from '../data/prefs.js';
-import { partyGlyph } from '../data/theme.js';
+import { CUSTOM_THEME, THEMES, partyGlyph } from '../data/theme.js';
 import { todayKey } from './parties-logic.js';
+import { RECIPES } from './quickplay-recipes.js';
 import { draftFromParty } from './wizard-logic.js';
 
-export { DEMO_ID };
+export { DEMO_ID, RECIPES };
 
 export const DEMO_KEY = 'YAY';
 export const DEMO_PIN = '2468';
 export const DEMO_LOCK = 'DEMO';
-export const DEMO_THEME = 1; // Confetti
 
 const STR = {
-  name: 'Quick Play',
-  caption: 'Game on!',
   you: 'You',
   guests: ['Maya', 'Leo', 'Priya'],
-  wordle: (pack) => `${pack} Wordle`,
-  crossword: (pack) => `${pack} Crossword`,
-  wordsearch: (pack) => `${pack} Word Search`,
-  charades: (pack) => `${pack} Charades`,
-  trivia: 'Party Trivia',
-  wyr: 'Would You Rather',
-  bingo: 'People Bingo',
 };
 
 const GUEST_KEYS = ['M4Y', 'L3B', 'P7Q'];
+const POINTS = 10;
+const SEARCH_GRID = 10; // word search's default grid size
+// A seasonal recipe in its months is this many times as likely as an everyday one for a new seed (never out of season).
+const SEASON_WEIGHT = 4;
 
-// A demo seed: 4 characters with no look-alikes (no 0/O, 1/I/L), so it can be read out or typed.
+// A seed: 4 characters with no look-alikes (no 0/O, 1/I/L), so it can be read out or typed.
 export const SEED_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const SEED_LENGTH = 4;
 const SEED_RE = /^[A-Z0-9]{1,8}$/;
 const SEED_PREF = 'demoSeed';
 
-// The word-pack games and how many words each draws from its pack.
-const PACK_GAMES = [
-  ['wordle', 'w', 3],
-  ['crossword', 'x', 8],
-  ['wordsearch', 's', 10],
-  ['charades', 'c', 30],
-];
+const ANY_THEMES = THEMES.map((t, i) => i).filter((i) => i !== CUSTOM_THEME);
 
-export function newDemoSeed(pick = randomInt) {
+// Pool items -> the def for a game type.
+const FROM_POOL = {
+  trivia: (items) => ({ q: items.map(([text, choices, correct]) => [text, [...choices], correct, POINTS]), r: 1 }),
+  wyr: (items) => ({ q: items.map((pair) => [...pair]) }),
+  bingo: (items) => ({ i: [...items] }),
+  mixer: (items) => ({ q: [...items] }),
+  scatter: (items) => ({ c: [...items] }),
+  hunt: (items) => ({ i: [...items] }),
+  wheel: (items) => ({ o: [...items] }),
+  checklist: (items) => ({ i: items.map((line) => [...line]) }),
+  crossword: (items) => ({ w: items.map(([answer, clue]) => [answer, clue]) }),
+  wordle: (items) => ({ w: [...items] }),
+  charades: (items) => ({ w: [...items] }),
+  headbands: (items) => ({ w: [...items] }),
+};
+
+function randFor(seed, what) {
+  return mulberry32(hashSeed(`quick:${seed}:${what}`));
+}
+
+function pickFrom(list, rand) {
+  return list[Math.floor(rand() * list.length)];
+}
+
+function rawSeed(pick) {
   return Array.from({ length: SEED_LENGTH }, () => SEED_CHARS[pick(SEED_CHARS.length)]).join('');
+}
+
+// The recipe a seed builds.
+export function recipeFor(seed) {
+  return pickFrom(RECIPES, randFor(seed, 'recipe'));
+}
+
+// How likely a new seed keeps this recipe in a month (1-12): SEASON_WEIGHT in season, 0 out of it, 1 for everyday ones.
+function weightIn(recipe, month) {
+  if (!recipe.months) return 1;
+  return recipe.months.includes(month) ? SEASON_WEIGHT : 0;
+}
+
+// A fresh seed; today's month favors seasonal recipes (a shared seed still builds the same party any day).
+export function newDemoSeed(pick = randomInt, today = todayKey()) {
+  const month = Number(String(today).slice(5, 7));
+  for (let tries = 0; tries < 60; tries++) {
+    const seed = rawSeed(pick);
+    if (pick(SEASON_WEIGHT) < weightIn(recipeFor(seed), month)) return seed;
+  }
+  return rawSeed(pick);
 }
 
 // A seed from a link or the store, uppercased; null when it is not one.
@@ -55,77 +90,62 @@ export function cleanSeed(text) {
   return SEED_RE.test(seed) ? seed : null;
 }
 
-// The seed of the demo on this phone (null before the first demo).
+// The seed of Quick Play on this phone (null before the first one).
 export function demoSeed() {
   return cleanSeed(readPref(SEED_PREF, null));
 }
 
-// The pack games for a seed: each draws from a pack picked by the seed (different packs where there are enough), and
-// its id carries the seed, so the words drawn (seeded by the game id) change with it.
-export function demoPackGames(seed) {
-  const rand = mulberry32(hashSeed(`demo:${seed}`));
-  const order = seededShuffle(PACKS, rand);
-  const used = new Set();
-  return PACK_GAMES.map(([type, letter, count]) => {
-    const fits = order.filter((pack) => packCount(pack.id, type) >= count);
-    const pack = fits.find((p) => !used.has(p.id)) ?? fits[0];
-    used.add(pack.id);
-    return { id: `${letter}${seed.toLowerCase()}`, type, name: STR[type](pack.name), lock: null, def: { w: [], k: [pack.id, count, pack.size] } };
-  });
+// The pack a '*' game draws from: picked by the seed among packs with enough words, a different one per game where it can.
+function pickPack(spec, rand, used) {
+  if (spec.pack !== '*') return PACKS.find((p) => p.slug === spec.pack) ?? null;
+  const fits = seededShuffle(PACKS, rand).filter((pack) => packCount(pack.id, spec.type) >= (spec.count ?? 1));
+  const pack = fits.find((p) => !used.has(p.id)) ?? fits[0] ?? null;
+  if (pack) used.add(pack.id);
+  return pack;
 }
 
-const TRIVIA = {
-  q: [
-    ['How many candles go on the cake for a 10th birthday?', ['8', '10', '12', '100'], 1, 10],
-    ['In musical chairs, what happens when the music stops?', ['Everyone sits down', 'Everyone sings', 'Everyone swaps shoes'], 0, 10],
-    ['What does everyone shout at a surprise party?', ['Hello!', 'Surprise!', 'Goodbye!', 'Oops!'], 1, 10],
-  ],
-  r: 1,
-};
+// One game from a recipe slot: id = slot number + seed (so a new seed starts fresh and draws new words).
+function buildGame(slot, index, seed, used) {
+  const rand = randFor(seed, `game${index}`);
+  const spec = slot.pick ? pickFrom(slot.pick, rand) : slot;
+  let def;
+  let name = spec.name;
+  const variant = spec.vary ? pickFrom(spec.vary, rand) : {};
+  if (spec.pack) {
+    const pack = pickPack(spec, rand, used);
+    // A word search never gets more words than its grid holds comfortably (10×10: 10 words).
+    const count = spec.type === 'wordsearch' ? Math.min(spec.count, { ...spec.def, ...variant }.n || SEARCH_GRID) : spec.count;
+    def = { w: [], k: [pack.id, count, pack.size] };
+    name = name.replace('{pack}', pack.name);
+  } else if (spec.pool) {
+    const count = Math.min(spec.count ?? spec.pool.length, spec.pool.length);
+    def = FROM_POOL[spec.type](seededShuffle(spec.pool, rand).slice(0, count));
+  } else {
+    def = {};
+  }
+  return {
+    id: `q${index}${seed.toLowerCase()}`,
+    type: spec.type,
+    name,
+    lock: spec.type === 'trivia' ? DEMO_LOCK : null,
+    def: structuredClone({ ...def, ...(spec.def ?? {}), ...variant }),
+  };
+}
 
-const WYR = {
-  q: [
-    ['Have a pizza party', 'Have a taco party'],
-    ['Dance all night', 'Sing karaoke all night'],
-    ['Throw a beach party', 'Throw a pajama party'],
-    ['Win every board game', 'Win every video game'],
-  ],
-};
-
-const BINGO = {
-  i: [
-    'Has a pet',
-    'Can whistle a tune',
-    'Was born in summer',
-    'Has been on a plane this year',
-    'Loves spicy food',
-    'Plays an instrument',
-    'Has a birthday this month',
-    'Can do a cartwheel',
-    'Has met someone famous',
-  ],
-  n: 3,
-};
-
-// The demo party (full host view). today: the local 'YYYY-MM-DD' it takes place on (so the greeting says it is party day);
-// seed: picks the word packs and their words (the same seed gives the same demo on every phone).
+// Quick Play's party (full host view) for a seed: its recipe's name, a theme and tagline and one game per slot, all picked
+// by the seed. today: the local 'YYYY-MM-DD' it takes place on (so the greeting says it is party day).
 export function demoParty(today = todayKey(), seed = 'DEMO') {
-  const [wordle, crossword, wordsearch, charades] = demoPackGames(seed);
+  const recipe = recipeFor(seed);
+  const rand = randFor(seed, 'look');
+  const themes = recipe.themes ? recipe.themes.map((id) => THEMES.findIndex((t) => t.id === id)).filter((i) => i >= 0) : ANY_THEMES;
+  const used = new Set();
   return {
     id: DEMO_ID,
-    name: STR.name,
-    theme: DEMO_THEME,
+    name: recipe.name,
+    theme: pickFrom(themes, rand),
     date: today,
-    caption: STR.caption,
-    games: [
-      wordle,
-      { id: 'g2', type: 'trivia', name: STR.trivia, lock: DEMO_LOCK, def: TRIVIA },
-      crossword,
-      wordsearch,
-      charades,
-      { id: 'g3', type: 'wyr', name: STR.wyr, lock: null, def: WYR },
-      { id: 'g4', type: 'bingo', name: STR.bingo, lock: null, def: BINGO },
-    ].map((game) => ({ ...game, def: structuredClone(game.def) })),
+    caption: pickFrom(recipe.captions, rand),
+    games: recipe.games.map((slot, i) => buildGame(slot, i, seed, used)),
     guests: [
       { name: STR.you, key: DEMO_KEY, secrets: {} },
       ...STR.guests.map((name, i) => ({ name, key: GUEST_KEYS[i], secrets: {} })),

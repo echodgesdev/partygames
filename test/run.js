@@ -48,6 +48,7 @@ const files = [
   './tv.test.js',
   './party-templates.test.js',
   './demo.test.js',
+  './quickplay.test.js',
   './feel.test.js',
   './party-logo.test.js',
   './packs.test.js',

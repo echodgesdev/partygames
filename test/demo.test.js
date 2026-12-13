@@ -1,20 +1,12 @@
 import { test, eq } from './harness.js';
-import { DEMO_ID, DEMO_KEY, DEMO_LOCK, DEMO_PIN, SEED_CHARS, SEED_LENGTH, cleanSeed, demoParty, demoSeed, newDemoSeed, ownDraft, sameDemo, storeDemo } from '../js/components/demo-logic.js';
-import { packRef, packCount, packInfo } from '../js/data/packs.js';
+import { DEMO_ID, DEMO_KEY, DEMO_LOCK, DEMO_PIN, SEED_CHARS, SEED_LENGTH, cleanSeed, demoParty, demoSeed, newDemoSeed, ownDraft, recipeFor, sameDemo, storeDemo } from '../js/components/demo-logic.js';
+import { packCount, packInfo } from '../js/data/packs.js';
 import { todayKey } from '../js/components/parties-logic.js';
 import { openParty } from '../js/data/codec.js';
 import { getGuestKey, getHostPin, getLastPartyId, getPartyCode, listParties, putParty, removeParty, setLastPartyId, setProgress, getProgress } from '../js/data/party-store.js';
 import { dropSession, enterAsGuest, enterAsHost, loadSession, role } from '../js/data/session.js';
 import { gameType } from '../js/games/index.js';
-import wordle from '../js/games/wordle.js';
-import trivia from '../js/games/trivia.js';
-import wyr from '../js/games/wyr.js';
-import bingo from '../js/games/bingo.js';
-import crossword from '../js/games/crossword.js';
-import wordsearch from '../js/games/wordsearch.js';
-import charades from '../js/games/charades.js';
 
-const MODULES = { wordle, trivia, wyr, bingo, crossword, wordsearch, charades };
 
 function clean() {
   removeParty(DEMO_ID);
@@ -25,7 +17,7 @@ test('demo: id, theme, date and guests', () => {
   const party = demoParty('2026-12-10');
   eq(/^[0-9a-f]{6}$/.test(DEMO_ID), true, 'a valid party id');
   eq(party.id, DEMO_ID);
-  eq(party.name, 'Quick Play');
+  eq(party.name, recipeFor('DEMO').name);
   eq(party.date, '2026-12-10');
   eq(demoParty().date, todayKey(), 'today by default');
   eq(party.caption.length <= 40, true, 'caption fits the keepsake');
@@ -39,39 +31,44 @@ test('demo: id, theme, date and guests', () => {
 
 test('demo: every game validates against its module', () => {
   const party = demoParty();
-  eq(party.games.map((g) => g.type), ['wordle', 'trivia', 'crossword', 'wordsearch', 'charades', 'wyr', 'bingo']);
+  eq(party.games.length, recipeFor('DEMO').games.length, 'one game per recipe slot');
   eq(new Set(party.games.map((g) => g.id)).size, party.games.length, 'unique game ids');
   for (const game of party.games) {
     eq(/^[a-z0-9]+$/.test(game.id), true, `${game.id} is a valid game id`);
-    eq(MODULES[game.type].validate(game.def), [], `${game.type} is valid`);
+    eq(gameType(game.type).validate(game.def), [], `${game.type} is valid`);
     eq(gameType(game.type).type, game.type, `${game.type} is registered`);
-    if (MODULES[game.type].requiresLock) eq(game.lock, DEMO_LOCK, `${game.type} is locked`);
+    if (gameType(game.type).requiresLock) eq(game.lock, DEMO_LOCK, `${game.type} is locked`);
     else eq(game.lock, null, `${game.type} is open`);
   }
-  const byType = Object.fromEntries(party.games.map((g) => [g.type, g.def]));
-  eq(['wordle', 'crossword', 'wordsearch', 'charades'].map((type) => byType[type].k[1]), [3, 8, 10, 30], 'pack words drawn');
-  eq(byType.trivia.q.length, 3);
-  eq(byType.wyr.q.length, 4);
-  eq([byType.bingo.n, byType.bingo.i.length], [3, 9]);
 });
+
+// A seed whose recipe always has a trivia game.
+function triviaSeed() {
+  for (const a of SEED_CHARS) for (const b of SEED_CHARS) {
+    const seed = `T${a}${b}`;
+    if (recipeFor(seed).games.some((slot) => (slot.pick ?? [slot]).every((g) => g.type === 'trivia'))) return seed;
+  }
+  return 'DEMO';
+}
 
 test('demo: encodes and opens with the codec', async () => {
   clean();
-  const code = await storeDemo('2026-12-10', 'DEMO');
+  const seed = triviaSeed();
+  const code = await storeDemo('2026-12-10', seed);
   eq(getPartyCode(DEMO_ID), code);
   const opened = await openParty(code);
   eq(opened.party.id, DEMO_ID);
-  eq(opened.party.name, 'Quick Play');
+  eq(opened.party.name, recipeFor(seed).name);
   eq(opened.party.date, '2026-12-10');
-  eq(opened.party.theme, demoParty().theme);
+  eq(opened.party.theme, demoParty('2026-12-10', seed).theme);
   const quiz = opened.party.games.find((g) => g.type === 'trivia');
   eq([quiz.lock, quiz.def], [true, null], 'trivia is locked for guests');
   eq((await opened.asGuest(DEMO_KEY.toLowerCase()))?.name, 'You');
   eq(await opened.asGuest('ZZZ'), null);
-  eq(await opened.unlockGame(quiz.id, 'demo'), demoParty().games[1].def);
+  eq(await opened.unlockGame(quiz.id, 'demo'), demoParty('2026-12-10', seed).games.find((g) => g.id === quiz.id).def);
   const host = await opened.asHost(DEMO_PIN);
-  eq(sameDemo(host, demoParty('2026-12-10')), true, 'the host view round-trips');
-  eq(sameDemo(host, demoParty('2026-12-11')), false, 'another day differs');
+  eq(sameDemo(host, demoParty('2026-12-10', seed)), true, 'the host view round-trips');
+  eq(sameDemo(host, demoParty('2026-12-11', seed)), false, 'another day differs');
   clean();
 });
 
@@ -92,7 +89,7 @@ test('demo: stored again only when it changes, progress kept', async () => {
 
 test('demo: guest key and PIN switch roles cleanly', async () => {
   clean();
-  await storeDemo();
+  await storeDemo(undefined, triviaSeed());
   const session = await loadSession(DEMO_ID);
   eq(session.role, null);
   eq(await enterAsGuest(session, DEMO_KEY), true);
@@ -100,7 +97,7 @@ test('demo: guest key and PIN switch roles cleanly', async () => {
   eq(await enterAsHost(session, DEMO_PIN), true);
   eq([session.role, session.isHost, getGuestKey(DEMO_ID), getHostPin(DEMO_ID)], [role.host, true, null, DEMO_PIN]);
   eq(session.party.guests.length, 4, 'the host sees the guest list');
-  eq(session.party.games[1].lock, DEMO_LOCK, 'and the access code');
+  eq(session.party.games.find((g) => g.type === 'trivia').lock, DEMO_LOCK, 'and the access code');
   eq(await enterAsGuest(session, DEMO_KEY), true);
   eq([session.role, session.isHost, getHostPin(DEMO_ID)], [role.guest, false, null]);
   dropSession(DEMO_ID);
@@ -130,14 +127,13 @@ test('demo: seeds', async () => {
   const a = demoParty('2026-12-10', 'K7QM');
   eq(sameDemo(a, demoParty('2026-12-10', 'K7QM')), true, 'the same seed: the same demo');
   const packGames = (party) => party.games.filter((g) => g.def.k);
-  eq(packGames(a).every((g) => g.id.endsWith('k7qm')), true, 'pack game ids carry the seed, so their words change with it');
+  eq(a.games.every((g) => g.id.endsWith('k7qm')), true, 'game ids carry the seed, so their words change with it');
   eq(packGames(a).every((g) => packCount(g.def.k[0], g.type) >= g.def.k[1] && g.def.k[2] === packInfo(g.def.k[0]).size), true, 'each pack has enough words');
-  eq(packGames(a).every((g) => g.name.startsWith(packInfo(packRef(g.def).id).name)), true, 'named after the pack');
   eq(sameDemo(a, demoParty('2026-12-10', 'B2CD')), false, 'another seed differs');
   clean();
   await storeDemo('2026-12-10', 'K7QM');
   eq(demoSeed(), 'K7QM', 'the seed is remembered');
-  eq((await openParty(getPartyCode(DEMO_ID))).party.games[0].id, 'wk7qm');
+  eq((await openParty(getPartyCode(DEMO_ID))).party.games[0].id, 'q0k7qm');
   clean();
 });
 

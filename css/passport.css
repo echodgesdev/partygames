@@ -295,49 +295,19 @@ a.passport-stamp:active .passport-stamp-ring {
   --stamp-bg: var(--bg);
 }
 
-.passport-prints {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.passport-prints-btn {
+  align-self: center;
+  min-width: 200px;
   gap: 8px;
-  text-align: center;
 }
 
-.passport-prints > .section-label {
-  justify-content: center;
+/* View Prints' pop-up: the strip as tall as the screen allows. */
+.prints-modal .prints-image {
+  margin: 0 auto;
+  max-height: 66dvh;
 }
 
-.passport-print {
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-md);
-  background: none;
-  box-shadow: var(--shadow);
-  line-height: 0;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.25s var(--spring);
-}
-
-.passport-print:active {
-  transform: scale(0.96);
-}
-
-.passport-print img {
-  display: block;
-  width: auto;
-  height: 150px;
-}
-
-.passport-print-full {
-  display: block;
-  width: 100%;
-  max-height: 70dvh;
-  object-fit: contain;
-  border-radius: var(--r-md);
-}
-
-.passport-print-save {
+.prints-modal .prints-save {
   width: 100%;
 }
 
@@ -357,11 +327,12 @@ a.passport-stamp:active .passport-stamp-ring {
   100% { opacity: 1; transform: none; }
 }
 
-/* My Passport with several parties: one passport per page, swiped sideways. */
-.passport-pages {
+/* The keepsake carousel (components/swipe-pages.js), My Passport and My Prints: one card per page, swiped sideways, and
+   a nav pill pinned to the bottom of the screen. */
+.swipe-pages {
   position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 12px;
   margin-inline: -16px;
   padding: 4px 16px 12px;
@@ -372,31 +343,32 @@ a.passport-stamp:active .passport-stamp-ring {
   scrollbar-width: none;
 }
 
-.passport-pages::-webkit-scrollbar {
+.swipe-pages::-webkit-scrollbar {
   display: none;
 }
 
-.passport-pages:focus-visible {
+.swipe-pages:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
-.passport-pages > .passport-book {
+.swipe-pages > .swipe-page {
   flex: 0 0 100%;
   min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 
-.passport-nav {
-  position: sticky;
+.swipe-nav {
+  position: fixed;
   bottom: calc(env(safe-area-inset-bottom) + 12px);
-  z-index: 2;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  align-self: center;
   padding: 4px 6px;
   border: 1px solid var(--glass-edge);
   border-radius: var(--r-pill);
@@ -406,7 +378,7 @@ a.passport-stamp:active .passport-stamp-ring {
   box-shadow: var(--shadow);
 }
 
-.passport-turn {
+.swipe-turn {
   min-width: 40px;
   min-height: 40px;
   border-radius: var(--r-pill);
@@ -414,12 +386,12 @@ a.passport-stamp:active .passport-stamp-ring {
   box-shadow: none;
 }
 
-.passport-dots {
+.swipe-dots {
   display: flex;
   align-items: center;
 }
 
-.passport-dot-btn {
+.swipe-dot-btn {
   display: grid;
   place-items: center;
   width: 22px;
@@ -430,7 +402,7 @@ a.passport-stamp:active .passport-stamp-ring {
   cursor: pointer;
 }
 
-.passport-dot {
+.swipe-dot {
   width: 8px;
   height: 8px;
   border-radius: var(--r-pill);
@@ -438,12 +410,12 @@ a.passport-stamp:active .passport-stamp-ring {
   transition: width 0.25s var(--ease), background-color 0.25s;
 }
 
-.passport-dot-btn[aria-current="true"] .passport-dot {
+.swipe-dot-btn[aria-current="true"] .swipe-dot {
   width: 18px;
   background: var(--accent);
 }
 
-.passport-page-count {
+.swipe-count {
   min-width: 48px;
   color: var(--muted);
   font-size: 13px;
@@ -452,54 +424,50 @@ a.passport-stamp:active .passport-stamp-ring {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .passport-dot {
+  .swipe-dot {
     transition: none;
   }
 }
 
-/* My Prints (views/prints.js): every party's film strip in a two-column grid, each tile in its party's theme. */
-.prints-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+:root:has(.swipe-nav) #app {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 76px);
 }
 
+/* Party Album (views/prints.js): one page per party, painted in its theme, holding its film strip; Save Image under it. */
 .prints-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 10px;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: var(--bg);
-  background-image: var(--texture);
+  background-color: var(--bg);
+  background-image: var(--texture, none);
   box-shadow: var(--shadow);
   color: var(--fg);
   font-family: var(--font);
   text-align: center;
 }
 
-.prints-item .passport-print {
-  margin-bottom: 6px;
+.prints-strip {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  min-height: 200px;
 }
 
-.prints-item .passport-print img {
-  width: 100%;
-  height: auto;
-  max-height: 260px;
-  object-fit: contain;
+.prints-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(var(--fill-h, 70dvh) - 34px);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow);
 }
 
-.prints-name {
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.prints-date {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
+.prints-save {
+  align-self: center;
+  min-width: 200px;
 }

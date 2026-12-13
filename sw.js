@@ -1,4 +1,4 @@
-const CACHE = 'party-v81';
+const CACHE = 'party-v88';
 
 const ASSETS = [
   './',
@@ -58,6 +58,11 @@ const ASSETS = [
   './js/components/passport-logic.js',
   './js/components/passport.js',
   './js/components/prints.js',
+  './js/components/quickplay-christmas.js',
+  './js/components/quickplay-everyday.js',
+  './js/components/quickplay-recipes.js',
+  './js/components/quickplay-seasonal.js',
+  './js/components/swipe-pages.js',
   './js/components/party-logo.js',
   './js/components/party-templates.js',
   './js/components/print-pack.js',

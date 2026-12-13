@@ -3,7 +3,7 @@ export const strings = Object.freeze({
   back: 'Back',
   myParties: 'My Parties',
   myPassport: 'My Passport',
-  myPrints: 'My Prints',
+  myPrints: 'Party Album',
   cancel: 'Cancel',
   confirm: 'Confirm',
   delete: 'Delete',

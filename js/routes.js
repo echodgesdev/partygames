@@ -38,6 +38,7 @@ export const routes = Object.freeze({
   parties: '#/parties',
   passports: '#/passports',
   prints: '#/prints',
+  printsOf: (id) => `#/prints/${id}`,
   demo: '#/play',
   demoSeed: (seed) => `#/play/${seed}`,
   importCode: (code) => `${IMPORT_PREFIX}${code}`,
@@ -69,7 +70,10 @@ export function parseRoute(hash) {
   if (first === views.join) return id ? NOT_FOUND : { view: views.join, params: {} };
   if (first === views.parties) return id ? NOT_FOUND : { view: views.parties, params: {} };
   if (first === views.passports) return id ? NOT_FOUND : { view: views.passports, params: {} };
-  if (first === views.prints) return id ? NOT_FOUND : { view: views.prints, params: {} };
+  if (first === views.prints) {
+    if (!id) return parts.length === 1 ? { view: views.prints, params: {} } : NOT_FOUND;
+    return parts.length === 2 && /^[a-z0-9]{1,12}$/.test(id) ? { view: views.prints, params: { id } } : NOT_FOUND;
+  }
   // Quick Play lives at #/play; #/demo links from before still open it.
   if (first === QUICK_PLAY || first === views.demo) {
     if (!id) return parts.length === 1 ? { view: views.demo, params: {} } : NOT_FOUND;

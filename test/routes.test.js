@@ -10,6 +10,7 @@ test('route builders', () => {
   eq(routes.demo, '#/play');
   eq(routes.demoSeed('K7QM'), '#/play/K7QM');
   eq(routes.prints, '#/prints');
+  eq(routes.printsOf('a1b2c3'), '#/prints/a1b2c3');
   eq(routes.importCode('AB-.:+$9'), '#/p/AB-.:+$9');
   eq(routes.invite('AB9', 'MN4'), '#/p/AB9/MN4');
   eq(routes.party('a1b2c3'), '#/party/a1b2c3');
@@ -32,7 +33,8 @@ test('parseRoute round-trips the builders', () => {
   eq(parseRoute('#/demo'), { view: views.demo, params: {} }, 'old demo links still open Quick Play');
   eq(parseRoute('#/demo/k7qm'), { view: views.demo, params: { seed: 'K7QM' } });
   eq(parseRoute(routes.prints), { view: views.prints, params: {} });
-  eq(parseRoute('#/prints/x'), { view: null, params: {} });
+  eq(parseRoute(routes.printsOf('a1b2c3')), { view: views.prints, params: { id: 'a1b2c3' } });
+  eq([parseRoute('#/prints/a1b2c3/x'), parseRoute('#/prints/A-B'), parseRoute('#/prints/')].map((r) => r.view), [null, null, null]);
   eq([parseRoute('#/play/k7-q'), parseRoute('#/play/K7QM/x'), parseRoute('#/play/')].map((r) => r.view), [null, null, null]);
   eq(parseRoute('#/demo/x/'), { view: null, params: {} });
   eq(parseRoute(routes.join), { view: views.join, params: {} });
