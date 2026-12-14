@@ -15,10 +15,20 @@
 }
 
 .home-top .btn {
+  position: relative;
   background: transparent;
   box-shadow: none;
   color: var(--muted);
   font-size: var(--fs-xl);
+}
+
+/* Something new on that screen (home-news.js): the icon glows and two glints twinkle, like the party tools. */
+.home-top .btn.sparkle {
+  color: var(--fg);
+}
+
+.home-top .btn.sparkle .fa {
+  animation: hdr-booth-glow 2.4s ease-in-out infinite;
 }
 
 .home-intro {

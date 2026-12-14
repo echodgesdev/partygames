@@ -1,4 +1,6 @@
 // Party Album: every Photo Booth film strip on this phone, one page per party it joined, each in that party's theme, in
+import { markSeen } from '../components/home-news.js';
+import { NEWS } from '../components/home-news-logic.js';
 // the same carousel as My Passport (swipe-pages.js), and one Save Image under it for the strip in view. #/prints/<id>
 // opens on that party's strip.
 import { albumShell, boothPhotos, drawPrint, joinedSessions, savePrint } from '../components/prints.js';
@@ -78,6 +80,7 @@ export function mount(root, params = {}) {
   }
 
   load();
+  markSeen(NEWS.prints);
   return () => {
     disposed = true;
     watch.abort();

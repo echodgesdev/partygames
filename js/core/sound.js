@@ -115,6 +115,7 @@ const PACKS = {
     },
     bad: (ac) => tone(ac, { f0: 220, f1: 150, len: 0.22, type: 'sawtooth', gain: 0.35 }),
     win: (ac) => [523, 659, 784, 1047].forEach((f0, i) => tone(ac, { f0, len: 0.22, t: i * 0.09, type: 'triangle' })),
+    complete: (ac) => [[659, 0, 0.1], [784, 0.1, 0.1], [659, 0.2, 0.1], [988, 0.3, 0.15], [1319, 0.45, 0.35]].forEach(([f0, t, len]) => tone(ac, { f0, len, t, type: 'triangle' })),
     warn: (ac) => tone(ac, { f0: 520, len: 0.08, type: 'square', gain: 0.25 }),
     stamp: (ac) => {
       thud(ac);
@@ -131,6 +132,7 @@ const PACKS = {
     },
     bad: (ac) => tone(ac, { f0: 330, f1: 294, len: 0.3, gain: 0.45 }),
     win: (ac) => [1047, 1319, 1568, 2093, 2637].forEach((f, i) => bell(ac, { f, len: 0.6, t: i * 0.07, gain: 0.45 })),
+    complete: (ac) => [[1568, 0, 0.3], [1319, 0.1, 0.3], [1760, 0.2, 0.35], [2093, 0.32, 0.4], [2637, 0.46, 0.55]].forEach(([f, t, len]) => bell(ac, { f, len, t, gain: 0.4 })),
     warn: (ac) => bell(ac, { f: 880, len: 0.18, gain: 0.4 }),
     stamp: (ac) => {
       thud(ac, 1);
@@ -150,6 +152,7 @@ const PACKS = {
     },
     bad: (ac) => tone(ac, { f0: 300, f1: 100, len: 0.25, type: 'square', gain: 0.28 }),
     win: (ac) => [523, 659, 784, 1047, 784, 1047].forEach((f0, i) => tone(ac, { f0, len: 0.07, t: i * 0.06, type: 'square', gain: 0.3 })),
+    complete: (ac) => [[784, 0, 0.07], [988, 0.07, 0.07], [1175, 0.14, 0.07], [988, 0.21, 0.07], [1568, 0.3, 0.3]].forEach(([f0, t, len]) => tone(ac, { f0, len, t, type: 'square', gain: 0.3 })),
     warn: (ac) => [0, 0.08].forEach((t) => tone(ac, { f0: 440, len: 0.05, t, type: 'square', gain: 0.22 })),
     stamp: (ac) => {
       tone(ac, { f0: 120, f1: 60, len: 0.12, type: 'square', gain: 0.45 });
@@ -169,6 +172,7 @@ const PACKS = {
       pluck(ac, { f: 185, len: 0.35, t: 0.12 });
     },
     win: (ac) => [523, 659, 784, 1047, 1319].forEach((f, i) => pluck(ac, { f, len: 0.3, t: i * 0.08 })),
+    complete: (ac) => [[784, 0, 0.2], [659, 0.1, 0.2], [880, 0.2, 0.2], [1047, 0.32, 0.25], [1568, 0.46, 0.45]].forEach(([f, t, len]) => pluck(ac, { f, len, t })),
     warn: (ac) => [0, 0.1].forEach((t) => pluck(ac, { f: 587, len: 0.12, t, gain: 0.5 })),
     stamp: (ac) => {
       tone(ac, { f0: 110, f1: 55, len: 0.2, gain: 1.1 });
@@ -182,6 +186,7 @@ const PACKS = {
     good: (ac) => tone(ac, { f0: 440, f1: 523, len: 0.3, gain: 0.6, vibrato: [7, 10] }),
     bad: (ac) => tone(ac, { f0: 180, f1: 110, len: 0.4, type: 'sawtooth', gain: 0.28, vibrato: [5, 8] }),
     win: (ac) => [440, 523, 659, 880].forEach((f0, i) => tone(ac, { f0, len: 0.4, t: i * 0.12, type: 'triangle', gain: 0.6, vibrato: [6, 12] })),
+    complete: (ac) => [[392, 0, 0.25], [466, 0.14, 0.25], [587, 0.28, 0.25], [784, 0.42, 0.45]].forEach(([f0, t, len]) => tone(ac, { f0, len, t, type: 'triangle', gain: 0.6, vibrato: [6, 10] })),
     warn: (ac) => tone(ac, { f0: 300, len: 0.15, type: 'square', gain: 0.18, vibrato: [9, 15] }),
     stamp: (ac) => {
       tone(ac, { f0: 90, f1: 40, len: 0.3, gain: 1.2 });
@@ -205,6 +210,10 @@ const PACKS = {
       [0, 0.12, 0.24].forEach((t) => jingle(ac, { t, gain: 0.45 }));
       [784, 988, 1175, 1568].forEach((f, i) => bell(ac, { f, len: 0.5, t: i * 0.1, gain: 0.45 }));
     },
+    complete: (ac) => {
+      [0, 0.1, 0.2, 0.3].forEach((t) => jingle(ac, { t, gain: 0.35 }));
+      [[1319, 0.1], [1568, 0.2], [1319, 0.3], [2093, 0.42]].forEach(([f, t]) => bell(ac, { f, len: 0.4, t, gain: 0.45 }));
+    },
     warn: (ac) => bell(ac, { f: 1175, len: 0.18, gain: 0.35 }),
     stamp: (ac) => {
       thud(ac, 1);
@@ -224,6 +233,7 @@ const PACKS = {
     },
     bad: (ac) => tone(ac, { f0: 400, f1: 150, len: 0.3, gain: 0.5 }),
     win: (ac) => [400, 500, 630, 800, 1000, 1260].forEach((f, i) => bloop(ac, { f, t: i * 0.06, gain: 0.5 })),
+    complete: (ac) => [[500, 0], [700, 0.08], [600, 0.16], [900, 0.26], [1200, 0.4]].forEach(([f, t]) => bloop(ac, { f, t, len: 0.12, gain: 0.5 })),
     warn: (ac) => [0, 0.1].forEach((t) => bloop(ac, { f: 700, t, gain: 0.45 })),
     stamp: (ac) => {
       tone(ac, { f0: 160, f1: 60, len: 0.2, gain: 1.1 });
@@ -245,6 +255,10 @@ const PACKS = {
     win: (ac) => {
       [392, 523, 659].forEach((f, i) => brass(ac, { f, len: 0.1, t: i * 0.12 }));
       [784, 523, 659].forEach((f) => brass(ac, { f, len: 0.45, t: 0.36, gain: 0.35 }));
+    },
+    complete: (ac) => {
+      [[523, 0, 0.1], [523, 0.12, 0.1], [659, 0.24, 0.1]].forEach(([f, t, len]) => brass(ac, { f, len, t }));
+      [[784, 0.38, 0.12], [1047, 0.5, 0.4]].forEach(([f, t, len]) => brass(ac, { f, len, t, gain: 0.55 }));
     },
     warn: (ac) => [0, 0.12].forEach((t) => brass(ac, { f: 466, len: 0.1, t, gain: 0.35 })),
     stamp: (ac) => {

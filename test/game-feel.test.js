@@ -14,8 +14,7 @@ const INTERVAL_OK = {
 const CELEBRATE_OK = {
   bingo: 'a bingo line or a full card',
   werewolf: 'a team win on the host screen',
-  photobooth: 'the reel is full',
-  'photobooth-share': 'a print saved or shared',
+  photobooth: 'a print saved or shared',
 };
 const RAW_COLOUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(/;
 const DIALOG = /(?<![\w.])(?:confirm|alert|prompt)\(/;

@@ -1,9 +1,10 @@
 import { card, infoTip } from '../ui/parts.js';
 import { splitParties } from '../components/parties-logic.js';
 import { partyCard } from '../components/party-card.js';
+import { homeNews } from '../components/home-news.js';
 import { todayKey } from '../core/time.js';
 import { confirmReplaceDraft, hasUnfinishedDraft, reviveDraft } from '../components/wizard-logic.js';
-import { a, classes, div, h1, iconLink, newId, p, span } from '../core/dom.js';
+import { a, classes, cls, div, h1, iconLink, newId, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { clamp } from '../core/math.js';
 import { icon, iconId } from '../core/icons.js';
@@ -29,7 +30,9 @@ const STR = {
   coming: 'Coming Up',
   noDate: 'No Date',
   more: 'More Parties',
+  news: 'Something new',
 };
+const GLINTS = 2;
 
 const COMING_MAX = 3;
 
@@ -63,7 +66,12 @@ export function mount(root) {
 
   const page = div(classes('page', 'stack', 'home'));
   const top = div('home-top');
-  top.append(iconLink(iconId.film, strings.myPrints, routes.prints), iconLink(iconId.stamp, strings.myPassport, routes.passports), iconLink(iconId.calendar, strings.myParties, routes.parties));
+  const links = {
+    prints: iconLink(iconId.film, strings.myPrints, routes.prints),
+    passports: iconLink(iconId.stamp, strings.myPassport, routes.passports),
+    parties: iconLink(iconId.calendar, strings.myParties, routes.parties),
+  };
+  top.append(links.prints, links.passports, links.parties);
   const intro = div('stack tight home-intro');
   const note = div('tip-label home-note');
   note.append(p('muted', STR.tagline), infoTip(STR.storageMore));
@@ -145,6 +153,16 @@ export function mount(root) {
   window.addEventListener(evt.resize, fit, { signal: watch.signal });
   fillPartyGlyphs(listParties()).then((changed) => {
     if (changed && !disposed) fit();
+  });
+  // A top link sparkles while its screen has something this phone has not seen yet.
+  homeNews(() => disposed).then((news) => {
+    if (!news || disposed) return;
+    for (const [kind, link] of Object.entries(links)) {
+      if (!news[kind]) continue;
+      link.classList.add(cls.sparkle);
+      link.setAttribute('aria-description', STR.news);
+      for (let i = 0; i < GLINTS; i++) link.append(span({ class: 'hdr-glint', 'aria-hidden': 'true' }, '✦'));
+    }
   });
   return () => {
     disposed = true;

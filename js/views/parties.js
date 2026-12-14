@@ -1,4 +1,6 @@
 // My parties: every party on this phone, upcoming and past, with remove and backup.
+import { markSeen } from '../components/home-news.js';
+import { NEWS } from '../components/home-news-logic.js';
 import { confirmDialog } from '../ui/modal.js';
 import { emptyState, infoTip, screenHeader } from '../ui/parts.js';
 import { splitParties } from '../components/parties-logic.js';
@@ -87,5 +89,6 @@ export function mount(root) {
   root.replaceChildren(screenHeader(strings.myParties, routes.home), page);
   return () => {
     disposed = true;
+    markSeen(NEWS.parties);
   };
 }

@@ -27,6 +27,7 @@ Every feedback moment goes through `feel(kind)` from `js/data/juice.js`. It play
 | Time is up | `warn` | — | "Time's up" | `turnTimer` `onEnd` |
 | Collect something: a bingo mark, a photo | `stamp` | A small pop | "Marked" | — |
 | A reveal: a role, a secret, a score | `reveal` | After a `TIMING.beat` pause | The revealed text | `wait(TIMING.beat, signal)` |
+| A finished photo reel (Photo Booth) | `complete` | Full-screen flash, then the strip | "Your photo strip is ready" | — |
 | A real win: solved, all found, game over with a win | `win` (by `celebrate`) | Theme confetti | The result | `resultSlot(...).show({ win: true })` |
 
 What gets confetti and what does not:
@@ -44,9 +45,9 @@ Rules:
 
 - Games call only `feel`. They never call `haptic` or `playSound` directly. **(tested)**
 - Games never call `feel('win')`. A win is the end card's `win: true` (`resultSlot`), or `celebrate()` for a win in the middle of a game. **(tested)**
-- Only Bingo (a line or a full card), Werewolf (a team win) and the Photo Booth (a full reel, a saved print) call `celebrate()` themselves; every other celebration is an end card's. **(tested)**
+- Only Bingo (a line or a full card), Werewolf (a team win) and the Photo Booth (a saved print; a full reel gets the flash and the `complete` jingle instead) call `celebrate()` themselves; every other celebration is an end card's. **(tested)**
 - `win` says whether the game is won; the slot celebrates only the first time it turns true, never while the game is opening (a finished game shows its card without confetti) and never on a re-render.
-- A new kind of moment uses the nearest kind above. Don't invent new sounds.
+- A new kind of moment uses the nearest kind above. `complete` is the Photo Booth's finished-reel jingle (with a full-screen flash); otherwise don't invent new sounds.
 
 ## Timing
 

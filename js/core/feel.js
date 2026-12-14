@@ -20,6 +20,7 @@ export const HAPTICS = Object.freeze({
   good: [14, 50, 14],
   bad: [40, 40, 40],
   win: [18, 40, 28, 40, 60],
+  complete: [20, 40, 20, 40, 40],
   warn: [24],
   stamp: [30],
   reveal: [10, 30, 20],

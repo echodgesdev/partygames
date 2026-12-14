@@ -1,27 +1,21 @@
 import { test, eq } from '../harness.js';
 import game from '../../js/games/photobooth.js';
 import {
-  LAYOUTS,
   MAX_PHOTOS,
-  addPhoto,
   boothState,
-  appLink,
-  appsFor,
   CAPTION_LINES,
   captionOf,
   cardLayout,
-  completesReel,
-  shareMessage,
   captureSize,
   cleanCaption,
   confettiBits,
   coverCrop,
   defFromCaption,
   fitSize,
-  gridCells,
   keepsakeLayout,
   photosOf,
   reelDone,
+  reelFull,
   removePhoto,
   summaryText,
   wrapLines,
@@ -58,53 +52,17 @@ test('photobooth: caption is optional, trimmed and never stored empty', () => {
   eq(game.validate({ c: 'x'.repeat(41) }).length, 1);
 });
 
-test('photobooth: the reel holds 3 photos and a fourth drops the oldest', () => {
+test('photobooth: the reel holds 3 photos and is full at the 3rd', () => {
   eq(MAX_PHOTOS, 3);
-  let photos = [];
-  for (let i = 1; i <= MAX_PHOTOS; i++) {
-    const r = addPhoto(photos, PIC(i));
-    eq(r.dropped, false);
-    photos = r.photos;
-  }
-  eq(photos, [PIC(1), PIC(2), PIC(3)]);
-  const r = addPhoto(photos, PIC(4));
-  eq(r.dropped, true);
-  eq(r.photos, [PIC(2), PIC(3), PIC(4)]);
-  eq(photos.length, 3, 'input not changed');
-});
-
-test('photobooth: only the shot that fills the 3rd slot completes the reel', () => {
-  eq(completesReel(0, 1), false);
-  eq(completesReel(1, 2), false);
-  eq(completesReel(2, 3), true);
-  eq(completesReel(3, 3), false);
-  const full = [1, 2, 3].map(PIC);
-  const next = addPhoto(full, PIC(4));
-  eq(completesReel(full.length, next.photos.length), false);
-  eq(completesReel(removePhoto(full, 0).length, addPhoto(removePhoto(full, 0), PIC(6)).photos.length), true);
+  eq([0, 1, 2, 3].map((n) => reelFull(Array(n).fill(PIC(1)))), [false, false, false, true]);
+  eq(reelFull([1, 2, 3, 4].map(PIC)), true);
 });
 
 test('photobooth: a saved reel of 4 photos loads as the newest 3', () => {
   const old = { p: [1, 2, 3, 4].map(PIC), d: 1 };
   eq(photosOf(old), [2, 3, 4].map(PIC));
   eq(summaryText(old), '3/3');
-  eq(addPhoto(photosOf(old), PIC(5)), { photos: [3, 4, 5].map(PIC), dropped: true });
-});
-
-test('photobooth: app links carry the party name', () => {
-  const text = encodeURIComponent('Photos from Tom & Jo 📸');
-  eq(shareMessage('  Tom & Jo '), 'Photos from Tom & Jo 📸');
-  eq(shareMessage(''), 'Photos 📸');
-  eq(appLink('instagram', 'x'), { url: 'instagram://app', web: false, fallback: 'https://www.instagram.com/' });
-  eq(appLink('facebook', 'x'), { url: 'fb://', web: false, fallback: 'https://www.facebook.com/' });
-  eq(appLink('whatsapp', 'Tom & Jo'), { url: `https://wa.me/?text=${text}`, web: true, fallback: null });
-  eq(appLink('messages', 'Tom & Jo'), { url: `sms:?&body=${text}`, web: false, fallback: null });
-  eq(appLink('nope', 'x'), null);
-});
-
-test('photobooth: Messages is offered on touch devices only', () => {
-  eq(appsFor(true), ['instagram', 'facebook', 'whatsapp', 'messages']);
-  eq(appsFor(false), ['instagram', 'facebook', 'whatsapp']);
+  eq(reelFull(photosOf(old)), true);
 });
 
 test('photobooth: remove and read state', () => {
@@ -143,7 +101,7 @@ function sameSize(a, b) {
 }
 
 test('photobooth: film strip is 600x1600: 3 photos then the party card, in one column on the band', () => {
-  const plan = keepsakeLayout(LAYOUTS.strip, 3);
+  const plan = keepsakeLayout(3);
   eq([plan.width, plan.height], [600, 1600]);
   eq(plan.photos.length, 3);
   const cells = [...plan.photos, plan.card];
@@ -161,56 +119,26 @@ test('photobooth: film strip is 600x1600: 3 photos then the party card, in one c
     eq(cells.some((box) => overlaps(box, hole)), false);
   }
   eq(plan.foot.y > plan.band.y + plan.band.h && plan.foot.y < plan.height, true);
-  const one = keepsakeLayout(LAYOUTS.strip, 1);
+  const one = keepsakeLayout(1);
   eq([one.photos.length, one.height < plan.height, one.card.y > one.photos[0].y], [1, true, true]);
-  eq(keepsakeLayout(LAYOUTS.strip, 9).photos.length, 3);
-});
-
-test('photobooth: grid cells go two to a row, an odd last one centred', () => {
-  const cell = { x: 0, y: 0, w: 40, h: 30 };
-  eq(gridCells(1, cell, 10), [{ x: 25, y: 0, w: 40, h: 30 }]);
-  eq(gridCells(2, cell, 10), [{ x: 0, y: 0, w: 40, h: 30 }, { x: 50, y: 0, w: 40, h: 30 }]);
-  eq(gridCells(3, cell, 10)[2], { x: 25, y: 40, w: 40, h: 30 });
-  eq(gridCells(4, cell, 10)[3], { x: 50, y: 40, w: 40, h: 30 });
-  for (let n = 1; n <= 4; n++) {
-    const cells = gridCells(n, cell, 10);
-    eq(cells.length, n);
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) eq(overlaps(cells[i], cells[j]), false);
-  }
-});
-
-test('photobooth: collage is 1200x980: 2x2 with the party card bottom right', () => {
-  const plan = keepsakeLayout(LAYOUTS.collage, 3);
-  eq([plan.width, plan.height], [1200, 980]);
-  eq(plan.photos, [
-    { x: 60, y: 60, w: 520, h: 390 },
-    { x: 620, y: 60, w: 520, h: 390 },
-    { x: 60, y: 490, w: 520, h: 390 },
-  ]);
-  eq(plan.card, { x: 620, y: 490, w: 520, h: 390 });
-  for (const box of [...plan.photos, plan.card]) eq(inside(box, plan.area), true);
-  eq(plan.foot.y > plan.card.y + plan.card.h && plan.foot.y < plan.height, true);
-  const two = keepsakeLayout(LAYOUTS.collage, 2);
-  eq([two.height, two.card.x], [980, 340], '2 photos: card centred under them');
-  const one = keepsakeLayout(LAYOUTS.collage, 1);
-  eq([one.height, one.card.y, one.photos[0].y], [550, 60, 60], '1 photo: side by side');
+  eq(keepsakeLayout(9).photos.length, 3);
 });
 
 test('photobooth: the party card keeps padding, logo on top, caption and date below', () => {
-  for (const layout of [LAYOUTS.strip, LAYOUTS.collage]) {
-    const { card } = keepsakeLayout(layout, 3);
+  {
+    const { card } = keepsakeLayout(3);
     let lastLogo = Infinity;
     for (let lines = CAPTION_LINES; lines >= 0; lines--) {
       const c = cardLayout(card, lines);
-      eq(c.pad >= card.h * 0.1 - 1, true, `${layout} padding`);
-      eq(inside(c.inner, card) && inside(c.logo, c.inner), true, `${layout} logo inside`);
+      eq(c.pad >= card.h * 0.1 - 1, true, `padding`);
+      eq(inside(c.inner, card) && inside(c.logo, c.inner), true, `logo inside`);
       eq(c.caption.ys.length, lines);
       const bottom = c.date.y + c.date.size / 2;
-      eq(bottom <= c.inner.y + c.inner.h + 1e-9, true, `${layout} date inside`);
-      for (const y of c.caption.ys) eq(y - c.caption.size / 2 > c.logo.y + c.logo.h && y < c.date.y, true, `${layout} caption between`);
+      eq(bottom <= c.inner.y + c.inner.h + 1e-9, true, `date inside`);
+      for (const y of c.caption.ys) eq(y - c.caption.size / 2 > c.logo.y + c.logo.h && y < c.date.y, true, `caption between`);
       eq(c.divider.y > c.logo.y + c.logo.h, true);
-      eq(c.logo.h > c.inner.h * 0.5, true, `${layout} logo gets most of the card`);
-      if (lines < CAPTION_LINES) eq(c.logo.h > lastLogo, true, `${layout} logo grows with fewer caption lines`);
+      eq(c.logo.h > c.inner.h * 0.5, true, `logo gets most of the card`);
+      if (lines < CAPTION_LINES) eq(c.logo.h > lastLogo, true, `logo grows with fewer caption lines`);
       lastLogo = c.logo.h;
     }
   }

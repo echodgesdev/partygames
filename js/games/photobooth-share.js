@@ -1,47 +1,21 @@
-import { canvas, cls, div, img, labeledButton, p, span } from '../core/dom.js';
-import { evt } from '../core/events.js';
-import { iconId } from '../core/icons.js';
-import { imageFile, safeFileName, saveFile, urlKeeper } from '../core/files.js';
+import { canvas } from '../core/dom.js';
+import { imageFile, saveFile } from '../core/files.js';
 import { dateStamp } from '../core/time.js';
-import { celebrate } from '../data/juice.js';
 import { THEMES, activeStyle, styleOf } from '../data/theme.js';
-import { openModal } from '../ui/modal.js';
 import { drawPartyLogo, logoSpec } from '../ui/party-logo.js';
-import { choiceToggle, modalRow } from '../ui/rows.js';
-import { toast } from '../ui/toast.js';
-import { APPS, CAPTION_LINES, LAYOUTS, appLink, appsFor, cardLayout, confettiBits, coverCrop, keepsakeLayout, wrapLines } from './photobooth-logic.js';
+import { CAPTION_LINES, cardLayout, confettiBits, coverCrop, keepsakeLayout, wrapLines } from './photobooth-logic.js';
 
 const STR = {
-  shareTo: (app) => `Share to ${app}`,
-  saveTitle: 'Save Your Print',
-  layoutLabel: 'Layout',
-  strip: 'Film Strip',
-  collage: 'Collage',
-  drawing: 'Making your print…',
-  saveImage: 'Save Or Share…',
-  saveImageTitle: 'Choose any app to share to, or save the picture to this phone.',
-  shareLabel: 'Share To',
-  appIcons: { [APPS.instagram]: iconId.instagram, [APPS.facebook]: iconId.facebook, [APPS.whatsapp]: iconId.whatsapp, [APPS.messages]: iconId.comment },
-  apps: { [APPS.instagram]: 'Instagram', [APPS.facebook]: 'Facebook', [APPS.whatsapp]: 'WhatsApp', [APPS.messages]: 'Messages' },
-  copiedFor: (app) => `Picture copied. Paste it into ${app}.`,
-  chooseApp: (app) => `Choose ${app} in the list`,
-  print: 'Print',
-  keepsakeAlt: 'Your photo print',
-  saved: 'Saved',
-  failed: 'Could not make the picture. Try again.',
   brand: 'Party Games',
   fileStrip: 'photo strip',
-  fileCollage: 'collage',
 };
 
 const OUTPUT_QUALITY = 0.92;
 const FONT_SPEC = '700 48px Fredoka';
-const EVENT_AFTERPRINT = 'afterprint';
-const APP_WAIT_MS = 1500;
-const MIME = Object.freeze({ jpeg: 'image/jpeg', png: 'image/png' });
+const MIME = Object.freeze({ jpeg: 'image/jpeg' });
 const MIN_TEXT = 0.45;
 const MIN_CAPTION = 0.7;
-const CONFETTI = Object.freeze({ strip: 90, collage: 120 });
+const CONFETTI = 90;
 
 // --- Keepsake drawing ---------------------------------------------------------
 
@@ -130,7 +104,7 @@ function drawPhoto(pen, picture, box, radius) {
   pen.restore();
 }
 
-function drawBackground(pen, plan, t, layout) {
+function drawBackground(pen, plan, t) {
   const grad = pen.createLinearGradient(0, 0, plan.width, plan.height);
   grad.addColorStop(0, t.accent2);
   grad.addColorStop(1, t.accent);
@@ -142,7 +116,7 @@ function drawBackground(pen, plan, t, layout) {
   pen.fillStyle = glow;
   pen.fillRect(0, 0, plan.width, plan.height);
   const colours = [withAlpha(t.paper, 0.7), withAlpha(t.spark, 0.85), withAlpha(t.onAccent, 0.25)];
-  for (const [x, y, size, colour, shape] of confettiBits(plan.width, plan.height, CONFETTI[layout])) {
+  for (const [x, y, size, colour, shape] of confettiBits(plan.width, plan.height, CONFETTI)) {
     pen.fillStyle = colours[colour];
     if (shape) {
       roundRect(pen, x, y, size * 1.4, size * 0.8, size * 0.3);
@@ -263,38 +237,14 @@ function drawStrip(pen, plan, t, pictures) {
   plan.photos.forEach((box, i) => drawPhoto(pen, pictures[i], box, plan.radius));
 }
 
-function drawCollage(pen, plan, t, pictures) {
-  const pad = 16;
-  plan.photos.forEach((box, i) => {
-    pen.save();
-    pen.shadowColor = withAlpha(t.ink, 0.4);
-    pen.shadowBlur = 30;
-    pen.shadowOffsetY = 10;
-    pen.fillStyle = t.paper;
-    roundRect(pen, box.x, box.y, box.w, box.h, plan.radius);
-    pen.fill();
-    pen.restore();
-    drawPhoto(pen, pictures[i], { x: box.x + pad, y: box.y + pad, w: box.w - 2 * pad, h: box.h - 2 * pad }, 12);
-  });
-}
-
-function readDataUrl(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-}
-
 function todayLabel() {
   return new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-// Draws the keepsake (film strip or collage of the photos, the party card, the credit) and resolves a picture Blob.
+// Draws the keepsake (the film strip of the photos, the party card, the credit) and resolves a picture Blob.
 // By default it wears the page's theme and today's date. For a party seen from elsewhere (My Passport) pass
 // tokensFrom (an element painted with the party's theme), theme and style (for the logo) and date (its date label).
-export async function renderKeepsake({ photos, layout = LAYOUTS.strip, title, caption = '', date = '', type = MIME.jpeg, tokensFrom, theme, style }) {
+export async function renderKeepsake({ photos, title, caption = '', date = '', type = MIME.jpeg, tokensFrom, theme, style }) {
   const t = readTokens(tokensFrom);
   const look = Number.isInteger(theme) ? { theme, style } : {};
   try {
@@ -307,14 +257,13 @@ export async function renderKeepsake({ photos, layout = LAYOUTS.strip, title, ca
     Promise.all(photos.map(loadImage)),
     loadImage(logoUrl).catch(() => null),
   ]);
-  const plan = keepsakeLayout(layout, pictures.length);
+  const plan = keepsakeLayout(pictures.length);
   const board = canvas();
   board.width = plan.width;
   board.height = plan.height;
   const pen = board.getContext('2d');
-  drawBackground(pen, plan, t, layout);
-  if (layout === LAYOUTS.collage) drawCollage(pen, plan, t, pictures);
-  else drawStrip(pen, plan, t, pictures);
+  drawBackground(pen, plan, t);
+  drawStrip(pen, plan, t, pictures);
   await drawCard(pen, plan, t, { title, caption, date: date || todayLabel(), look });
   drawFooter(pen, plan, t, logo);
   const blob = await new Promise((resolve, reject) => {
@@ -323,185 +272,7 @@ export async function renderKeepsake({ photos, layout = LAYOUTS.strip, title, ca
   return blob;
 }
 
-// One sharer per play screen: it owns the print sheet and the app-open timer.
-export function createSharer({ root, signal, isDisposed }) {
-  let printBox = null;
-  let appTimer = 0;
-
-  function dispose() {
-    clearTimeout(appTimer);
-    printBox?.remove();
-  }
-
-  // Opens the save dialog and returns it. onLayout(id) when the layout toggle changes; onSaved() after a save or share.
-  function openSave({ photos, layout, title, caption, onLayout, onSaved }) {
-      let file = null;
-      const urls = urlKeeper();
-      let job = 0;
-      const picture = img({ class: 'photobooth-keepsake', alt: STR.keepsakeAlt });
-      const frame = div('photobooth-preview');
-      const status = p('photobooth-msg muted', STR.drawing);
-      frame.append(picture, status);
-      const go = labeledButton(iconId.download, STR.saveImage, 'primary photobooth-save game-focus');
-      go.title = STR.saveImageTitle;
-      const printBtn = labeledButton(iconId.print, STR.print, 'photobooth-save game-focus');
-      const coarse = globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
-      const appButtons = appsFor(coarse).map((id) => {
-        const b = labeledButton(STR.appIcons[id], span('tile-name', STR.apps[id]), 'tile photobooth-app game-focus');
-        b.setAttribute('aria-label', STR.shareTo(STR.apps[id]));
-        b.addEventListener(evt.click, () => onApp(id));
-        return b;
-      });
-      const share = div('photobooth-share');
-      share.append(...appButtons);
-      const actions = div('photobooth-actions');
-      actions.append(go, printBtn);
-      const pngs = new Map();
-      const toggle = choiceToggle([
-        { id: LAYOUTS.strip, label: STR.strip },
-        { id: LAYOUTS.collage, label: STR.collage },
-      ], layout, (id) => {
-        layout = id;
-        onLayout(id);
-        draw();
-      });
-      const modal = openModal(STR.saveTitle, modalRow(STR.layoutLabel, toggle), modalRow(null, frame), modalRow(STR.shareLabel, share), modalRow(null, actions));
-
-      function setReady(ready) {
-        for (const b of [go, printBtn, ...appButtons]) b.disabled = !ready;
-      }
-
-      function pngFor(kind) {
-        if (!pngs.has(kind)) {
-          const made = renderKeepsake({ photos, layout: kind, title, caption, type: MIME.png });
-          made.catch(() => pngs.delete(kind));
-          pngs.set(kind, made);
-        }
-        return pngs.get(kind);
-      }
-
-      async function draw() {
-        const mine = ++job;
-        file = null;
-        setReady(false);
-        status.hidden = false;
-        status.textContent = STR.drawing;
-        frame.classList.add(cls.loading);
-        try {
-          const blob = await renderKeepsake({ photos, layout, title, caption });
-          if (mine !== job || isDisposed()) return;
-          const kind = layout === LAYOUTS.collage ? STR.fileCollage : STR.fileStrip;
-          file = imageFile(blob, `${title} ${kind} ${dateStamp(new Date())}`);
-          urls.revokeAll();
-          picture.src = urls.make(blob);
-          status.hidden = true;
-          setReady(true);
-        } catch {
-          if (mine === job) status.textContent = STR.failed;
-        }
-        frame.classList.remove(cls.loading);
-      }
-
-      async function shareOrSave(hint) {
-        if (!file) return;
-        if (hint && navigator.canShare?.({ files: [file] })) toast(hint);
-        const result = await saveFile(file, title);
-        if (result === 'cancelled') return;
-        onSaved();
-        celebrate();
-        if (result === 'saved') toast(STR.saved);
-      }
-
-      function openApp(link) {
-        try {
-          if (link.web) {
-            if (!window.open(link.url, '_blank', 'noopener')) window.location.href = link.url;
-          } else {
-            window.location.href = link.url;
-          }
-        } catch {
-          // The toast already tells the guest what to do.
-        }
-        if (!link.fallback) return;
-        clearTimeout(appTimer);
-        appTimer = setTimeout(() => {
-          if (isDisposed() || document.hidden) return;
-          try {
-            window.open(link.fallback, '_blank', 'noopener');
-          } catch {
-            // Pop-up blocked; the picture is still on the clipboard.
-          }
-        }, APP_WAIT_MS);
-      }
-
-      // The clipboard write must start inside the tap, with a promise for the picture (Safari).
-      async function onApp(id) {
-        if (!file) return;
-        const link = appLink(id, title);
-        const name = STR.apps[id];
-        let copied = false;
-        try {
-          if (navigator.clipboard?.write && globalThis.ClipboardItem) {
-            const pending = navigator.clipboard.write([new ClipboardItem({ [MIME.png]: pngFor(layout) })]);
-            await pending;
-            copied = true;
-          }
-        } catch {
-          copied = false;
-        }
-        if (isDisposed()) return;
-        if (!copied) {
-          await shareOrSave(STR.chooseApp(name));
-          return;
-        }
-        toast(STR.copiedFor(name));
-        openApp(link);
-      }
-
-      function clearPrint() {
-        printBox?.remove();
-        printBox = null;
-      }
-
-      const onPrint = async () => {
-        if (!file) return;
-        let src;
-        try {
-          src = await readDataUrl(file);
-        } catch {
-          toast(STR.failed);
-          return;
-        }
-        if (isDisposed()) return;
-        modal.close();
-        clearPrint();
-        const pic = img({ src, alt: STR.keepsakeAlt });
-        printBox = div('photobooth-print');
-        printBox.append(pic);
-        root.append(printBox);
-        try {
-          await pic.decode();
-        } catch {
-          // Printing still works once the picture has loaded.
-        }
-        if (isDisposed()) return;
-        window.addEventListener(EVENT_AFTERPRINT, clearPrint, { signal, once: true });
-        try {
-          window.print();
-        } catch {
-          clearPrint();
-        }
-      };
-
-      go.addEventListener(evt.click, () => shareOrSave(''));
-      printBtn.addEventListener(evt.click, onPrint);
-      modal.addEventListener(evt.close, () => {
-        job++;
-        urls.revokeAll();
-      });
-      draw();
-    return modal;
-  }
-
-  return { openSave, dispose };
+// One tap: the share sheet when the phone has one, else a download. Resolves 'shared' | 'saved' | 'cancelled'.
+export function saveKeepsake(blob, title) {
+  return saveFile(imageFile(blob, `${title} ${STR.fileStrip} ${dateStamp(new Date())}`), title);
 }

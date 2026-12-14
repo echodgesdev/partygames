@@ -4,8 +4,6 @@ export const PHOTO_MAX_PX = 600;
 export const PHOTO_QUALITY = 0.72;
 export const PHOTO_ASPECT = 4 / 3;
 
-export const LAYOUTS = Object.freeze({ strip: 'strip', collage: 'collage' });
-
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,/;
 
 // Film strip: the photos, then the party card, stacked in one column of 4:3 cells on the film band.
@@ -21,17 +19,6 @@ const STRIP = Object.freeze({
   holeH: 22,
   holeStep: 40,
   radius: 10,
-});
-
-// Collage: the photos, then the party card, two 4:3 cells to a row (an odd last cell is centred).
-const COLLAGE = Object.freeze({
-  width: 1200,
-  top: 60,
-  foot: 100,
-  margin: 60,
-  gap: 40,
-  cellH: 390,
-  radius: 20,
 });
 
 // The party card: padding around its inner box, then the sizes in that box (fractions of its height).
@@ -81,40 +68,9 @@ export function boothState(photos, { saved = false, reel = false } = {}) {
   return state;
 }
 
-export function addPhoto(photos, url) {
-  const next = [...photos, url];
-  const dropped = Math.max(0, next.length - MAX_PHOTOS);
-  return { photos: next.slice(dropped), dropped: dropped > 0 };
-}
-
-// True only for the shot that fills the last slot (2 -> 3); replacing the oldest of a full reel does not count.
-export function completesReel(before, after) {
-  return before < MAX_PHOTOS && after >= MAX_PHOTOS;
-}
-
-export const APPS = Object.freeze({ instagram: 'instagram', facebook: 'facebook', whatsapp: 'whatsapp', messages: 'messages' });
-
-export function shareMessage(partyName) {
-  const name = String(partyName ?? '').trim();
-  return name ? `Photos from ${name} 📸` : 'Photos 📸';
-}
-
-// Messages (sms:) only makes sense on a phone, so it is shown for touch (coarse pointer) devices only.
-export function appsFor(coarsePointer) {
-  const all = [APPS.instagram, APPS.facebook, APPS.whatsapp, APPS.messages];
-  return coarsePointer ? all : all.filter((id) => id !== APPS.messages);
-}
-
-// url: what to open. web: url is a normal https page. fallback: website to open if the app did not take over.
-export function appLink(app, partyName) {
-  const text = encodeURIComponent(shareMessage(partyName));
-  switch (app) {
-    case APPS.instagram: return { url: 'instagram://app', web: false, fallback: 'https://www.instagram.com/' };
-    case APPS.facebook: return { url: 'fb://', web: false, fallback: 'https://www.facebook.com/' };
-    case APPS.whatsapp: return { url: `https://wa.me/?text=${text}`, web: true, fallback: null };
-    case APPS.messages: return { url: `sms:?&body=${text}`, web: false, fallback: null };
-    default: return null;
-  }
+// True once every photo slot is filled: the reel is complete and the finished strip is shown.
+export function reelFull(photos) {
+  return photos.length >= MAX_PHOTOS;
 }
 
 export function removePhoto(photos, index) {
@@ -149,7 +105,7 @@ export function captureSize(videoW, videoH) {
   return { crop, ...fitSize(crop.sw, crop.sh) };
 }
 
-function stripLayout(count) {
+export function keepsakeLayout(count) {
   const s = STRIP;
   const cells = Math.max(1, Math.min(MAX_PHOTOS, count)) + 1;
   const bandH = s.gap + cells * (s.cellH + s.gap);
@@ -181,40 +137,6 @@ function stripLayout(count) {
     radius: s.radius,
     foot: { x: s.width / 2, y: height - s.foot / 2, icon: 34, size: 22 },
   };
-}
-
-// n cells of w×h from (x, y), two to a row with gap between; an odd last cell is centred under the pair.
-export function gridCells(n, { x, y, w, h }, gap) {
-  const count = Math.max(0, n);
-  return Array.from({ length: count }, (_, i) => {
-    const row = Math.floor(i / 2);
-    const alone = i === count - 1 && count % 2 === 1;
-    const col = alone ? 0.5 : i % 2;
-    return { x: x + col * (w + gap), y: y + row * (h + gap), w, h };
-  });
-}
-
-function collageLayout(count) {
-  const c = COLLAGE;
-  const cells = Math.max(1, Math.min(MAX_PHOTOS, count)) + 1;
-  const rows = Math.ceil(cells / 2);
-  const cellW = (c.width - 2 * c.margin - c.gap) / 2;
-  const gridH = rows * c.cellH + (rows - 1) * c.gap;
-  const height = c.top + gridH + c.foot;
-  const boxes = gridCells(cells, { x: c.margin, y: c.top, w: cellW, h: c.cellH }, c.gap);
-  return {
-    width: c.width,
-    height,
-    area: { x: c.margin, y: c.top, w: c.width - 2 * c.margin, h: gridH },
-    photos: boxes.slice(0, -1),
-    card: boxes[cells - 1],
-    radius: c.radius,
-    foot: { x: c.width / 2, y: height - c.foot / 2, icon: 44, size: 28 },
-  };
-}
-
-export function keepsakeLayout(layout, count) {
-  return layout === LAYOUTS.collage ? collageLayout(count) : stripLayout(count);
 }
 
 // Inside the party card: the logo on top, a short divider, the caption lines, then the date at the bottom.

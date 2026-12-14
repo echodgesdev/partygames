@@ -1,4 +1,6 @@
 // My Passport: the passport of every party this phone joined, each in its own theme, as a keepsake (nothing is
+import { markSeen } from '../components/home-news.js';
+import { NEWS } from '../components/home-news-logic.js';
 // playable). Several parties are pages you swipe through (swipe-pages.js). View Prints under them pops up the film
 // strip of the passport in view (greyed out when that party has no Photo Booth photos).
 import { screenHeader } from '../ui/parts.js';
@@ -94,6 +96,7 @@ export function mount(root) {
   }
 
   load();
+  markSeen(NEWS.passports);
   return () => {
     disposed = true;
     watch.abort();

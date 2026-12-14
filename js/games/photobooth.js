@@ -1,29 +1,29 @@
 import { openCamera } from '../core/camera.js';
 import { canvas, cls, div, img, labeledButton, iconButton, p, plainButton, span, video, replayClass } from '../core/dom.js';
 import { evt } from '../core/events.js';
+import { TIMING } from '../core/feel.js';
+import { urlKeeper } from '../core/files.js';
 import { iconId } from '../core/icons.js';
 import { celebrate, feel } from '../data/juice.js';
 import { THEMES, activeStyle } from '../data/theme.js';
 import { liveRegion } from '../ui/game-kit.js';
-import { openModal } from '../ui/modal.js';
+import { confirmDialog, openModal } from '../ui/modal.js';
 import { partyLogo } from '../ui/party-logo.js';
 import { textField } from '../ui/controls.js';
 import { modalRow } from '../ui/rows.js';
 import { toast } from '../ui/toast.js';
-import { createSharer } from './photobooth-share.js';
+import { renderKeepsake, saveKeepsake } from './photobooth-share.js';
 import {
-  LAYOUTS,
   MAX_CAPTION,
   MAX_PHOTOS,
   PHOTO_QUALITY,
-  addPhoto,
   boothState,
   captionOf,
   captureSize,
-  completesReel,
   defFromCaption,
   photosOf,
   reelDone,
+  reelFull,
   removePhoto,
   summaryText,
   validateDef,
@@ -47,13 +47,18 @@ const STR = {
   shutter: 'Take Photo',
   countAnnounce: 'Taking photo in 3 seconds',
   taken: (n) => `Photo ${n} of ${MAX_PHOTOS} taken`,
-  reelFull: 'Reel full. Photos are ready to save.',
+  developing: 'Developing your strip…',
+  stripReady: 'Your photo strip is ready',
+  stripAlt: 'Your photo strip',
+  failed: 'Could not make the picture. Try again.',
+  startOver: 'Start Over',
+  startOverTitle: 'Start Over?',
+  startOverMessage: 'This clears your 3 photos so you can take new ones. Save your strip first if you want to keep it.',
+  saved: 'Saved',
   photoOpen: (n) => `Photo ${n} of ${MAX_PHOTOS}, open`,
   cameraReady: 'Camera ready',
   flip: 'Switch Camera',
   count: (n) => `${n}/${MAX_PHOTOS}`,
-  full: 'Taking another replaces the oldest',
-  replaced: 'Oldest photo replaced',
   photo: (n) => `Photo ${n}`,
   empty: (n) => `Empty slot ${n}`,
   delete: 'Delete',
@@ -67,8 +72,8 @@ const STR = {
 const FACING = Object.freeze({ user: 'user', environment: 'environment' });
 const COUNTDOWN = [3, 2, 1];
 const TICK_MS = 900;
-const FLASH_MS = 450;
 const SLIDE_MS = 420;
+const STRIP_MS = 700;
 const DROP_EASING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
 
 function blank() {
@@ -128,14 +133,17 @@ function play(root, ctx) {
   let reel = reelDone(ctx.state);
   let disposed = false;
   let timer = 0;
-  let layout = LAYOUTS.strip;
   let openDialog = null;
+  let showing = false; // the finished strip is on screen in place of the camera
+  let saving = false;
+  let strip = null; // the drawn strip Blob
+  let job = 0;
+  const urls = urlKeeper();
   const controller = new AbortController();
   const { signal } = controller;
   const title = ctx.partyName?.trim() || STR.fallbackTitle;
   const caption = captionOf(ctx.def);
   const hold = (id) => { timer = id; };
-  const sharer = createSharer({ root, signal, isDisposed: () => disposed });
 
   const box = div('photobooth');
   const stage = div('photobooth-stage');
@@ -146,6 +154,7 @@ function play(root, ctx) {
   const countNode = div({ class: 'photobooth-count', 'aria-hidden': 'true' });
   const live = liveRegion();
   const flash = div('photobooth-flash');
+  const screenFlash = div({ class: 'photobooth-screen-flash', 'aria-hidden': 'true' });
   stage.append(view, panel, countNode, flash, live.el);
 
   const badge = span('badge photobooth-badge');
@@ -163,9 +172,18 @@ function play(root, ctx) {
   const thumbs = div('photobooth-thumbs');
   const logoTile = div({ class: 'photobooth-thumb photobooth-card', 'aria-hidden': 'true' });
   logoTile.append(partyLogo(pageParty(title), { size: 'sm' }));
-  const note = p('photobooth-note');
   const saveBtn = labeledButton(iconId.download, STR.save, 'primary photobooth-save game-focus');
-  box.append(stage, controls, thumbs, note, saveBtn);
+  const againBtn = labeledButton(iconId.rotateLeft, STR.startOver, 'photobooth-save game-focus');
+  const stripImg = img({ class: 'photobooth-strip', alt: STR.stripAlt });
+  const stripNote = p('photobooth-msg muted', STR.developing);
+  const stripFrame = div('photobooth-strip-frame');
+  stripFrame.append(stripImg);
+  const actions = div('photobooth-actions');
+  actions.append(saveBtn, againBtn);
+  const result = div('photobooth-result');
+  result.hidden = true;
+  result.append(stripFrame, stripNote, actions);
+  box.append(stage, controls, thumbs, result);
   root.replaceChildren(box);
 
   function persist() {
@@ -194,8 +212,59 @@ function play(root, ctx) {
     flipBtn.hidden = !on || !flipBtn.dataset.many;
     flipBtn.disabled = busy;
     badge.textContent = STR.count(photos.length);
-    note.textContent = photos.length >= MAX_PHOTOS ? STR.full : '';
-    saveBtn.disabled = !photos.length || busy;
+  }
+
+  function updateResult() {
+    saveBtn.disabled = !strip || saving;
+    againBtn.disabled = saving;
+  }
+
+  // The finished strip replaces the camera: draws it (once per reel) and shows it with Save Image and Start Over.
+  async function showStrip(entrance) {
+    showing = true;
+    stage.hidden = true;
+    controls.hidden = true;
+    thumbs.hidden = true;
+    result.hidden = false;
+    strip = null;
+    stripImg.removeAttribute('src');
+    stripNote.hidden = false;
+    stripNote.className = 'photobooth-msg muted';
+    stripNote.textContent = STR.developing;
+    updateResult();
+    const mine = ++job;
+    try {
+      const blob = await renderKeepsake({ photos, title, caption });
+      if (mine !== job || disposed) return;
+      strip = blob;
+      stripImg.src = urls.make(blob);
+      stripNote.hidden = true;
+      if (entrance) {
+        animate(stripFrame, [
+          { transform: 'translateY(-60%)', opacity: 0 },
+          { transform: 'none', opacity: 1 },
+        ], STRIP_MS, DROP_EASING);
+      }
+      live.say(STR.stripReady);
+    } catch {
+      if (mine !== job || disposed) return;
+      stripNote.className = 'photobooth-msg text-danger';
+      stripNote.textContent = STR.failed;
+    }
+    updateResult();
+  }
+
+  function showCamera() {
+    showing = false;
+    job++;
+    strip = null;
+    urls.revokeAll();
+    stripImg.removeAttribute('src');
+    result.hidden = true;
+    stage.hidden = false;
+    controls.hidden = false;
+    thumbs.hidden = false;
+    renderThumbs();
   }
 
   function renderPanel(message, { action = null, danger = false } = {}) {
@@ -230,7 +299,7 @@ function play(root, ctx) {
   }
 
   async function startCamera() {
-    if (camera || starting || disposed) return;
+    if (camera || starting || disposed || showing) return;
     renderPanel(STR.starting);
     starting = true;
     let opened;
@@ -293,34 +362,18 @@ function play(root, ctx) {
     return b;
   }
 
-  function renderThumbs(motion = null, gone = null) {
+  function renderThumbs(motion = false) {
     const nodes = Array.from({ length: MAX_PHOTOS }, (_, i) => (photos[i]
       ? thumbNode(photos[i], i)
       : div({ class: 'photobooth-thumb photobooth-slot', role: 'img', 'aria-label': STR.empty(i + 1) }, String(i + 1))));
     thumbs.replaceChildren(...nodes, logoTile);
     updateControls();
-    if (!motion) return;
+    if (!motion || !photos.length) return;
     const last = nodes[photos.length - 1];
     animate(last, [
       { transform: 'translateY(-120%) scale(0.4)', opacity: 0 },
       { transform: 'none', opacity: 1 },
     ], SLIDE_MS, DROP_EASING);
-    if (motion !== 'shift') return;
-    const step = nodes[1].offsetLeft - nodes[0].offsetLeft;
-    nodes.slice(0, -1).forEach((node) => animate(node, [
-      { transform: `translateX(${step}px)` },
-      { transform: 'none' },
-    ], SLIDE_MS));
-    if (!gone || reducedMotion()) return;
-    const ghost = div('photobooth-thumb photobooth-ghost');
-    ghost.append(img({ src: gone, alt: '' }));
-    thumbs.append(ghost);
-    const run = animate(ghost, [
-      { transform: 'none', opacity: 1 },
-      { transform: `translateX(${-step}px) scale(0.6)`, opacity: 0 },
-    ], SLIDE_MS);
-    if (run) run.onfinish = () => ghost.remove();
-    else ghost.remove();
   }
 
   function flashNow() {
@@ -346,18 +399,22 @@ function play(root, ctx) {
       updateControls();
       return;
     }
+    photos = [...photos, url].slice(-MAX_PHOTOS);
+    persist();
+    if (reelFull(photos)) {
+      replayClass(screenFlash, cls.active);
+      feel('complete');
+      stopCamera();
+      showStrip(true);
+      await sleep(TIMING.flash, hold);
+      if (!disposed) screenFlash.classList.remove(cls.active);
+      return;
+    }
     flashNow();
     feel('stamp');
-    const gone = photos.length >= MAX_PHOTOS ? photos[0] : null;
-    const before = photos.length;
-    const result = addPhoto(photos, url);
-    photos = result.photos;
-    persist();
-    renderThumbs(result.dropped ? 'shift' : 'add', gone);
-    if (completesReel(before, photos.length)) celebrate();
-    if (result.dropped) note.textContent = STR.replaced;
-    live.say(completesReel(before, photos.length) ? `${STR.taken(photos.length)}. ${STR.reelFull}` : result.dropped ? `${STR.taken(photos.length)}. ${STR.replaced}` : STR.taken(photos.length));
-    await sleep(FLASH_MS, hold);
+    renderThumbs(true);
+    live.say(STR.taken(photos.length));
+    await sleep(TIMING.flash, hold);
     if (!disposed) flash.classList.remove(cls.active);
   };
 
@@ -402,13 +459,34 @@ function play(root, ctx) {
     });
   }
 
-  function openSave() {
-    const modal = sharer.openSave({ photos, layout, title, caption, onLayout: (id) => { layout = id; }, onSaved: markSaved });
-    openDialog = modal;
-    modal.addEventListener(evt.close, () => {
-      if (openDialog === modal) openDialog = null;
-    });
-  }
+  const onSave = async () => {
+    if (!strip || saving) return;
+    saving = true;
+    updateResult();
+    let outcome = 'cancelled';
+    try {
+      outcome = await saveKeepsake(strip, title);
+    } catch {
+      outcome = 'cancelled';
+    }
+    saving = false;
+    if (disposed) return;
+    updateResult();
+    if (outcome === 'cancelled') return;
+    markSaved();
+    celebrate();
+    if (outcome === 'saved') toast(STR.saved);
+  };
+
+  const onStartOver = async () => {
+    if (saving) return;
+    const ok = await confirmDialog({ title: STR.startOverTitle, message: STR.startOverMessage, confirmLabel: STR.startOver, danger: true });
+    if (!ok || disposed || !showing) return;
+    photos = [];
+    persist();
+    showCamera();
+    startCamera();
+  };
 
   const onVisibility = () => {
     if (document.hidden) {
@@ -425,15 +503,19 @@ function play(root, ctx) {
 
   shutter.addEventListener(evt.click, onShutter);
   flipBtn.addEventListener(evt.click, onFlip);
-  saveBtn.addEventListener(evt.click, () => openSave());
+  saveBtn.addEventListener(evt.click, onSave);
+  againBtn.addEventListener(evt.click, onStartOver);
   document.addEventListener(evt.visibilitychange, onVisibility, { signal });
   window.addEventListener(evt.pagehide, () => stopCamera(), { signal });
 
+  document.body.append(screenFlash);
   renderPanel(STR.startHint, { action: startButton(STR.start) });
   renderThumbs();
+  if (reelFull(photos)) showStrip(false);
 
   (async () => {
     try {
+      if (showing) return;
       const status = await navigator.permissions?.query({ name: 'camera' });
       if (status?.state === 'granted' && !disposed) startCamera();
     } catch {
@@ -444,7 +526,9 @@ function play(root, ctx) {
   return () => {
     disposed = true;
     clearTimeout(timer);
-    sharer.dispose();
+    job++;
+    urls.revokeAll();
+    screenFlash.remove();
     controller.abort();
     stopCamera();
     openDialog?.close();
