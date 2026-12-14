@@ -36,7 +36,7 @@ const STR = {
   tooLong: `Keep the caption to ${MAX_CAPTION} characters or fewer`,
   preview: 'Camera preview',
   start: 'Start Camera',
-  startHint: 'Strike a pose! Open the camera to take your photos.',
+  startHint: 'Strike a pose! One tap takes 3 photos in a row.',
   starting: 'Starting the camera…',
   insecure: 'The camera only works on a secure page. Open the party link again from the QR code.',
   unsupported: 'This browser cannot use the camera. Try Safari or Chrome.',
@@ -44,9 +44,12 @@ const STR = {
   noCamera: 'No camera was found on this device.',
   busy: 'The camera is busy in another app. Close it and try again.',
   retry: 'Try Again',
-  shutter: 'Take Photo',
-  countAnnounce: 'Taking photo in 3 seconds',
+  shutter: 'Take Photos',
+  countAnnounce: 'Taking a photo in 3 seconds',
   taken: (n) => `Photo ${n} of ${MAX_PHOTOS} taken`,
+  nextPose: 'Next pose!',
+  addedToAlbum: 'Your print was added to your Party Album.',
+  viewAlbum: 'View Album',
   developing: 'Developing your strip…',
   stripReady: 'Your photo strip is ready',
   stripAlt: 'Your photo strip',
@@ -65,13 +68,13 @@ const STR = {
   deleted: 'Photo deleted',
   undo: 'Undo',
   save: 'Save Image',
-  storageFull: 'This phone is out of space for photos, so the newest may not be kept after you leave. You can still save your print now.',
   fallbackTitle: 'Party Time!',
 };
 
 const FACING = Object.freeze({ user: 'user', environment: 'environment' });
 const COUNTDOWN = [3, 2, 1];
 const TICK_MS = 900;
+const NEXT_MS = 1100; // the pause between shots, to change pose
 const SLIDE_MS = 420;
 const STRIP_MS = 700;
 const DROP_EASING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
@@ -128,8 +131,8 @@ function play(root, ctx) {
   let mirrored = true;
   let resume = false;
   let busy = false;
-  let warned = false;
   let saved = Boolean(ctx.state?.d);
+  let stored = true; // the last save fit in storage
   let reel = reelDone(ctx.state);
   let disposed = false;
   let timer = 0;
@@ -167,7 +170,11 @@ function play(root, ctx) {
   const right = div('photobooth-side');
   left.append(badge);
   right.append(flipBtn);
-  controls.append(left, shutter, right);
+  // Start Camera and Try Again sit where the shutter goes, under the preview, until the camera is on.
+  const center = div('photobooth-center');
+  const actionSlot = div('photobooth-action');
+  center.append(shutter, actionSlot);
+  controls.append(left, center, right);
 
   const thumbs = div('photobooth-thumbs');
   const logoTile = div({ class: 'photobooth-thumb photobooth-card', 'aria-hidden': 'true' });
@@ -186,17 +193,13 @@ function play(root, ctx) {
   box.append(stage, controls, thumbs, result);
   root.replaceChildren(box);
 
+  // A failed save (storage full) is reported by the game screen, which offers Free Up Space.
   function persist() {
-    let ok = true;
+    reel = reel || photos.length >= MAX_PHOTOS;
     try {
-      reel = reel || photos.length >= MAX_PHOTOS;
-      ok = ctx.save(boothState(photos, { saved, reel })) !== false;
+      stored = ctx.save(boothState(photos, { saved, reel })) !== false;
     } catch {
-      ok = false;
-    }
-    if (!ok && !warned) {
-      warned = true;
-      toast(STR.storageFull);
+      stored = false;
     }
   }
 
@@ -220,6 +223,7 @@ function play(root, ctx) {
   }
 
   // The finished strip replaces the camera: draws it (once per reel) and shows it with Save Image and Start Over.
+  // Resolves true once the strip is on screen.
   async function showStrip(entrance) {
     showing = true;
     stage.hidden = true;
@@ -235,7 +239,7 @@ function play(root, ctx) {
     const mine = ++job;
     try {
       const blob = await renderKeepsake({ photos, title, caption });
-      if (mine !== job || disposed) return;
+      if (mine !== job || disposed) return false;
       strip = blob;
       stripImg.src = urls.make(blob);
       stripNote.hidden = true;
@@ -247,11 +251,14 @@ function play(root, ctx) {
       }
       live.say(STR.stripReady);
     } catch {
-      if (mine !== job || disposed) return;
+      if (mine !== job || disposed) return false;
       stripNote.className = 'photobooth-msg text-danger';
       stripNote.textContent = STR.failed;
+      updateResult();
+      return false;
     }
     updateResult();
+    return true;
   }
 
   function showCamera() {
@@ -268,9 +275,10 @@ function play(root, ctx) {
   }
 
   function renderPanel(message, { action = null, danger = false } = {}) {
-    panel.hidden = !message && !action;
-    const text = p(danger ? 'photobooth-msg text-danger' : 'photobooth-msg', message ?? '');
-    panel.replaceChildren(...(message ? [text] : []), ...(action ? [action] : []));
+    panel.hidden = !message;
+    panel.replaceChildren(...(message ? [p(danger ? 'photobooth-msg text-danger' : 'photobooth-msg', message)] : []));
+    actionSlot.replaceChildren(...(action ? [action] : []));
+    shutter.hidden = Boolean(action);
   }
 
   function startButton(label) {
@@ -380,42 +388,58 @@ function play(root, ctx) {
     replayClass(flash, cls.active);
   }
 
+  // One countdown and one photo. False when the camera went away (phone locked, screen left) before the shot.
+  async function takeShot() {
+    live.say(STR.countAnnounce);
+    for (const n of COUNTDOWN) {
+      if (disposed || !camera) break;
+      countNode.replaceChildren(span('photobooth-count-num', String(n)));
+      feel('tick');
+      await sleep(TICK_MS, hold);
+    }
+    countNode.replaceChildren();
+    const url = !disposed && grab();
+    if (!url) return false;
+    photos = [...photos, url].slice(-MAX_PHOTOS);
+    persist();
+    if (reelFull(photos)) return true;
+    flashNow();
+    feel('stamp');
+    renderThumbs(true);
+    live.say(`${STR.taken(photos.length)}. ${STR.nextPose}`);
+    await sleep(TIMING.flash, hold);
+    if (!disposed) flash.classList.remove(cls.active);
+    return true;
+  }
+
+  // The reel is full: the whole screen flashes, the jingle plays and the strip replaces the camera.
+  async function finishReel() {
+    replayClass(screenFlash, cls.active);
+    feel('complete');
+    stopCamera();
+    showStrip(true).then((ready) => {
+      if (ready && stored && ctx.albumHref && !disposed) toast(STR.addedToAlbum, { label: STR.viewAlbum, run: () => { location.hash = ctx.albumHref; } });
+    });
+    await sleep(TIMING.flash, hold);
+    if (!disposed) screenFlash.classList.remove(cls.active);
+  }
+
+  // One tap fills the rest of the reel: countdown, photo, a short pause to change pose, and again.
   const onShutter = async () => {
     if (busy || !camera) return;
     busy = true;
     feel('tap');
     updateControls();
-    live.say(STR.countAnnounce);
-    for (const n of COUNTDOWN) {
-      countNode.replaceChildren(span('photobooth-count-num', String(n)));
-      feel('tick');
-      await sleep(TICK_MS, hold);
-      if (disposed) return;
+    while (!disposed && camera && !reelFull(photos)) {
+      if (!(await takeShot()) || reelFull(photos)) break;
+      countNode.replaceChildren(span('photobooth-count-word', STR.nextPose));
+      await sleep(NEXT_MS, hold);
+      countNode.replaceChildren();
     }
-    countNode.replaceChildren();
-    const url = grab();
     busy = false;
-    if (!url) {
-      updateControls();
-      return;
-    }
-    photos = [...photos, url].slice(-MAX_PHOTOS);
-    persist();
-    if (reelFull(photos)) {
-      replayClass(screenFlash, cls.active);
-      feel('complete');
-      stopCamera();
-      showStrip(true);
-      await sleep(TIMING.flash, hold);
-      if (!disposed) screenFlash.classList.remove(cls.active);
-      return;
-    }
-    flashNow();
-    feel('stamp');
-    renderThumbs(true);
-    live.say(STR.taken(photos.length));
-    await sleep(TIMING.flash, hold);
-    if (!disposed) flash.classList.remove(cls.active);
+    if (disposed) return;
+    if (reelFull(photos)) finishReel();
+    else updateControls();
   };
 
   const onFlip = () => {
@@ -445,6 +469,7 @@ function play(root, ctx) {
   }
 
   function openPhoto(index) {
+    if (busy) return;
     const big = div('photobooth-big');
     big.append(img({ src: photos[index], alt: STR.photo(index + 1) }));
     const del = labeledButton(iconId.trashCan, STR.delete, 'danger');

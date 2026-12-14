@@ -4,6 +4,8 @@ import { mountNotFound } from '../ui/parts.js';
 import { soundButton } from '../ui/sound-button.js';
 import { toast } from '../ui/toast.js';
 import { partyHeader } from '../components/party-bar.js';
+import { isQuickPlay } from '../components/quickplay.js';
+import { openFreeSpace } from '../components/free-space.js';
 import { findGame, gameCtx, isPlayable, loadSession, role } from '../data/session.js';
 import { boothGame, gameType, isListed, plusOnePlays } from '../games/index.js';
 import { waitingForDay } from '../components/parties-logic.js';
@@ -11,10 +13,14 @@ import { todayKey } from '../core/time.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
+const FULL_MS = 10000; // the storage-full toast stays long enough to tap Free Up Space
+
 const STR = {
   gameNotFound: 'That game is not in this party.',
   loadFailed: 'This game could not open. Go back to the start and try again.',
-  storageFull: 'This phone is out of space, so your game progress is not being saved. Delete some Photo Booth photos or remove old parties in My Parties.',
+  storageFull: 'This phone is out of space, so your progress is not being saved.',
+  freeSpace: 'Free Up Space',
+  savedAgain: 'Saved. Your progress is safe again.',
 };
 
 
@@ -57,8 +63,25 @@ export function mount(root, params) {
     screen.append(hdr, body);
     root.replaceChildren(screen);
     holdWakeLock(abort.signal);
-    const onFull = () => toast(STR.storageFull);
-    stopGame = type.play(body, { ...gameCtx(session, game, { onFull }), lobbyHref: routes.party(params.id) }, { back: routes.party(params.id) });
+    // A save that did not fit is kept, and saved again once Free Up Space has cleared some photos.
+    let pending;
+    const retry = () => {
+      if (pending === undefined || disposed) return false;
+      if (base.save(pending) === false) return false;
+      pending = undefined;
+      toast(STR.savedAgain);
+      return true;
+    };
+    const onFull = () => toast(STR.storageFull, { label: STR.freeSpace, run: () => openFreeSpace({ currentId: params.id, onFreed: retry }) }, { ms: FULL_MS });
+    const base = gameCtx(session, game, { onFull });
+    const save = (state) => {
+      const ok = base.save(state);
+      pending = ok === false ? state : undefined;
+      return ok;
+    };
+    // The Party Album lists joined parties only, so Quick Play has no album link.
+    const albumHref = isQuickPlay(session) ? null : routes.printsOf(params.id);
+    stopGame = type.play(body, { ...base, save, lobbyHref: routes.party(params.id), albumHref }, { back: routes.party(params.id) });
   }
 
   open().catch((err) => {

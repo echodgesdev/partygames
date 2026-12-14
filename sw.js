@@ -1,4 +1,4 @@
-const CACHE = 'party-v107';
+const CACHE = 'party-v109';
 
 const ASSETS = [
   './',
@@ -60,6 +60,8 @@ const ASSETS = [
   './js/components/party-card.js',
   './js/components/home-news.js',
   './js/components/home-news-logic.js',
+  './js/components/free-space.js',
+  './js/components/free-space-logic.js',
   './js/components/passport-logic.js',
   './js/components/passport.js',
   './js/components/prints.js',

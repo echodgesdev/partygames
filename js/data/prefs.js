@@ -17,6 +17,15 @@ export function readPref(name, fallback = null, { session = false } = {}) {
   }
 }
 
+// How many characters a pref takes in storage (0 when it is not there): the browser's quota counts characters.
+export function prefSize(name, { session = false } = {}) {
+  try {
+    return storage(session)?.getItem(PREFIX + name)?.length ?? 0;
+  } catch {
+    return 0;
+  }
+}
+
 export function writePref(name, value, { session = false } = {}) {
   try {
     storage(session)?.setItem(PREFIX + name, JSON.stringify(value));

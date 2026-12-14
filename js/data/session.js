@@ -264,15 +264,14 @@ export function playDefOf(game) {
   return game.def == null ? game.def : playDef(game.type, game.def, game.id);
 }
 
-// onFull (optional) runs the first time a save fails because storage is full; save still returns false every time.
+// onFull (optional) runs when a save fails because storage is full, once per run of failures (again after a save
+// succeeds); save still returns false every time.
 export function gameCtx(session, game, { onFull } = {}) {
   let full = false;
   const save = (state) => {
     const ok = setProgress(session.id, game.id, progressDef(game), state);
-    if (!ok && !full) {
-      full = true;
-      onFull?.();
-    }
+    if (!ok && !full) onFull?.();
+    full = !ok;
     return ok;
   };
   return {

@@ -85,6 +85,17 @@
   animation: photobooth-tick 0.9s var(--spring) both;
 }
 
+.photobooth-count-word {
+  padding: 8px 20px;
+  border-radius: var(--r-pill);
+  background: var(--nav-bg);
+  color: var(--nav-fg);
+  font-family: var(--display);
+  font-size: var(--fs-4xl);
+  font-weight: 700;
+  animation: pop 0.4s var(--spring) both;
+}
+
 .photobooth-flash {
   position: absolute;
   inset: 0;
@@ -102,6 +113,16 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
+}
+
+.photobooth-center {
+  display: grid;
+  place-items: center;
+  min-height: 80px;
+}
+
+.photobooth-action:empty {
+  display: none;
 }
 
 .photobooth-side:last-child {

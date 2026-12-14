@@ -1,4 +1,4 @@
-import { readPref, writePref, removePref, listPrefs } from './prefs.js';
+import { readPref, writePref, removePref, listPrefs, prefSize } from './prefs.js';
 
 const KEY_PARTY = 'p.';
 const KEY_ACCESS = 'a.';
@@ -198,6 +198,11 @@ export function getProgress(id, gameId, def) {
 
 export function setProgress(id, gameId, def, state) {
   return writePref(progressKey(id, gameId), { h: hash(def), s: state ?? null });
+}
+
+// The characters one game's saved progress takes on this phone (Free Up Space shows it).
+export function progressSize(id, gameId) {
+  return prefSize(progressKey(id, gameId));
 }
 
 export function clearProgress(id, gameId) {

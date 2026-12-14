@@ -5,12 +5,13 @@ const SHOW_MS = 4000;
 const ANNOUNCE_MS = 100; // screen readers skip a live region that arrives already filled, so the spoken copy lands a moment later
 let current = null;
 
-export function toast(text, action) {
+// action: { label, run } adds a button. ms: how long it stays (longer for a message the guest must act on).
+export function toast(text, action, { ms = SHOW_MS } = {}) {
   current?.();
   const node = div({ class: 'toast', role: 'status', 'aria-live': 'polite' });
   const spoken = span('sr-only');
   node.append(span({ 'aria-hidden': 'true' }, text), spoken);
-  const timer = setTimeout(dismiss, SHOW_MS);
+  const timer = setTimeout(dismiss, ms);
   const announce = setTimeout(() => {
     spoken.textContent = text;
   }, ANNOUNCE_MS);

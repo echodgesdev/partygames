@@ -42,6 +42,7 @@ const files = [
   './games.test.js',
   './invite.test.js',
   './home-news.test.js',
+  './free-space.test.js',
   './juice.test.js',
   './layers.test.js',
   './list-editor.test.js',

@@ -7,7 +7,7 @@ import { partyUrl } from '../data/codec.js';
 import { getDraft, getHostPin, setDraft } from '../data/party-store.js';
 import { gameState, leave } from '../data/session.js';
 import { boothGame } from '../games/index.js';
-import { reelDone } from '../games/photobooth-logic.js';
+import { photosOf, reelDone, reelFull } from '../games/photobooth-logic.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 import { quickPlayShare, isQuickPlay } from './quickplay.js';
@@ -170,9 +170,10 @@ function addGlints(btn, count = GLINTS) {
   for (let i = 0; i < count; i++) btn.append(span({ class: 'hdr-glint', 'aria-hidden': 'true' }, '✦'));
 }
 
-// The built-in Photo Booth: a camera that sparkles until this phone has filled the whole reel once.
-function boothButton(session, sparkle) {
-  const btn = iconLink(iconId.camera, STR.booth, routes.photos(session.id), 'hdr-booth');
+// The built-in Photo Booth: a camera that sparkles until this phone has filled the whole reel once, and a film strip
+// while a finished strip is waiting in the booth.
+function boothButton(session, sparkle, full) {
+  const btn = iconLink(full ? iconId.film : iconId.camera, STR.booth, routes.photos(session.id), 'hdr-booth');
   if (sparkle) addGlints(btn);
   return btn;
 }
@@ -186,11 +187,12 @@ function toolButtons(session, { compact, booth, onLeft }) {
   // until the reel was filled once, then the passport until it is complete.
   const demo = isQuickPlay(session);
   if (demo) addGlints(qr, QR_GLINTS);
-  const boothSparkles = !demo && !reelDone(gameState(session, boothGame(session.party)));
+  const boothState = gameState(session, boothGame(session.party));
+  const boothSparkles = !demo && !reelDone(boothState);
   const stamps = inParty ? passportButton(session) : null;
   if (stamps && !demo && !boothSparkles && !passport(passportGames(session)).complete) addGlints(stamps);
   // The lobby and host screens have the speaker right after the QR code (game screens put it at the far end instead).
-  const shared = [stamps, inParty && !booth ? boothButton(session, boothSparkles) : null, qr, inParty && !compact ? soundButton() : null].filter(Boolean);
+  const shared = [stamps, inParty && !booth ? boothButton(session, boothSparkles, reelFull(photosOf(boothState))) : null, qr, inParty && !compact ? soundButton() : null].filter(Boolean);
   if (!session.isHost) return { shared, host: [] };
   // Game screens keep only ⋯ in a small colourful pill at the top, so the bottom of a game (keyboards, boards) stays clear.
   // Everywhere else the host actions are the labelled bottom bar (hostDock).
