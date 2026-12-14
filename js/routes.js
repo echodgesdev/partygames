@@ -91,3 +91,13 @@ export function parseRoute(hash) {
   if (!sub) return parts.length === 3 ? { view: views.host, params: { id } } : NOT_FOUND;
   return HOST_PAGES[sub] ? { view: HOST_PAGES[sub], params: { id } } : NOT_FOUND;
 }
+
+// The Quick Play hash in a scanned or pasted link ('https://…/#/play/AB12' -> '#/play/AB12'), or null when it is not one.
+export function quickPlayLink(text) {
+  const value = String(text ?? '').trim();
+  const at = value.indexOf('#/');
+  if (at < 0) return null;
+  const route = parseRoute(value.slice(at));
+  if (route.view !== views.quickPlay) return null;
+  return route.params.seed ? routes.quickPlaySeed(route.params.seed) : routes.quickPlay;
+}

@@ -18,6 +18,7 @@ import {
   STEPS,
   cleanParty,
   confirmReplaceDraft,
+  hasUnfinishedDraft,
   draftFromParty,
   firstInvalidStep,
   newDraft,
@@ -419,7 +420,8 @@ export function mount(root, params) {
       return;
     }
     if (!stored.editing) {
-      start(stored);
+      // A draft with nothing in it yet starts over on Party Setup, whatever step it was left on.
+      start(hasUnfinishedDraft(stored) ? stored : newDraft(newPartyId()));
       return;
     }
     applyTheme(0);

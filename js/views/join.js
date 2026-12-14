@@ -7,7 +7,7 @@ import { looksLikeBackup, restoreBackup } from '../data/backup.js';
 import { extractCode } from '../data/codec.js';
 import { toast } from '../ui/toast.js';
 import { applyTheme } from '../data/theme.js';
-import { routes } from '../routes.js';
+import { quickPlayLink, routes } from '../routes.js';
 import { plural } from '../core/math.js';
 
 const STR = {
@@ -83,6 +83,15 @@ export function mount(root) {
     location.hash = routes.importCode(code);
   };
 
+  // A Quick Play QR or link opens Quick Play with its seed.
+  const goQuickPlay = (text) => {
+    const hash = quickPlayLink(text);
+    if (!hash) return false;
+    stopCamera();
+    location.hash = hash;
+    return true;
+  };
+
   const page = div(classes('page', 'stack', 'join'));
 
   const view = video({ class: 'join-video', playsinline: '', muted: '', autoplay: '', 'aria-label': STR.scanLabel });
@@ -119,6 +128,7 @@ export function mount(root) {
     try {
       const found = await detector.detect(view);
       for (const text of found) {
+        if (goQuickPlay(text)) return;
         const code = extractCode(text);
         if (code) {
           go(code);
@@ -196,6 +206,7 @@ export function mount(root) {
       restore();
       return;
     }
+    if (goQuickPlay(text.value)) return;
     const code = extractCode(text.value);
     if (!code) {
       pasteError.set(STR.notLink);

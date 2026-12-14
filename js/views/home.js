@@ -2,12 +2,12 @@ import { card, infoTip } from '../ui/parts.js';
 import { splitParties } from '../components/parties-logic.js';
 import { partyCard } from '../components/party-card.js';
 import { todayKey } from '../core/time.js';
-import { hasUnfinishedDraft, reviveDraft } from '../components/wizard-logic.js';
+import { confirmReplaceDraft, hasUnfinishedDraft, reviveDraft } from '../components/wizard-logic.js';
 import { a, classes, div, h1, iconLink, newId, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { clamp } from '../core/math.js';
 import { icon, iconId } from '../core/icons.js';
-import { getDraft, listParties } from '../data/party-store.js';
+import { clearDraft, getDraft, listParties } from '../data/party-store.js';
 import { fillPartyGlyphs } from '../data/session.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
@@ -25,6 +25,7 @@ const STR = {
   continueEdit: (name) => `Continue Editing ${name}`,
   continueSub: 'Not finished yet',
   untitled: 'your party',
+  replaceMessage: (name) => `"${name}" is not finished. Starting a new party deletes it. To keep it, tap Finish Your Party instead.`,
   coming: 'Coming Up',
   noDate: 'No Date',
   more: 'More Parties',
@@ -69,6 +70,17 @@ export function mount(root) {
   intro.append(titleBlock(), note);
   const startBtn = a({ class: 'btn primary home-action home-start', href: routes.newParty });
   startBtn.append(icon(iconId.wandMagicSparkles), STR.start);
+  // Start A Party always begins on Party Setup; an unfinished draft is resumed only from Finish Your Party.
+  const onStart = async (e) => {
+    const draft = reviveDraft(getDraft());
+    if (!draft || draft.editing) return; // no draft: the wizard starts fresh; an edit: the wizard asks itself
+    e.preventDefault();
+    const name = draft.party.name.trim() || STR.untitled;
+    if (!(await confirmReplaceDraft(draft, { message: STR.replaceMessage(name) }))) return;
+    clearDraft();
+    location.hash = routes.newParty;
+  };
+  startBtn.addEventListener(evt.click, onStart);
   const joinBtn = a({ class: 'btn home-action', href: routes.join });
   joinBtn.append(icon(iconId.qrcode), STR.join);
   const quickPlayBtn = a({ class: 'btn home-quickplay', href: routes.quickPlay });

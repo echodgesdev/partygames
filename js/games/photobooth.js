@@ -1,3 +1,4 @@
+import { openCamera } from '../core/camera.js';
 import { canvas, cls, div, img, labeledButton, iconButton, p, plainButton, span, video, replayClass } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';

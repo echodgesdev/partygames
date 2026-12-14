@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { routes, parseRoute, views, wizardMode } from '../js/routes.js';
+import { routes, parseRoute, quickPlayLink, views, wizardMode } from '../js/routes.js';
 
 test('route builders', () => {
   eq(routes.home, '#/');
@@ -71,4 +71,14 @@ test('unknown routes are not found', () => {
   const hashes = ['#/nope', '#/new/x', '#/edit/x', '#/party', '#/party/', '#/party/a1/game', '#/party/a1/game/g1/x',
     '#/party/a1/host/nope', '#/party/a1/host/qr/x', '#/party/a1/other', '#/party/a1/photos/', '#/party/a1/photos/x', '#//'];
   for (const hash of hashes) eq(parseRoute(hash), { view: null, params: {} }, hash);
+});
+
+test('quickPlayLink finds a Quick Play link', () => {
+  eq(quickPlayLink('https://example.com/partygames/#/play/ab12'), '#/play/AB12');
+  eq(quickPlayLink('  #/play  '), '#/play');
+  eq(quickPlayLink('https://x.test/#/demo/Q7'), '#/play/Q7');
+  eq(quickPlayLink('https://x.test/#/p/ABC'), null);
+  eq(quickPlayLink('https://x.test/#/play/TOOLONGSEED'), null);
+  eq(quickPlayLink('hello'), null);
+  eq(quickPlayLink(null), null);
 });
