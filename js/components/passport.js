@@ -14,9 +14,9 @@ import { routes } from '../routes.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
 import { modalRow } from '../ui/rows.js';
 import { toast } from '../ui/toast.js';
-import { partyLogo } from './party-logo.js';
+import { partyLogo } from '../ui/party-logo.js';
 import { greeting, isStamped, newStamps, passport, passportCount, passportLabel, percent, stampProgress } from './passport-logic.js';
-import { formatPartyDate, todayKey } from './parties-logic.js';
+import { formatPartyDate, todayKey } from '../core/time.js';
 
 const STR = {
   title: 'Party Passport',

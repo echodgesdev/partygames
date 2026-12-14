@@ -1,12 +1,20 @@
 // Shared game parts: the screen-reader live region, the end-of-game card, the turn clock's tension look and feel,
 // the wrong-answer shake and hold-to-reveal for secrets.
-import { button, cls, div, plainButton, span } from '../core/dom.js';
+import { a, button, cls, div, plainButton, span, replayClass } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { TIMING, reducedMotion } from '../core/feel.js';
 import { svg } from '../core/svg.js';
-import { tensionOf, tensionTick } from '../core/turn-timer.js';
+import { tensionOf, tensionTick, turnTimer } from '../core/turn-timer.js';
 import { celebrate, feel } from '../data/juice.js';
-import { resultCard } from './result-card.js';
+import { confirmDialog } from './modal.js';
+import { resultCard, updateResultCard } from './result-card.js';
+
+export { tickingCountUp } from './result-card.js';
+
+const STR = {
+  more: 'More Games',
+  again: 'Play Again',
+};
 
 const SAY_DELAY_MS = 50; // clear, then speak after a beat, so the same text twice is announced twice
 const HOLD_FADE_MS = 220; // a hidden secret fades out this long before it leaves the page (matches the CSS transition)
@@ -29,11 +37,62 @@ export function liveRegion() {
   return { el, say };
 }
 
-// The end-of-game card (same options as resultCard). win: true celebrates; pass it only at the moment the win happens, never on a re-render.
-export function endGame({ win = false, ...card }) {
-  const el = resultCard(card);
-  if (win) celebrate();
-  return el;
+// Where a game's end card goes: next to `anchor` (place: 'after' | 'before' | 'append' | 'prepend').
+// show({ ...resultCard options, win, again }) builds the card the first time and only updates its title, sub and stats after that.
+// It celebrates the first time `win` is true for this slot, but never while the game is opening (a game that opens already
+// finished shows its card quietly), and scrolls a card that appears during play into view.
+// Buttons, in order: More Games (a primary link to ctx.lobbyHref, when set), the game's own `actions`, Play Again, then
+// Share (a plain button once anything comes before it). again: { onAgain, confirm?, label? } adds Play Again (confirm =
+// confirmDialog options, asked first); it clears the card first, so the next win celebrates again.
+// clear() removes the card (the game is not finished any more). A game that rebuilds its screen keeps the slot's anchor
+// (a `.result-slot` div, display: contents) across renders, or calls clear() when the card leaves the screen.
+export function resultSlot(anchor, ctx = {}, { place = 'after' } = {}) {
+  let card = null;
+  let won = false;
+  let opening = true;
+  queueMicrotask(() => {
+    opening = false;
+  });
+
+  function clear() {
+    card?.remove();
+    card = null;
+  }
+
+  function againButton({ onAgain, confirm = null, label = STR.again }) {
+    const btn = button(label, label);
+    btn.addEventListener(evt.click, async () => {
+      if (confirm && !(await confirmDialog(confirm))) return;
+      clear();
+      won = false;
+      onAgain();
+    });
+    return btn;
+  }
+
+  function show({ win = false, again = null, actions = [], ...options }) {
+    if (card) {
+      updateResultCard(card, options);
+    } else {
+      const links = [...actions];
+      if (ctx.lobbyHref) links.unshift(a({ class: 'btn primary', href: ctx.lobbyHref }, STR.more));
+      if (again) links.push(againButton(again));
+      card = resultCard({ ...options, links });
+      anchor[place](card);
+      if (!opening) bringIntoView(card);
+    }
+    if (win && !won && !opening) celebrate();
+    if (win) won = true;
+    return card;
+  }
+
+  return { show, clear };
+}
+
+function bringIntoView(node) {
+  globalThis.requestAnimationFrame?.(() => {
+    if (node.isConnected) node.scrollIntoView?.({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  });
 }
 
 // Shows a turn clock's tension for `secs` left: .warn (last 10 s), .danger (last 3 s), .tense (either), and a warn/tick feel.
@@ -47,12 +106,33 @@ export function paintTension(node, secs) {
   if (kind) feel(kind);
 }
 
+// A turn clock on screen (gets the .turn-clock look from app.css): wraps turnTimer, writes format(secs) into `node`, paints the tension and, at the warn point,
+// announces `warnText` through say(). onTick(secs, ms) runs after each repaint (extra labels, mid-turn calls). Returns the turnTimer.
+export function turnClock({
+  node, seconds, signal, say = null, warnText = null, format = String, pauseWhenHidden = false, onTick = null, onEnd,
+}) {
+  node.classList.add('turn-clock');
+  return turnTimer({
+    seconds,
+    signal,
+    pauseWhenHidden,
+    onTick: (secs, ms) => {
+      node.textContent = format(secs);
+      paintTension(node, secs);
+      onTick?.(secs, ms);
+    },
+    onWarn: () => {
+      if (warnText && say) say(warnText);
+    },
+    onEnd,
+  });
+}
+
+
 // Shakes node once (a wrong answer); pair it with feel('bad'). Restarts if it is already shaking.
 const shakeTimers = new WeakMap();
 export function shake(node) {
-  node.classList.remove(cls.shake);
-  void node.offsetWidth;
-  node.classList.add(cls.shake);
+  replayClass(node, cls.shake);
   clearTimeout(shakeTimers.get(node));
   shakeTimers.set(node, setTimeout(() => node.classList.remove(cls.shake), TIMING.shake));
 }

@@ -1,11 +1,10 @@
 import { button, classes, cls, div, input, li, ol, p, plainButton, span, strong } from '../core/dom.js';
 import { feel } from '../data/juice.js';
-import { countUp, TIMING, wait } from '../core/feel.js';
-import { turnTimer } from '../core/turn-timer.js';
-import { endGame, liveRegion, paintTension, shake } from '../ui/game-kit.js';
+import { TIMING, wait } from '../core/feel.js';
+import { liveRegion, resultSlot, shake, tickingCountUp, turnClock } from '../ui/game-kit.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { randomInt } from '../core/math.js';
+import { randomInt, randomItem, plural } from '../core/math.js';
 import { clockTime } from '../core/time.js';
 import { choiceToggle, labeledField } from '../ui/rows.js';
 import { letterKeyboard } from '../ui/keyboard.js';
@@ -44,7 +43,7 @@ const STR = {
   time: (s) => `${s / 60} min`,
   timeTitle: (s) => `${s} seconds per round`,
   needCount: 'Add 3 to 20 categories',
-  needLong: `Keep each category under ${MAX_CATEGORY_LENGTH + 1} characters`,
+  needLong: `Keep each category to ${MAX_CATEGORY_LENGTH} characters or fewer`,
   needTime: 'Pick a round time from the list',
   roll: 'Roll A Letter',
   rollTitle: 'Roll a random letter',
@@ -54,7 +53,7 @@ const STR = {
   startTitle: 'Start the timer',
   unknown: '?',
   letterLabel: (l) => `Letter ${l}`,
-  timeLeft: (s) => `${s} seconds left`,
+  timeLeft: (s) => `${s} ${plural(s, 'second')} left`,
   oneMinute: '1 minute left',
   tenSeconds: '10 seconds left',
   timeUp: "Time's up",
@@ -62,6 +61,9 @@ const STR = {
   rolled: (letter) => `Letter ${letter}`,
   done: "I'm Done",
   doneTitle: 'End the round early',
+  endTitle: 'End This Round?',
+  endMessage: 'Your answers will be scored now.',
+  endGo: 'End Round',
   space: 'Space',
   nextField: 'Next ›',
   nextFieldTitle: 'Next category',
@@ -77,10 +79,9 @@ const STR = {
   history: 'Rounds',
   round: (letter, n) => `${letter}: ${n} pts`,
   next: 'Next Round',
-  clear: 'Clear All Rounds',
-  clearAsk: 'Clear All Rounds?',
-  clearMessage: 'Your round history and total are removed.',
-  clearGo: 'Clear',
+  againAsk: 'Play Again?',
+  againMessage: 'Your round history and total are removed.',
+  againGo: 'Play Again',
   empty: 'This game has no categories yet.',
   statRounds: 'Rounds',
   statBest: 'Best Round',
@@ -91,7 +92,6 @@ const STR = {
 const FLICK_MS = 70;
 const ROLL_MS = 600;
 const SECOND_MS = 1000;
-const TICK_EVERY = 3;
 const RESULT_GLYPH = '🗂️';
 const PHASE = Object.freeze({ start: 'start', round: 'round', score: 'score', saved: 'saved' });
 
@@ -182,15 +182,7 @@ function play(root, ctx) {
     block.append(strong('scatter-total', STR.total(totalScore(rounds))), span('section-label', STR.history));
     const list = ol('scatter-rounds');
     rounds.forEach(([letter, score]) => list.append(li('scatter-round', STR.round(letter, score))));
-    const clear = button(STR.clear, STR.clear, 'danger');
-    clear.addEventListener(evt.click, async () => {
-      const ok = await confirmDialog({ title: STR.clearAsk, message: STR.clearMessage, confirmLabel: STR.clearGo, danger: true });
-      if (!ok || disposed) return;
-      rounds = [];
-      persist();
-      render();
-    });
-    block.append(list, clear);
+    block.append(list);
     return block;
   }
 
@@ -220,7 +212,7 @@ function play(root, ctx) {
       entry.disabled = true;
       startBtn.disabled = true;
       stage.classList.add('rolling');
-      flickTimer = setInterval(() => show(LETTERS[randomInt(LETTERS.length)]), FLICK_MS);
+      flickTimer = setInterval(() => show(randomItem(LETTERS)), FLICK_MS);
       landTimer = setTimeout(() => {
         clearInterval(flickTimer);
         rolling = false;
@@ -272,16 +264,17 @@ function play(root, ctx) {
       await wait(TIMING.shake, life.signal);
       if (!disposed) finishRound();
     };
-    clock = turnTimer({
+    clock = turnClock({
+      node: face,
       seconds,
       signal: life.signal,
+      say: live.say,
+      warnText: STR.tenSeconds,
+      format: (left) => clockTime(left * SECOND_MS),
       onTick: (left) => {
-        face.textContent = clockTime(left * SECOND_MS);
         face.setAttribute('aria-label', STR.timeLeft(left));
-        paintTension(face, left);
         if (left === 60 && seconds > 60) live.say(STR.oneMinute);
       },
-      onWarn: () => live.say(STR.tenSeconds),
       onEnd: timeUp,
     });
     const head = div('scatter-head');
@@ -369,7 +362,10 @@ function play(root, ctx) {
     const dock = div('scatter-dock');
     dock.append(kb);
     const done = button(STR.done, STR.doneTitle, 'primary scatter-go');
-    done.addEventListener(evt.click, finishRound);
+    done.addEventListener(evt.click, async () => {
+      if (!(await confirmDialog({ title: STR.endTitle, message: STR.endMessage, confirmLabel: STR.endGo }))) return;
+      if (phase === PHASE.round && !disposed) finishRound();
+    });
     box.replaceChildren(head, list, done, dock);
     select(0);
     fields[0]?.focus({ preventScroll: true });
@@ -431,21 +427,24 @@ function play(root, ctx) {
     });
     const slot = div('scatter-card-slot');
     box.replaceChildren(result, slot, next, historyBlock());
-    rollSaved(result, slot);
+    rollSaved(result, resultSlot(slot, ctx, { place: 'append' })); // a slot per round, so every good round celebrates
   }
 
-  async function rollSaved(result, slot) {
+  function playAgain() {
+    if (disposed) return;
+    rounds = [];
+    pending = '';
+    phase = PHASE.start;
+    persist();
+    render();
+  }
+
+  async function rollSaved(result, endCard) {
     const to = lastScore;
-    let steps = 0;
-    await countUp(result, to, {
-      ms: TIMING.count,
-      format: (n) => STR.saved(n, total),
-      onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
-      signal: life.signal,
-    });
+    await tickingCountUp(result, to, { ms: TIMING.count, format: (n) => STR.saved(n, total), signal: life.signal });
     if (disposed || !result.isConnected) return;
     result.textContent = STR.saved(to, total);
-    slot.replaceChildren(endGame({
+    endCard.show({
       win: isGoodScore(to, total),
       glyph: RESULT_GLYPH,
       title: STR.resultsTitle,
@@ -455,7 +454,11 @@ function play(root, ctx) {
         { label: STR.statTotal, value: totalScore(rounds) },
       ],
       share: { title: STR.resultsTitle, text: shareText(ctx.partyName, rounds.length, totalScore(rounds)) },
-    }));
+      again: {
+        onAgain: playAgain,
+        confirm: { title: STR.againAsk, message: STR.againMessage, confirmLabel: STR.againGo, danger: true },
+      },
+    });
   }
 
   function render() {

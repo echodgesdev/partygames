@@ -15,23 +15,16 @@
   flex-direction: column;
   gap: 12px;
   padding: 20px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  animation: mixer-pop 0.4s var(--spring);
-}
-
-.mixer-card[hidden],
-.mixer-cheer[hidden] {
-  display: none;
+  --pop-from: 0.96;
+  --pop-fade: 0.6;
+  animation: pop 0.4s var(--spring);
 }
 
 .mixer-lead {
   color: var(--muted);
   font-weight: 600;
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   letter-spacing: 0.06em;
 }
 
@@ -39,11 +32,10 @@
   margin: 0;
   min-height: 96px;
   font-family: var(--display);
-  font-size: 26px;
+  font-size: var(--fs-3xl);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: var(--tracking);
-  overflow-wrap: anywhere;
 }
 
 .mixer-who {
@@ -93,16 +85,12 @@
   width: 100%;
   min-height: 52px;
   padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
   color: var(--fg);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-base);
   text-align: left;
-  overflow-wrap: anywhere;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, transform 0.3s var(--spring);
+  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-med) var(--spring);
 }
 
 .mixer-item:active {
@@ -115,34 +103,17 @@
 }
 
 .mixer-tick {
-  flex: none;
-  display: grid;
-  place-items: center;
   width: 26px;
   height: 26px;
-  border: 2px solid var(--line);
-  border-radius: var(--r-pill);
-  color: var(--on-status);
 }
 
 .mixer-tick .fa {
   width: 14px;
   height: 14px;
-  fill: currentColor;
-  opacity: 0;
 }
 
 .mixer-item.done {
   border-color: var(--ok);
-}
-
-.mixer-item.done .mixer-tick {
-  border-color: var(--ok);
-  background: var(--ok);
-}
-
-.mixer-item.done .mixer-tick .fa {
-  opacity: 1;
 }
 
 .mixer-text {
@@ -160,22 +131,11 @@
   font-weight: 700;
 }
 
-@keyframes mixer-pop {
-  from {
-    transform: scale(0.96);
-    opacity: 0.6;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
 .mixer-card.mixer-out {
   animation: mixer-away 0.22s var(--ease) forwards;
 }
 .mixer-card.mixer-in {
-  animation: mixer-arrive 0.3s var(--spring);
+  animation: mixer-arrive var(--t-med) var(--spring);
 }
 .mixer-card-slot:empty {
   display: none;

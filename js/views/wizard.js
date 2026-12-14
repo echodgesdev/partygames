@@ -7,7 +7,7 @@ import {
   editWarning,
   finishStep,
   guestsStep,
-  labeledField,
+  pageField,
   setupStep,
   themeStep,
   problemList,
@@ -17,6 +17,7 @@ import {
 import {
   STEPS,
   cleanParty,
+  confirmReplaceDraft,
   draftFromParty,
   firstInvalidStep,
   newDraft,
@@ -42,10 +43,12 @@ import {
   setLastPartyId,
 } from '../data/party-store.js';
 import { celebrate } from '../data/juice.js';
+import { writePref } from '../data/prefs.js';
 import { applyTheme, partyGlyph } from '../data/theme.js';
 import { usage } from '../ui/qr.js';
 import { routes, wizardMode } from '../routes.js';
 import { strings } from '../strings.js';
+import { clone } from '../core/clone.js';
 
 const STR = {
   newTitle: 'Start A Party',
@@ -53,10 +56,10 @@ const STR = {
   back: 'Back',
   next: 'Next',
   finish: 'Finish',
-  finishing: 'Saving...',
+  finishing: 'Saving…',
   startOver: 'Start Over',
   startOverTitle: 'Start Over?',
-  startOverMessage: 'This party has not been finished. Everything you entered is deleted.',
+  startOverMessage: 'This party is not finished. Everything you entered will be deleted.',
   startOverGo: 'Start Over',
   discard: 'Discard Changes',
   discardTitle: 'Discard Your Changes?',
@@ -75,11 +78,11 @@ const STR = {
   pin: 'Host PIN',
   pinPlaceholder: 'Host PIN',
   open: 'Open Party',
-  opening: 'Opening...',
+  opening: 'Opening…',
   saved: 'Parties On This Phone',
   savedHint: 'Tap one to fill in its link.',
   errEmpty: 'Paste the party link first.',
-  errNotLink: 'That is not a party link. Copy the whole link (or the code after #/p/) and paste it again.',
+  errNotLink: 'That is not a party link. Copy the whole link and paste it again.',
   errDamaged: 'That party code is damaged or cut short. Copy the whole link again.',
   errPin: 'Wrong PIN for this party.',
   errNoPin: 'Type your host PIN.',
@@ -88,15 +91,6 @@ const STR = {
 };
 
 const SAVE_DELAY_MS = 300;
-
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
-function hasContent(draft) {
-  const { party } = draft;
-  return Boolean(party.name.trim() || party.guests.length || party.games.length);
-}
 
 export function mount(root, params) {
   const editMode = params.mode === wizardMode.edit;
@@ -194,6 +188,7 @@ export function mount(root, params) {
   const onBack = () => {
     const at = STEPS.indexOf(draft.step);
     if (at > 0) go(STEPS[at - 1]);
+    else if (draft.editing) location.hash = routes.party(draft.party.id);
   };
 
   async function finish(btn) {
@@ -226,6 +221,7 @@ export function mount(root, params) {
       autosave.cancel();
       clearDraft();
       celebrate();
+      if (draft.editing) writePref('justEdited', party.id, { session: true });
       location.hash = routes.hostQr(party.id);
     } catch {
       if (disposed) return;
@@ -243,7 +239,7 @@ export function mount(root, params) {
     autosave.cancel();
     clearDraft();
     if (draft.editing) {
-      location.hash = routes.home;
+      location.hash = routes.party(draft.party.id);
       return;
     }
     finished = false;
@@ -289,7 +285,7 @@ export function mount(root, params) {
 
     const bar = footer('bar wizard-bar');
     const back = labeledButton(iconId.chevronLeft, STR.back, 'wizard-back');
-    back.disabled = step === STEPS[0];
+    back.disabled = step === STEPS[0] && !draft.editing;
     back.addEventListener(evt.click, onBack);
     const last = step === STEPS[STEPS.length - 1];
     const next = last ? labeledButton(iconId.check, STR.finish) : labeledButton(null, STR.next);
@@ -298,7 +294,7 @@ export function mount(root, params) {
     next.addEventListener(evt.click, () => (last ? finish(next) : onNext()));
     bar.append(back, next);
 
-    root.replaceChildren(screenHeader(title, routes.home, reset), page, bar);
+    root.replaceChildren(screenHeader(title, draft.editing ? routes.party(draft.party.id) : routes.home, reset), page, bar);
     watchBar(bar, end);
     stepsEl = steps;
     paintSteps();
@@ -362,12 +358,11 @@ export function mount(root, params) {
         pin.focus();
         return fail(STR.errPin, pin);
       }
-      if (stored && !stored.editing && hasContent(stored)) {
-        const ok = await confirmDialog({
+      if (stored && !stored.editing) {
+        const ok = await confirmReplaceDraft(stored, {
           title: STR.replaceTitle,
           message: STR.replaceMessage(stored.party.name.trim() || STR.untitled),
           confirmLabel: STR.replaceGo,
-          danger: true,
         });
         if (disposed) return undefined;
         if (!ok) return fail('', null);
@@ -384,8 +379,8 @@ export function mount(root, params) {
     });
 
     page.append(
-      labeledField(STR.pasteLabel, text, STR.pasteIntro),
-      labeledField(STR.pin, pin),
+      pageField(STR.pasteLabel, text, STR.pasteIntro),
+      pageField(STR.pin, pin),
       error,
       openBtn,
     );

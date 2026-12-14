@@ -1,6 +1,8 @@
 import { card, infoTip } from '../ui/parts.js';
-import { formatPartyDate, splitParties, todayKey } from '../components/parties-logic.js';
-import { reviveDraft } from '../components/wizard-logic.js';
+import { splitParties } from '../components/parties-logic.js';
+import { partyCard } from '../components/party-card.js';
+import { todayKey } from '../core/time.js';
+import { hasUnfinishedDraft, reviveDraft } from '../components/wizard-logic.js';
 import { a, classes, div, h1, iconLink, newId, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { clamp } from '../core/math.js';
@@ -17,9 +19,9 @@ const STR = {
   storageMore: 'Your parties, keys and game progress are saved in this browser, on this phone only. Nothing is uploaded anywhere. Clearing your browser data, using a private window, or switching to another browser or phone starts you fresh. Tap "Back Up My Parties" on My Parties and keep the text somewhere safe (Notes, email); paste it into Join A Party to get them all back.',
   start: 'Start A Party',
   join: 'Join A Party',
-  demo: 'Quick Play',
+  quickPlay: 'Quick Play',
   resume: 'Pick Up Where You Left Off',
-  continueTitle: (name) => `Continue Setting Up ${name}`,
+  continueTitle: 'Finish Your Party',
   continueEdit: (name) => `Continue Editing ${name}`,
   continueSub: 'Not finished yet',
   untitled: 'your party',
@@ -46,7 +48,6 @@ function fitHome(page) {
   page.style.setProperty('--home-fit', fit.toFixed(3));
   return Math.max(0, tight - room);
 }
-const DEFAULT_GLYPH = '🎉'; // until a party saved before glyphs were kept is filled in
 const SPARKLES = 4;
 
 function titleBlock() {
@@ -70,24 +71,24 @@ export function mount(root) {
   startBtn.append(icon(iconId.wandMagicSparkles), STR.start);
   const joinBtn = a({ class: 'btn home-action', href: routes.join });
   joinBtn.append(icon(iconId.qrcode), STR.join);
-  const demoBtn = a({ class: 'btn home-demo', href: routes.demo });
-  demoBtn.append(icon(iconId.play), STR.demo);
+  const quickPlayBtn = a({ class: 'btn home-quickplay', href: routes.quickPlay });
+  quickPlayBtn.append(icon(iconId.play), STR.quickPlay);
   const actions = div('stack tight home-actions');
   actions.append(startBtn, joinBtn);
   const draftBox = div('stack tight home-section');
   const comingBox = div('stack tight home-section home-coming');
-  page.append(top, intro, actions, demoBtn, draftBox, comingBox);
+  page.append(top, intro, actions, quickPlayBtn, draftBox, comingBox);
 
   function renderDraft() {
     const draft = reviveDraft(getDraft());
-    const started = draft && (draft.editing || draft.party.name.trim() || draft.party.date || draft.party.guests.length || draft.party.games.length);
+    const started = hasUnfinishedDraft(draft);
     draftBox.replaceChildren();
     draftBox.hidden = !started;
     if (!started) return;
     const name = draft.party.name.trim() || STR.untitled;
     draftBox.append(div('section-label', STR.resume), card({
       glyph: '📝',
-      title: draft.editing ? STR.continueEdit(name) : STR.continueTitle(name),
+      title: draft.editing ? STR.continueEdit(name) : STR.continueTitle,
       sub: STR.continueSub,
       href: draft.editing ? routes.editParty : routes.newParty,
     }));
@@ -105,12 +106,7 @@ export function mount(root) {
       const rows = div({ class: 'stack tight', role: 'list', 'aria-labelledby': labelId });
       for (const party of shown) {
         const item = div({ role: 'listitem' });
-        item.append(card({
-          glyph: party.glyph || DEFAULT_GLYPH,
-          title: party.name || party.id,
-          sub: formatPartyDate(party.date) || STR.noDate,
-          href: routes.party(party.id),
-        }));
+        item.append(partyCard(party, STR.noDate));
         rows.append(item);
       }
       comingBox.append(div({ class: 'section-label', id: labelId }, STR.coming), rows);

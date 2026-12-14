@@ -1,5 +1,5 @@
 import { cardSeed } from './bingo-logic.js';
-import { hashSeed, mulberry32, seededShuffle } from '../core/math.js';
+import { hashSeed, mulberry32, seededShuffle, plural } from '../core/math.js';
 
 export const MAX_QUESTION = 100;
 export const MAX_QUESTIONS = 60;
@@ -91,8 +91,8 @@ export function peopleMet(asked) {
 
 export function shareText(partyName, asked, met) {
   const where = String(partyName ?? '').trim();
-  const people = met ? ` and met ${met} ${met === 1 ? 'person' : 'people'}` : '';
-  return `I asked ${asked} mixer ${asked === 1 ? 'question' : 'questions'}${people}${where ? ` at ${where}` : ''} 💬`;
+  const people = met ? ` and met ${met} ${plural(met, 'person', 'people')}` : '';
+  return `I asked ${asked} mixer ${plural(asked, 'question')}${people}${where ? ` at ${where}` : ''} 💬`;
 }
 
 // Questions asked out of all questions; 1 exactly when done.

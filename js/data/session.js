@@ -1,7 +1,7 @@
 import { openParty } from './codec.js';
 import { playDef, preloadPacks } from './packs.js';
 import { applyTheme, partyGlyph } from './theme.js';
-import { randomInt } from '../core/math.js';
+import { randomItem, randomCode } from '../core/math.js';
 import {
   clearGuestKey,
   clearHostPin,
@@ -50,9 +50,7 @@ export function isOpenKey(key) {
 }
 
 function newOpenKey() {
-  let key = OPEN_FIRST[randomInt(OPEN_FIRST.length)];
-  for (let i = 0; i < 3; i++) key += OPEN_REST[randomInt(OPEN_REST.length)];
-  return key;
+  return randomItem(OPEN_FIRST) + randomCode(3, OPEN_REST);
 }
 
 function openGuest(id, key) {

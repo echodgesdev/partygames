@@ -18,7 +18,7 @@ Wedding Gown,Attire & Rings,h,
 Flowers,Flowers & Decor,hwsx,"Roses and tulips, for example"
 Maid of Honor,Wedding People,ch,Bride's chief attendant
 Love,Romance & Dates,chwsx,Deep affection
-Anthony and Cleopatra,Famous Couples,ch,
+Sonny and Cher,Famous Couples,ch,
 Wedding Song,Songs & Dances,ch,
 Honeymoon Suite,Honeymoon & Travel,h,
 Valentine's Day,Valentine's & Anniversaries,ch,
@@ -36,7 +36,7 @@ Getaway,Honeymoon & Travel,hwsx,Short escape trip
 Valentine Card,Valentine's & Anniversaries,ch,
 Engagement,Proposals,chsx,Promise to marry
 Marriage,Ceremony,chsx,Union of two people
-Father Daughter Dance,Reception,h,
+Father-Daughter Dance,Reception,h,
 Tiered Cake,Cake & Food,h,
 Tuxedo,Attire & Rings,chwsx,Formal black suit
 Roses,Flowers & Decor,hwsx,Red blooms with thorns
@@ -48,7 +48,7 @@ Vacation,Honeymoon & Travel,hsx,Time off from work
 Valentine's Card,Valentine's & Anniversaries,ch,
 Engaged,Proposals,chwsx,Promised to wed
 Ceremony,Ceremony,chsx,Where the vows are exchanged
-Mother Son Dance,Reception,h,
+Mother-Son Dance,Reception,h,
 Cake Cutting,Cake & Food,ch,
 Tux,Attire & Rings,hsx,"Groom's formal outfit, for short"
 Red Rose,Flowers & Decor,h,
@@ -153,7 +153,7 @@ Head Over Heels,Romance & Dates,ch,
 Cupid and Psyche,Famous Couples,ch,
 Swing Dance,Songs & Dances,ch,
 Bora Bora,Honeymoon & Travel,h,
-Heart Shaped Box,Valentine's & Anniversaries,ch,
+Heart-Shaped Box,Valentine's & Anniversaries,ch,
 Flash Mob Proposal,Proposals,ch,
 Chapel,Ceremony,chwsx,Small place of worship
 Place Card,Reception,h,
@@ -282,7 +282,7 @@ Pearl,Attire & Rings,hwsx,Gem from an oyster
 Greenery,Flowers & Decor,hsx,Leafy decoration
 Sweetheart,Wedding People,chsx,Dear one
 Candlelit Dinner,Romance & Dates,ch,
-Mr Darcy,Famous Couples,ch,
+Mr. Darcy,Famous Couples,ch,
 Wedding Bells Song,Songs & Dances,ch,
 Niagara Falls,Honeymoon & Travel,h,
 Anniversary,Valentine's & Anniversaries,chsx,Yearly celebration of a wedding

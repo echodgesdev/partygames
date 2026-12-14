@@ -7,20 +7,14 @@
 .headbands-how {
   margin: 0;
   font-family: var(--display);
-  font-size: 1.3rem;
+  font-size: var(--fs-xl);
   text-align: center;
-}
-
-.headbands-stats {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
 }
 
 .headbands-result {
   margin: 0;
   font-family: var(--display);
-  font-size: 1.5rem;
+  font-size: var(--fs-3xl);
   text-align: center;
   color: var(--accent);
 }
@@ -28,7 +22,7 @@
 .headbands-start {
   width: 100%;
   min-height: 72px;
-  font-size: 1.4rem;
+  font-size: var(--fs-2xl);
 }
 
 .headbands-big {
@@ -50,13 +44,14 @@
 .headbands-stage {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: var(--z-stage);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); /* landscape: clear of the notch */
   background: var(--bg);
   color: var(--fg);
-  transition: background-color 0.15s var(--ease);
+  transition: background-color var(--t-fast) var(--ease);
 }
 
 .headbands-flash-ok {
@@ -77,7 +72,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 0 0 max(20px, env(safe-area-inset-bottom));
+  padding: 0 env(safe-area-inset-right) max(20px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
   border: 0;
   background: transparent;
   color: inherit;
@@ -95,7 +90,7 @@
 }
 
 .headbands-label {
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   letter-spacing: var(--tracking);
   text-transform: uppercase;
@@ -110,8 +105,8 @@
 .headbands-top {
   position: absolute;
   top: max(12px, env(safe-area-inset-top));
-  left: 0;
-  right: 0;
+  left: env(safe-area-inset-left);
+  right: env(safe-area-inset-right);
   display: grid;
   justify-items: center;
   gap: 2px;
@@ -120,13 +115,13 @@
 
 .headbands-timer {
   font-family: var(--display);
-  font-size: 2.4rem;
+  font-size: var(--fs-6xl);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .headbands-live {
-  font-size: 1rem;
+  font-size: var(--fs-input);
   color: var(--muted);
 }
 
@@ -137,15 +132,14 @@
   font-size: clamp(2.4rem, min(15vw, 24vh), 9rem);
   line-height: 1.1;
   text-align: center;
-  overflow-wrap: anywhere;
   pointer-events: none;
 }
 
 .headbands-end {
   position: absolute;
   top: max(12px, env(safe-area-inset-top));
-  left: 12px;
-  z-index: 1;
+  left: max(12px, calc(env(safe-area-inset-left) + 12px));
+  z-index: var(--z-base);
   width: 44px;
   height: 44px;
   display: grid;
@@ -155,6 +149,16 @@
   background: var(--surface);
   color: var(--muted);
   cursor: pointer;
+}
+
+.headbands-end {
+  transition: background-color 0.6s linear, transform 0.6s linear;
+}
+
+.headbands-end.holding {
+  background: var(--danger);
+  color: var(--on-status);
+  transform: scale(1.12);
 }
 
 .headbands-end .fa {
@@ -177,13 +181,6 @@
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-}
-
-.headbands-result-word {
-  overflow-wrap: anywhere;
 }
 
 .headbands-mark {
@@ -217,39 +214,21 @@
   }
 
   .headbands-timer {
-    font-size: 1.8rem;
+    font-size: var(--fs-3xl);
   }
 }
 
 .headbands-zone:focus-visible,
 .headbands-end:focus-visible,
 .headbands-start:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: var(--focus-w-lg) solid var(--focus-color);
   outline-offset: -3px;
 }
 
-.headbands-timer {
-  transition: color 0.3s var(--ease);
-}
-.headbands-timer.tense {
-  animation: headbands-pulse 1s var(--ease) infinite;
-}
-.headbands-timer.warn { color: var(--warn); }
-.headbands-timer.danger { color: var(--danger); }
 .headbands-live,
 .headbands-big {
   font-variant-numeric: tabular-nums;
 }
 .headbands-word.headbands-swap {
-  animation: headbands-in 0.25s var(--ease);
-}
-
-@keyframes headbands-pulse {
-  0% { transform: scale(1); }
-  15% { transform: scale(1.12); }
-  100% { transform: scale(1); }
-}
-@keyframes headbands-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  animation: rise-in 0.25s var(--ease);
 }

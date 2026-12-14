@@ -19,7 +19,16 @@
   --r-pill: 999px;
   --bar-h: 64px;
   --hdr-h: 55px; /* the sticky toolbar's height, below the safe area */
+  --focus-color: var(--accent); /* the one keyboard focus ring: width, gap and colour */
+  --focus-w: 2px;
+  --focus-w-lg: 3px;
+  --focus-gap: 2px;
+  --focus-gap-lg: 3px;
   --dock-gap: 12px;
+  --game-hdr-h: calc(var(--hdr-h) + 34px); /* game screen: toolbar + compact title row, below the safe area */
+  --game-pad-y: 40px; /* .guest-game vertical padding (16 + 24) */
+  --dock-h: calc(var(--bar-h) + var(--dock-gap) * 2); /* a floating bottom bar plus its gaps */
+  --kb-dock-h: 260px; /* the docked on-screen keyboard (Letter Categories) */
   --content-w: 760px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.3, 1.5, 0.6, 1);
@@ -44,6 +53,12 @@
   --ok: #4cc38a;
   --warn: #f5a524;
   --danger: #ff6b6b;
+  /* Category ladder (Word Search highlights, Wheel slices): built from the theme colours, so every theme drives them */
+  --cat-0: var(--accent);
+  --cat-1: var(--accent-2);
+  --cat-2: var(--ok);
+  --cat-3: var(--warn);
+  --cat-4: var(--danger);
   --on-status: #0a1219;
   --badge-bg: rgba(41, 169, 220, 0.12);
   --badge-fg: #8fd6f2;
@@ -56,6 +71,45 @@
   --elev-1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+  --scrim: color-mix(in srgb, var(--nav-bg) 50%, transparent);
+  --glow: 0 2px 12px color-mix(in srgb, var(--accent) 35%, transparent);
+  --ring: 0 0 0 3px var(--badge-bg);
+  --toggle-track: color-mix(in srgb, var(--fg) 14%, transparent);
+
+  --z-behind: -1;
+  --z-base: 1;
+  --z-raised: 2;
+  --z-preview: 8;
+  --z-steps: 9;
+  --z-sticky: 10;
+  --z-stage: 40;
+  --z-takeover: 50;
+  --z-toast: 200;
+  --z-splash: 900;
+  --z-confetti: 1000;
+
+  --t-fast: 0.15s;
+  --t-med: 0.3s;
+  --press: 0.97;
+  --press-sm: 0.94;
+
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-input: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 22px;
+  --fs-3xl: 26px;
+  --fs-4xl: 32px;
+  --fs-hero: 44px;
+  --fs-5xl: 36px;
+  --fs-6xl: 40px;
+  --fs-7xl: 48px;
+  --fs-display: 56px;
+  --fs-jumbo: 72px;
   color-scheme: dark;
 }
 
@@ -82,6 +136,7 @@ body {
   color: var(--fg);
   font: 16px/1.45 var(--font);
   letter-spacing: var(--tracking);
+  overflow-wrap: anywhere; /* long names and words wrap everywhere; set once here, inherited */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -107,8 +162,18 @@ select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: var(--focus-w) solid var(--focus-color);
+  outline-offset: var(--focus-gap);
+}
+
+/* Text fields show focus as an accent border and a faint ring instead of an outline. */
+.field:focus,
+.code-input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
 }
 
 .sr-only {
@@ -124,8 +189,8 @@ summary:focus-visible,
 }
 
 .game-focus:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline: var(--focus-w-lg) solid var(--focus-color);
+  outline-offset: var(--focus-gap-lg);
 }
 
 .screen {
@@ -136,6 +201,7 @@ summary:focus-visible,
 }
 
 .btn {
+  overflow-wrap: normal; /* labels keep their width in crowded rows */
   display: inline-flex;
   -webkit-user-select: none;
   user-select: none;
@@ -151,16 +217,12 @@ summary:focus-visible,
   box-shadow: var(--elev-1);
   color: var(--fg);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   text-decoration: none;
   touch-action: manipulation;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.3s var(--spring);
-}
-
-.btn:active:not(:disabled) {
-  transform: scale(0.96);
+  transition: background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-med) var(--spring);
 }
 
 .fa {
@@ -183,7 +245,7 @@ summary:focus-visible,
 .btn.active {
   border-color: transparent;
   background: var(--accent-grad);
-  box-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: var(--glow);
   color: var(--on-accent);
 }
 
@@ -204,8 +266,74 @@ summary:focus-visible,
   height: 22px;
 }
 
+/* Big one-off action buttons: 56px for the draw/spin buttons, 52px for the wide ones. Games keep only their differences. */
+/* Check-mark circle: Hunt, Mixer, Bingo and Slider. Games set the size; Hunt and Mixer start as an empty ring and fill when done. */
+.hunt-tick,
+.mixer-tick,
+.bingo-tick,
+.slider-tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  color: var(--on-status);
+}
+
+.hunt-tick .fa,
+.mixer-tick .fa,
+.bingo-tick .fa,
+.slider-tick svg {
+  fill: currentColor;
+}
+
+.bingo-tick,
+.slider-tick {
+  background: var(--ok);
+}
+
+.hunt-tick,
+.mixer-tick {
+  border: 2px solid var(--line);
+}
+
+.hunt-tick .fa,
+.mixer-tick .fa {
+  opacity: 0;
+}
+
+.hunt-item.done .hunt-tick,
+.mixer-item.done .mixer-tick {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.hunt-item.done .hunt-tick .fa,
+.mixer-item.done .mixer-tick .fa {
+  opacity: 1;
+}
+
+.draw-go,
+.santa-draw-btn,
+.wheel-go {
+  min-height: 56px;
+  font-size: var(--fs-lg);
+}
+
+.draw-go,
+.santa-draw-btn,
+.photobooth-save,
+.trivia-lock {
+  width: 100%;
+}
+
+.photobooth-save,
+.trivia-lock,
+.werewolf-script-nav .btn {
+  min-height: 52px;
+}
+
 .tile-name {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -241,10 +369,6 @@ summary:focus-visible,
   gap: 12px;
 }
 
-.pack-picker-row[hidden] {
-  display: none;
-}
-
 .pack-picker-count {
   min-width: 80px;
   font-weight: 700;
@@ -275,7 +399,7 @@ summary:focus-visible,
   box-shadow: var(--elev-1);
   color: var(--fg);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--fs-input);
   font-weight: 700;
   touch-action: manipulation;
   cursor: pointer;
@@ -287,7 +411,7 @@ summary:focus-visible,
 
 .kb-key-wide {
   flex-grow: 1.6;
-  font-size: 18px;
+  font-size: var(--fs-lg);
 }
 
 @media (max-height: 680px) {
@@ -313,7 +437,23 @@ summary:focus-visible,
   display: inline-flex;
   padding: 3px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--toggle-track);
+}
+
+/* Small controls keep their drawn size; an invisible 44px hit box grows around them (::after, 6px out) */
+.seg-toggle .btn,
+.step-pill .btn,
+.info-tip,
+.modal-close {
+  position: relative;
+}
+
+.seg-toggle .btn::after,
+.step-pill .btn::after,
+.info-tip::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
 }
 
 .seg-toggle .btn {
@@ -343,7 +483,7 @@ summary:focus-visible,
 }
 
 .modal::backdrop {
-  background: rgba(5, 10, 15, 0.5);
+  background: var(--scrim);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   animation: fade-in 0.2s ease-out;
@@ -352,7 +492,7 @@ summary:focus-visible,
 .modal-head {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: var(--z-base);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -367,13 +507,19 @@ summary:focus-visible,
 .modal-title {
   flex: 1;
   margin: 0;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: var(--tracking);
 }
 
 .modal-head .btn {
   min-height: 36px;
+}
+
+.modal-close::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
 }
 
 .modal-close {
@@ -384,7 +530,7 @@ summary:focus-visible,
   background: transparent;
   box-shadow: none;
   color: var(--muted);
-  font-size: 18px;
+  font-size: var(--fs-lg);
 }
 
 .modal-row {
@@ -393,13 +539,6 @@ summary:focus-visible,
   align-items: center;
   gap: 12px;
   padding: 16px;
-}
-
-.modal-note {
-  margin: 0;
-  padding: 0 16px 16px;
-  color: var(--muted);
-  font-size: 14px;
 }
 
 .modal-row + .modal-row,
@@ -413,7 +552,7 @@ summary:focus-visible,
   align-items: center;
   gap: 12px;
   padding: 16px;
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 650;
   list-style: none;
   cursor: pointer;
@@ -439,7 +578,7 @@ summary:focus-visible,
 .modal-label {
   flex: 1;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -476,17 +615,8 @@ summary:focus-visible,
   gap: 6px;
 }
 
-.slider {
-  flex-basis: 100%;
-  accent-color: var(--accent);
-}
-
-.slider-value {
-  font-variant-numeric: tabular-nums;
-}
-
 .chip {
-  min-height: 36px;
+  min-height: 44px;
   border-radius: var(--r-pill);
 }
 
@@ -508,39 +638,8 @@ summary:focus-visible,
   box-shadow: var(--elev-1);
   color: var(--fg);
   font: inherit;
-  font-size: 16px;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.input-icon {
-  position: relative;
-  display: flex;
-  flex: 1 1 200px;
-  min-width: 0;
-}
-
-.search-pill {
-  align-items: center;
-  gap: 6px;
-  padding-right: 6px;
-  border: 1px solid transparent;
-  border-radius: var(--r-pill);
-  background: var(--surface-2);
-  box-shadow: var(--elev-1);
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.search-pill:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--badge-bg);
-}
-
-.search-pill > .field,
-.search-pill > .field:focus {
-  border: 0;
-  border-radius: var(--r-pill);
-  background: transparent;
-  box-shadow: none;
+  font-size: var(--fs-input);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
 
 .pill {
@@ -551,7 +650,7 @@ summary:focus-visible,
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--fg) 8%, transparent);
   color: var(--fg);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -569,18 +668,12 @@ summary:focus-visible,
   background: transparent;
   box-shadow: none;
   color: var(--muted);
-  font-size: 12px;
-}
-
-.step-pill-text {
-  min-width: 3ch;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-xs);
 }
 
 .select-pill > .fa {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 .select-pill > select {
@@ -588,7 +681,7 @@ summary:focus-visible,
   inset: 0;
   width: 100%;
   opacity: 0;
-  font-size: 16px;
+  font-size: var(--fs-input);
   cursor: pointer;
 }
 
@@ -598,33 +691,6 @@ summary:focus-visible,
 
 .select-pill:has(> select:disabled) {
   opacity: 0.4;
-}
-
-.input-icon > .fa {
-  position: absolute;
-  top: 50%;
-  left: 13px;
-  transform: translateY(-50%);
-  color: var(--muted);
-  font-size: 15px;
-  pointer-events: none;
-}
-
-.input-icon > .fa:last-child:not(:first-child) {
-  left: auto;
-  right: 12px;
-  font-size: 12px;
-}
-
-.input-icon > .field {
-  flex: 1;
-  padding-left: 38px;
-}
-
-.field:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--badge-bg);
 }
 
 .toolbar,
@@ -649,7 +715,7 @@ summary:focus-visible,
   gap: 12px;
   margin: 22px 20px 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -679,26 +745,7 @@ summary:focus-visible,
   color: inherit;
   text-align: start;
   text-decoration: none;
-  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.3s var(--spring);
-}
-
-.row-item {
-  position: relative;
-  min-width: 0;
-}
-
-.row-item > .row {
-  padding-right: 52px;
-}
-
-.row-menu {
-  position: absolute;
-  inset: 0 4px 0 auto;
-  height: 44px;
-  margin: auto 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted);
+  transition: background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-med) var(--spring);
 }
 
 a.row:active,
@@ -718,8 +765,7 @@ button.row:active {
 }
 
 /* A text field in a column takes the full width, not a 200px flex-basis height. */
-.field-stack > .field,
-.field-stack > .input-icon {
+.field-stack > .field {
   flex: none;
   align-self: stretch;
 }
@@ -748,7 +794,7 @@ button.row:active {
 }
 
 .row-title {
-  font-size: 16px;
+  font-size: var(--fs-input);
   font-weight: 650;
   letter-spacing: var(--tracking);
   line-height: 1.3;
@@ -757,7 +803,60 @@ button.row:active {
 .row-sub {
   margin-top: 2px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
+}
+
+.badge,
+.charades-recent-item,
+.scatter-round,
+.trivia-score,
+.wheel-chip {
+  border: 1px solid var(--badge-line);
+  border-radius: var(--r-pill);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+}
+
+/* Panel: the bordered surface card shared by game rows and boxes. Games keep only their layout. */
+.charades-key-item,
+.headbands-result-row,
+.hunt-item,
+.list-editor-row,
+.mixer-item,
+.scatter-score-row,
+.slider-edit-row,
+.spy-places,
+.spy-host-row,
+.trivia-ed-card,
+.werewolf-rules,
+.wyr-none {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+/* Large panel: the card a question or script sits on. */
+.mixer-card,
+.wyr-card,
+.werewolf-script {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Row card: a tall, raised list row (Hunt, Prize Draw, White Elephant). */
+.draw-item,
+.elephant-item,
+.hunt-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--elev-1);
 }
 
 .badge {
@@ -767,7 +866,7 @@ button.row:active {
   border-radius: var(--r-pill);
   background: var(--badge-bg);
   color: var(--badge-fg);
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   letter-spacing: 0.3px;
   white-space: nowrap;
@@ -775,9 +874,9 @@ button.row:active {
 
 .toast {
   position: fixed;
-  top: calc(env(safe-area-inset-top) + 64px);
+  top: calc(env(safe-area-inset-top) + var(--hdr-h) + 9px);
   left: 50%;
-  z-index: 200;
+  z-index: var(--z-toast);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -790,7 +889,7 @@ button.row:active {
   backdrop-filter: var(--blur);
   color: var(--nav-fg);
   box-shadow: var(--shadow);
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   transform: translateX(-50%);
   animation: toast-in 0.4s var(--spring);
@@ -882,7 +981,7 @@ button.row:active {
   left: calc(env(safe-area-inset-left) + var(--dock-gap));
   right: calc(env(safe-area-inset-right) + var(--dock-gap));
   bottom: calc(env(safe-area-inset-bottom) + var(--dock-gap));
-  z-index: 10;
+  z-index: var(--z-sticky);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -896,7 +995,7 @@ button.row:active {
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
   box-shadow: var(--shadow);
-  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+  transition: transform var(--t-med) var(--ease), opacity var(--t-med) var(--ease);
 }
 
 .bar.away {
@@ -910,7 +1009,7 @@ button.row:active {
   padding: 0 4px;
   background: transparent;
   box-shadow: none;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
 }
 
@@ -919,27 +1018,18 @@ button.row:active {
 }
 
 .bar .fa {
-  font-size: 20px;
+  font-size: var(--fs-xl);
 }
 
 .status {
   padding: 32px 16px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-md);
   text-align: center;
 }
 
 .muted {
   color: var(--muted);
-}
-
-.new-row {
-  justify-content: center;
-  border-style: dashed;
-  border-color: var(--line);
-  background: transparent;
-  box-shadow: none;
-  color: var(--accent);
 }
 
 .popover {
@@ -964,7 +1054,6 @@ button.row:active {
 .confirm-message {
   margin: 0;
   padding: 16px 16px 0;
-  overflow-wrap: anywhere;
 }
 
 .confirm-go.danger {
@@ -1058,11 +1147,9 @@ pre {
   overflow-x: auto;
   font: 13px/1.4 var(--mono);
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
-.stack > .field,
-.stack > .input-icon {
+.stack > .field {
   flex: none;
 }
 
@@ -1095,11 +1182,7 @@ pre {
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.15s, box-shadow 0.15s, transform 0.3s var(--spring);
-}
-
-.card:active {
-  transform: scale(0.985);
+  transition: background-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-med) var(--spring);
 }
 
 .card-icon {
@@ -1110,8 +1193,9 @@ pre {
   place-items: center;
   border-radius: var(--r-md);
   background: var(--surface-2);
-  font-size: 24px;
+  font-size: var(--fs-3xl);
   line-height: 1;
+  transition: transform 0.4s var(--spring);
 }
 
 .card-main {
@@ -1129,7 +1213,7 @@ pre {
 }
 
 .card-title {
-  font-size: 17px;
+  font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: var(--tracking);
 }
@@ -1137,13 +1221,13 @@ pre {
 .card-sub {
   margin-top: 2px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .card-lock {
   flex: none;
   color: var(--muted);
-  font-size: 18px;
+  font-size: var(--fs-lg);
 }
 
 .card.locked .card-icon,
@@ -1178,22 +1262,16 @@ pre {
   text-align: center;
   text-indent: 0.35em;
   text-transform: uppercase;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
 
 .code-input::placeholder {
   color: var(--muted);
-  font-size: 18px;
+  font-size: var(--fs-lg);
   font-family: var(--font);
   letter-spacing: var(--tracking);
   text-indent: 0;
   text-transform: none;
-}
-
-.code-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--badge-bg);
 }
 
 .code-input.over {
@@ -1235,7 +1313,7 @@ pre {
   display: grid;
   place-items: center;
   color: var(--fg);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -1249,7 +1327,7 @@ pre {
   border: 1px dashed var(--line);
   border-radius: var(--r-lg);
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--fs-base);
   text-align: center;
 }
 
@@ -1305,7 +1383,7 @@ pre {
   border-radius: var(--r-pill);
   background: transparent;
   color: var(--accent);
-  font-size: 17px;
+  font-size: var(--fs-lg);
   line-height: 1;
   text-transform: none;
   letter-spacing: var(--tracking);
@@ -1326,9 +1404,8 @@ pre {
 .info-tip-text {
   margin: 0;
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: var(--fs-md);
   line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
 /* Whimsy: party type, bouncy taps, confetti. Tokens only. */
@@ -1345,16 +1422,8 @@ h3 {
   letter-spacing: var(--tracking);
 }
 
-.home-title {
-  font-size: 38px;
-  background: var(--accent-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .btn:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(var(--press));
   box-shadow: none;
   transition-duration: 0.08s;
 }
@@ -1370,13 +1439,9 @@ h3 {
 .card:nth-child(n + 6) { animation-delay: 200ms; }
 
 .card:active {
-  transform: scale(0.97);
+  transform: scale(var(--press));
   box-shadow: none;
   transition-duration: 0.08s;
-}
-
-.card-icon {
-  transition: transform 0.4s var(--spring);
 }
 
 .card:hover .card-icon,
@@ -1394,6 +1459,52 @@ h3 {
   40% { transform: translateX(7px); }
   60% { transform: translateX(-4px); }
   80% { transform: translateX(2px); }
+}
+
+/* A turn clock's tension (game-kit turnClock / paintTension): warn in the last 10 s, danger in the last 3 s, tense pulses. */
+.turn-clock { transition: color var(--t-med) var(--ease); }
+.turn-clock.tense { animation: pulse 1s var(--ease) infinite; }
+.turn-clock.warn { color: var(--warn); }
+.turn-clock.danger { color: var(--danger); }
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tick-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* One pop for every game. `pop` scales from --pop-from to 1 while fading in from --pop-fade;
+   `pop-peak` goes --pop-from, overshoots to --pop-peak, settles at 1. Each game sets the values on its element. */
+@keyframes pop {
+  from { transform: scale(var(--pop-from, 0.9)); opacity: var(--pop-fade, 1); }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pop-peak {
+  0% { transform: scale(var(--pop-from, 0.9)); }
+  60% { transform: scale(var(--pop-peak, 1.1)); }
+  100% { transform: scale(1); }
+}
+
+@keyframes twinkle {
+  0%,
+  100% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes breathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
 }
 
 /* Hold-to-reveal pad for secrets (holdReveal in the game kit): a ring fills while held (--charge), then the pad turns solid. */
@@ -1418,7 +1529,7 @@ h3 {
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
 
 .hold-pad.revealed {
@@ -1464,6 +1575,26 @@ h3 {
   opacity: 0.3;
 }
 
+/* Secret-role screens (js/games/secret-screen.js) shared by agent, santa, werewolf, spy */
+.role-screen { padding: 8px 0; }
+.role-screen.center { text-align: center; }
+.role-badge { font-size: var(--fs-hero); line-height: 1; }
+.role-secret { margin: 0; font-size: var(--fs-sm); }
+.role-card { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.hold-peek:disabled { opacity: 0.6; }
+
+/* The secret itself: blurred and clear until holdReveal adds .hold-in */
+.hold-out {
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 0.22s var(--ease), filter 0.22s var(--ease);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.hold-out.hold-in { opacity: 1; filter: none; }
+.hold-out:empty { visibility: hidden; }
+
 @keyframes pop-in {
   from {
     opacity: 0;
@@ -1474,7 +1605,7 @@ h3 {
 .confetti {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-confetti);
   overflow: hidden;
   pointer-events: none;
 }

@@ -7,7 +7,7 @@
 .charades-pass {
   margin: 0;
   font-family: var(--display);
-  font-size: 1.4rem;
+  font-size: var(--fs-2xl);
   text-align: center;
 }
 
@@ -18,7 +18,7 @@
 .charades-result {
   margin: 0;
   font-family: var(--display);
-  font-size: 1.5rem;
+  font-size: var(--fs-3xl);
   text-align: center;
   color: var(--accent);
 }
@@ -26,12 +26,12 @@
 .charades-start {
   width: 100%;
   min-height: 72px;
-  font-size: 1.4rem;
+  font-size: var(--fs-2xl);
 }
 
 .charades-timer {
   font-family: var(--display);
-  font-size: 2.6rem;
+  font-size: var(--fs-hero);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -54,7 +54,6 @@
   font-family: var(--display);
   font-size: clamp(1.8rem, 9vw, 3rem);
   line-height: 1.15;
-  overflow-wrap: anywhere;
 }
 
 .charades-actions {
@@ -66,7 +65,7 @@
 .charades-got,
 .charades-skip {
   min-height: 64px;
-  font-size: 1.2rem;
+  font-size: var(--fs-xl);
 }
 
 .charades-got {
@@ -96,10 +95,6 @@
 .charades-recent-item {
   min-width: 36px;
   padding: 4px 10px;
-  border-radius: var(--r-pill);
-  background: var(--badge-bg);
-  color: var(--badge-fg);
-  border: 1px solid var(--badge-line);
   text-align: center;
 }
 
@@ -113,10 +108,6 @@
 
 .charades-key-item {
   padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  overflow-wrap: anywhere;
 }
 
 .charades-starter {
@@ -124,21 +115,11 @@
 }
 
 .charades-play button:focus-visible,
-.charades-editor button:focus-visible,
-.charades-editor input:focus-visible,
-.charades-editor select:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+.charades-editor button:focus-visible {
+  outline: var(--focus-w-lg) solid var(--focus-color);
+  outline-offset: var(--focus-gap);
 }
 
-.charades-timer {
-  transition: color 0.3s var(--ease);
-}
-.charades-timer.tense {
-  animation: charades-pulse 1s var(--ease) infinite;
-}
-.charades-timer.warn { color: var(--warn); }
-.charades-timer.danger { color: var(--danger); }
 .charades-score {
   font-variant-numeric: tabular-nums;
 }
@@ -148,14 +129,4 @@
 }
 .charades-got:active,
 .charades-skip:active { transform: scale(0.95); }
-.charades-word.charades-swap { animation: charades-swap 0.25s var(--ease); }
-
-@keyframes charades-pulse {
-  0% { transform: scale(1); }
-  15% { transform: scale(1.12); }
-  100% { transform: scale(1); }
-}
-@keyframes charades-swap {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
+.charades-word.charades-swap { animation: rise-in 0.25s var(--ease); }

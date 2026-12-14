@@ -31,10 +31,9 @@
   padding: 14px 4px 0 0;
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 700;
   text-align: right;
-  overflow-wrap: anywhere;
 }
 
 .checklist-line {
@@ -45,7 +44,6 @@
   min-height: 56px;
   padding: 10px 12px 10px 24px;
   border-left: 2px solid var(--line);
-  overflow-wrap: anywhere;
 }
 
 .checklist-dot {
@@ -63,7 +61,7 @@
 .checklist-text {
   flex: 1;
   min-width: 0;
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }
 
 .checklist-item.done .checklist-dot {
@@ -86,16 +84,11 @@
 }
 
 .checklist-draw .checklist-check {
-  animation: checklist-draw 0.35s var(--ease) both;
+  animation: tick-draw 0.35s var(--ease) both;
 }
 
 .checklist-draw .checklist-dot {
   animation: checklist-ring 0.35s var(--spring);
-}
-
-@keyframes checklist-draw {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
 }
 
 @keyframes checklist-ring {

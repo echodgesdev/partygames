@@ -25,12 +25,31 @@
 
 .guest-party-name {
   margin-block: 0.83em;
-  font-size: 1.5em;
+  font-size: var(--fs-3xl);
 }
 
 .guest-welcome .btn {
   min-height: 56px;
-  font-size: 18px;
+  font-size: var(--fs-lg);
+}
+
+.guest-welcome .btn.guest-host-link {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+
+.guest-welcome .btn.guest-host-link:hover {
+  color: var(--fg);
+}
+
+.quickplay-code {
+  margin: 0;
+  text-align: center;
 }
 
 .guest-error {
@@ -45,6 +64,13 @@
   align-items: center;
   gap: 8px;
   margin-top: 16px;
+}
+
+.guest-version {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  text-align: center;
 }
 
 .guest-home {
@@ -73,7 +99,7 @@
 
 .guest-plus-note {
   text-align: center;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .guest-share-qr {
@@ -81,7 +107,7 @@
 }
 
 .guest-share-note {
-  font-size: 14px;
+  font-size: var(--fs-md);
   text-align: center;
 }
 
@@ -109,26 +135,19 @@
   background: var(--ok);
   box-shadow: 0 0 0 2px var(--surface);
   color: var(--on-status);
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   font-weight: 700;
 }
 
 .guest-code.over {
-  animation: guest-shake 0.32s var(--ease);
-}
-
-@keyframes guest-shake {
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(7px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(2px); }
+  animation: shake 0.32s var(--ease);
 }
 
 
 .guest-welcome .guest-name {
   flex: none;
   min-height: 52px;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   text-align: center;
 }
 
@@ -153,7 +172,7 @@
   height: 44px;
   border-radius: var(--r-md);
   background: var(--surface-2);
-  font-size: 24px;
+  font-size: var(--fs-3xl);
   line-height: 1;
 }
 
@@ -166,14 +185,14 @@
 
 .install-title {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }
 
 .install-text,
 .install-ios {
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .install-ios {
@@ -214,45 +233,22 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .install-tip {
-    animation: none;
-  }
-}
-
-/* Quick Play (components/demo.js): the share sheet's made-up guests warning and Make It Your Own, and the access-code
+/* Quick Play (components/quickplay.js): the share sheet's made-up guests warning and Make It Your Own, and the access-code
    tip beside the locked Trivia card's lock. */
-.demo-qr {
+.quickplay-qr {
   --qr-max: min(220px, 30dvh);
 }
 
-.demo-warning {
+.quickplay-warning {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-md);
   text-align: center;
 }
 
-.demo-own {
+.quickplay-own {
   width: 100%;
 }
 
-.demo-locked {
-  position: relative;
-}
-
-.demo-locked .card-lock {
-  margin-right: 36px;
-}
-
-.demo-locked .info-tip {
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  min-width: 40px;
-  min-height: 40px;
-  margin: 0;
-  transform: translateY(-50%);
-}
 
 /* A party waiting for its day: guests get a countdown instead of the games */
 .guest-wait {
@@ -268,14 +264,14 @@
 }
 
 .guest-wait-glyph {
-  font-size: 44px;
+  font-size: var(--fs-hero);
   line-height: 1;
 }
 
 .guest-wait-title {
   margin: 4px 0 0;
   font-family: var(--display);
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   line-height: 1.2;
 }
 
@@ -289,7 +285,7 @@
   border-radius: var(--r-md);
   background: var(--badge-bg);
   color: var(--badge-fg);
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   text-align: center;
 }

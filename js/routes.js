@@ -6,7 +6,7 @@ export const views = Object.freeze({
   parties: 'parties',
   passports: 'passports',
   prints: 'prints',
-  demo: 'demo',
+  quickPlay: 'demo',
   party: 'party',
   game: 'game',
   photos: 'photos',
@@ -39,8 +39,8 @@ export const routes = Object.freeze({
   passports: '#/passports',
   prints: '#/prints',
   printsOf: (id) => `#/prints/${id}`,
-  demo: '#/play',
-  demoSeed: (seed) => `#/play/${seed}`,
+  quickPlay: '#/play',
+  quickPlaySeed: (seed) => `#/play/${seed}`,
   importCode: (code) => `${IMPORT_PREFIX}${code}`,
   invite: (code, key) => `${IMPORT_PREFIX}${code}/${key}`,
   party: (id) => `#/party/${id}`,
@@ -75,9 +75,9 @@ export function parseRoute(hash) {
     return parts.length === 2 && /^[a-z0-9]{1,12}$/.test(id) ? { view: views.prints, params: { id } } : NOT_FOUND;
   }
   // Quick Play lives at #/play; #/demo links from before still open it.
-  if (first === QUICK_PLAY || first === views.demo) {
-    if (!id) return parts.length === 1 ? { view: views.demo, params: {} } : NOT_FOUND;
-    return parts.length === 2 && /^[A-Za-z0-9]{1,8}$/.test(id) ? { view: views.demo, params: { seed: id.toUpperCase() } } : NOT_FOUND;
+  if (first === QUICK_PLAY || first === views.quickPlay) {
+    if (!id) return parts.length === 1 ? { view: views.quickPlay, params: {} } : NOT_FOUND;
+    return parts.length === 2 && /^[A-Za-z0-9]{1,8}$/.test(id) ? { view: views.quickPlay, params: { seed: id.toUpperCase() } } : NOT_FOUND;
   }
   if (first === wizardMode.new || first === wizardMode.edit) {
     return id ? NOT_FOUND : { view: views.wizard, params: { mode: first } };

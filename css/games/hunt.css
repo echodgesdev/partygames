@@ -1,53 +1,3 @@
-/* Shared list editor (js/ui/list-editor.js); this file is always loaded. */
-.list-editor-list {
-  display: grid;
-  gap: 8px;
-}
-
-.list-editor-row {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-}
-
-.list-editor-fields {
-  display: flex;
-  gap: 8px;
-}
-
-.list-editor-second {
-  flex: 0 0 84px;
-  text-align: center;
-}
-
-.list-editor-text {
-  flex: 1 1 auto;
-}
-
-.list-editor-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.list-editor-actions .btn {
-  min-width: 44px;
-  min-height: 44px;
-}
-
-.list-editor-actions .btn:disabled {
-  opacity: 0.35;
-}
-
-.list-editor-add {
-  align-self: stretch;
-  min-height: 48px;
-}
-
 /* Scavenger hunt */
 .hunt-box {
   display: flex;
@@ -64,23 +14,13 @@
 }
 
 .hunt-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   width: 100%;
-  min-height: 60px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  box-shadow: var(--elev-1);
   color: var(--fg);
   font: inherit;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   text-align: left;
-  overflow-wrap: anywhere;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, transform 0.3s var(--spring);
+  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-med) var(--spring);
 }
 
 .hunt-item:active {
@@ -88,38 +28,21 @@
 }
 
 .hunt-tick {
-  flex: none;
-  display: grid;
-  place-items: center;
   width: 30px;
   height: 30px;
-  border: 2px solid var(--line);
-  border-radius: var(--r-pill);
-  color: var(--on-status);
 }
 
 .hunt-tick .fa {
   width: 16px;
   height: 16px;
-  fill: currentColor;
-  opacity: 0;
 }
 
 .hunt-item.done {
   border-color: var(--ok);
 }
 
-.hunt-item.done .hunt-tick {
-  border-color: var(--ok);
-  background: var(--ok);
-}
-
-.hunt-item.done .hunt-tick .fa {
-  opacity: 1;
-}
-
 .hunt-draw .hunt-tick .fa {
-  animation: hunt-draw 0.35s var(--ease) both;
+  animation: tick-draw 0.35s var(--ease) both;
 }
 
 .hunt-draw .hunt-tick {
@@ -138,11 +61,6 @@
 
 .hunt-item.done .hunt-strike {
   background-size: 100% 2px;
-}
-
-@keyframes hunt-draw {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
 }
 
 @keyframes hunt-ring {

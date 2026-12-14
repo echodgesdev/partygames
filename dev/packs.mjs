@@ -5,6 +5,7 @@
 //      node dev/packs.mjs --check    (check only)
 // A pack only grows: a written pack's words must keep their place, spelling and game letters
 // (clues and categories may change), or old parties would draw different words.
+// A Charades/Headbands-only word may have its spelling fixed: those games only show it.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { entryProblems } from '../js/data/packs.js';
 
@@ -72,7 +73,10 @@ for (const { id, slug, name, glyph } of manifest) {
   if (old) {
     old.words.forEach(([word, , games], i) => {
       const now = words[i];
-      if (!now || now[0] !== word || now[2] !== games) problems.push(`word ${i + 1} was "${word}" (${games}); packs only grow, so it must stay`);
+      // Charades and Headbands only show the word and save turns by number, so their spelling may be fixed.
+      // Letter games (wordle, word search, crossword) build puzzles from the letters, so those words never change.
+      const showOnly = !/[wsx]/.test(games);
+      if (!now || now[2] !== games || (now[0] !== word && !showOnly)) problems.push(`word ${i + 1} was "${word}" (${games}); packs only grow, so it must stay`);
     });
   }
   const counts = Object.fromEntries([...LETTERS].map((l) => [l, words.filter((w) => w[2].includes(l)).length]));

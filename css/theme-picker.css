@@ -1,0 +1,118 @@
+/* Theme picker (js/ui/theme-picker.js). Tokens only. */
+/* themePicker with getName: the logo preview above the swatches (logo styles in logo.css). */
+.theme-logo-preview {
+  display: grid;
+  place-items: center;
+  min-height: 132px;
+  margin-bottom: 10px;
+  padding: 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.theme-picker {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  flex-basis: 100%;
+}
+
+.theme-item {
+  min-height: 88px;
+  padding: 3px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s, transform 0.3s var(--spring);
+}
+
+.theme-item:active {
+  transform: scale(0.96);
+}
+
+.theme-item[aria-checked="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.theme-swatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 78px;
+  padding: 8px;
+  border-radius: calc(var(--r-md) - 3px);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.theme-preview {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.theme-chip {
+  width: 60%;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--muted);
+}
+
+.theme-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.theme-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.theme-dot.alt {
+  background: var(--accent-2);
+}
+
+.theme-name {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.theme-item[aria-checked="true"] .theme-swatch::after {
+  content: "\2713";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}

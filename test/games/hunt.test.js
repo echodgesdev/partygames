@@ -1,5 +1,5 @@
 import { test, eq } from '../harness.js';
-import { allChecked, checkedFrom, progressText, toggleChecked } from '../../js/games/hunt-logic.js';
+import { allChecked, checkedFrom, progressText, toggleChecked } from '../../js/games/check-logic.js';
 import huntGame from '../../js/games/hunt.js';
 
 test('hunt: checkedFrom drops junk and duplicates', () => {

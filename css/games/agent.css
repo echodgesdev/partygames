@@ -1,5 +1,3 @@
-.agent-screen { padding: 8px 0; text-align: center; }
-.agent-badge { font-size: 44px; line-height: 1; }
 .agent-greeting { margin: 0; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .agent-briefing {
   width: 100%;
@@ -10,8 +8,7 @@
   text-align: left;
 }
 .agent-briefing p { margin: 4px 0 0; }
-.agent-mission { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-.agent-mission-text {
+.agent-out {
   min-height: 1.4em;
   margin: 0;
   padding: 12px 14px;
@@ -19,25 +16,12 @@
   border-radius: var(--r-sm);
   background: var(--surface-2);
   font-family: var(--mono);
-  font-size: 18px;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
+  font-size: var(--fs-lg);
 }
-.agent-mission-text {
-  opacity: 0;
-  filter: blur(6px);
-  transition: opacity 0.22s var(--ease), filter 0.22s var(--ease);
-}
-.agent-mission-text.agent-in { opacity: 1; filter: none; }
-.agent-mission-text:empty { visibility: hidden; }
-.agent-peek:disabled { opacity: 0.6; }
-.agent-secret { margin: 0; font-size: 13px; }
 
 .agent-row { display: flex; flex-direction: column; gap: 4px; }
 .agent-row-head { display: flex; justify-content: space-between; align-items: baseline; }
-.agent-count { font-family: var(--mono); font-size: 13px; }
+.agent-count { font-family: var(--mono); font-size: var(--fs-sm); }
 .agent-count.over { color: var(--warn); }
-.agent-hint { font-size: 13px; }
-.agent-hint[hidden] { display: none; }
+.agent-hint { font-size: var(--fs-sm); }
 

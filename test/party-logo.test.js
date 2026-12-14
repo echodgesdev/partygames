@@ -17,7 +17,7 @@ import {
   resolveFont,
   sideEms,
   splitName,
-} from '../js/components/party-logo.js';
+} from '../js/ui/party-logo.js';
 import { THEMES } from '../js/data/theme.js';
 import { FONTS } from '../js/data/custom-theme.js';
 

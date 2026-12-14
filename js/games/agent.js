@@ -1,7 +1,8 @@
-import { cls, div, h3, p, span, textarea } from '../core/dom.js';
+import { cls, div, p, span, textarea } from '../core/dom.js';
+import { plural } from '../core/math.js';
 import { tipLabel } from '../ui/parts.js';
 import { evt } from '../core/events.js';
-import { holdReveal, liveRegion } from '../ui/game-kit.js';
+import { secretNote, secretReveal } from './secret-screen.js';
 
 const STR = {
   greeting: 'Agent',
@@ -9,7 +10,7 @@ const STR = {
   hold: 'Hold To Reveal Your Mission',
   holding: 'Release To Hide',
   showFive: 'Show For 5 Seconds',
-  secret: 'Keep it secret. Do not show anyone this screen.',
+  secret: 'Keep it secret! Do not let anyone else see this screen.',
   noMission: 'No mission for you tonight',
   noMissionSub: 'Relax, enjoy the party, and keep an eye on everyone else. You might spot an agent at work.',
   hostNote: 'Your list of missions is under the answer keys. Read them out at the end of the night.',
@@ -21,7 +22,9 @@ const STR = {
   missionFor: 'Mission for',
   missionHint: 'Secret mission',
   noGuests: 'Add guests first, then come back to write a mission for each of them.',
-  missing: (n) => `${n} guest${n === 1 ? ' has' : 's have'} no mission yet`,
+  missing: (n) => `${n} ${plural(n, 'guest has', 'guests have')} no mission yet`,
+  noMissionFor: (names) => `${names.join(', ')} ${names.length === 1 ? 'has' : 'have'} no mission yet.`,
+  manyMissing: (n) => `${n} guests have no mission yet.`,
   allSet: 'Every guest has a mission',
   counter: (n) => `${n}/${SOFT_LIMIT}`,
   tooLong: 'Short missions keep the QR code small. Try to stay under 60 characters.',
@@ -30,6 +33,7 @@ const STR = {
   seen: 'Seen',
 };
 
+const GLYPH = '🕵️';
 const SOFT_LIMIT = 60;
 const MAX_BRIEFING = 200;
 
@@ -39,6 +43,12 @@ function blank() {
 
 function validate(def) {
   return (def?.b ?? '').length > MAX_BRIEFING ? [STR.tooLongBriefing] : [];
+}
+
+function validateGuests(def, guests) {
+  const none = guests.filter((g) => !(g.secret ?? '').trim()).map((g) => g.name);
+  if (!none.length) return [];
+  return [none.length <= 3 ? STR.noMissionFor(none) : STR.manyMissing(none.length)];
 }
 
 function summary(def, state) {
@@ -112,58 +122,19 @@ function briefingBlock(def) {
   return note;
 }
 
-function badge() {
-  return span({ class: 'agent-badge', 'aria-hidden': 'true' }, '🕵️');
-}
-
 function playMission(root, ctx, mission) {
-  let state = ctx.state ?? {};
-  const abort = new AbortController();
-  const live = liveRegion();
-  const text = p('agent-mission-text');
-
-  const markSeen = () => {
-    if (state.s) return;
-    state = { ...state, s: 1 };
-    ctx.save(state);
-  };
-  const { pad, peek } = holdReveal({
-    name: 'agent',
-    hold: STR.hold,
-    holding: STR.holding,
-    peek: STR.showFive,
-    output: text,
-    inClass: 'agent-in',
-    fill: () => {
-      text.textContent = mission;
-      markSeen();
-      return mission;
-    },
-    say: live.say,
-    signal: abort.signal,
+  return secretReveal(root, ctx, {
+    type: 'agent',
+    glyph: GLYPH,
+    greeting: `${STR.greeting} ${ctx.guest.name}`,
+    secret: mission,
+    extra: { top: briefingBlock(ctx.def) },
+    STR,
   });
-
-  const card = div('agent-mission');
-  card.append(pad, text);
-  const box = div('stack center agent-screen');
-  box.append(
-    badge(),
-    h3('agent-greeting', `${STR.greeting} ${ctx.guest.name}`),
-    briefingBlock(ctx.def) ?? '',
-    card,
-    peek,
-    p('muted agent-secret', STR.secret),
-    live.el,
-  );
-  root.replaceChildren(box);
-  return () => abort.abort();
 }
 
 function playNote(root, ctx, title, sub) {
-  const box = div('stack center agent-screen');
-  box.append(badge(), h3('agent-greeting', title), briefingBlock(ctx.def) ?? '', p('muted', sub));
-  root.replaceChildren(box);
-  return () => {};
+  return secretNote(root, { type: 'agent', glyph: GLYPH, title, sub, extra: { top: briefingBlock(ctx.def) } });
 }
 
 function play(root, ctx) {
@@ -198,6 +169,7 @@ export default {
   icon: '🕵️',
   blank,
   validate,
+  validateGuests,
   editor,
   play,
   answerKey,

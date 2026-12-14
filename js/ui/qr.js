@@ -1,6 +1,9 @@
 import qrcode from '../vendor/qrcode.js';
 import { svg } from '../core/svg.js';
-import { div, h2, p } from '../core/dom.js';
+import { div, h2, labeledButton, p } from '../core/dom.js';
+import { evt } from '../core/events.js';
+import { iconId } from '../core/icons.js';
+import { copyText, shareText } from './share.js';
 
 const STR = {
   label: 'QR code',
@@ -111,6 +114,27 @@ export function renderQr(url) {
     svg('path', { d: darkPath(qr), fill: BLACK }),
   );
   return node;
+}
+
+// The white QR box (.qr-box plus `className`) around a code; null when the link is too big for one.
+export function qrBox(url, className = '') {
+  const code = renderQr(url);
+  if (!code) return null;
+  const box = div(`qr-box ${className}`.trim());
+  box.append(code);
+  return box;
+}
+
+// The QR box and a Share / Copy row (.guest-share-actions): { box, actions }. Share is the primary button.
+export function qrShare({ url, message, title, boxClass, shareLabel, copyLabel, copied }) {
+  const box = qrBox(url, boxClass) ?? div(`qr-box ${boxClass}`);
+  const shareBtn = labeledButton(iconId.arrowUpFromBracket, shareLabel, 'primary');
+  const copyBtn = labeledButton(iconId.copy, copyLabel);
+  shareBtn.addEventListener(evt.click, () => shareText(title, message, copied));
+  copyBtn.addEventListener(evt.click, () => copyText(message, copied));
+  const actions = div('guest-share-actions');
+  actions.append(shareBtn, copyBtn);
+  return { box, actions };
 }
 
 export function qrSheet({ title, url, note }) {

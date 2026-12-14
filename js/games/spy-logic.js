@@ -81,12 +81,21 @@ export function checkGuests(def, guests) {
   const rounds = def?.r ?? [];
   if (guests.length < Math.max(MIN_GUESTS, 2 * spies + 1)) problems.push(`Needs at least ${Math.max(MIN_GUESTS, 2 * spies + 1)} guests`);
   const count = placesOf(def).length;
-  if (!rounds.length) return [...problems, 'Press "Deal rounds"'];
-  if (rounds.some((i) => !Number.isInteger(i) || i < 0 || i >= count)) return [...problems, 'A round has an unknown place: press "Deal rounds"'];
+  if (!rounds.length) return [...problems, 'Press "Deal Rounds"'];
+  if (rounds.some((i) => !Number.isInteger(i) || i < 0 || i >= count)) return [...problems, 'A round has an unknown place: press "Deal Rounds"'];
   const bad = guests.some((g) => !new RegExp(`^[01]{${rounds.length}}$`).test(g.secret ?? ''));
-  if (bad) return [...problems, 'Guests changed: press "Deal rounds"'];
+  if (bad) return [...problems, 'Guests changed: press "Deal Rounds"'];
   for (let i = 0; i < rounds.length; i++) {
-    if (guests.filter((g) => g.secret[i] === '1').length !== spies) return [...problems, 'Spies do not match: press "Deal rounds"'];
+    if (guests.filter((g) => g.secret[i] === '1').length !== spies) return [...problems, 'Spies do not match: press "Deal Rounds"'];
   }
   return problems;
+}
+
+// Reads saved play state { o: open round, s?: 1 once the role was seen } for a game of `rounds` rounds.
+// Any input is safe: a bad or out-of-range value falls back to round 0, not seen.
+export function readState(state, rounds) {
+  const o = state?.o;
+  const read = { o: Number.isInteger(o) && o >= 0 && o < rounds ? o : 0 };
+  if (state?.s) read.s = 1;
+  return read;
 }

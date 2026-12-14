@@ -6,7 +6,8 @@ import { toast } from '../ui/toast.js';
 import { partyHeader } from '../components/party-bar.js';
 import { findGame, gameCtx, isPlayable, loadSession, role } from '../data/session.js';
 import { boothGame, gameType, isListed, plusOnePlays } from '../games/index.js';
-import { todayKey, waitingForDay } from '../components/parties-logic.js';
+import { waitingForDay } from '../components/parties-logic.js';
+import { todayKey } from '../core/time.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
 
@@ -57,7 +58,7 @@ export function mount(root, params) {
     root.replaceChildren(screen);
     holdWakeLock(abort.signal);
     const onFull = () => toast(STR.storageFull);
-    stopGame = type.play(body, gameCtx(session, game, { onFull }), { back: routes.party(params.id) });
+    stopGame = type.play(body, { ...gameCtx(session, game, { onFull }), lobbyHref: routes.party(params.id) }, { back: routes.party(params.id) });
   }
 
   open().catch((err) => {

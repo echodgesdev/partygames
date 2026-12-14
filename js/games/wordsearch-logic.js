@@ -1,5 +1,5 @@
 import { clockTime } from '../core/time.js';
-import { hashSeed, mulberry32 } from '../core/math.js';
+import { hashSeed, mulberry32, plural } from '../core/math.js';
 import { packTotal } from '../data/packs.js';
 
 export const SIZES = [8, 10, 12, 15];
@@ -274,7 +274,7 @@ export function done(def, state) {
 
 export function shareText(partyName, count, ms) {
   const head = `${partyName ? `${partyName} ` : ''}Word Search`;
-  return `${head}: found ${count} ${count === 1 ? 'word' : 'words'}${ms > 0 ? ` in ${clockTime(ms)}` : ''}`;
+  return `${head}: found ${count} ${plural(count, 'word')}${ms > 0 ? ` in ${clockTime(ms)}` : ''}`;
 }
 
 export function cellName(n, cell, letter) {

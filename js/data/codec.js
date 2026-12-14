@@ -24,6 +24,7 @@ import { compress, decompress } from '../core/compress.js';
 import { toBase41, fromBase41, ALPHABET } from '../core/base41.js';
 import { cleanStyle, defaultStyle, styleCode, styleFromCode } from './custom-theme.js';
 import { CUSTOM_THEME, styleOf } from './theme.js';
+import { clone } from '../core/clone.js';
 
 const VERSION = 3;
 const OLD_VERSION = 2;
@@ -335,7 +336,6 @@ export async function openParty(code) {
   const caption = typeof rawCaption === 'string' ? rawCaption.trim() : '';
   const games = gameList.map(([gid, t, gname, lock, def]) => ({ id: gid, type: TYPES[t], name: gname, lock: lock || null, def: def ?? null }));
   const guests = guestList.map(([gname, key, secrets]) => ({ name: gname, key, secrets: secrets ?? {} }));
-  const clone = (v) => JSON.parse(JSON.stringify(v));
 
   const themeIndex = Number.isInteger(theme) ? theme : 0;
   const style = themeIndex === CUSTOM_THEME ? styleOf(themeIndex, styleFromCode(rawStyle, font, burst, texture, sound)) : null;

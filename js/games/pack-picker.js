@@ -1,6 +1,6 @@
 import { div, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
-import { clamp } from '../core/math.js';
+import { clamp, plural } from '../core/math.js';
 import { PACKS, packCount, packInfo, packRef } from '../data/packs.js';
 import { selectPill, stepper } from '../ui/controls.js';
 import { tipLabel } from '../ui/parts.js';
@@ -14,7 +14,7 @@ const STR = {
   howMany: 'How Many',
   fewer: 'Fewer pack words',
   more: 'More pack words',
-  count: (n) => (n === 1 ? '1 word' : `${n} words`),
+  count: (n) => `${n} ${plural(n, 'word')}`,
 };
 const NONE = '';
 

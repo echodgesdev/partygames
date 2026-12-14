@@ -1,7 +1,7 @@
 import { test, eq } from './harness.js';
-import { DEMO_ID, DEMO_KEY, DEMO_LOCK, DEMO_PIN, SEED_CHARS, SEED_LENGTH, cleanSeed, demoParty, demoSeed, newDemoSeed, ownDraft, recipeFor, sameDemo, storeDemo } from '../js/components/demo-logic.js';
+import { DEMO_ID, DEMO_KEY, DEMO_LOCK, DEMO_PIN, SEED_CHARS, SEED_LENGTH, cleanSeed, quickPlayParty, quickPlaySeed, newQuickPlaySeed, ownDraft, recipeFor, sameQuickPlay, storeQuickPlay } from '../js/components/quickplay-logic.js';
 import { packCount, packInfo } from '../js/data/packs.js';
-import { todayKey } from '../js/components/parties-logic.js';
+import { todayKey } from '../js/core/time.js';
 import { openParty } from '../js/data/codec.js';
 import { getGuestKey, getHostPin, getLastPartyId, getPartyCode, listParties, putParty, removeParty, setLastPartyId, setProgress, getProgress } from '../js/data/party-store.js';
 import { dropSession, enterAsGuest, enterAsHost, loadSession, role } from '../js/data/session.js';
@@ -13,13 +13,13 @@ function clean() {
   dropSession(DEMO_ID);
 }
 
-test('demo: id, theme, date and guests', () => {
-  const party = demoParty('2026-12-10');
+test('quickplay: id, theme, date and guests', () => {
+  const party = quickPlayParty('2026-12-10');
   eq(/^[0-9a-f]{6}$/.test(DEMO_ID), true, 'a valid party id');
   eq(party.id, DEMO_ID);
   eq(party.name, recipeFor('DEMO').name);
   eq(party.date, '2026-12-10');
-  eq(demoParty().date, todayKey(), 'today by default');
+  eq(quickPlayParty().date, todayKey(), 'today by default');
   eq(party.caption.length <= 40, true, 'caption fits the keepsake');
   eq(party.guests.length, 4);
   eq(party.guests[0].name, 'You');
@@ -29,8 +29,8 @@ test('demo: id, theme, date and guests', () => {
   eq(/^[A-Z0-9]{4,6}$/.test(DEMO_PIN), true, '4-6 character PIN');
 });
 
-test('demo: every game validates against its module', () => {
-  const party = demoParty();
+test('quickplay: every game validates against its module', () => {
+  const party = quickPlayParty();
   eq(party.games.length, recipeFor('DEMO').games.length, 'one game per recipe slot');
   eq(new Set(party.games.map((g) => g.id)).size, party.games.length, 'unique game ids');
   for (const game of party.games) {
@@ -51,45 +51,45 @@ function triviaSeed() {
   return 'DEMO';
 }
 
-test('demo: encodes and opens with the codec', async () => {
+test('quickplay: encodes and opens with the codec', async () => {
   clean();
   const seed = triviaSeed();
-  const code = await storeDemo('2026-12-10', seed);
+  const code = await storeQuickPlay('2026-12-10', seed);
   eq(getPartyCode(DEMO_ID), code);
   const opened = await openParty(code);
   eq(opened.party.id, DEMO_ID);
   eq(opened.party.name, recipeFor(seed).name);
   eq(opened.party.date, '2026-12-10');
-  eq(opened.party.theme, demoParty('2026-12-10', seed).theme);
+  eq(opened.party.theme, quickPlayParty('2026-12-10', seed).theme);
   const quiz = opened.party.games.find((g) => g.type === 'trivia');
   eq([quiz.lock, quiz.def], [true, null], 'trivia is locked for guests');
   eq((await opened.asGuest(DEMO_KEY.toLowerCase()))?.name, 'You');
   eq(await opened.asGuest('ZZZ'), null);
-  eq(await opened.unlockGame(quiz.id, 'demo'), demoParty('2026-12-10', seed).games.find((g) => g.id === quiz.id).def);
+  eq(await opened.unlockGame(quiz.id, 'demo'), quickPlayParty('2026-12-10', seed).games.find((g) => g.id === quiz.id).def);
   const host = await opened.asHost(DEMO_PIN);
-  eq(sameDemo(host, demoParty('2026-12-10', seed)), true, 'the host view round-trips');
-  eq(sameDemo(host, demoParty('2026-12-11', seed)), false, 'another day differs');
+  eq(sameQuickPlay(host, quickPlayParty('2026-12-10', seed)), true, 'the host view round-trips');
+  eq(sameQuickPlay(host, quickPlayParty('2026-12-11', seed)), false, 'another day differs');
   clean();
 });
 
-test('demo: stored again only when it changes, progress kept', async () => {
+test('quickplay: stored again only when it changes, progress kept', async () => {
   clean();
-  const first = await storeDemo('2026-12-10');
-  eq(await storeDemo('2026-12-10'), first, 'same day: same code');
-  const def = demoParty().games[1].def;
+  const first = await storeQuickPlay('2026-12-10');
+  eq(await storeQuickPlay('2026-12-10'), first, 'same day: same code');
+  const def = quickPlayParty().games[1].def;
   setProgress(DEMO_ID, 'g2', def, { a: [1] });
-  const next = await storeDemo('2026-12-11');
+  const next = await storeQuickPlay('2026-12-11');
   eq(next === first, false, 'a new day: a new code');
   eq((await openParty(next)).party.date, '2026-12-11');
   eq(getProgress(DEMO_ID, 'g2', def), { a: [1] }, 'progress survives');
   putParty(DEMO_ID, 'NOT-A-CODE', 'Demo Party');
-  eq((await openParty(await storeDemo('2026-12-11'))).party.id, DEMO_ID, 'a damaged code is replaced');
+  eq((await openParty(await storeQuickPlay('2026-12-11'))).party.id, DEMO_ID, 'a damaged code is replaced');
   clean();
 });
 
-test('demo: guest key and PIN switch roles cleanly', async () => {
+test('quickplay: guest key and PIN switch roles cleanly', async () => {
   clean();
-  await storeDemo(undefined, triviaSeed());
+  await storeQuickPlay(undefined, triviaSeed());
   const session = await loadSession(DEMO_ID);
   eq(session.role, null);
   eq(await enterAsGuest(session, DEMO_KEY), true);
@@ -105,11 +105,11 @@ test('demo: guest key and PIN switch roles cleanly', async () => {
   clean();
 });
 
-test('demo: leaves no trace in lists or the last party', async () => {
+test('quickplay: leaves no trace in lists or the last party', async () => {
   clean();
   putParty('abc123', 'CODE', 'Real Party');
   setLastPartyId('abc123');
-  await storeDemo();
+  await storeQuickPlay();
   eq(listParties().map((p) => p.id), ['abc123'], 'not listed');
   await loadSession(DEMO_ID);
   eq(getLastPartyId(), 'abc123', 'opening the demo keeps the last party');
@@ -119,27 +119,27 @@ test('demo: leaves no trace in lists or the last party', async () => {
   clean();
 });
 
-test('demo: seeds', async () => {
-  eq(newDemoSeed(() => 0), 'A'.repeat(SEED_LENGTH));
-  eq(newDemoSeed().length, SEED_LENGTH);
-  eq([...newDemoSeed()].every((c) => SEED_CHARS.includes(c)), true, 'only easy-to-read characters');
+test('quickplay: seeds', async () => {
+  eq(newQuickPlaySeed(() => 0), 'A'.repeat(SEED_LENGTH));
+  eq(newQuickPlaySeed().length, SEED_LENGTH);
+  eq([...newQuickPlaySeed()].every((c) => SEED_CHARS.includes(c)), true, 'only easy-to-read characters');
   eq([cleanSeed(' k7qm '), cleanSeed('no way'), cleanSeed(''), cleanSeed(null)], ['K7QM', null, null, null]);
-  const a = demoParty('2026-12-10', 'K7QM');
-  eq(sameDemo(a, demoParty('2026-12-10', 'K7QM')), true, 'the same seed: the same demo');
+  const a = quickPlayParty('2026-12-10', 'K7QM');
+  eq(sameQuickPlay(a, quickPlayParty('2026-12-10', 'K7QM')), true, 'the same seed: the same demo');
   const packGames = (party) => party.games.filter((g) => g.def.k);
   eq(a.games.every((g) => g.id.endsWith('k7qm')), true, 'game ids carry the seed, so their words change with it');
   eq(packGames(a).every((g) => packCount(g.def.k[0], g.type) >= g.def.k[1] && g.def.k[2] === packInfo(g.def.k[0]).size), true, 'each pack has enough words');
-  eq(sameDemo(a, demoParty('2026-12-10', 'B2CD')), false, 'another seed differs');
+  eq(sameQuickPlay(a, quickPlayParty('2026-12-10', 'B2CD')), false, 'another seed differs');
   clean();
-  await storeDemo('2026-12-10', 'K7QM');
-  eq(demoSeed(), 'K7QM', 'the seed is remembered');
+  await storeQuickPlay('2026-12-10', 'K7QM');
+  eq(quickPlaySeed(), 'K7QM', 'the seed is remembered');
   eq((await openParty(getPartyCode(DEMO_ID))).party.games[0].id, 'q0k7qm');
   clean();
 });
 
-test('demo: Make It Your Own drafts a new party from Quick Play', () => {
+test('quickplay: Make It Your Own drafts a new party from Quick Play', () => {
   const draft = ownDraft('abc123', '2026-12-13', 'K7QM');
-  const party = demoParty('2026-12-13', 'K7QM');
+  const party = quickPlayParty('2026-12-13', 'K7QM');
   eq([draft.editing, draft.step, draft.pin], [false, 'name', '']);
   eq([draft.party.id, draft.party.name, draft.party.date, draft.party.guests], ['abc123', '', '', []]);
   eq([draft.party.theme, draft.party.caption], [party.theme, party.caption]);

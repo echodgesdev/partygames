@@ -1,0 +1,45 @@
+/* Shared list editor (js/ui/list-editor.js). */
+.list-editor-list {
+  display: grid;
+  gap: 8px;
+}
+
+.list-editor-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+
+.list-editor-fields {
+  display: flex;
+  gap: 8px;
+}
+
+.list-editor-second {
+  flex: 0 0 84px;
+  text-align: center;
+}
+
+.list-editor-text {
+  flex: 1 1 auto;
+}
+
+.list-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.list-editor-actions .btn {
+  min-width: 44px;
+}
+
+.list-editor-actions .btn:disabled {
+  opacity: 0.35;
+}
+
+.list-editor-add {
+  align-self: stretch;
+  min-height: 48px;
+}

@@ -5,7 +5,7 @@ import { mount as mountJoin } from './views/join.js';
 import { mount as mountParties } from './views/parties.js';
 import { mount as mountPassports } from './views/passports.js';
 import { mount as mountPrints } from './views/prints.js';
-import { mount as mountParty, mountDemo } from './views/party.js';
+import { mount as mountParty, mountQuickPlay } from './views/party.js';
 import { mount as mountGame } from './views/game.js';
 import { mount as mountHost } from './views/host.js';
 import { mount as mountHostGuests } from './views/host-guests.js';
@@ -34,7 +34,7 @@ const MOUNTS = {
   [views.parties]: mountParties,
   [views.passports]: mountPassports,
   [views.prints]: mountPrints,
-  [views.demo]: mountDemo,
+  [views.quickPlay]: mountQuickPlay,
   [views.party]: mountParty,
   [views.game]: mountGame,
   [views.photos]: mountGame, // the built-in Photo Booth: game.js without a gameId

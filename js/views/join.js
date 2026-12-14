@@ -1,4 +1,5 @@
 import { fieldError, screenHeader } from '../ui/parts.js';
+import { openCamera } from '../core/camera.js';
 import { canvas, classes, div, labeledButton, p, textarea, video } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
@@ -7,6 +8,7 @@ import { extractCode } from '../data/codec.js';
 import { toast } from '../ui/toast.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
+import { plural } from '../core/math.js';
 
 const STR = {
   title: 'Join A Party',
@@ -21,7 +23,7 @@ const STR = {
   noCamera: 'No camera was found. Paste the link below instead.',
   pasteLabel: 'Or Paste The Party Link (Or A Backup)',
   restoring: 'Restoring…',
-  restored: (n) => `Restored ${n} ${n === 1 ? 'party' : 'parties'}`,
+  restored: (n) => `Restored ${n} ${plural(n, 'party', 'parties')}`,
   restoreNone: 'None of the parties in that backup could be opened.',
   pastePlaceholder: 'https://.../#/p/...',
   join: 'Join',
@@ -71,7 +73,8 @@ async function makeDetector() {
 
 export function mount(root) {
   let disposed = false;
-  let stream = null;
+  let camera = null; // { stream, stop() } while the camera is on
+  let opening = false; // a camera is being opened: a second tap must not start another
   let timer = 0;
   applyTheme(0);
 
@@ -104,15 +107,15 @@ export function mount(root) {
   function stopCamera() {
     clearTimeout(timer);
     timer = 0;
-    stream?.getTracks().forEach((track) => track.stop());
-    stream = null;
+    camera?.stop();
+    camera = null;
     view.srcObject = null;
     frame.hidden = true;
     scanBtn.lastChild.textContent = STR.scan;
   }
 
   async function scanLoop(detector) {
-    if (disposed || !stream) return;
+    if (disposed || !camera) return;
     try {
       const found = await detector.detect(view);
       for (const text of found) {
@@ -126,43 +129,45 @@ export function mount(root) {
     } catch {
       // The video may not have a frame yet; try again on the next tick.
     }
-    if (!disposed && stream) timer = setTimeout(() => scanLoop(detector), SCAN_EVERY_MS);
+    if (!disposed && camera) timer = setTimeout(() => scanLoop(detector), SCAN_EVERY_MS);
   }
 
   async function startCamera() {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      say(STR.noScanner, true);
-      return;
-    }
-    say(STR.starting);
-    let detector;
+    if (opening || camera || disposed) return;
+    opening = true;
     try {
-      detector = await makeDetector();
-    } catch {
-      say(STR.noScanner, true);
-      return;
+      say(STR.starting);
+      let detector;
+      try {
+        detector = await makeDetector();
+      } catch {
+        say(STR.noScanner, true);
+        return;
+      }
+      if (disposed) return;
+      const opened = await openCamera({ facing: 'environment', width: 1920, height: 1080 });
+      if (opened.error) {
+        say(opened.error === 'notFound' ? STR.noCamera : opened.error === 'blocked' || opened.error === 'busy' ? STR.blocked : STR.noScanner, true);
+        return;
+      }
+      if (disposed) {
+        opened.stop();
+        return;
+      }
+      camera = opened;
+      view.srcObject = camera.stream;
+      frame.hidden = false;
+      scanBtn.lastChild.textContent = STR.stop;
+      view.play().catch(() => {}); // muted inline video may autoplay; scanning retries until frames arrive
+      say(STR.aim);
+      scanLoop(detector);
+    } finally {
+      opening = false;
     }
-    if (disposed) return;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
-    } catch (err) {
-      say(err?.name === 'NotFoundError' || err?.name === 'OverconstrainedError' ? STR.noCamera : STR.blocked, true);
-      return;
-    }
-    if (disposed) {
-      stopCamera();
-      return;
-    }
-    view.srcObject = stream;
-    frame.hidden = false;
-    scanBtn.lastChild.textContent = STR.stop;
-    view.play().catch(() => {}); // muted inline video may autoplay; scanning retries until frames arrive
-    say(STR.aim);
-    scanLoop(detector);
   }
 
   const onScan = () => {
-    if (stream) {
+    if (camera) {
       stopCamera();
       say('');
     } else {

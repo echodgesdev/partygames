@@ -1,6 +1,6 @@
 import { test, eq } from '../harness.js';
 import {
-  ROLES, autoWolves, checkDeal, checkWin, cleanExtras, dealProblem, dealRoles, gameRoles, isNight, narratorSteps, roleCounts, wolvesFor,
+  ROLES, autoWolves, checkDeal, checkWin, cleanExtras, dealProblem, dealRoles, gameRoles, isNight, narratorSteps, roleCounts, wolvesFor, readGuestState, readHostState,
 } from '../../js/games/werewolf-logic.js';
 import werewolf from '../../js/games/werewolf.js';
 import { SAMPLES, SECRETS, GUESTS } from '../../dev/samples.js';
@@ -117,4 +117,23 @@ test('werewolf: done once a role was revealed', () => {
   eq(wolfDone({}, null), false);
   eq(wolfDone({}, { o: 1 }), false);
   eq(wolfDone({}, { o: 0, r: 1 }), true);
+});
+
+test('werewolf: readGuestState and readHostState tolerate any saved input and keep good ones', () => {
+  const bad = [null, undefined, {}, [], 'x', 7, NaN, true, { o: 'a', s: 'b', r: {}, e: 5, n: -1 }, { o: 99, s: -4, e: [null, 3, [9, 'x'], [0, [1, null]], [0, []]] }, { o: { a: [] }, e: { x: 1 } }];
+  for (const input of bad) {
+    const g = readGuestState(input, 3);
+    eq(g.o === undefined || (Number.isInteger(g.o) && g.o >= 0 && g.o < 3), true, 'guest o');
+    eq(g.r === undefined || g.r === 1, true, 'guest r');
+    const h = readHostState(input, 3, 10);
+    eq(Number.isInteger(h.o) && h.o >= 0 && h.o < 3, true, 'host o');
+    eq(Number.isInteger(h.s) && h.s >= 0 && h.s < 10, true, 'host s');
+    eq(Array.isArray(h.e) && h.e.every(([g2, keys]) => Number.isInteger(g2) && g2 >= 0 && g2 < 3 && keys.length && keys.every((k) => typeof k === 'string')), true, 'host e');
+    eq(h.n === undefined || (Number.isInteger(h.n) && h.n >= 0), true, 'host n');
+  }
+  eq(readGuestState({ o: 1, r: 1 }, 3), { o: 1, r: 1 });
+  eq(readGuestState({ o: 2 }, 3), { o: 2 });
+  eq(readGuestState({}, 3), {});
+  eq(readHostState({ o: 2, e: [[0, ['AAA', 'BBB']], [2, ['CCC']]], s: 4, n: 3 }, 3, 10), { o: 2, e: [[0, ['AAA', 'BBB']], [2, ['CCC']]], s: 4, n: 3 });
+  eq(readHostState(null, 0, 1), { o: 0, e: [], s: 0 });
 });

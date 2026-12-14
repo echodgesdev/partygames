@@ -1,8 +1,8 @@
 import { inviteMessage } from '../components/invite-logic.js';
 import { emptyState, infoTip } from '../ui/parts.js';
+import { startEdit } from '../components/party-bar.js';
 import { openModal } from '../ui/modal.js';
-import { renderQr } from '../ui/qr.js';
-import { copyText, shareText } from '../ui/share.js';
+import { qrShare } from '../ui/qr.js';
 import { classes, div, labeledButton, newId, p, plainButton, setPressed, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
@@ -13,7 +13,8 @@ const STR = {
   title: 'Guest List',
   hide: 'Hide Keys',
   masked: '•••',
-  empty: 'No guests yet. Add guests in Edit party.',
+  empty: 'No guests yet. Add guests in Edit Party.',
+  editParty: 'Edit Party',
   open: 'This is an open party: anyone with the link can play, no keys needed. Share the party QR code from the top bar.',
   tapHint: 'Tap a guest to show their key and personal invite QR full screen. Scanning the QR opens the party as that guest, no key to type.',
   showGuest: (name) => `Show ${name}'s key and invite QR`,
@@ -29,14 +30,15 @@ function showGuest(session, guest) {
   const nameId = newId('guest');
   const link = inviteUrl(session.code, guest.key);
   const message = inviteMessage(session.party, guest, link);
-  const qr = div('qr-box host-guest-qr');
-  qr.append(renderQr(link));
-  const shareBtn = labeledButton(iconId.arrowUpFromBracket, STR.share, 'primary');
-  const copyBtn = labeledButton(iconId.copy, STR.copyInvite);
-  shareBtn.addEventListener(evt.click, () => shareText(STR.inviteTitle(guest.name), message, STR.copied));
-  copyBtn.addEventListener(evt.click, () => copyText(message, STR.copied));
-  const actions = div('guest-share-actions');
-  actions.append(shareBtn, copyBtn);
+  const { box: qr, actions } = qrShare({
+    url: link,
+    message,
+    title: STR.inviteTitle(guest.name),
+    boxClass: 'host-guest-qr',
+    shareLabel: STR.share,
+    copyLabel: STR.copyInvite,
+    copied: STR.copied,
+  });
   const body = div('host-guest-big');
   body.append(
     div({ class: 'host-guest-name', id: nameId }, guest.name),
@@ -88,7 +90,11 @@ export function mount(root, params) {
     onCleanup(() => openDialog?.close());
 
     if (session.party.open) page.append(emptyState(STR.open));
-    else if (!guests.length) page.append(emptyState(STR.empty));
+    else if (!guests.length) {
+      const editBtn = labeledButton(iconId.penToSquare, STR.editParty);
+      editBtn.addEventListener(evt.click, () => startEdit(session));
+      page.append(emptyState(STR.empty, editBtn));
+    }
     else {
       const tools = div('host-guest-tools');
       tools.append(infoTip(STR.tapHint), hideBtn);

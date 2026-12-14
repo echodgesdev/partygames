@@ -1,10 +1,14 @@
-import { div, h3, iconButton, labeledButton, option, p, select, span, setPressed, textarea } from '../core/dom.js';
+import { div, iconButton, labeledButton, option, p, select, span, setPressed, textarea } from '../core/dom.js';
 import { iconId } from '../core/icons.js';
 import { evt } from '../core/events.js';
 import { tipLabel } from '../ui/parts.js';
+import { confirmDialog } from '../ui/modal.js';
 import { feel } from '../data/juice.js';
-import { holdReveal, liveRegion, shake } from '../ui/game-kit.js';
+import { shake } from '../ui/game-kit.js';
+import { secretNote, secretReveal } from './secret-screen.js';
 import { MIN_GUESTS, checkAssignment, drawNames, validateGuests } from './santa-logic.js';
+
+const GLYPH = '🎅';
 
 const STR = {
   help: 'Press "Draw Names" and every guest is secretly given one other guest to buy a gift for. Each guest sees only their own person on their own phone. Add exclusions for pairs who should not draw each other, such as couples. You can show the full list here, but it spoils the surprise. Draw again after adding a guest.',
@@ -23,6 +27,8 @@ const STR = {
   needGuests: (n) => `Secret Santa needs at least ${MIN_GUESTS} guests. You have ${n}. Add guests first.`,
   draw: 'Draw Names',
   redraw: 'Draw Again',
+  redrawTitle: 'Draw New Names?',
+  redrawMessage: 'Every guest gets a new person to buy for. Anyone who already saw theirs will see a new name.',
   drawTitle: 'Give every guest a person to buy for',
   impossible: 'These exclusions leave no way to draw everyone. Remove a pair and try again.',
   drawn: 'Names drawn',
@@ -173,7 +179,8 @@ function editor(def, onChange, ctx) {
     const map = currentMap();
     const drawn = names.every((n) => map[n]);
     const problems = drawn ? checkAssignment(names, current.x, map) : [];
-    const doDraw = () => {
+    const doDraw = async () => {
+      if (drawn && !(await confirmDialog({ title: STR.redrawTitle, message: STR.redrawMessage, confirmLabel: STR.redraw, danger: true }))) return;
       const result = drawNames(names, current.x);
       if (!result) {
         status.textContent = STR.impossible;
@@ -248,54 +255,13 @@ function infoBlock(def) {
   return block;
 }
 
-function badge() {
-  return span({ class: 'santa-badge', 'aria-hidden': 'true' }, '🎅');
-}
-
 function hiddenName(text) {
   const node = span({ class: 'santa-blur', role: 'img', 'aria-label': STR.hiddenName }, text);
   return node;
 }
 
 function playPerson(root, ctx, person) {
-  let state = ctx.state ?? {};
-  const abort = new AbortController();
-  const live = liveRegion();
-  const name = p('santa-name');
-
-  const { pad, peek } = holdReveal({
-    name: 'santa',
-    hold: STR.hold,
-    holding: STR.holding,
-    peek: STR.showFive,
-    output: name,
-    inClass: 'santa-in',
-    fill: () => {
-      name.textContent = person;
-      if (!state.s) {
-        state = { ...state, s: 1 };
-        ctx.save(state);
-      }
-      return person;
-    },
-    say: live.say,
-    signal: abort.signal,
-  });
-
-  const card = div('santa-card');
-  card.append(pad, name);
-  const box = div('stack center santa-screen');
-  box.append(
-    badge(),
-    h3('santa-greeting', STR.greeting),
-    card,
-    peek,
-    p('muted santa-secret', STR.secret),
-    infoBlock(ctx.def) ?? '',
-    live.el,
-  );
-  root.replaceChildren(box);
-  return () => abort.abort();
+  return secretReveal(root, ctx, { type: 'santa', glyph: GLYPH, greeting: STR.greeting, secret: person, extra: { bottom: infoBlock(ctx.def) }, STR });
 }
 
 function pairsList(ctx) {
@@ -331,21 +297,12 @@ function pairsList(ctx) {
 
 function play(root, ctx) {
   if (ctx.isHost || !ctx.guest) {
-    const box = div('stack center santa-screen');
-    box.append(badge(), h3('santa-greeting', STR.hostTitle), p('muted', STR.hostSub), infoBlock(ctx.def) ?? '');
     const pairs = pairsList(ctx);
     pairs.classList.add('santa-host-pairs');
-    box.append(pairs);
-    root.replaceChildren(box);
-    return () => {};
+    return secretNote(root, { type: 'santa', glyph: GLYPH, title: STR.hostTitle, sub: STR.hostSub, extra: { bottom: [infoBlock(ctx.def), pairs] } });
   }
   const person = ctx.guest.secrets?.[ctx.gameId];
-  if (!person) {
-    const box = div('stack center santa-screen');
-    box.append(badge(), h3('santa-greeting', STR.noPerson), p('muted', STR.noPersonSub), infoBlock(ctx.def) ?? '');
-    root.replaceChildren(box);
-    return () => {};
-  }
+  if (!person) return secretNote(root, { type: 'santa', glyph: GLYPH, title: STR.noPerson, sub: STR.noPersonSub, extra: { bottom: infoBlock(ctx.def) } });
   return playPerson(root, ctx, person);
 }
 

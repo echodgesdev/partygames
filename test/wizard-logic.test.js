@@ -6,6 +6,7 @@ import {
   cleanParty,
   draftFromParty,
   firstInvalidStep,
+  hasUnfinishedDraft,
   gameProblems,
   joinNames,
   makeGuestList,
@@ -120,6 +121,7 @@ test('wizard: secrets snapshot restores a cancelled edit', () => {
 
 test('wizard: validation per step', () => {
   const draft = sampleDraft();
+  for (const g of draft.party.guests) g.secrets['3'] = `Mission for ${g.name}`;
   eq(validateDraft(draft), { setup: [], theme: [], guests: [], games: [], finish: [] });
   draft.party.date = '2019-12-31';
   eq(validateStep(draft, 'setup').length, 1, 'a date the code cannot hold');
@@ -217,7 +219,7 @@ test('wizard: open party switching names what goes, removes it, and keeps open t
   eq(firstInvalidStep(draft), null);
 
   draft.party.games.push({ id: '5', type: 'santa', name: 'Santa', lock: null, def: {} });
-  eq(validateStep(draft, 'games').includes('Santa needs a guest list. Remove it or switch to Guest list.'), true, 'personal games are refused');
+  eq(validateStep(draft, 'games').includes('Santa needs a guest list. Remove it or switch to Guest List.'), true, 'personal games are refused');
   draft.party.games.pop();
 
   draft.party.guests = [{ name: 'Stray', key: 'SSS', secrets: {} }];
@@ -279,4 +281,16 @@ test('wizard keeps "wait for the party day" through save, edit and revive, only 
   const host = await (await openParty(await encodeParty(cleanParty(party), '1234'))).asHost('1234');
   eq(draftFromParty(host, '1234').party.wait, true, 'edit keeps it');
   eq(reviveDraft({ party, pin: '1234' }).party.wait, true, 'revive keeps it');
+});
+
+test('wizard logic: one rule for an unfinished draft', () => {
+  const blank = newDraft('abc123');
+  eq(hasUnfinishedDraft(null), false);
+  eq(hasUnfinishedDraft(blank), false, 'an untouched draft is not worth keeping');
+  eq(hasUnfinishedDraft({ ...blank, party: { ...blank.party, name: '  ' } }), false);
+  eq(hasUnfinishedDraft({ ...blank, party: { ...blank.party, name: 'Pizza' } }), true);
+  eq(hasUnfinishedDraft({ ...blank, party: { ...blank.party, date: '2027-01-01' } }), true);
+  eq(hasUnfinishedDraft({ ...blank, party: { ...blank.party, games: [{ id: 'a' }] } }), true);
+  eq(hasUnfinishedDraft({ ...blank, party: { ...blank.party, guests: [{ name: 'A' }] } }), true);
+  eq(hasUnfinishedDraft({ ...blank, editing: true }), true, 'an edit in progress counts');
 });

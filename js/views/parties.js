@@ -1,7 +1,9 @@
 // My parties: every party on this phone, upcoming and past, with remove and backup.
 import { confirmDialog } from '../ui/modal.js';
-import { card, emptyState, infoTip, screenHeader } from '../ui/parts.js';
-import { formatPartyDate, splitParties, todayKey } from '../components/parties-logic.js';
+import { emptyState, infoTip, screenHeader } from '../ui/parts.js';
+import { splitParties } from '../components/parties-logic.js';
+import { partyCard } from '../components/party-card.js';
+import { todayKey } from '../core/time.js';
 import { shareText } from '../ui/share.js';
 import { a, classes, div, iconButton, labeledButton, newId } from '../core/dom.js';
 import { evt } from '../core/events.js';
@@ -12,8 +14,6 @@ import { fillPartyGlyphs } from '../data/session.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
-
-const DEFAULT_GLYPH = '🎉'; // until a party saved before glyphs were kept is filled in
 
 const STR = {
   upcoming: 'Upcoming',
@@ -54,7 +54,7 @@ export function mount(root) {
       const row = div({ class: 'parties-row', role: 'listitem' });
       const del = iconButton(iconId.trashCan, STR.remove(name));
       del.addEventListener(evt.click, () => remove(party));
-      row.append(card({ glyph: party.glyph || DEFAULT_GLYPH, title: name, sub: formatPartyDate(party.date) || STR.noDate, href: routes.party(party.id) }), del);
+      row.append(partyCard(party, STR.noDate), del);
       rows.append(row);
     }
     box.append(div({ class: 'section-label', id: labelId }, title), rows);

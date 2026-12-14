@@ -5,8 +5,7 @@ import { randomInt } from '../core/math.js';
 import { holdWakeLock } from '../core/wakelock.js';
 import { countUp, TIMING } from '../core/feel.js';
 import { feel } from '../data/juice.js';
-import { turnTimer } from '../core/turn-timer.js';
-import { endGame, liveRegion, paintTension } from '../ui/game-kit.js';
+import { liveRegion, resultSlot, turnClock } from '../ui/game-kit.js';
 import { rollScore, shakeTimeUp, swapWord, validateWords, wordsEditor } from './word-turns.js';
 import {
   ANSWER,
@@ -29,6 +28,8 @@ import {
   progress,
 } from './headbands-logic.js';
 
+const END_HOLD_MS = 600;
+
 const STR = {
   hint: 'Words, names or phrases for the guesser. One phone is passed around: the guesser holds it on their forehead, screen facing friends, who shout clues. Tilt down (or tap the right side) for correct, tilt up (or tap the left side) to pass.',
   placeholder: 'Word or name',
@@ -45,7 +46,8 @@ const STR = {
   getReady: 'Put the phone on your forehead',
   correct: 'Correct',
   pass: 'Pass',
-  endTurn: 'End turn',
+  endTurn: 'End Turn',
+  endTurnHold: 'Hold to end the turn',
   timerLabel: 'Time left',
   score: (n) => `${n} correct`,
   timesUp: "Time's up",
@@ -107,6 +109,8 @@ function play(root, ctx) {
   const box = div('stack center headbands-play');
   const live = liveRegion();
   root.replaceChildren(box, live.el);
+  const endHost = div('result-slot');
+  const endCard = resultSlot(endHost, ctx, { place: 'append' });
 
   function persist() {
     ctx.save({ u: saved.u, s: saved.s });
@@ -131,7 +135,7 @@ function play(root, ctx) {
     const parts = [p('headbands-how', STR.how1), p('headbands-how', STR.how2)];
     if (saved.s.length) {
       const best = bestScore(saved.s);
-      parts.push(endGame({
+      endCard.show({
         glyph: RESULT_GLYPH,
         title: STR.resultsTitle,
         stats: [
@@ -140,7 +144,8 @@ function play(root, ctx) {
           { label: STR.statTurns, value: saved.s.length },
         ],
         share: { title: STR.resultsTitle, text: shareText(ctx.partyName, best) },
-      }));
+      });
+      parts.push(endHost);
     }
     parts.push(start);
     if (lastScore !== null) parts.unshift(h2('headbands-result', STR.score(lastScore)));
@@ -150,6 +155,7 @@ function play(root, ctx) {
   async function onStart() {
     if (phase !== PHASE.ready) return;
     phase = PHASE.count;
+    endCard.clear(); // the next ready screen gets a fresh card with the new turn counted in
     const Orientation = globalThis.DeviceOrientationEvent;
     const asking = typeof Orientation?.requestPermission === 'function' ? Orientation.requestPermission() : null;
     try {
@@ -192,15 +198,7 @@ function play(root, ctx) {
   const timerNode = div({ class: 'headbands-timer', role: 'timer', 'aria-label': STR.timerLabel });
   const scoreNode = div({ class: 'headbands-live', 'aria-hidden': 'true' });
   const stage = div('headbands-stage');
-  const clock = turnTimer({
-    seconds: length,
-    signal: life.signal,
-    onTick: (secs) => {
-      timerNode.textContent = String(secs);
-      paintTension(timerNode, secs);
-    },
-    onEnd: timeUp,
-  });
+  const clock = turnClock({ node: timerNode, seconds: length, signal: life.signal, onEnd: timeUp });
 
   function refresh() {
     wordNode.textContent = words[current] ?? '';
@@ -214,7 +212,27 @@ function play(root, ctx) {
     okBtn.addEventListener(evt.click, () => answer(true));
     const end = plainButton(icon(iconId.xmark), 'headbands-end');
     end.setAttribute('aria-label', STR.endTurn);
-    end.addEventListener(evt.click, endTurn);
+    // A short hold, so a stray tap from the forehead cannot end the turn. Keyboard activation (detail 0) ends at once.
+    let holdTimer = 0;
+    const cancelHold = () => {
+      clearTimeout(holdTimer);
+      holdTimer = 0;
+      end.classList.remove('holding');
+    };
+    end.addEventListener(evt.pointerdown, () => {
+      end.classList.add('holding');
+      holdTimer = setTimeout(() => {
+        cancelHold();
+        endTurn();
+      }, END_HOLD_MS);
+    });
+    end.addEventListener(evt.pointerup, cancelHold);
+    end.addEventListener(evt.pointercancel, cancelHold);
+    end.addEventListener('pointerleave', cancelHold);
+    end.addEventListener(evt.click, (e) => {
+      if (e.detail === 0) endTurn();
+    });
+    end.title = STR.endTurnHold;
     const top = div('headbands-top');
     top.append(timerNode, scoreNode);
     stage.className = 'headbands-stage';

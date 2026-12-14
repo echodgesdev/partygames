@@ -1,5 +1,5 @@
 import { test, eq } from '../harness.js';
-import { BUILT_IN_PLACES, checkGuests, dealRounds, placesOf, spyNames } from '../../js/games/spy-logic.js';
+import { BUILT_IN_PLACES, checkGuests, dealRounds, placesOf, spyNames, readState } from '../../js/games/spy-logic.js';
 
 function seeded(seed) {
   let s = seed;
@@ -66,4 +66,17 @@ test('spy: done once a secret was revealed', () => {
   eq(spyDone({}, null), false);
   eq(spyDone({}, { o: 1 }), false);
   eq(spyDone({}, { o: 0, s: 1 }), true);
+});
+
+test('spy: readState gives a valid state for any saved input and keeps good ones', () => {
+  const bad = [null, undefined, {}, [], 'x', 7, NaN, true, { o: 'a', s: 'b', r: {}, e: 5, n: -1 }, { o: 99, s: -4, e: [null, 3, [9, 'x'], [0, [1, null]], [0, []]] }, { o: { a: [] }, e: { x: 1 } }];
+  for (const input of bad) {
+    const out = readState(input, 3);
+    eq(Number.isInteger(out.o) && out.o >= 0 && out.o < 3, true, 'o in range');
+    eq(out.s === undefined || out.s === 1, true, 's flag');
+  }
+  eq(readState({ o: 2, s: 1 }, 3), { o: 2, s: 1 });
+  eq(readState({ o: 1 }, 3), { o: 1 });
+  eq(readState({ o: 3 }, 3), { o: 0 });
+  eq(readState({ o: 2, junk: 1 }, 3), { o: 2 });
 });

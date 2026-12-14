@@ -5,7 +5,7 @@ import { iconId } from '../core/icons.js';
 import { confirmDialog } from '../ui/modal.js';
 import { liveRegion } from '../ui/game-kit.js';
 import { feel } from '../data/juice.js';
-import { listEditor } from '../ui/list-editor.js';
+import { namesEditor } from '../ui/list-editor.js';
 import { isValidOrder, newOrder, nextUp, orderFrom, toggleGone } from './elephant-logic.js';
 
 const GIFT = '🎁';
@@ -21,7 +21,7 @@ const STR = {
   replaceMessage: 'This replaces the names you have typed with the guest list.',
   replace: 'Replace',
   fewer: 'Add at least 2 names',
-  empty: 'No participants yet.',
+  empty: 'No guests yet.',
   hostNote: 'Read the order out loud. Tap a name when they have had their turn.',
   guestNote: 'The host will call out the order.',
   reshuffle: 'Reshuffle',
@@ -50,37 +50,15 @@ function validate(def) {
 }
 
 function editor(def, onChange, ctx) {
-  const box = div('stack tight');
-  let current = def?.p ?? [];
-  const copy = labeledButton(iconId.users, STR.copy);
-  const holder = div();
-  function mountList(items) {
-    holder.replaceChildren(listEditor({
-      items,
-      placeholder: STR.placeholder,
-      addLabel: STR.add,
-      maxLength: 40,
-      onChange: (next) => {
-        current = next;
-        onChange({ p: next });
-      },
-    }));
-  }
-  copy.addEventListener(evt.click, async () => {
-    const guestNames = (ctx?.guests ?? []).map((g) => g.name.trim()).filter(Boolean);
-    if (!guestNames.length) return;
-    if (current.some((n) => n.trim()) && !(await confirmDialog({
-      title: STR.replaceTitle,
-      message: STR.replaceMessage,
-      confirmLabel: STR.replace,
-    }))) return;
-    current = guestNames;
-    mountList(current);
-    onChange({ p: current });
+  return namesEditor({
+    items: def?.p ?? [],
+    names: () => (ctx?.guests ?? []).map((g) => g.name),
+    placeholder: STR.placeholder,
+    addLabel: STR.add,
+    maxLength: 40,
+    fill: { label: STR.copy, title: STR.replaceTitle, message: STR.replaceMessage, confirm: STR.replace },
+    onChange: (next) => onChange({ p: next }),
   });
-  mountList(current);
-  box.append(copy, holder);
-  return box;
 }
 
 // Shows the names one by one (on open and after a reshuffle). Resolves when done or aborted.

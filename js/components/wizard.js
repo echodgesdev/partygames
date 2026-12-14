@@ -34,6 +34,7 @@ import {
   splitNames,
   validateStep,
 } from './wizard-logic.js';
+import { plural } from '../core/math.js';
 
 const STR = {
   steps: { setup: 'Party Setup', theme: 'Theme', guests: 'Guests', games: 'Games', finish: 'Finish' },
@@ -43,15 +44,15 @@ const STR = {
   editWarning: 'Changes make a new QR code. Every guest must scan again.',
   editWarningMore: 'Guests keep their keys, and their progress in games you did not change.',
   sizeCaption: (pct) => `${pct}% of the QR code used`,
-  sizeWaiting: 'Measuring the QR code...',
+  sizeWaiting: 'Measuring the QR code…',
   sizeDense: 'The QR code will be dense. Print it full-page and test a scan before the party.',
   sizeTooBig: 'This party is too big for one QR code. What costs space: long missions, many or long trivia questions, long picture addresses, and long lists. Shorten or remove some, then try again.',
   partyName: 'Party name',
   partyNameLabel: 'Party Name',
-  partyNameHint: 'Keep it short: it is printed on the door sign.',
+  partyNameHint: 'Keep it short: it is printed on the QR poster.',
   date: 'Date',
   partyDate: 'Party date',
-  dateHint: 'Shows the party under Coming up until the day has passed.',
+  dateHint: 'Shows the party under Coming Up until the day has passed.',
   wait: 'Lock Games Until The Party Day',
   waitHint: 'Send the link early. Guests can join now and see a countdown, and the games open on party day. You can always play them yourself.',
   madeOne: 'Already made one?',
@@ -65,7 +66,7 @@ const STR = {
   guestsHint: (games) => `Each guest gets a 3-character key to unlock their own screen. Paste several names (one per line) to add them all. Guests are optional unless you add ${games}.`,
   guestsNeeded: (games) => `${games} needs guests.`,
   noGuests: 'No guests yet.',
-  guestCount: (n) => `${n} guest${n === 1 ? '' : 's'}`,
+  guestCount: (n) => `${n} ${plural(n, 'guest')}`,
   keyLabel: 'Key',
   newKey: (name) => `Make a new key for ${name}`,
   newKeyTitle: (name) => `New Key For ${name}?`,
@@ -77,7 +78,7 @@ const STR = {
   removeMessage: 'Their key stops working and any secret missions written for them are deleted.',
   removeGo: 'Remove',
   mode: 'Who Can Play',
-  modeHint: 'Guest list: each guest gets a key, so you can add secret games (missions, Secret Santa, roles). Open party: anyone with the link plays, no keys to hand out.',
+  modeHint: 'Guest List: each guest gets a key, so you can add secret games (missions, Secret Santa, roles). Open Party: anyone with the link plays, no keys to hand out.',
   modeList: 'Guest List',
   modeOpen: 'Open Party',
   openLine: 'Anyone with the link can play; no keys.',
@@ -87,7 +88,7 @@ const STR = {
   sumOpen: 'Open Party',
   pin: 'Host PIN',
   pinPlaceholder: '4-6 characters',
-  pinHint: 'You type this PIN to open the host screens: answer keys, missions and access keys. Do not share it.',
+  pinHint: 'You type this PIN to open the host screens: answer keys, missions and access codes. Do not share it.',
   caption: 'Party Tagline',
   captionField: 'Party tagline',
   captionPlaceholder: 'e.g. Merry Christmas!',
@@ -98,7 +99,7 @@ const STR = {
   replaceTitle: 'Replace Your Games?',
   replaceMessage: (n) => `This swaps your ${n === 1 ? 'game' : `${n} games`}, the theme and the tagline for the template's.`,
   replaceGo: 'Replace',
-  captionHint: `Printed under the party name on the Photo Booth strip (the camera button at the top). Guests take ${MAX_PHOTOS} photos and save them with the party name, this tagline and the date. Optional.`,
+  captionHint: `Printed under the party name on the Photo Booth print (the camera button at the top). Guests take ${MAX_PHOTOS} photos and save them with the party name, this tagline and the date. Optional.`,
   summary: 'Summary',
   sumName: 'Party',
   sumTheme: 'Theme',
@@ -160,8 +161,8 @@ export function stepIndicator(current, reachable, go) {
   return list;
 }
 
-// A label (with an optional info tip) over a control, for full-width page fields (labeledField is sized for modal rows).
-export function labeledField(text, control, tip = '') {
+// A label (with an optional info tip) over a control, for full-width page fields (pageField is sized for modal rows).
+export function pageField(text, control, tip = '') {
   const box = div('stack tight wizard-field');
   box.append(tip ? tipLabel(text, tip) : div('section-label', text), control);
   return box;
@@ -301,12 +302,12 @@ export function setupStep(draft, change) {
     row.append(span('muted', STR.madeOne), edit);
     box.append(row);
   }
-  if (templates) box.append(labeledField(STR.startFrom, templates.row, STR.startFromHint));
+  if (templates) box.append(pageField(STR.startFrom, templates.row, STR.startFromHint));
   box.append(
-    labeledField(STR.partyNameLabel, name, STR.partyNameHint),
-    labeledField(STR.date, date, STR.dateHint),
+    pageField(STR.partyNameLabel, name, STR.partyNameHint),
+    pageField(STR.date, date, STR.dateHint),
     waitRow,
-    labeledField(STR.caption, caption, STR.captionHint),
+    pageField(STR.caption, caption, STR.captionHint),
   );
   return box;
 }
@@ -327,7 +328,7 @@ export function themeStep(draft, change) {
       change();
     },
   });
-  box.append(labeledField(STR.theme, picker, STR.themeHint));
+  box.append(pageField(STR.theme, picker, STR.themeHint));
   return box;
 }
 
@@ -491,6 +492,6 @@ export function finishStep(draft, change) {
     row.append(main);
     summary.append(row);
   }
-  box.append(labeledField(STR.pin, pin, STR.pinHint), div('section-label', STR.summary), summary);
+  box.append(pageField(STR.pin, pin, STR.pinHint), div('section-label', STR.summary), summary);
   return { el: box, focus: () => (draft.pin ? null : pin.focus()) };
 }

@@ -6,8 +6,8 @@ const TODAY = '2026-12-09';
 test('tv: the date line', () => {
   eq(tvDateLine('2026-12-09', TODAY), 'Tonight!');
   eq(tvDateLine('2026-12-10', TODAY), 'Tomorrow');
-  eq(tvDateLine('2026-12-19', TODAY), 'Sat 19 Dec 2026');
-  eq(tvDateLine('2026-12-01', TODAY), 'Tue 1 Dec 2026');
+  eq(tvDateLine('2026-12-19', TODAY), 'Sat, Dec 19, 2026');
+  eq(tvDateLine('2026-12-01', TODAY), 'Tue, Dec 1, 2026');
   eq(tvDateLine('', TODAY), '');
 });
 

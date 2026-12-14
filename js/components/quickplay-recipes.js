@@ -1,5 +1,5 @@
 // Quick Play recipes ("ghost templates"): ready-made parties the Quick Play seed builds from. They are not offered in
-// the wizard. DOM-free data; demo-logic.js turns a seed into a party (demoParty) and test/quickplay.test.js checks every
+// the wizard. DOM-free data; quickplay-logic.js turns a seed into a party (quickPlayParty) and test/quickplay.test.js checks every
 // recipe. Content lives beside this file: quickplay-everyday.js (any time of year), quickplay-christmas.js and
 // quickplay-seasonal.js (other holidays and seasons).
 //

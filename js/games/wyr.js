@@ -1,9 +1,8 @@
-import { button, div, labeledButton, li, p, plainButton, span, ul } from '../core/dom.js';
+import { button, div, labeledButton, li, p, plainButton, span, ul, replayClass } from '../core/dom.js';
 import { feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { liveRegion, resultSlot } from '../ui/game-kit.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
-import { confirmDialog } from '../ui/modal.js';
 import { listEditor } from '../ui/list-editor.js';
 import { meter } from '../ui/parts.js';
 import { toast } from '../ui/toast.js';
@@ -27,6 +26,7 @@ import {
   wyrSeed,
   progress,
 } from './wyr-logic.js';
+import { plural } from '../core/math.js';
 
 const STARTERS = [
   ['Be able to fly', 'Be able to turn invisible'],
@@ -47,7 +47,7 @@ const STARTERS = [
   ['Eat ice cream for every meal', 'Eat pancakes for every meal'],
   ['Have a rainbow-colored tail', 'Have wings like a butterfly'],
   ['Be able to teleport', 'Be able to read minds'],
-  ['Live without music', 'Live without films'],
+  ['Live without music', 'Live without movies'],
   ['Have a snow day every week', 'Have a beach day every week'],
   ['Be famous for something silly', 'Be unknown but incredibly happy'],
   ['Have a giant slide instead of stairs', 'Have a fireman pole instead of stairs'],
@@ -66,7 +66,7 @@ const STR = {
   placeholderB: 'Option B',
   add: 'Add Question',
   starters: 'Add Starter Questions',
-  startersAdded: (n) => `Added ${n} starter ${n === 1 ? 'question' : 'questions'}`,
+  startersAdded: (n) => `Added ${n} starter ${plural(n, 'question')}`,
   startersNone: 'Starter questions are already in the list',
   hint: 'Each row is a "would you rather" with two options, A and B. Add at least 3. Each guest sees them in their own order. Tap "Add Starter Questions" for a family-friendly set.',
   empty: 'This game has no questions yet.',
@@ -87,10 +87,9 @@ const STR = {
   summaryTitle: 'Your Picks',
   noPicks: 'You did not pick any. Go back to try some!',
   pickedOver: (a, b) => `${a} (over ${b})`,
-  again: 'Start again',
-  againTitle: 'Start again?',
+  againTitle: 'Play Again?',
   againMessage: 'This clears your picks and goes back to the first question.',
-  againConfirm: 'Start again',
+  againConfirm: 'Play Again',
 };
 
 const LETTERS = ['A', 'B'];
@@ -183,10 +182,10 @@ function play(root, ctx) {
 
   const summaryHead = div('section-label', STR.summaryTitle);
   const list = ul('wyr-list');
-  const again = button(STR.again, STR.again, 'wyr-again');
   const finish = div('wyr-finish');
   const cardSlot = div('wyr-card-slot');
-  finish.append(cardSlot, summaryHead, list, again);
+  finish.append(cardSlot, summaryHead, list);
+  const endCard = resultSlot(cardSlot, ctx, { place: 'append' });
 
   // Only this phone's picks exist (phones never talk), so the card counts picks and skips, nothing about the room.
   function renderCard() {
@@ -194,15 +193,17 @@ function play(root, ctx) {
     const skipped = count - picked;
     const stats = [{ label: STR.statPicked, value: picked }];
     if (skipped > 0) stats.push({ label: STR.statSkipped, value: skipped });
-    cardSlot.replaceChildren(
-      endGame({
-        glyph: '🤷',
-        title: STR.resultsTitle,
-        sub: STR.resultsSub,
-        stats,
-        share: { title: STR.resultsTitle, text: shareText(ctx.partyName, picked) },
-      }),
-    );
+    endCard.show({
+      glyph: '🤷',
+      title: STR.resultsTitle,
+      sub: STR.resultsSub,
+      stats,
+      share: { title: STR.resultsTitle, text: shareText(ctx.partyName, picked) },
+      again: {
+        onAgain: () => commit([], 0),
+        confirm: { title: STR.againTitle, message: STR.againMessage, confirmLabel: STR.againConfirm, danger: true },
+      },
+    });
   }
 
   function renderSummary() {
@@ -231,6 +232,7 @@ function play(root, ctx) {
       if (fresh) renderCard();
       return;
     }
+    endCard.clear();
     const q = order[pos];
     const mine = pickOf(picks, q);
     sides.forEach(({ node, text }, s) => {
@@ -246,9 +248,7 @@ function play(root, ctx) {
     nextBtn.classList.toggle('primary', mine !== null);
     backBtn.disabled = pos === 0;
     if (fresh) {
-      card.classList.remove('wyr-in');
-      void card.offsetWidth;
-      card.classList.add('wyr-in');
+      replayClass(card, 'wyr-in');
     }
   }
 
@@ -277,14 +277,8 @@ function play(root, ctx) {
     feel('tap');
     commit(picks, prevPosition(pos));
   };
-  const onAgain = async () => {
-    const ok = await confirmDialog({ title: STR.againTitle, message: STR.againMessage, confirmLabel: STR.againConfirm, danger: true });
-    if (ok) commit([], 0);
-  };
-
   nextBtn.addEventListener(evt.click, onNext);
   backBtn.addEventListener(evt.click, onBack);
-  again.addEventListener(evt.click, onAgain);
 
   box.append(live.el, bar.el, card, finish);
   root.replaceChildren(box);

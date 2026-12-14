@@ -26,7 +26,7 @@ const PROMPTS = Array.from({ length: 40 }, (_, i) => `Prompt ${i}`);
 
 test('bingo: module identity', () => {
   eq([game.type, game.label, game.icon], ['bingo', 'People Bingo', '🎯']);
-  eq(game.blank(), { i: [] });
+  eq(game.blank(), { i: [], n: 4 });
 });
 
 test('bingo: sizes and prompts needed', () => {

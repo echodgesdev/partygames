@@ -2,9 +2,9 @@ import { button, div, h2, li, p, span, strong, ul } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { feel } from '../data/juice.js';
 import { countUp } from '../core/feel.js';
-import { turnTimer, WARN_SECONDS } from '../core/turn-timer.js';
-import { endGame, liveRegion, paintTension } from '../ui/game-kit.js';
-import { randomInt } from '../core/math.js';
+import { WARN_SECONDS } from '../core/turn-timer.js';
+import { liveRegion, resultSlot, turnClock } from '../ui/game-kit.js';
+import { randomInt, plural } from '../core/math.js';
 import { confirmDialog } from '../ui/modal.js';
 import { rollScore, shakeTimeUp, swapWord, validateWords, wordsEditor } from './word-turns.js';
 import {
@@ -37,7 +37,7 @@ const STR = {
   tooLong: `Words can be up to ${MAX_WORD} characters`,
   badSeconds: 'Pick a turn length from the list',
   passPhone: 'Pass the phone to the next actor',
-  wordsLeft: (n) => `${n} ${n === 1 ? 'word' : 'words'} left`,
+  wordsLeft: (n) => `${n} ${plural(n, 'word')} left`,
   start: 'Start Turn',
   gotIt: 'Got It',
   skip: 'Skip',
@@ -45,13 +45,13 @@ const STR = {
   timesUp: (n) => `Time's up — ${n} correct`,
   recent: 'Recent Turns',
   allPlayed: 'All Words Played',
-  again: 'Shuffle And Start Again',
+  again: 'Shuffle And Start Over',
   timesUpShort: "Time's up",
   allTitle: 'All Words Played',
   statBest: 'Best Turn',
   statLast: 'Last Turn',
   statTurns: 'Turns Played',
-  againTitle: 'Shuffle And Start Again?',
+  againTitle: 'Shuffle And Start Over?',
   againMessage: 'Every word goes back in the pile and played words are forgotten.',
   empty: 'This game has no words yet.',
   keyTitle: (n) => `${n} words`,
@@ -60,7 +60,7 @@ const STR = {
   nextWord: (w) => `Next word: ${w}`,
   gotAnnounce: (n) => `Got it. ${n} correct.`,
   skipAnnounce: 'Skipped.',
-  secondsLeft: (n) => `${n} seconds left`,
+  secondsLeft: (n) => `${n} ${plural(n, 'second')} left`,
   timeUpAnnounce: (n) => `Time's up. ${n} correct this turn.`,
   allDoneAnnounce: (n) => `All words played. ${n} correct this turn.`,
 };
@@ -97,14 +97,14 @@ function play(root, ctx) {
   const wordNode = strong('charades-word');
   const scoreNode = div('charades-score muted');
   root.replaceChildren(box, live.el);
-  const clock = turnTimer({
+  const endHost = div('result-slot');
+  const endCard = resultSlot(endHost, ctx, { place: 'append' });
+  const clock = turnClock({
+    node: timerNode,
     seconds: length,
     signal: life.signal,
-    onTick: (secs) => {
-      timerNode.textContent = String(secs);
-      paintTension(timerNode, secs);
-    },
-    onWarn: () => live.say(STR.secondsLeft(WARN_SECONDS)),
+    say: live.say,
+    warnText: STR.secondsLeft(WARN_SECONDS),
     onEnd: timeUp,
   });
 
@@ -159,7 +159,7 @@ function play(root, ctx) {
 
   function finishCard() {
     const turns = saved.s.length;
-    return endGame({
+    endCard.show({
       glyph: FINISH_GLYPH,
       title: STR.allTitle,
       stats: [
@@ -169,6 +169,7 @@ function play(root, ctx) {
       ],
       share: { title: STR.allTitle, text: shareText(ctx.partyName, bestTurn(saved.s)) },
     });
+    return endHost;
   }
 
   function renderAllDone() {
@@ -184,6 +185,7 @@ function play(root, ctx) {
       if (!ok || disposed) return;
       saved = { u: [], s: saved.s };
       last = null;
+      endCard.clear();
       persist();
       renderReady();
     });

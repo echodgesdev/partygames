@@ -6,7 +6,7 @@
 }
 
 .host-key {
-  font-size: 20px;
+  font-size: var(--fs-xl);
 }
 
 .host-key.masked {
@@ -15,7 +15,7 @@
 
 .host-code {
   color: var(--accent);
-  font-size: 32px;
+  font-size: var(--fs-4xl);
 }
 
 .host-actions {
@@ -26,7 +26,7 @@
 
 /* The QR screen (also the first screen after the wizard): everything fits above the host bar */
 .host-qr {
-  --qr-max: min(280px, 36dvh);
+  --qr-max: min(260px, 32dvh); /* a little smaller to make room for the version line */
   gap: 10px;
 }
 
@@ -43,10 +43,20 @@
   }
 }
 
+.host-qr-version {
+  margin: 0;
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
 .host-qr-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
+}
+
+.host-qr-actions.has-tv {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .host-qr-actions .btn.tile {
@@ -56,7 +66,7 @@
 
 .host-qr-go {
   min-height: 52px;
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }
 
 .host-qr-go .fa {
@@ -106,10 +116,9 @@
 }
 
 .host-guest-name {
-  font-size: 32px;
+  font-size: var(--fs-4xl);
   font-weight: 700;
   line-height: 1.15;
-  overflow-wrap: anywhere;
 }
 
 /* The QR takes the height left after the name, key, note and buttons */

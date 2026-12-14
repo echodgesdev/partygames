@@ -1,9 +1,9 @@
 /* App header (ui/parts.js headerBar): the sticky toolbar with its back pill and tools pill, and the title row with sparkles. */
 .hdr {
-  --hover: rgba(255, 255, 255, 0.1);
+  --hover: color-mix(in srgb, var(--nav-fg) 10%, transparent);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: var(--z-sticky);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -21,7 +21,7 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: var(--tracking);
   overflow: hidden;
@@ -45,12 +45,6 @@
 
 .hdr .btn.danger {
   color: var(--nav-danger);
-}
-
-.hdr-alert {
-  color: var(--nav-danger);
-  font-size: 12px;
-  font-weight: 700;
 }
 
 .hdr-actions {
@@ -102,7 +96,7 @@
 
 .hdr-tools {
   background: var(--accent-grad);
-  box-shadow: 0 2px 12px color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: var(--glow);
 }
 
 .hdr .hdr-tools .btn {
@@ -132,10 +126,9 @@
 .hdr-head .hdr-title {
   flex: none;
   max-width: 100%;
-  font-size: 26px;
+  font-size: var(--fs-3xl);
   line-height: 1.15;
   white-space: normal;
-  overflow-wrap: anywhere;
 }
 
 /* Game screens (compact): the same title under the toolbar, smaller and on one line, so the game keeps its room. */
@@ -148,7 +141,7 @@
 }
 
 .compact .hdr-head .hdr-title {
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -173,15 +166,15 @@
 .hdr-sparkle {
   position: absolute;
   color: var(--accent-2);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1;
   pointer-events: none;
-  animation: hdr-twinkle 2.6s ease-in-out infinite;
+  animation: twinkle 2.6s ease-in-out infinite;
 }
 
 .hdr-sparkle:nth-of-type(1) { top: 0; left: 4px; }
 .hdr-sparkle:nth-of-type(2) { top: 2px; right: 2px; color: var(--accent); font-size: 10px; animation-delay: 0.9s; }
-.hdr-sparkle:nth-of-type(3) { bottom: 0; right: 10px; font-size: 15px; animation-delay: 1.7s; }
+.hdr-sparkle:nth-of-type(3) { bottom: 0; right: 10px; font-size: var(--fs-base); animation-delay: 1.7s; }
 
 .hdr-logo-title {
   display: flex;
@@ -195,22 +188,9 @@
   to { transform: scale(1.035); }
 }
 
-@keyframes hdr-twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 .hdr .btn.icon {
   padding: 0;
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }
 
 /* Sparkling party tools (party-bar.js): two glints twinkle on the Photo Booth camera until this phone has filled the reel
@@ -234,7 +214,7 @@
   line-height: 1;
   pointer-events: none;
   filter: drop-shadow(0 0 2px var(--accent-2));
-  animation: hdr-twinkle 2.4s ease-in-out infinite;
+  animation: twinkle 2.4s ease-in-out infinite;
 }
 
 .hdr-glint:nth-of-type(1) { top: 6px; right: 6px; }
@@ -243,11 +223,11 @@
 .hdr-glint:nth-of-type(4) { bottom: 5px; right: 5px; font-size: 9px; animation-delay: 1.8s; }
 
 /* Quick Play's QR: bigger glints at its four corners. */
-.hdr-qr .hdr-glint { font-size: 12px; }
+.hdr-qr .hdr-glint { font-size: var(--fs-xs); }
 .hdr-qr .hdr-glint:nth-of-type(1) { top: 2px; right: 2px; }
 .hdr-qr .hdr-glint:nth-of-type(2) { bottom: 2px; left: 2px; font-size: 10px; }
 .hdr-qr .hdr-glint:nth-of-type(3) { top: 2px; left: 3px; font-size: 9px; }
-.hdr-qr .hdr-glint:nth-of-type(4) { bottom: 2px; right: 3px; font-size: 11px; }
+.hdr-qr .hdr-glint:nth-of-type(4) { bottom: 2px; right: 3px; font-size: var(--fs-2xs); }
 
 @keyframes hdr-booth-glow {
   0%,
@@ -261,7 +241,7 @@
   left: calc(env(safe-area-inset-left) + var(--dock-gap));
   right: calc(env(safe-area-inset-right) + var(--dock-gap));
   bottom: calc(env(safe-area-inset-bottom) + var(--dock-gap));
-  z-index: 10;
+  z-index: var(--z-sticky);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -284,24 +264,24 @@
   gap: 4px;
   align-items: center;
   min-height: 52px;
-  padding: 6px;
+  padding: 4px 6px;
   border: 1px solid var(--glass-edge);
   border-radius: var(--r-lg);
   background: var(--accent-grad);
-  box-shadow: var(--shadow-lg), 0 2px 12px color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: var(--shadow-lg), var(--glow);
   color: var(--on-accent);
 }
 
 .host-dock .host-dock-btn {
   gap: 6px;
   min-width: 0;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 6px;
   border-radius: var(--r-pill);
   background: transparent;
   box-shadow: none;
   color: var(--on-accent);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -312,7 +292,7 @@
 
 .host-dock .fa {
   flex: none;
-  font-size: 16px;
+  font-size: var(--fs-input);
 }
 
 .host-dock-label {

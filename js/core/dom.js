@@ -126,3 +126,10 @@ export function iconLink(name, title, href, extra) {
   node.append(icon(name));
   return node;
 }
+
+// Restart a CSS animation: take off `add` (and any `remove` classes), force a reflow, then put `add` back.
+export function replayClass(node, add, ...remove) {
+  node.classList.remove(add, ...remove);
+  void node.offsetWidth;
+  node.classList.add(add);
+}

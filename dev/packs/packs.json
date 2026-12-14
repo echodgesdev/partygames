@@ -1,7 +1,7 @@
 [
   { "id": 1, "slug": "animals", "name": "Animals", "glyph": "🐘" },
   { "id": 2, "slug": "food", "name": "Food & Drink", "glyph": "🍕" },
-  { "id": 3, "slug": "house", "name": "Around The House", "glyph": "🏠" },
+  { "id": 3, "slug": "house", "name": "Around the House", "glyph": "🏠" },
   { "id": 4, "slug": "jobs", "name": "Jobs", "glyph": "💼" },
   { "id": 5, "slug": "sports", "name": "Sports", "glyph": "⚽" },
   { "id": 6, "slug": "movies", "name": "Movies & TV", "glyph": "🎬" },

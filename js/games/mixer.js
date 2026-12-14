@@ -1,7 +1,7 @@
-import { button, cls, div, input, li, p, plainButton, span, ul } from '../core/dom.js';
+import { button, cls, div, input, li, p, plainButton, span, ul, replayClass } from '../core/dom.js';
 import { feel } from '../data/juice.js';
 import { TIMING, wait } from '../core/feel.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { liveRegion, resultSlot } from '../ui/game-kit.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
 import { listEditor } from '../ui/list-editor.js';
@@ -29,6 +29,7 @@ import {
   validateDef,
   progress,
 } from './mixer-logic.js';
+import { plural } from '../core/math.js';
 
 const STARTERS = [
   'What is the best thing that happened to you this week?',
@@ -38,7 +39,7 @@ const STARTERS = [
   'What is a hobby you could talk about for an hour?',
   'What was your first job?',
   'What is your go-to karaoke song?',
-  'Which film can you watch over and over?',
+  'Which movie can you watch over and over?',
   'What is the best gift you have ever received?',
   'If you could have dinner with anyone, who would it be?',
   'What is your hidden talent?',
@@ -62,7 +63,7 @@ const STR = {
   placeholder: 'A question to ask someone',
   add: 'Add Question',
   starters: 'Add Starter Questions',
-  startersAdded: (n) => `Added ${n} starter ${n === 1 ? 'question' : 'questions'}`,
+  startersAdded: (n) => `Added ${n} starter ${plural(n, 'question')}`,
   startersNone: 'Starter questions are already in the list',
   hint: 'Questions guests use to start conversations. Each guest sees them in their own order. Tap "Add Starter Questions" for a warm, ready-made set.',
   empty: 'This game has no questions yet.',
@@ -158,6 +159,7 @@ function play(root, ctx) {
   card.append(lead, text, who, actions);
   const cheer = p('mixer-cheer', STR.allDone);
   const cardSlot = div('mixer-card-slot');
+  const end = resultSlot(cardSlot, ctx, { place: 'append' });
   const list = ul('mixer-list');
   const rows = questions.map((q, index) => {
     const tick = span('mixer-tick');
@@ -180,7 +182,7 @@ function play(root, ctx) {
     const finished = current === null;
     card.hidden = finished;
     cheer.hidden = !finished;
-    if (!finished) cardSlot.replaceChildren();
+    if (!finished) end.clear();
     if (!finished) text.textContent = questions[current];
     bar.set(asked.length / questions.length, STR.progress(asked.length, questions.length));
     rows.forEach(({ row, body }, index) => {
@@ -211,23 +213,19 @@ function play(root, ctx) {
 
   function showResults() {
     const met = peopleMet(asked);
-    cardSlot.replaceChildren(
-      endGame({
-        glyph: '💬',
-        title: STR.resultsTitle,
-        stats: [
-          { label: STR.statAsked, value: asked.length },
-          { label: STR.statMet, value: met },
-        ],
-        share: { title: STR.resultsTitle, text: shareText(ctx.partyName, asked.length, met) },
-      }),
-    );
+    end.show({
+      glyph: '💬',
+      title: STR.resultsTitle,
+      stats: [
+        { label: STR.statAsked, value: asked.length },
+        { label: STR.statMet, value: met },
+      ],
+      share: { title: STR.resultsTitle, text: shareText(ctx.partyName, asked.length, met) },
+    });
   }
 
   function slideIn() {
-    card.classList.remove('mixer-out', 'mixer-in');
-    void card.offsetWidth;
-    card.classList.add('mixer-in');
+    replayClass(card, 'mixer-in', 'mixer-out');
   }
 
   async function advance(nextAsked, nextCurrent) {

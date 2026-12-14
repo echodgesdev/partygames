@@ -12,6 +12,18 @@ export function randomInt(max) {
   return buf[0] % max;
 }
 
+// One random element of a list or string (crypto random, not seeded).
+export function randomItem(list) {
+  return list[randomInt(list.length)];
+}
+
+// A random string of `length` characters from `alphabet` (crypto random, not seeded).
+export function randomCode(length, alphabet) {
+  let s = '';
+  for (let i = 0; i < length; i++) s += randomItem(alphabet);
+  return s;
+}
+
 export function shuffle(list) {
   const out = [...list];
   for (let i = out.length - 1; i > 0; i--) {
@@ -50,4 +62,9 @@ export function seededShuffle(list, rand) {
     [out[i], out[j]] = [out[j], out[i]];
   }
   return out;
+}
+
+// `one` for exactly 1, otherwise `many` (default: one + 's'): plural(2, 'game') is 'games'.
+export function plural(n, one, many = `${one}s`) {
+  return n === 1 ? one : many;
 }

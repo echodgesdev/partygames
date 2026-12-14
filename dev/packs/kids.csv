@@ -6,7 +6,7 @@ Teacher,School,chwsx,Person who runs the classroom
 Cinderella,Stories,hsx,Fairy tale girl who lost a slipper
 Hide and seek,Kids Games,h,
 Pajamas,Bedtime,chwsx,Bedtime outfit
-Finger paint,Arts and Crafts,ch,
+Finger paint,Arts & Crafts,ch,
 Peanut butter and jelly,Kid Snacks,h,
 First steps,Milestones,ch,
 Hugging,Actions,chwsx,Wrapping arms around someone
@@ -18,7 +18,7 @@ Backpack,School,chsx,Carries books to school
 Snow White,Stories,h,
 Simon Says,Kids Games,ch,
 Nightlight,Bedtime,hsx,Small lamp that keeps the dark away
-Watercolor,Arts and Crafts,hsx,Paint that you mix with water
+Watercolor,Arts & Crafts,hsx,Paint that you mix with water
 Grilled cheese,Kid Snacks,h,
 First word,Milestones,h,
 Crying,Actions,chwsx,Tears falling
@@ -30,7 +30,7 @@ Pencil,School,chwsx,Wooden writing tool
 Goldilocks,Stories,hsx,Girl who tried three bowls of porridge
 Duck Duck Goose,Kids Games,ch,
 Bedtime story,Bedtime,h,
-Paintbrush,Arts and Crafts,chsx,Tool for spreading color
+Paintbrush,Arts & Crafts,chsx,Tool for spreading color
 Mac and cheese,Kid Snacks,h,
 First tooth,Milestones,h,
 Sneezing,Actions,chsx,Achoo!
@@ -42,7 +42,7 @@ Eraser,School,chwsx,Rubs out mistakes
 Little Red Riding Hood,Stories,h,
 Red Light Green Light,Kids Games,ch,
 Teddy bear hug,Bedtime,h,
-Glitter,Arts and Crafts,hwsx,Sparkly stuff for crafts
+Glitter,Arts & Crafts,hwsx,Sparkly stuff for crafts
 Chicken nuggets,Kid Snacks,h,
 Losing a tooth,Milestones,ch,
 Tickling,Actions,chsx,Wiggling fingers to cause giggles
@@ -54,7 +54,7 @@ Crayon,School,chwsx,Waxy coloring stick
 Three Little Pigs,Stories,h,
 Freeze tag,Kids Games,ch,
 Sleepover,Bedtime,hsx,Night at a friend's house
-Sticker,Arts and Crafts,chwsx,Peel-and-stick decoration
+Sticker,Arts & Crafts,chwsx,Peel-and-stick decoration
 Fish sticks,Kid Snacks,h,
 Learning to walk,Milestones,ch,
 Bouncing,Actions,chsx,Springing up and down
@@ -66,7 +66,7 @@ Notebook,School,hsx,Pad for writing notes
 Humpty Dumpty,Stories,ch,
 Capture the flag,Kids Games,ch,
 Goodnight kiss,Bedtime,h,
-Construction paper,Arts and Crafts,h,
+Construction paper,Arts & Crafts,h,
 Hot dog,Kid Snacks,h,
 Learning to read,Milestones,ch,
 Marching,Actions,chsx,Stepping in time like a band
@@ -78,7 +78,7 @@ Homework,School,hsx,Schoolwork done at home
 Jack and Jill,Stories,ch,
 Leapfrog,Kids Games,chsx,Game of jumping over bent backs
 Tuck in,Bedtime,ch,
-Safety scissors,Arts and Crafts,h,
+Safety scissors,Arts & Crafts,h,
 Pizza bagel,Kid Snacks,h,
 Riding a bike,Milestones,ch,
 Galloping,Actions,chsx,Running like a horse
@@ -90,7 +90,7 @@ Lunchbox,School,hsx,Carries a midday meal to school
 Little Bo Peep,Stories,ch,
 Hopscotch game,Kids Games,h,
 Sleepy,Bedtime,chwsx,Ready for bed
-Glue,Arts and Crafts,chwsx,Sticky craft stuff
+Glue,Arts & Crafts,chwsx,Sticky craft stuff
 Apple slices,Kid Snacks,h,
 Potty training,Milestones,h,
 Twirling,Actions,chsx,Spinning in a circle
@@ -102,7 +102,7 @@ Classroom,School,hsx,Where students learn
 Little Miss Muffet,Stories,ch,
 Jump rope game,Kids Games,h,
 Yawning,Bedtime,chwsx,Big open-mouthed sign of tiredness
-Macaroni art,Arts and Crafts,h,
+Macaroni art,Arts & Crafts,h,
 Applesauce,Kid Snacks,hsx,"Smooth, mashed fruit snack"
 Birthday,Milestones,chsx,Yearly day with cake and candles
 Stomping,Actions,chsx,"Walking with loud, heavy steps"
@@ -114,7 +114,7 @@ Chalkboard,School,hsx,Classroom's dark writing surface
 Old MacDonald,Stories,ch,
 Musical statues,Kids Games,h,
 Snoring,Bedtime,chwsx,Noisy sleep sound
-Pipe cleaner,Arts and Crafts,h,
+Pipe cleaner,Arts & Crafts,h,
 Goldfish crackers,Kid Snacks,h,
 Growing up,Milestones,h,
 Whispering,Actions,chsx,Speaking very quietly
@@ -123,10 +123,10 @@ Baby shower,Baby,ch,
 Toy car,Toys,ch,
 Climbing wall,Playground,h,
 Whiteboard,School,hsx,Wipe-clean board in a classroom
-Mary had a little lamb,Stories,ch,
+Mary Had a Little Lamb,Stories,ch,
 Pin the tail,Kids Games,ch,
 Dreaming,Bedtime,chsx,Seeing stories while asleep
-Pom-pom,Arts and Crafts,h,
+Pom-pom,Arts & Crafts,h,
 Animal crackers,Kid Snacks,h,
 Growth spurt,Milestones,h,
 Kissing,Actions,chwsx,Smooch
@@ -137,7 +137,7 @@ Recess bell,School,h,
 Twinkle Twinkle,Stories,h,
 Pass the parcel,Kids Games,h,
 Nightmare,Bedtime,chsx,Scary dream
-Googly eyes,Arts and Crafts,h,
+Googly eyes,Arts & Crafts,h,
 Graham cracker,Kid Snacks,h,
 Height chart,Milestones,h,
 Blinking,Actions,chsx,Opening and closing your eyes quickly
@@ -148,7 +148,7 @@ School bus,School,ch,
 Hickory Dickory Dock,Stories,ch,
 Follow the leader,Kids Games,ch,
 Pillow,Bedtime,chwsx,Soft head rest
-Origami,Arts and Crafts,chwsx,Japanese paper folding
+Origami,Arts & Crafts,chwsx,Japanese paper folding
 Fruit snacks,Kid Snacks,h,
 Learning to swim,Milestones,ch,
 Winking,Actions,chwsx,Closing one eye
@@ -159,7 +159,7 @@ Principal,School,hsx,Head of the school
 Itsy Bitsy Spider,Stories,ch,
 Red Rover,Kids Games,ch,
 Blanket,Bedtime,chwsx,Warm bed cover
-Paper airplane,Arts and Crafts,ch,
+Paper airplane,Arts & Crafts,ch,
 Juice box,Kid Snacks,h,
 Tying shoes,Milestones,ch,
 Pouting,Actions,chwsx,Sulking with your lip stuck out
@@ -170,7 +170,7 @@ Desk,School,hwsx,Student's table in class
 Row Row Row Your Boat,Stories,ch,
 Mother May I,Kids Games,ch,
 Slippers,Bedtime,chsx,Cozy indoor shoes
-Paper chain,Arts and Crafts,h,
+Paper chain,Arts & Crafts,h,
 Chocolate milk,Kid Snacks,h,
 Counting,Milestones,hsx,"One, two, three"
 Tiptoe,Actions,chwsx,Walk on your toes
@@ -181,7 +181,7 @@ Ruler,School,hwsx,Straight-edged measuring stick
 Baa Baa Black Sheep,Stories,ch,
 Sardines,Kids Games,hsx,Hide-and-seek where all squeeze together
 Bathrobe,Bedtime,hsx,Cozy wrap after a bath
-Coloring book,Arts and Crafts,h,
+Coloring book,Arts & Crafts,h,
 Cookies,Kid Snacks,chwsx,Baked treats with milk
 Sleeping through the night,Milestones,h,
 Sleeping,Actions,chsx,Out cold in bed
@@ -191,7 +191,7 @@ Scissors,School,chsx,Two blades used for snipping paper
 Jack Be Nimble,Stories,ch,
 Kick the can,Kids Games,h,
 Brushing teeth,Bedtime,ch,
-Colored pencils,Arts and Crafts,h,
+Colored pencils,Arts & Crafts,h,
 Milk and cookies,Kid Snacks,h,
 First day of school,Milestones,h,
 Eating,Actions,chwsx,Munching a meal
@@ -202,7 +202,7 @@ Glue stick,School,h,
 Wheels on the Bus,Stories,ch,
 Four square,Kids Games,h,
 Bubble bath,Bedtime,ch,
-Chalk,Arts and Crafts,hwsx,Sidewalk drawing stick
+Chalk,Arts & Crafts,hwsx,Sidewalk drawing stick
 Cupcake,Kid Snacks,chwsx,Little frosted cake
 Crawling baby,Milestones,h,
 Chewing,Actions,chwsx,Working your jaws on food
@@ -213,7 +213,7 @@ Markers,School,hwsx,Felt-tip coloring pens
 London Bridge,Stories,h,
 Dodgeball,Kids Games,chsx,Throwing game where you avoid hits
 Bunk bed,Bedtime,h,
-Easel,Arts and Crafts,hwsx,Stand that holds a painting
+Easel,Arts & Crafts,hwsx,Stand that holds a painting
 Popsicle,Kid Snacks,chsx,Frozen treat on a stick
 Sitting up,Milestones,ch,
 Splashing,Actions,chsx,Making water fly in the pool
@@ -224,7 +224,7 @@ Stapler,School,hwsx,Desk tool that clips pages together
 Pat-a-cake,Stories,ch,
 Kickball,Kids Games,chsx,Baseball-style game with a big rubber ball
 Sleeping bag,Bedtime,h,
-Paint palette,Arts and Crafts,h,
+Paint palette,Arts & Crafts,h,
 Ice cream cone,Kid Snacks,ch,
 Rolling over,Milestones,ch,
 Spinning,Actions,chsx,Going round and round
@@ -235,7 +235,7 @@ Textbook,School,hsx,Big school book
 Peter Pan,Stories,h,
 Tug of war,Kids Games,ch,
 Lullaby song,Bedtime,h,
-Clay,Arts and Crafts,chwsx,Soft earth you shape into pots
+Clay,Arts & Crafts,chwsx,Soft earth you shape into pots
 Cotton candy,Kid Snacks,ch,
 Waving,Milestones,chwsx,Friendly hand motion
 Wiggle,Actions,chwsx,Squirm side to side
@@ -246,7 +246,7 @@ Spelling bee,School,h,
 Pinocchio,Stories,chsx,Puppet whose nose grew
 Sack race,Kids Games,ch,
 Moon,Bedtime,hwsx,Glows in the night sky
-Pottery,Arts and Crafts,hwsx,Vases and bowls made of clay
+Pottery,Arts & Crafts,hwsx,Vases and bowls made of clay
 Lollipop,Kid Snacks,chsx,Candy on a stick
 Clapping,Milestones,chsx,Hands coming together for applause
 Flapping,Actions,chsx,Waving arms like wings
@@ -257,7 +257,7 @@ Show and tell,School,h,
 Rapunzel,Stories,hsx,Princess with very long hair
 Egg and spoon race,Kids Games,ch,
 Stars,Bedtime,hwsx,Twinkling night lights
-Collage,Arts and Crafts,hwsx,Art made by gluing pieces together
+Collage,Arts & Crafts,hwsx,Art made by gluing pieces together
 Gummy bears,Kid Snacks,h,
 Talking,Milestones,chwsx,Using your voice to chat
 Roaring,Actions,chwsx,Making a loud lion noise
@@ -268,7 +268,7 @@ Field trip,School,h,
 Sleeping Beauty,Stories,h,
 Three-legged race,Kids Games,ch,
 Sandman,Bedtime,hwsx,Sprinkles dreams at night
-Stencil,Arts and Crafts,hwsx,Cutout used to trace shapes
+Stencil,Arts & Crafts,hwsx,Cutout used to trace shapes
 Jelly beans,Kid Snacks,h,
 Smiling,Milestones,chwsx,Happy face
 Stretching,Actions,chsx,Reaching out long
@@ -279,7 +279,7 @@ Report card,School,h,
 Hansel and Gretel,Stories,h,
 Wheelbarrow race,Kids Games,ch,
 Nap,Bedtime,chsx,Short daytime snooze
-Stamp,Arts and Crafts,hwsx,Inked block that prints
+Stamp,Arts & Crafts,hwsx,Inked block that prints
 Pretzel,Kid Snacks,chwsx,Salty twisted snack
 Laughing,Milestones,chsx,Ha ha ha
 Shivering,Actions,chsx,Shaking from cold
@@ -290,7 +290,7 @@ Gold star,School,h,
 Gingerbread Man,Stories,h,
 Relay race,Kids Games,ch,
 Counting sheep,Bedtime,ch,
-Ink pad,Arts and Crafts,h,
+Ink pad,Arts & Crafts,h,
 Popcorn,Kid Snacks,chwsx,Movie snack that pops
 Walking,Milestones,chwsx,Putting one foot in front of the other
 Waddle,Actions,chwsx,Walk like a duck
@@ -301,7 +301,7 @@ Hall pass,School,h,
 Three Bears,Stories,h,
 Treasure hunt,Kids Games,ch,
 Lights out,Bedtime,h,
-Popsicle stick,Arts and Crafts,h,
+Popsicle stick,Arts & Crafts,h,
 Banana,Kid Snacks,chwsx,Yellow peeled fruit
 Dancing,Milestones,chwsx,Moving to music
 Slithering,Actions,chsx,Moving like a snake
@@ -312,7 +312,7 @@ Library,School,hwsx,Place to borrow books
 Big Bad Wolf,Stories,ch,
 Scavenger hunt,Kids Games,ch,
 Monster under the bed,Bedtime,h,
-Beads,Arts and Crafts,hwsx,Strung on a necklace
+Beads,Arts & Crafts,hwsx,Strung on a necklace
 Grapes,Kid Snacks,hwsx,Small fruit on a vine
 Singing,Milestones,chwsx,Making music with your voice
 Hopping frog,Actions,ch,
@@ -323,18 +323,18 @@ Cafeteria,School,hsx,School lunch room
 Ugly Duckling,Stories,h,
 Marco Polo,Kids Games,ch,
 Closet monster,Bedtime,h,
-Friendship bracelet,Arts and Crafts,h,
+Friendship bracelet,Arts & Crafts,h,
 Cheerios,Kid Snacks,hsx,Round oat cereal
 Big kid bed,Milestones,h,
 Bunny hop,Actions,ch,
 Baby bump,Baby,h,
-Walkie talkie,Toys,h,
+Walkie-talkie,Toys,h,
 Sprinkler,Playground,chsx,Lawn water spinner
 Gym class,School,h,
 Jack and the Beanstalk,Stories,h,
 Blind man's bluff,Kids Games,ch,
 Pillow fight,Bedtime,ch,
-Yarn,Arts and Crafts,hwsx,Wool strand for knitting
+Yarn,Arts & Crafts,hwsx,Wool strand for knitting
 Cereal,Kid Snacks,hwsx,Breakfast bowl crunch
 Training pants,Milestones,h,
 Crab walk,Actions,ch,
@@ -345,7 +345,7 @@ Art class,School,h,
 Puss in Boots,Stories,h,
 Hot potato,Kids Games,ch,
 Sleepwalking,Bedtime,chsx,Strolling while asleep
-Knitting,Arts and Crafts,chsx,Making a scarf with needles
+Knitting,Arts & Crafts,chsx,Making a scarf with needles
 Oatmeal,Kid Snacks,hwsx,Warm breakfast porridge
 Loose tooth,Milestones,ch,
 Snowman,Actions,chwsx,Frosty's kind
@@ -356,7 +356,7 @@ Music class,School,h,
 Rumpelstiltskin,Stories,hx,Fairy tale man who spun straw into gold
 Telephone,Kids Games,hsx,Whispering game down a line
 Night owl,Bedtime,h,
-Sewing,Arts and Crafts,chwsx,Stitching with needle and thread
+Sewing,Arts & Crafts,chwsx,Stitching with needle and thread
 Pancakes,Kid Snacks,hsx,Flat griddle breakfast with syrup
 Tooth fairy visit,Milestones,h,
 Snowball,Actions,chsx,Packed snow you throw
@@ -367,7 +367,7 @@ Science fair,School,h,
 Tom Thumb,Stories,h,
 I Spy,Kids Games,h,
 Cuddle,Bedtime,chwsx,Hug closely
-Scrapbook,Arts and Crafts,hsx,Album of pasted memories
+Scrapbook,Arts & Crafts,hsx,Album of pasted memories
 Waffles,Kid Snacks,hwsx,Grid-patterned breakfast
 Lost tooth,Milestones,h,
 Sledding,Actions,chsx,Riding down a snowy hill
@@ -378,7 +378,7 @@ Math,School,hwsx,Subject with numbers
 Pied Piper,Stories,h,
 Twenty Questions,Kids Games,h,
 Warm milk,Bedtime,h,
-Handprint,Arts and Crafts,hsx,Painted palm on paper
+Handprint,Arts & Crafts,hsx,Painted palm on paper
 French toast,Kid Snacks,h,
 Piano recital,Milestones,h,
 Kicking,Actions,chwsx,Striking a ball with your foot
@@ -389,18 +389,18 @@ Reading,School,chwsx,Looking at a book's words
 Little Mermaid,Stories,h,
 Rock paper scissors,Kids Games,ch,
 Comforter,Bedtime,hsx,Thick bed cover
-Paper mache,Arts and Crafts,h,
+Paper mache,Arts & Crafts,h,
 Cheese stick,Kid Snacks,h,
 Spelling A+,Milestones,h,
 Throwing,Actions,chsx,Tossing through the air
 Baby gate,Baby,h,
 Frisbee,Toys,chwsx,Flying disc
-Band-aid,Playground,h,
+Band-Aid,Playground,h,
 Writing,School,chwsx,Putting words on paper
 Beauty and the Beast,Stories,h,
 Thumb war,Kids Games,ch,
 Hot cocoa,Bedtime,h,
-Mosaic,Arts and Crafts,hwsx,Picture made of small tiles
+Mosaic,Arts & Crafts,hwsx,Picture made of small tiles
 String cheese,Kid Snacks,h,
 Graduating,Milestones,hsx,Finishing school with a ceremony
 Catching,Actions,chsx,Grabbing a ball in flight
@@ -410,7 +410,7 @@ Bike ride,Playground,ch,
 Aladdin,Stories,hwsx,Boy with a magic lamp
 Patty cake,Kids Games,ch,
 Stuffed bunny,Bedtime,h,
-Doodle,Arts and Crafts,chwsx,Aimless pen drawing
+Doodle,Arts & Crafts,chwsx,Aimless pen drawing
 Fruit roll,Kid Snacks,h,
 Sleepover first,Milestones,h,
 Pointing,Actions,chsx,Showing with a finger
@@ -421,7 +421,7 @@ Alphabet,School,hsx,A to Z
 Alice in Wonderland,Stories,h,
 Cat's cradle,Kids Games,ch,
 Security blanket,Bedtime,h,
-Scribble,Arts and Crafts,chsx,Messy lines
+Scribble,Arts & Crafts,chsx,Messy lines
 Raisins,Kid Snacks,hwsx,Dried grapes
 Haircut,Milestones,chwsx,Trip to the barber
 Shrugging,Actions,chsx,Lifting shoulders to say who knows
@@ -432,7 +432,7 @@ Backpack zipper,School,h,
 Mad Hatter,Stories,h,
 Jacks,Kids Games,chwsx,Game with a small ball and metal stars
 Glow in the dark,Bedtime,h,
-Drawing,Arts and Crafts,chwsx,Picture made with a pencil
+Drawing,Arts & Crafts,chwsx,Picture made with a pencil
 Fruit cup,Kid Snacks,h,
 Lemonade,Milestones,hsx,Sweet yellow drink from a stand
 Nodding,Actions,chwsx,Saying yes with your head
@@ -443,7 +443,7 @@ Pencil case,School,h,
 Cheshire Cat,Stories,h,
 Marbles game,Kids Games,h,
 Flashlight,Bedtime,chsx,Handheld beam of light
-Painting,Arts and Crafts,chsx,Picture made with a brush
+Painting,Arts & Crafts,chsx,Picture made with a brush
 Pudding,Kid Snacks,hwsx,Creamy cup dessert
 Birthday candles,Milestones,ch,
 Twins,Baby,chwsx,Two babies born together
@@ -453,7 +453,7 @@ Sharpener,School,hsx,Gives a pencil a point
 Wizard of Oz,Stories,h,
 Uno,Kids Games,hsx,Colorful card game with Skip and Reverse
 Ghost story,Bedtime,h,
-Sculpting,Arts and Crafts,chsx,Shaping clay into art
+Sculpting,Arts & Crafts,chsx,Shaping clay into art
 Jell-O,Kid Snacks,h,
 Growing taller,Milestones,ch,
 Snoozing,Actions,chsx,Taking a quick nap
@@ -464,7 +464,7 @@ Globe,School,hwsx,Round model of the Earth
 Dorothy,Stories,hwsx,Kansas girl who followed a yellow brick road
 Go Fish,Kids Games,ch,
 Campfire,Bedtime,hsx,Marshmallow-roasting blaze
-Cutting,Arts and Crafts,chwsx,Snipping with scissors
+Cutting,Arts & Crafts,chwsx,Snipping with scissors
 Ants on a log,Kid Snacks,h,
 Boy,Milestones,hsx,Young male child
 Gender reveal,Baby,h,
@@ -474,7 +474,7 @@ Calculator,School,hsx,Handheld number cruncher
 Scarecrow,Stories,hsx,Oz character who wanted a brain
 Old Maid,Kids Games,h,
 Tent,Bedtime,hwsx,Canvas shelter for camping
-Pasting,Arts and Crafts,chwsx,Sticking with glue
+Pasting,Arts & Crafts,chwsx,Sticking with glue
 Pizza,Kid Snacks,chwsx,Cheesy round slice
 Girl,Milestones,hwsx,Young female child
 Due date,Baby,h,
@@ -484,7 +484,7 @@ Flashcards,School,hsx,Study cards with questions on them
 Tin Man,Stories,h,
 Memory,Kids Games,hwsx,Matching game of flipped cards
 Snuggling,Bedtime,chsx,Cozying up
-Tracing,Arts and Crafts,chwsx,Copying a drawing through thin paper
+Tracing,Arts & Crafts,chwsx,Copying a drawing through thin paper
 Spaghetti,Kid Snacks,chsx,Long noodles with sauce
 Brother,Milestones,hwsx,Boy sibling
 Crouching,Actions,chsx,Squatting down low
@@ -495,7 +495,7 @@ Recess game,School,h,
 Cowardly Lion,Stories,h,
 Candy Land,Kids Games,h,
 Midnight,Bedtime,hsx,Twelve o'clock at night
-Coloring,Arts and Crafts,chsx,Filling in a picture with crayons
+Coloring,Arts & Crafts,chsx,Filling in a picture with crayons
 Meatballs,Kid Snacks,hsx,Round bits of beef on pasta
 Sister,Milestones,hwsx,Girl sibling
 Diaper cake,Baby,h,

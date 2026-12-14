@@ -6,9 +6,10 @@ import { PACKS, packCount } from '../data/packs.js';
 import { DEMO_ID, getPartyCode, putParty } from '../data/party-store.js';
 import { readPref, writePref } from '../data/prefs.js';
 import { CUSTOM_THEME, THEMES, partyGlyph } from '../data/theme.js';
-import { todayKey } from './parties-logic.js';
+import { todayKey } from '../core/time.js';
 import { RECIPES } from './quickplay-recipes.js';
 import { draftFromParty } from './wizard-logic.js';
+import { clone } from '../core/clone.js';
 
 export { DEMO_ID, RECIPES };
 
@@ -78,7 +79,7 @@ function weightIn(recipe, month) {
 }
 
 // A fresh seed; today's month favors seasonal recipes (a shared seed still builds the same party any day).
-export function newDemoSeed(pick = randomInt, today = todayKey()) {
+export function newQuickPlaySeed(pick = randomInt, today = todayKey()) {
   const month = Number(String(today).slice(5, 7));
   for (let tries = 0; tries < 60; tries++) {
     const seed = rawSeed(pick);
@@ -99,7 +100,7 @@ export function cleanSeed(text) {
 }
 
 // The seed of Quick Play on this phone (null before the first one).
-export function demoSeed() {
+export function quickPlaySeed() {
   return cleanSeed(readPref(SEED_PREF, null));
 }
 
@@ -156,13 +157,13 @@ function buildGame(slot, index, seed, used) {
     type: spec.type,
     name,
     lock: spec.type === 'trivia' ? DEMO_LOCK : null,
-    def: structuredClone({ ...def, ...(spec.def ?? {}), ...variant }),
+    def: clone({ ...def, ...(spec.def ?? {}), ...variant }),
   };
 }
 
 // Quick Play's party (full host view) for a seed: its recipe's name, a theme and tagline and one game per slot, all picked
 // by the seed. today: the local 'YYYY-MM-DD' it takes place on (so the greeting says it is party day).
-export function demoParty(today = todayKey(), seed = 'DEMO') {
+export function quickPlayParty(today = todayKey(), seed = 'DEMO') {
   const recipe = recipeFor(seed);
   const rand = randFor(seed, 'look');
   const themes = recipe.themes ? recipe.themes.map((id) => THEMES.findIndex((t) => t.id === id)).filter((i) => i >= 0) : ANY_THEMES;
@@ -193,21 +194,21 @@ function shape(party) {
 }
 
 // True when a stored demo (its host view) still matches the built-in one, so it need not be encoded again.
-export function sameDemo(stored, wanted) {
+export function sameQuickPlay(stored, wanted) {
   return shape(stored) === shape(wanted);
 }
 
 // Puts the demo's code for a seed on this phone under DEMO_ID (encoding it again only when the stored one is missing,
 // out of date, from another day or another seed), remembers the seed and resolves the code. Progress is kept by game id
 // and def, so a new code keeps it; a new seed gives the pack games new ids, so they start fresh.
-export async function storeDemo(today = todayKey(), seed = demoSeed() ?? newDemoSeed()) {
+export async function storeQuickPlay(today = todayKey(), seed = quickPlaySeed() ?? newQuickPlaySeed()) {
   writePref(SEED_PREF, seed);
-  const wanted = demoParty(today, seed);
+  const wanted = quickPlayParty(today, seed);
   const stored = getPartyCode(DEMO_ID);
   if (stored) {
     try {
       const host = await (await openParty(stored)).asHost(DEMO_PIN);
-      if (host && sameDemo(host, wanted)) return stored;
+      if (host && sameQuickPlay(host, wanted)) return stored;
     } catch {
       // a damaged code is replaced below
     }
@@ -219,7 +220,7 @@ export async function storeDemo(today = todayKey(), seed = demoSeed() ?? newDemo
 
 // The wizard draft for Make It Your Own: Quick Play's games, theme and tagline as a new party with its own id, no name,
 // date or made-up guests yet, opened on the first step.
-export function ownDraft(id, today = todayKey(), seed = demoSeed() ?? 'DEMO') {
-  const draft = draftFromParty({ ...demoParty(today, seed), id, name: '', date: '', guests: [] }, '', 'name');
+export function ownDraft(id, today = todayKey(), seed = quickPlaySeed() ?? 'DEMO') {
+  const draft = draftFromParty({ ...quickPlayParty(today, seed), id, name: '', date: '', guests: [] }, '', 'name');
   return { ...draft, editing: false };
 }

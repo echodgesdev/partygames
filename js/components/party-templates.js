@@ -1,5 +1,6 @@
 // Party templates: a theme, a Photo Booth tagline and ready-made games the host then edits (no DOM).
 // Defs are compact like any stored def (CLAUDE.md def table). Content is general and needs no names.
+import { clone } from '../core/clone.js';
 import { PACKS } from '../data/packs.js';
 import { THEMES } from '../data/theme.js';
 import { gameType } from '../games/index.js';
@@ -39,7 +40,7 @@ export const TEMPLATES = Object.freeze([
         name: 'Birthday Trivia',
         def: {
           q: [
-            ask('What do people do before blowing out the candles?', ['Sing', 'Make a wish', 'Clap', 'Count to ten'], 1),
+            ask('What do people traditionally do silently before blowing out the candles?', ['Sing', 'Make a wish', 'Clap', 'Count to ten'], 1),
             ask('What was the "Happy Birthday" tune first called?', ['Good Morning To All', 'Cake Song', 'Many Happy Returns', 'Candle Waltz'], 0),
             ask('How often does a February 29 birthday come around?', ['Every year', 'Every 2 years', 'Every 4 years', 'Every 10 years'], 2),
             ask('Which gem is the April birthstone?', ['Ruby', 'Diamond', 'Emerald', 'Pearl'], 1),
@@ -97,7 +98,7 @@ export const TEMPLATES = Object.freeze([
             ask('In "Elf," which is NOT one of the four main elf food groups?', ['Candy corn', 'Syrup', 'Gingerbread', 'Candy canes'], 2),
             ask('Which country sends London a giant Christmas tree every year as a thank-you?', ['Norway', 'Sweden', 'Denmark', 'Finland'], 0),
             ask('In "Xmas," what does the X stand for?', ['A Roman numeral ten', 'A kiss', 'The Greek letter chi', 'An unknown date'], 2),
-            ask('Add up every gift in "The Twelve Days of Christmas." How many?', ['78', '144', '364', '365'], 2),
+            ask('How many gifts are given in total in "The Twelve Days of Christmas"?', ['78', '144', '364', '365'], 2),
           ],
         },
       },
@@ -206,7 +207,7 @@ export const TEMPLATES = Object.freeze([
         def: {
           q: [
             ask('Which finger traditionally wears the wedding ring in the U.S.?', ['Left index', 'Left middle', 'Left ring', 'Right pinky'], 2),
-            ask('Something old, something new, something borrowed, something...?', ['Gold', 'Blue', 'Red', 'Green'], 1),
+            ask('Something old, something new, something borrowed, something…?', ['Gold', 'Blue', 'Red', 'Green'], 1),
             ask('Which gift is traditional for a 25th anniversary?', ['Silver', 'Gold', 'Paper', 'Pearl'], 0),
             ask('Which gift is traditional for a 50th anniversary?', ['Silver', 'Crystal', 'Gold', 'Diamond'], 2),
             ask('Which gem is classic for an engagement ring?', ['Ruby', 'Diamond', 'Opal', 'Topaz'], 1),
@@ -226,7 +227,7 @@ export const TEMPLATES = Object.freeze([
             'What is your favorite dance move?',
             'What is the best meal you have ever had?',
             'Which movie couple is your favorite?',
-            'Where is the best place you have traveled?',
+            'Where is the best place you have traveled to?',
           ],
         },
       },
@@ -235,10 +236,10 @@ export const TEMPLATES = Object.freeze([
         name: 'People Bingo',
         def: {
           i: [
-            'Has been married more than 10 years', 'Traveled far to be here', 'Has caught a bouquet',
+            'Has been married more than 10 years', 'Has traveled far to be here', 'Has caught a bouquet',
             'Has been a bridesmaid or groomsman', 'Has danced already tonight', 'Is wearing something blue',
-            'Has a wedding next year', 'Cried at a wedding before', 'Knows how to waltz',
-            'Met their partner at a party', 'Has sung karaoke', 'Loves wedding cake',
+            'Has a wedding next year', 'Has cried at a wedding', 'Knows how to waltz',
+            'Has met their partner at a party', 'Has sung karaoke', 'Loves wedding cake',
             'Has given a toast', 'Has taken a photo tonight', 'Is wearing a tie', 'Has a song to request',
           ],
           n: 4,
@@ -269,10 +270,6 @@ export function templateById(id) {
   return TEMPLATES.find((t) => t.id === id) ?? null;
 }
 
-function copy(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
 // A new party with the template's theme, tagline and games; id, name, date, guests and open stay.
 // Games of the old party are gone (and their secrets with them), personal games are skipped for an open party.
 export function applyTemplate(party, templateId) {
@@ -281,12 +278,12 @@ export function applyTemplate(party, templateId) {
     id: party.id,
     name: party.name,
     theme: party.theme,
-    ...(party.style && !templateById(templateId) ? { style: copy(party.style) } : {}),
+    ...(party.style && !templateById(templateId) ? { style: clone(party.style) } : {}),
     date: party.date ?? '',
     caption: '',
     ...(party.open ? { open: true } : {}),
     games: [],
-    guests: copy(party.guests ?? []).map((g) => {
+    guests: clone(party.guests ?? []).map((g) => {
       const secrets = { ...(g.secrets ?? {}) };
       for (const id of old) delete secrets[id];
       return { ...g, secrets };
@@ -304,7 +301,7 @@ export function applyTemplate(party, templateId) {
       type: entry.type,
       name: entry.name,
       lock: mod.requiresLock ? randomCode(KEY_LENGTH) : null,
-      def: copy(entry.def),
+      def: clone(entry.def),
     });
   }
   return next;

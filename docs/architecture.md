@@ -53,7 +53,7 @@ What each layer may import (the `ALLOWED` table in `test/layers.test.js`):
 | `components/` | `components/`, `ui/`, `games/`, `data/`, `core/`, `vendor/`, `strings.js`, `routes.js` |
 | `views/` | everything except `app.js`; only `app.js` and other views import a view |
 
-Listed exceptions (each with its reason in the test): `ui/parts.js` → `routes.js` (`mountNotFound`'s home link), `data/codec.js` → `routes.js` (party and invite links), `games/photobooth.js` and `games/photobooth-share.js` → `components/party-logo.js` (the booth draws the party logo; goes away with seam 3).
+Listed exceptions (each with its reason in the test): `ui/parts.js` → `routes.js` (`mountNotFound`'s home link), `data/codec.js` → `routes.js` (party and invite links). The party logo now lives in `ui/party-logo.js`, so games may use it with no exception.
 
 ## Where new code goes
 
@@ -84,7 +84,7 @@ Never create a folder named after a screen. A file that grows past ~500 lines us
 | Feel: haptics, sounds, count-up | `core/feel.js`, `core/sound.js` | Engine | — |
 | Confetti | `core/confetti.js` | Engine | — |
 | Turn timer | `core/turn-timer.js` | Engine | — |
-| Files, autosave, wake lock, smooth height | `core/files.js`, `core/autosave.js`, `core/wakelock.js`, `core/smooth-height.js` | Engine | — |
+| Files, autosave, wake lock, clone | `core/files.js`, `core/autosave.js`, `core/wakelock.js`, `core/clone.js` | Engine | — |
 | Modal, toast, controls, rows, list editor, share | `ui/modal.js`, `toast.js`, `controls.js`, `rows.js`, `list-editor.js`, `share.js` | Engine (UI kit) | Shared strings come from `strings.js`; pass them in or keep a kit strings file |
 | Header, card, info tip, meter, code field | `ui/parts.js` | Engine (UI kit) | `headerBar` is generic; keep party specifics in `party-bar.js` |
 | QR render and size | `ui/qr.js`, `vendor/qrcode.js`, `vendor/jsQR.js` | Engine | — |
@@ -93,7 +93,7 @@ Never create a folder named after a screen. A file that grows past ~500 lines us
 | Juice (theme celebrations) | `data/juice.js` | Engine mechanism, app table | Same split: `celebrate(theme)` vs `JUICE` |
 | Prefs storage | `data/prefs.js` | Engine | Make the `party.` prefix a parameter |
 | Router and transitions | `app.js`, `routes.js` | Engine pattern, app routes | A tiny `createRouter(routeTable, mounts)` |
-| Party logo renderer | `components/party-logo.js` | Engine renderer, app designs | Split spec-driven renderer (HTML + canvas) from the `LOGOS` table |
+| Party logo renderer | `ui/party-logo.js` | Engine renderer, app designs | Split spec-driven renderer (HTML + canvas) from the `LOGOS` table |
 | Base CSS | `css/app.css`, `header.css`, `result-card.css` | Engine | Already token-only |
 | Test harness | `test/harness.js`, `test/run-node.mjs`, `test/run.js`, screen-test driver in `screens.test.js` | Engine | Split the driver (`app.click`, `waitText`, `seeButton`) from the app's flows |
 | Dev server, service worker | `dev/serve.mjs`, `sw.js` | Engine pattern | Generate `ASSETS` from the folders instead of a hand list |
@@ -144,7 +144,7 @@ When a second project wants the engine:
 ```
 engine/
   core/        dom, svg, icons (renderer), events, math, time, compress, base41,
-               feel, sound, confetti, turn-timer, files, autosave, wakelock, smooth-height
+               feel, sound, confetti, turn-timer, files, autosave, wakelock, clone
   ui/          modal, toast, controls, rows, list-editor, share, parts, qr, result-card, game-kit
   theme/       applyTheme, customTokens, contrast pairs, texture generator, logo renderer
   data/        prefs

@@ -1,4 +1,4 @@
-import { randomInt } from '../core/math.js';
+import { randomItem, plural } from '../core/math.js';
 import { clockTime } from '../core/time.js';
 
 export const SIZES = Object.freeze([3, 4, 5, 6, 7]);
@@ -38,7 +38,7 @@ export function shuffleBoard(size) {
   const total = size * size * SHUFFLE_FACTOR;
   for (let step = 0; step < total || isSolved(board); step++) {
     const options = neighbours(blank, size).filter((i) => i !== previous);
-    const next = options[randomInt(options.length)];
+    const next = randomItem(options);
     swap(board, blank, next);
     previous = blank;
     blank = next;
@@ -143,7 +143,7 @@ export function done(def, state) {
 export function shareText(partyName, puzzles, moves, ms) {
   const head = `${partyName ? `${partyName} ` : ''}Puzzle Slider`;
   const what = puzzles === 1 ? 'solved' : `${puzzles} puzzles solved`;
-  return `${head}: ${what} in ${moves} ${moves === 1 ? 'move' : 'moves'}, ${clockTime(ms)}`;
+  return `${head}: ${what} in ${moves} ${plural(moves, 'move')}, ${clockTime(ms)}`;
 }
 
 // Puzzles solved out of all puzzles; 1 exactly when done.
@@ -151,4 +151,33 @@ export function progress(def, state) {
   const count = Array.isArray(def?.p) ? def.p.length : 0;
   if (!count || !Array.isArray(state?.s) || state.s.length !== count) return 0;
   return state.s.filter((e) => Array.isArray(e) && e[DONE_AT] === 1).length / count;
+}
+
+export const NO_VIEW = -1;
+
+function emptyEntry() {
+  return { tiles: null, moves: 0, ms: 0, done: false, bm: 0, bt: 0 };
+}
+
+function count(n) {
+  return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
+}
+
+// Reads saved play state for the puzzle rows [[picture, size], ...] into { open, numbers, entries }.
+// Any input is safe: anything that does not fit the rows gives a fresh model.
+export function readState(saved, rows) {
+  const fresh = () => ({ open: NO_VIEW, numbers: false, entries: rows.map(emptyEntry) });
+  if (!saved || typeof saved !== 'object' || !Array.isArray(saved.s) || saved.s.length !== rows.length) return fresh();
+  const entries = [];
+  for (let i = 0; i < rows.length; i++) {
+    const [tiles, moves, ms, done, bm, bt] = Array.isArray(saved.s[i]) ? saved.s[i] : [];
+    const numbers = [moves, ms, bm, bt].map(count);
+    if (numbers.includes(null)) return fresh();
+    if (tiles !== 0 && !isValidBoard(tiles, rows[i]?.[1])) return fresh();
+    const entry = { tiles: tiles || null, moves: numbers[0], ms: numbers[1], done: done === 1, bm: numbers[2], bt: numbers[3] };
+    if (entry.tiles && isSolved(entry.tiles) && !entry.done) return fresh();
+    entries.push(entry);
+  }
+  const open = Number.isInteger(saved.o) && saved.o >= 0 && saved.o < rows.length ? saved.o : NO_VIEW;
+  return { open, numbers: saved.n === 1, entries };
 }

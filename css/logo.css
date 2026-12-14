@@ -63,7 +63,6 @@
   letter-spacing: var(--logo-track);
   line-height: var(--logo-lh);
   text-transform: var(--logo-case);
-  overflow-wrap: anywhere;
   filter: var(--logo-filter);
 }
 
@@ -103,23 +102,23 @@
   margin-top: 2px;
   color: var(--logo-tag-color);
   font-family: var(--logo-tag-font);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: var(--logo-tag-weight);
   letter-spacing: var(--logo-tag-track);
   text-transform: var(--logo-tag-case);
 }
 
 .party-logo[data-size="sm"] .party-logo-date {
-  font-size: 11px;
+  font-size: var(--fs-2xs);
 }
 
 .party-logo[data-size="lg"] .party-logo-date {
-  font-size: 16px;
+  font-size: var(--fs-input);
 }
 
 /* animate: a slow breathe, a light sweep across the name and twinkles, like the home title. */
 .party-logo[data-animate="true"] {
-  animation: logo-breathe 4s ease-in-out infinite alternate;
+  animation: breathe 4s ease-in-out infinite alternate;
 }
 
 .party-logo[data-animate="true"] .party-logo-name {
@@ -138,7 +137,7 @@
   font-size: 0.3em;
   line-height: 1;
   pointer-events: none;
-  animation: logo-twinkle 2.4s ease-in-out infinite;
+  animation: twinkle 2.4s ease-in-out infinite;
 }
 
 .party-logo-twinkle:nth-of-type(1) { top: -0.3em; left: 8%; }
@@ -146,21 +145,10 @@
 .party-logo-twinkle:nth-of-type(3) { bottom: -0.3em; right: 4%; font-size: 0.34em; animation-delay: 1.2s; }
 .party-logo-twinkle:nth-of-type(4) { bottom: -0.5em; left: 20%; color: var(--accent); font-size: 0.2em; animation-delay: 1.8s; }
 
-@keyframes logo-breathe {
-  from { transform: scale(1); }
-  to { transform: scale(1.04); }
-}
-
 @keyframes logo-shimmer {
   0% { background-position: 150% 0, 0 0; }
   35%,
   100% { background-position: -50% 0, 0 0; }
-}
-
-@keyframes logo-twinkle {
-  0%,
-  100% { opacity: 0; transform: scale(0.3); }
-  50% { opacity: 1; transform: scale(1); }
 }
 
 /* Hidden element drawPartyLogo reads a theme's tokens from. */
@@ -177,7 +165,7 @@
 .splash {
   position: fixed;
   inset: 0;
-  z-index: 900;
+  z-index: var(--z-splash);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -208,21 +196,16 @@
   margin: 0;
   color: var(--muted);
   font-family: var(--display);
-  font-size: 20px;
+  font-size: var(--fs-xl);
   font-weight: 600;
   letter-spacing: var(--tracking);
-  animation: splash-rise 0.5s var(--ease) 0.35s both;
+  animation: rise-in 0.5s var(--ease) 0.35s both;
 }
 
 @keyframes splash-pop {
   0% { opacity: 0; transform: scale(0.4); }
   60% { opacity: 1; }
   100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes splash-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
 }
 
 /* The small logo on top of the lobby passport strip (passport.js). */

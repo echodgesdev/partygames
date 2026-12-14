@@ -1,7 +1,8 @@
 import { classes, cls, div, li, p, span, ul } from '../core/dom.js';
 import { feel } from '../data/juice.js';
 import { TIMING } from '../core/feel.js';
-import { endGame, liveRegion, shake } from '../ui/game-kit.js';
+import { stopwatch } from '../core/turn-timer.js';
+import { liveRegion, resultSlot, shake } from '../ui/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { packPicker } from './pack-picker.js';
@@ -29,6 +30,7 @@ import {
   wordsOf,
   progress,
 } from './wordsearch-logic.js';
+import { plural } from '../core/math.js';
 
 const COLORS = 5;
 const NO_CELL = -1;
@@ -47,7 +49,7 @@ const STR = {
   easyTitle: 'Left to right and top to bottom',
   hard: 'Hard',
   hardTitle: 'Diagonals and backwards too',
-  count: (n) => `${n} ${n === 1 ? 'word' : 'words'}`,
+  count: (n) => `${n} ${plural(n, 'word')}`,
   found: (n, total) => `${n} of ${total} found`,
   cheer: 'You Found Every Word!',
   statWords: 'Words Found',
@@ -202,9 +204,9 @@ function play(root, ctx) {
   let moved = false;
   let cursor = 0;
   let spent = timeFrom(ctx.state);
-  let since = 0;
-  let resultEl = null;
-  let winning = false; // true only while the finding move draws the card, so a re-render never celebrates
+  const abort = new AbortController();
+  const clock = stopwatch({ ms: spent, signal: abort.signal });
+  let ended = false;
   let drawIndex = -1;
   let drawUntil = 0;
 
@@ -212,6 +214,7 @@ function play(root, ctx) {
   const live = liveRegion();
   const { board, cells } = buildCells(grid, n);
   const { list, items } = wordList(grid, words);
+  const endCard = resultSlot(board, ctx);
 
   function render() {
     paintFound(cells, grid, found);
@@ -224,21 +227,17 @@ function play(root, ctx) {
     }
     const count = STR.found(found.length, total);
     if (status.textContent !== count) status.textContent = count;
-    if (found.length >= total && !resultEl) {
-      resultEl = resultsPanel(winning);
-      board.after(resultEl);
+    if (found.length >= total && !ended) {
+      ended = true;
+      showResults();
     }
   }
 
-  function elapsed() {
-    return spent + (since ? Date.now() - since : 0);
-  }
-
-  function resultsPanel(win) {
+  function showResults() {
     const stats = [{ label: STR.statWords, value: total }];
     if (spent > 0) stats.push({ label: STR.statTime, value: clockTime(spent) });
-    return endGame({
-      win,
+    endCard.show({
+      win: true,
       glyph: '🔍',
       title: STR.cheer,
       sub: ctx.partyName ?? '',
@@ -286,26 +285,24 @@ function play(root, ctx) {
     if (found.includes(index)) return false;
     found = addFound(found, index);
     if (found.length >= total) {
-      spent = Math.round(elapsed());
-      since = 0;
+      clock.pause();
+      spent = Math.round(clock.elapsed());
     }
-    const ms = Math.round(elapsed());
+    const ms = Math.round(clock.elapsed());
     ctx.save(ms ? { f: found, t: ms } : { f: found });
     feel('good');
     live.say(found.length >= total ? `${STR.wordFound(words[index])}. ${STR.allFound}` : STR.wordFound(words[index]));
     selection = [];
     drawIndex = index;
     drawUntil = Date.now() + DRAW_GRACE_MS;
-    winning = found.length >= total;
     render();
-    winning = false;
     return true;
   }
 
   const onDown = (e) => {
     down = cellAt(e);
     if (down === NO_CELL) return;
-    if (!since && found.length < total) since = Date.now();
+    if (found.length < total) clock.start();
     feel('tap');
     cursor = down;
     moved = false;
@@ -385,7 +382,7 @@ function play(root, ctx) {
   box.append(status, live.el, board, list);
   root.replaceChildren(box);
   render();
-  return () => {};
+  return () => abort.abort();
 }
 
 function answerKey(def, ctx) {

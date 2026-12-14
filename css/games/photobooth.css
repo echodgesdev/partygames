@@ -26,7 +26,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.3s var(--ease);
+  transition: opacity var(--t-med) var(--ease);
 }
 
 .photobooth-stage.active .photobooth-video {
@@ -63,7 +63,7 @@
 .photobooth-start {
   min-height: 48px;
   padding: 0 20px;
-  font-size: 1rem;
+  font-size: var(--fs-input);
 }
 
 .photobooth-count {
@@ -129,7 +129,7 @@
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.3s var(--spring), opacity 0.2s;
+  transition: transform var(--t-med) var(--spring), opacity 0.2s;
 }
 
 .photobooth-shutter-dot {
@@ -138,7 +138,7 @@
   border-radius: 50%;
   background: var(--accent-grad);
   box-shadow: var(--elev-1);
-  transition: transform 0.3s var(--spring);
+  transition: transform var(--t-med) var(--spring);
 }
 
 .photobooth-shutter:active:not(:disabled) .photobooth-shutter-dot {
@@ -170,7 +170,7 @@
   background: var(--surface-2);
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.3s var(--spring);
+  transition: transform var(--t-med) var(--spring);
 }
 
 .photobooth-thumb:active {
@@ -225,14 +225,12 @@
   min-height: 1.4em;
   margin: -4px 0 0;
   color: var(--warn);
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
   text-align: center;
 }
 
 .photobooth-save {
-  width: 100%;
-  min-height: 52px;
-  font-size: 1rem;
+  font-size: var(--fs-input);
   white-space: nowrap;
 }
 

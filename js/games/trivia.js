@@ -1,10 +1,10 @@
-import { button, classes, div, h2, iconButton, input, labeledButton, ol, li, p, plainButton, setPressed, span, strong, textarea } from '../core/dom.js';
+import { button, classes, div, h2, iconButton, input, labeledButton, ol, li, p, plainButton, setPressed, span, strong, textarea, replayClass } from '../core/dom.js';
 import { feel } from '../data/juice.js';
 import { evt } from '../core/events.js';
-import { countUp, TIMING, wait } from '../core/feel.js';
-import { endGame, liveRegion, shake } from '../ui/game-kit.js';
+import { TIMING, wait } from '../core/feel.js';
+import { liveRegion, resultSlot, shake, tickingCountUp } from '../ui/game-kit.js';
 import { iconId } from '../core/icons.js';
-import { clamp } from '../core/math.js';
+import { clamp, plural } from '../core/math.js';
 import { textField } from '../ui/controls.js';
 import {
   DEFAULT_POINTS,
@@ -38,7 +38,7 @@ const STR = {
   correctOf: (n, total) => `${n} of ${total}`,
   scoreLabel: (n) => `Score: ${n}`,
   progress: (n, total) => `Question ${n} of ${total}`,
-  points: (n) => `${n} ${n === 1 ? 'point' : 'points'}`,
+  points: (n) => `${n} ${plural(n, 'point')}`,
   lockIn: 'Lock In',
   lockTitle: 'Lock in this answer. You cannot change it afterward.',
   doneTitle: 'All Done',
@@ -77,7 +77,6 @@ const STR = {
 };
 
 const LETTERS = 'ABCDEF';
-const TICK_EVERY = 3;
 const ADDING_MS = 900; // the "adding up" pause before the final card: longer than TIMING.beat on purpose
 const TROPHY = '🏆';
 const SPARKS = 6;
@@ -240,6 +239,8 @@ function play(root, ctx) {
   const life = new AbortController();
   const box = div('stack trivia-play');
   const live = liveRegion();
+  const endHost = div('result-slot');
+  const endCard = resultSlot(endHost, ctx, { place: 'append' });
 
   function stateNow() {
     return { a: answers };
@@ -253,14 +254,7 @@ function play(root, ctx) {
     const el = box.querySelector('.trivia-score');
     const to = score(def, stateNow());
     if (!el || from === to) return;
-    let steps = 0;
-    countUp(el, to, {
-      from,
-      ms: TIMING.count,
-      format: STR.scoreLabel,
-      onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
-      signal: life.signal,
-    });
+    tickingCountUp(el, to, { from, ms: TIMING.count, format: STR.scoreLabel, signal: life.signal });
   }
 
   function renderDone(beat) {
@@ -272,27 +266,25 @@ function play(root, ctx) {
     const showCard = (win) => {
       if (life.signal.aborted) return;
       title.classList.add('sr-only');
-      done.replaceChildren(
-        title,
-        endGame({
-          win,
-          glyph: TROPHY,
-          title: STR.doneTitle,
-          sub: STR.doneNote,
-          stats: reveal
-            ? [
-                { label: STR.statScore, value: points },
-                { label: STR.statCorrect, value: correctCount(def, stateNow()), format: (n) => STR.correctOf(n, questions.length) },
-                { label: STR.statPossible, value: total },
-              ]
-            : [
-                { label: STR.statScore, value: points },
-                { label: STR.statAnswered, value: answers.length },
-                { label: STR.statPossible, value: total },
-              ],
-          share: { title: STR.doneTitle, text: shareText(ctx.partyName, points, total) },
-        }),
-      );
+      done.replaceChildren(title, endHost);
+      endCard.show({
+        win,
+        glyph: TROPHY,
+        title: STR.doneTitle,
+        sub: reveal ? '' : STR.doneNote,
+        stats: reveal
+          ? [
+              { label: STR.statScore, value: points },
+              { label: STR.statCorrect, value: correctCount(def, stateNow()), format: (n) => STR.correctOf(n, questions.length) },
+              { label: STR.statPossible, value: total },
+            ]
+          : [
+              { label: STR.statScore, value: points },
+              { label: STR.statAnswered, value: answers.length },
+              { label: STR.statPossible, value: total },
+            ],
+        share: { title: STR.doneTitle, text: shareText(ctx.partyName, points, total) },
+      });
     };
     if (!beat) {
       showCard(false);
@@ -387,9 +379,7 @@ function play(root, ctx) {
       tile.addEventListener(evt.click, () => {
         picked = ci;
         feel('tap');
-        tile.classList.remove('pressed');
-        void tile.offsetWidth;
-        tile.classList.add('pressed');
+        replayClass(tile, 'pressed');
         for (const [k, node] of [...list.children].entries()) {
           node.classList.toggle('selected', k === ci);
           node.setAttribute('aria-pressed', String(k === ci));

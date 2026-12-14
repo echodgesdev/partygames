@@ -47,7 +47,7 @@ test('santa: checkAssignment finds problems', () => {
   const problems = checkAssignment(NAMES, [], bad);
   eq(problems.some((t) => t.includes('themselves')), true);
   eq(problems.some((t) => t.includes('drawn 2 times')), true);
-  eq(problems.some((t) => t.includes('not a guest')), true);
+  eq(problems.some((t) => t.includes('no longer a guest')), true);
   eq(problems.some((t) => t.includes('F has no one')), true);
   eq(checkAssignment(['A', 'B', 'C'], [['A', 'B']], { A: 'B', B: 'C', C: 'A' }).length, 1);
 });

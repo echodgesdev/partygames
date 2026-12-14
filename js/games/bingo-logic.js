@@ -1,4 +1,4 @@
-import { hashSeed, mulberry32, randomInt, seededShuffle } from '../core/math.js';
+import { hashSeed, mulberry32, seededShuffle, randomCode, plural } from '../core/math.js';
 
 export { hashSeed, mulberry32, seededShuffle } from '../core/math.js';
 
@@ -45,7 +45,7 @@ export function validateDef(def) {
   if (def?.n !== undefined && !SIZES.includes(def.n)) problems.push('Card size must be 3, 4 or 5.');
   if (have < need) {
     const more = need - have;
-    problems.push(`Add ${more} more ${more === 1 ? 'prompt' : 'prompts'} for a ${n}×${n} card (${have} of ${need}).`);
+    problems.push(`Add ${more} more ${plural(more, 'prompt')} for a ${n}×${n} card (${have} of ${need}).`);
   }
   return problems;
 }
@@ -66,7 +66,7 @@ export function phoneSeed(state) {
 }
 
 export function newPhoneSeed() {
-  return Array.from({ length: 6 }, () => SEED_CHARS[randomInt(SEED_CHARS.length)]).join('');
+  return randomCode(6, SEED_CHARS);
 }
 
 // One entry per cell: the prompt text, or null for the FREE square.
@@ -143,8 +143,8 @@ export function done(def, state) {
 
 export function shareText(partyName, lines, squares, people) {
   const head = `${partyName ? `${partyName} ` : ''}People Bingo`;
-  const parts = [`${lines} ${lines === 1 ? 'line' : 'lines'}`, `${squares} ${squares === 1 ? 'square' : 'squares'}`];
-  if (people) parts.push(`${people} ${people === 1 ? 'person' : 'people'} met`);
+  const parts = [`${lines} ${plural(lines, 'line')}`, `${squares} ${plural(squares, 'square')}`];
+  if (people) parts.push(`${people} ${plural(people, 'person', 'people')} met`);
   return `${head}: ${parts.join(', ')}`;
 }
 

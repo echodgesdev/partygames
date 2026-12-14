@@ -4,9 +4,9 @@
 const TRIVIA = [
   ['Which country started the tradition of the decorated Christmas tree?', ['France', 'Germany', 'Sweden', 'England'], 1],
   ['Counting Jacob Marley, how many ghosts visit Scrooge?', ['Two', 'Three', 'Four', 'Five'], 2],
-  ['Who wrote A Christmas Carol?', ['Mark Twain', 'Jane Austen', 'Lewis Carroll', 'Charles Dickens'], 3],
+  ['Who wrote "A Christmas Carol"?', ['Mark Twain', 'Jane Austen', 'Lewis Carroll', 'Charles Dickens'], 3],
   ["What is Scrooge's first name?", ['Jacob', 'Fred', 'Bob', 'Ebenezer'], 3],
-  ['Complete Scrooge\'s famous grumble: "Bah! ..."', ['Nonsense!', 'Humbug!', 'Rubbish!', 'Fiddlesticks!'], 1],
+  ['Complete Scrooge\'s famous grumble: "Bah! …"', ['Nonsense!', 'Humbug!', 'Rubbish!', 'Fiddlesticks!'], 1],
   ['How many reindeer pull the sleigh in "A Visit from St. Nicholas"?', ['Six', 'Eight', 'Nine', 'Twelve'], 1],
   ['Which reindeer shares a name with the Roman god of love?', ['Comet', 'Dancer', 'Cupid', 'Prancer'], 2],
   ["Which of these is NOT one of Santa's reindeer?", ['Vixen', 'Sparkle', 'Comet', 'Blitzen'], 1],
@@ -28,12 +28,12 @@ const TRIVIA = [
   ['Whose velvet voice made "The Christmas Song" (chestnuts roasting) a classic?', ['Nat King Cole', 'Louis Armstrong', 'Dean Martin', 'Ray Charles'], 0],
   ['"Good King Wenceslas" looked out on the feast of which saint?', ['Nicholas', 'Patrick', 'Stephen', 'George'], 2],
   ['In "Jingle Bells," how many horses pull the open sleigh?', ['One', 'Two', 'Four', 'Eight'], 0],
-  ['Who composed the music for The Nutcracker ballet?', ['Mozart', 'Beethoven', 'Bach', 'Tchaikovsky'], 3],
-  ['Which fairy dances in The Nutcracker?', ['The Snow Fairy', 'The Sugar Plum Fairy', 'The Tooth Fairy', 'The Candy Cane Fairy'], 1],
+  ['Who composed the music for "The Nutcracker" ballet?', ['Mozart', 'Beethoven', 'Bach', 'Tchaikovsky'], 3],
+  ['Which fairy dances in "The Nutcracker"?', ['The Snow Fairy', 'The Sugar Plum Fairy', 'The Tooth Fairy', 'The Candy Cane Fairy'], 1],
   ['Which country sends London a giant Christmas tree every year as a thank-you?', ['Sweden', 'Denmark', 'Finland', 'Norway'], 3],
   ['In which country is fried chicken a hugely popular Christmas dinner?', ['Brazil', 'Italy', 'Japan', 'Australia'], 2],
   ['In Mexico, what are the nine nights of processions before Christmas called?', ['Las Piñatas', 'Las Posadas', 'Los Reyes', 'Las Luces'], 1],
-  ['In Italy, which kind witch brings gifts on the eve of Epiphany?', ['Krampus', 'Saint Lucia', 'La Befana', 'Babushka'], 2],
+  ['In Italy, which kindly witch brings gifts on the eve of Epiphany?', ['Krampus', 'Saint Lucia', 'La Befana', 'Babushka'], 2],
   ['Which horned creature punishes naughty children in Alpine folklore?', ['Jack Frost', 'Krampus', 'La Befana', 'Father Christmas'], 1],
   ['On St. Lucia Day in Sweden, what does "Lucia" wear on her head?', ['A crown of candles', 'A reindeer hat', 'A gold star', 'A paper crown'], 0],
   ['In Iceland, how many Yule Lads visit before Christmas?', ['3', '7', '12', '13'], 3],
@@ -43,13 +43,13 @@ const TRIVIA = [
   ['The real St. Nicholas was a bishop in what is now which country?', ['Greece', 'Italy', 'Turkey', 'Spain'], 2],
   ['Boxing Day falls on which date?', ['December 24', 'December 31', 'January 6', 'December 26'], 3],
   ['Epiphany, when the Wise Men are celebrated, falls on which date?', ['December 26', 'January 1', 'January 6', 'January 12'], 2],
-  ['The Italian-American Christmas Eve "Feast of the Seven" what?', ['Fishes', 'Cookies', 'Candles', 'Wishes'], 0],
+  ['The Italian-American Christmas Eve tradition is the "Feast of the Seven" what?', ['Fishes', 'Cookies', 'Candles', 'Wishes'], 0],
   ['A bûche de Noël is a French dessert shaped like what?', ['A star', 'A bell', 'A stocking', 'A log'], 3],
   ['Traditional mince pies once contained which surprising ingredient?', ['Fish', 'Meat', 'Cheese', 'Seaweed'], 1],
   ['What small coin was stirred into British Christmas puddings for luck?', ['A dime', 'A doubloon', 'A sixpence', 'A penny farthing'], 2],
   ['What is inside a classic British Christmas cracker?', ['A fortune cookie', 'A paper crown, a joke and a toy', 'Chocolate coins', 'A tiny ornament'], 1],
   ['Poinsettias are native to which country?', ['Brazil', 'Spain', 'India', 'Mexico'], 3],
-  ['Gold, frankincense and... what was the third gift of the Wise Men?', ['Silver', 'Amber', 'Myrrh', 'Cinnamon'], 2],
+  ['Gold, frankincense and… what was the third gift of the Wise Men?', ['Silver', 'Amber', 'Myrrh', 'Cinnamon'], 2],
   ['In the Bible, in which town was Jesus born?', ['Nazareth', 'Jerusalem', 'Jericho', 'Bethlehem'], 3],
   ['Which angel told Mary she would have a son?', ['Michael', 'Gabriel', 'Raphael', 'Clarence'], 1],
   ['The word "Noel" comes from a Latin word meaning what?', ['Birth', 'Snow', 'Joy', 'Star'], 0],
@@ -107,7 +107,7 @@ const MOVIE_TRIVIA = [
   ['Who plays Scrooge in "The Muppet Christmas Carol"?', ['Michael Caine', 'Patrick Stewart', 'Bill Murray', 'Jim Carrey'], 0],
   ['In "A Charlie Brown Christmas," what tree does Charlie Brown pick?', ['A pink aluminum tree', 'A giant pine', 'A small, droopy real tree', 'A palm tree'], 2],
   ['In "A Charlie Brown Christmas," who explains what Christmas is all about?', ['Lucy', 'Snoopy', 'Schroeder', 'Linus'], 3],
-  ['Which "is it a Christmas movie?" favorite is set in Nakatomi Plaza?', ['Lethal Weapon', 'Die Hard', 'Speed', 'Trading Places'], 1],
+  ['What happens to the Grinch\'s heart at the end of "How the Grinch Stole Christmas!"?', ['It grows three sizes', 'It turns green', 'It melts', 'It floats away'], 0],
   ['In "Klaus," Jesper is sent to a frozen island town to work as a what?', ['Postman', 'Teacher', 'Toymaker', 'Sheriff'], 0],
   ['In "Arthur Christmas," Arthur is whose son?', ['An elf\'s', "The Grinch's", "Santa's", "Jack Frost's"], 2],
 ];
@@ -235,11 +235,11 @@ const BINGO = [
   'Has dressed a pet in a holiday outfit', 'Has stayed up trying to catch Santa', 'Has a birthday in December',
   'Has a family tradition nobody else has heard of', 'Has peeked at a present early', 'Has wrapped a gift in something odd',
   'Can do a great Santa laugh', 'Has been in a nativity play', 'Has watched "Home Alone" this year',
-  'Actually likes fruitcake', 'Prefers eggnog to hot cocoa', 'Traveled more than 500 miles for a Christmas',
+  'Actually likes fruitcake', 'Prefers eggnog to hot cocoa', 'Has traveled more than 500 miles for Christmas',
   'Has spent Christmas in another country', 'Has played Secret Santa this year', 'Has gotten tangled in Christmas lights',
   'Has sent holiday cards this year', 'Has made a snow angel', 'Has gone sledding as an adult',
   'Has a matching family pajama photo', 'Has broken an ornament', 'Has dressed up as Santa or an elf',
-  'Has had a white Christmas', 'Has seen The Nutcracker live', 'Has a stocking with their name on it',
+  'Has had a white Christmas', 'Has seen "The Nutcracker" live', 'Has a stocking with their name on it',
   'Has watched a Christmas movie in July', 'Has eaten a candy cane today', 'Has cut down their own tree',
   'Knows all the words to "Jingle Bells"', 'Wraps gifts the night before', 'Has had a snowball fight this year',
 ];
@@ -407,7 +407,7 @@ const CROSSWORD = [
   ['CAROLERS', 'Singers who go door to door'],
   ['CHOIR', 'Robed singers at a midnight service'],
   ['WENCESLAS', 'Good king who looked out on the feast of Stephen'],
-  ['CLARENCE', "Angel who earns his wings in It's a Wonderful Life"],
+  ['CLARENCE', "Angel who earns his wings in \"It's a Wonderful Life\""],
   ['BAILEY', 'George of Bedford Falls'],
   ['RALPHIE', 'Boy who wants a Red Ryder BB gun'],
   ['GRISWOLD', 'Clark of "Christmas Vacation"'],
@@ -418,7 +418,7 @@ const CROSSWORD = [
   ['ICICLE', 'Frozen drip hanging from the eaves'],
   ['SNOWGLOBE', 'Shake it to start a tiny blizzard'],
   ['TOBOGGAN', 'Flat-bottomed sled with a curled front'],
-  ['MITTENS', 'Gloves with a room for the thumb only'],
+  ['MITTENS', 'Hand warmers with a space just for the thumb'],
   ['EARMUFFS', 'Fuzzy warmers on a headband'],
   ['HEARTH', 'Fireplace floor, just below the hung stockings'],
   ['NAUGHTY', 'On the wrong side of the list'],
@@ -450,7 +450,7 @@ const MOVIE_HEADBANDS = [
   'Home Alone', 'Elf', 'The Polar Express', "It's a Wonderful Life", 'A Christmas Story', 'Miracle on 34th Street',
   'The Santa Clause', 'The Grinch', 'Jingle All the Way', 'The Nightmare Before Christmas', 'Christmas Vacation',
   'A Charlie Brown Christmas', 'The Muppet Christmas Carol', 'Frosty the Snowman', 'Rudolph', 'White Christmas',
-  'Arthur Christmas', 'Klaus', 'Scrooged', 'Die Hard', 'Love Actually', 'The Holiday', 'Four Christmases',
+  'Arthur Christmas', 'Klaus', 'Scrooged', 'The Snowman', 'Prancer', 'The Holiday', 'Four Christmases',
   'Fred Claus', 'Home Alone 2', 'Buddy the Elf', 'Kevin McCallister', 'Clark Griswold', 'Ebenezer Scrooge',
   'Tiny Tim', 'George Bailey', 'Clarence the Angel', 'Ralphie', 'Cindy Lou Who', 'Jack Skellington',
   'Hermey the Elf', 'Yukon Cornelius', 'Charlie Brown', 'Kermit the Frog', 'Mrs. Claus', 'Jack Frost',
@@ -461,7 +461,7 @@ const EVE_CHECKLIST = [
   ['', 'Put on new pajamas'], ['', 'Hang the stockings'], ['', 'Open one present each'],
   ['', 'Read "\'Twas the Night Before Christmas"'], ['', 'Sing one carol together'], ['', "Track Santa's sleigh"],
   ['', 'Set out cookies and milk'], ['', 'Leave carrots for the reindeer'], ['', 'Snap a family photo by the tree'],
-  ['', 'Watch a Christmas movie under a blanket'], ['', 'Drive around to see the lights'], ['', 'Lights out before Santa comes!'],
+  ['', 'Watch a Christmas movie under a blanket'], ['', 'Drive around to see the lights'], ['', 'Lights out before Santa comes'],
 ];
 
 const SNOW_SLIDER = { type: 'slider', name: 'Snow Day Slide Puzzle', def: { p: [['@snow', 4]] } };
@@ -573,7 +573,7 @@ const WORLD_TRIVIA = [
   ['Which Swedish town builds a giant straw Yule goat every year?', ['Gävle', 'Stockholm', 'Malmö', 'Uppsala'], 0],
   ['What is the straw Yule goat called in Swedish?', ['Tomte', 'Julbock', 'Lussekatt', 'Glögg'], 1],
   ['In Scandinavian folklore, which gnome-like figure guards the farm?', ['A leprechaun', 'A Yule Lad', 'The tomte', 'Krampus'], 2],
-  ['What is the hot spiced wine sold at German Christmas markets?', ['Glühwein', 'Eggnog', 'Sangria', 'Cider'], 0],
+  ['What is marzipan, a Christmas treat in Germany and Sweden, made from?', ['Almonds', 'Peanuts', 'Oats', 'Rice'], 0],
   ['What is Stollen?', ['A Swedish cookie', 'A German fruit bread', 'A Dutch cheese', 'A French candy'], 1],
   ['Panettone, the tall Christmas sweet bread, comes from which Italian city?', ['Rome', 'Naples', 'Milan', 'Venice'], 2],
   ['Which Italian city is famous for its handmade nativity scenes?', ['Milan', 'Turin', 'Florence', 'Naples'], 3],
@@ -585,7 +585,7 @@ const WORLD_TRIVIA = [
   ["Who travels with Ded Moroz, Russia's Grandfather Frost?", ['Jack Frost', 'The Snow Maiden', 'A polar bear', 'Krampus'], 1],
   ['What do people in Britain traditionally call Santa?', ['Saint Nick', 'Kris Kringle', 'Father Christmas', 'Papa Noel'], 2],
   ['In Greece, which saint brings children gifts on January 1?', ['Saint Nicholas', 'Saint Lucia', 'Saint Stephen', 'Saint Basil'], 3],
-  ['In Catalonia, Spain, a smiling log called Caga Tió gives treats after kids do what?', ['Tap it with sticks and sing', 'Paint it gold', 'Hide it', 'Make a wish'], 0],
+  ['In Australia, where do many families head on a hot Christmas Day?', ['To the beach', 'To the ski slopes', 'To a snow fort', 'To a sledding hill'], 0],
   ['In Norway, why do some families hide their brooms on Christmas Eve?', ['To keep the house tidy', "So witches can't ride them", 'For a scavenger hunt', 'To make room for Santa'], 1],
   ['What do many Finns enjoy on Christmas Eve, before dinner?', ['A swim in the sea', 'Fireworks', 'A sauna', 'A parade'], 2],
   ['In Japan, what is the classic Christmas cake?', ['Fruitcake', 'Cheesecake', 'Mochi', 'Strawberry shortcake'], 3],
@@ -671,9 +671,9 @@ const NATIVITY_TRIVIA = [
   ['"Gloria in excelsis Deo" means what?', ['Glory to God in the highest', 'Peace on earth', 'Joy to the world', 'Come, let us adore him'], 0],
   ['"O Come, All Ye Faithful" was first written in which language?', ['Greek', 'Latin', 'German', 'French'], 1],
   ['What are the four weeks before Christmas called?', ['Lent', 'Epiphany', 'Advent', 'Pentecost'], 2],
-  ['How many candles circle a traditional Advent wreath?', ['Three', 'Five', 'Seven', 'Four'], 3],
+  ['How many candles circle a traditional Advent wreath?', ['Three', 'Six', 'Seven', 'Four'], 3],
   ['The Bible never says, but which animal does Mary ride in most nativity plays?', ['A donkey', 'A camel', 'A horse', 'An ox'], 0],
-  ['The word "Advent" comes from Latin for what?', ['Waiting', 'Light', 'Coming', 'Praise'], 2],
+  ['The word "Advent" comes from Latin for what?', ['Winter', 'Light', 'Coming', 'Praise'], 2],
 ];
 
 const PAJAMA_WYR = [
@@ -694,7 +694,7 @@ const PAJAMA_WYR = [
   ['Wake up to snow on Christmas morning', 'Wake up to pancakes on Christmas morning'],
   ['Never have to make your bed again', 'Get warm fresh sheets every night'],
   ['Sleep in until noon every weekend', 'Wake at dawn feeling totally rested'],
-  ['Hot cocoa with lots of tiny marshmallows', 'Hot cocoa with one giant marshmallow'],
+  ['Drink hot cocoa with lots of tiny marshmallows', 'Drink hot cocoa with one giant marshmallow'],
   ['Have a sleepover at the North Pole', 'Have a sleepover inside a snow globe'],
   ['Always have cold feet', 'Always have bed head'],
   ['Be the first one asleep', 'Be the last one awake'],
@@ -761,7 +761,7 @@ const WORLD_WYR = [
   ['Get thirteen nights of Yule Lads', 'Get one big night of Santa'],
   ['Roller-skate to morning Mass like in Caracas', 'Take a Christmas Eve sauna like in Finland'],
   ['Eat a slice of panettone', 'Eat a slice of bûche de Noël'],
-  ['Sip German Glühwein', 'Sip Mexican hot chocolate'],
+  ['Sip German hot spiced cider', 'Sip Mexican hot chocolate'],
   ['Get a book on Christmas Eve like in Iceland', 'Get a surprise toy on Christmas morning'],
   ['Spend Christmas in Lapland with reindeer', 'Spend Christmas in Hawaii with a lei'],
   ["See Sweden's giant straw goat", 'See the Rockefeller Center tree'],
@@ -784,7 +784,7 @@ const MUSIC_WYR = [
   ['Have Mariah Carey sing at your party', 'Have Michael Bublé sing at your party'],
   ['Shake the sleigh bells', 'Bang the drum like the Little Drummer Boy'],
   ['Rewrite a carol about your family', 'Sing a carol in a silly voice'],
-  ['Star in a Christmas musical', 'Dance in The Nutcracker'],
+  ['Star in a Christmas musical', 'Dance in "The Nutcracker"'],
   ['Know every word of every carol', 'Play every carol on the piano'],
   ['Have one carol stuck in your head all season', 'Never hear Christmas music again'],
   ['Sing a duet with Bing Crosby', 'Sing a duet with Elvis'],
@@ -795,7 +795,7 @@ const MUSIC_WYR = [
   ['Be the lead singer', 'Be the one shaking the tambourine'],
   ['Have a music box that plays carols', 'Have a doorbell that plays carols'],
   ['Hear carolers at your door', 'Hear a brass band at your door'],
-  ['Only listen to the classic Christmas songs', 'Only listen to new Christmas songs'],
+  ['Only listen to classic Christmas songs', 'Only listen to new Christmas songs'],
   ['Write the next big Christmas hit', 'Star in a Christmas music video'],
 ];
 
@@ -815,7 +815,7 @@ const COZY_MIXER = [
   'Which snack is a must for movie night?',
   "What's the best blanket fort you ever built?",
   'Which winter memory always makes you smile?',
-  'Book or movie: which one wins, and for what story?',
+  'Book or movie: which one wins, and why?',
   "What's a comfort food your family makes best?",
   'Which song gets stuck in your head this time of year?',
   'If your pajamas could have any pattern, what would it be?',
@@ -835,7 +835,7 @@ const RESOLUTION_MIXER = [
   'What small habit do you want to start?',
   'What was the best thing you ate this year?',
   'Which song will always remind you of this year?',
-  'What one word do you want for your next year?',
+  'What one word do you want for next year?',
   'What made you laugh hardest this year?',
   'What is the bravest thing you did this year?',
   'What would you put in a time capsule from this year?',
@@ -947,11 +947,11 @@ const NYE_BINGO = [
 
 const MUSIC_BINGO = [
   'Has sung in a choir', 'Plays a musical instrument', 'Has gone caroling', 'Was in a school holiday concert',
-  'Has seen The Nutcracker live', 'Can name three Mariah Carey songs', 'Has done karaoke this year', 'Has a holiday playlist ready',
+  'Has seen "The Nutcracker" live', 'Can name three Mariah Carey songs', 'Has done karaoke this year', 'Has a holiday playlist ready',
   'Played Christmas music before Thanksgiving', 'Can whistle a carol', 'Has played in a band', 'Can sing a carol in another language',
   'Has been to a concert this year', 'Can play a carol on the piano', 'Owns a record player', 'Has sung "Silent Night" by candlelight',
-  'Has a favorite Christmas album', 'Has heard "Messiah" performed live', 'Has rung handbells', 'Can name all twelve days of gifts',
-  'Knows a holiday song by heart in full', 'Has a holiday song as a ringtone', 'Hums while cooking', 'Sang in the car today',
+  'Has a favorite Christmas album', 'Has heard "Messiah" performed live', 'Has rung handbells', 'Can name all the gifts in "The Twelve Days of Christmas"',
+  'Knows every word of a holiday song', 'Has a holiday song as a ringtone', 'Hums while cooking', 'Sang in the car today',
 ];
 
 // Letter Categories
@@ -987,11 +987,11 @@ const WINTER_WHEEL = [
 ];
 
 const NYE_WHEEL = [
-  'Lead a 10-second countdown', 'Give a toast', 'Share a resolution', 'Best moment of your year', 'Toot a party-horn fanfare',
+  'Lead a 10-second countdown', 'Give a toast', 'Share a resolution', 'Share your best moment', 'Toot a party-horn fanfare',
   'Throw pretend confetti', "Dance like it's midnight", 'Predict next year', 'Bust out a disco move', 'Shout "Happy New Year!"',
   'Thank someone here', 'Hum "Auld Lang Syne"', 'Count down in another language', 'Pose for a group selfie',
   'Name a goal for January', 'Do a slow-motion ball drop', 'Strike a fireworks pose', 'Spin again!', 'Swap seats with someone',
-  'Toast the host!', 'Best joke of the year, go!',
+  'Toast the host!', 'Tell your best joke, go!',
 ];
 
 const WORLD_WHEEL = [
@@ -1012,7 +1012,7 @@ const MUSIC_WHEEL = [
 const CAROL_WHEEL = [
   'Silent Night', 'O Holy Night', 'Joy to the World', 'Away in a Manger', 'The First Noel', 'O Come, All Ye Faithful',
   'Hark! The Herald Angels Sing', 'O Little Town of Bethlehem', 'Angels We Have Heard on High', 'Go, Tell It on the Mountain',
-  'We Three Kings', 'What Child Is This?', 'Good King Wenceslas', 'God Rest Ye Merry Gentlemen', 'Deck the Halls',
+  'We Three Kings', 'What Child Is This?', 'Good King Wenceslas', 'God Rest Ye Merry, Gentlemen', 'Deck the Halls',
   'O Christmas Tree', 'The Little Drummer Boy', 'Do You Hear What I Hear?',
 ];
 
@@ -1022,7 +1022,7 @@ const WINTER_CROSSWORD = [
   ['ICICLE', 'Frozen spike hanging from the gutter'],
   ['IGLOO', 'Dome home built from snow blocks'],
   ['SNOWFLAKE', 'Six-sided crystal that drifts from the sky'],
-  ['MITTENS', 'Hand warmers with a room just for the thumb'],
+  ['MITTENS', 'Hand warmers with a space just for the thumb'],
   ['SLED', 'Ride down a snowy hill'],
   ['AVALANCHE', 'Sudden slide of snow down a mountain'],
   ['SOLSTICE', 'Day with the longest night of the year'],
@@ -1046,7 +1046,7 @@ const NYE_CROSSWORD = [
   ['RESOLUTION', 'Promise made for the year ahead'],
   ['CONFETTI', 'Paper bits thrown in celebration'],
   ['CHAMPAGNE', 'French bubbly for the big toast'],
-  ['COUNTDOWN', 'Ten, nine, eight...'],
+  ['COUNTDOWN', 'Ten, nine, eight…'],
   ['FIREWORKS', 'Booms and sparkles over the skyline'],
   ['TOAST', 'Raise a glass and say a few words'],
   ['JANUARY', 'Month named for a two-faced god'],
@@ -1069,7 +1069,7 @@ const WORLD_CROSSWORD = [
   ['NOEL', 'Joyeux ___ (French holiday greeting)'],
   ['PANETTONE', 'Tall Italian sweet bread'],
   ['STOLLEN', 'German fruit loaf dusted with sugar'],
-  ['GLUHWEIN', 'Hot spiced wine at a German market'],
+  ['MARZIPAN', 'Sweet almond candy shaped into tiny fruits'],
   ['PAROL', 'Star lantern of the Philippines'],
   ['JULBOCK', 'Swedish straw Yule goat'],
   ['TOMTE', 'Scandinavian Christmas gnome'],
@@ -1161,7 +1161,7 @@ const NATIVITY_WORDS = [
 
 const WORLD_WORDS = [
   'NAVIDAD', 'NATALE', 'NOEL', 'PAROL', 'JULBOCK', 'TOMTE', 'BEFANA', 'KRAMPUS', 'STOLLEN', 'POSADAS', 'LUCIA', 'TURRON',
-  'WIGILIA', 'LAPLAND', 'TAMALES', 'GALETTE', 'PANETTONE', 'GLUHWEIN', 'NISSE', 'PINATA', 'SAUNA', 'NUTCRACKER',
+  'WIGILIA', 'LAPLAND', 'TAMALES', 'GALETTE', 'PANETTONE', 'MARZIPAN', 'NISSE', 'PINATA', 'SAUNA', 'NUTCRACKER',
 ];
 
 // Wordle (4-7 letters)
@@ -1242,14 +1242,14 @@ const NYE_CHECKLIST = [
   ['8:00 PM', 'Party hats on, first toast'], ['8:30 PM', 'Write down a resolution'], ['9:00 PM', 'Game time!'],
   ['10:00 PM', 'Snack refill and photo booth'], ['11:00 PM', 'Share your best moment of the year'],
   ['11:30 PM', 'Pour the bubbly or sparkling cider'], ['11:50 PM', 'Grab noisemakers and confetti'],
-  ['11:59 PM', 'Ten, nine, eight...'], ['12:00 AM', 'Happy New Year!'], ['12:05 AM', 'Sing "Auld Lang Syne"'],
+  ['11:59 PM', 'Ten, nine, eight…'], ['12:00 AM', 'Happy New Year!'], ['12:05 AM', 'Sing "Auld Lang Syne"'],
 ];
 
 // Own-word word search difficulty: 12 words (medium) or 15 (hard).
 const OWN_SEARCH_MEDIUM = { count: 12, vary: [{ n: 12 }, { n: 10, d: 1 }, { n: 12, d: 1 }] };
 const OWN_SEARCH_HARD = { count: 15, vary: [{ n: 15 }, { n: 15, d: 1 }, { n: 12, d: 1 }] };
 
-// Every recipe keeps an always-trivia slot second (test/demo.test.js opens slot 1 as the locked game).
+// Every recipe keeps an always-trivia slot second (test/quickplay-logic.test.js opens slot 1 as the locked game).
 export const CHRISTMAS_RECIPES = Object.freeze([
   {
     id: 'xmas-sweater',

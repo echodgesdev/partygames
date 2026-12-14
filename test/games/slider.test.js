@@ -1,6 +1,6 @@
 import { test, eq } from '../harness.js';
 import slider from '../../js/games/slider.js';
-import { BUILT_INS, SIZES, isPicture, pictureUrl, canMove, isPermutation, isSolvable, isSolved, isValidBoard, move, tileBackground, shuffleBoard, solvedBoard, blankIndex, tileLabel, done, shareText } from '../../js/games/slider-logic.js';
+import { BUILT_INS, SIZES, isPicture, pictureUrl, canMove, isPermutation, isSolvable, isSolved, isValidBoard, move, tileBackground, shuffleBoard, solvedBoard, blankIndex, tileLabel, done, shareText, readState } from '../../js/games/slider-logic.js';
 
 const RUNS = 200;
 
@@ -145,4 +145,21 @@ test('slider: progress is 0 with no state, partial mid-game, 1 exactly when done
   eq(slider.progress(def, null), 0);
   eq([slider.progress(def, { s: [solved, open] }), slider.done(def, { s: [solved, open] })], [0.5, false]);
   eq([slider.progress(def, { s: [solved, solved] }), slider.done(def, { s: [solved, solved] })], [1, true]);
+});
+
+test('slider: readState gives a fresh model for any bad saved input and keeps good ones', () => {
+  const rows = [['@a', 3], ['@b', 4]];
+  const fresh = readState(null, rows);
+  eq(fresh.open, -1);
+  eq(fresh.entries.length, 2);
+  const bad = [undefined, {}, [], 'x', 7, NaN, true, { s: 5 }, { s: 'ab' }, { s: [1, 2] }, { s: [5, 'x'] }, { s: [[0, 'a', 1, 0, 0, 0], [0, 0, 0, 0, 0, 0]] },
+    { s: [[[9, 9], 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]], o: 'z' }, { s: [{}, null], o: { a: 1 } }, { s: [[0, -1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]] }];
+  for (const input of bad) eq(readState(input, rows), fresh, JSON.stringify(input));
+  const good = { o: 1, n: 1, s: [[0, 5, 1200, 1, 5, 1200], [shuffleBoard(4), 3, 800, 0, 0, 0]] };
+  const model = readState(good, rows);
+  eq(model.open, 1);
+  eq(model.numbers, true);
+  eq(model.entries[0], { tiles: null, moves: 5, ms: 1200, done: true, bm: 5, bt: 1200 });
+  eq(model.entries[1].tiles, good.s[1][0]);
+  eq(readState({ ...good, o: 9 }, rows).open, -1);
 });

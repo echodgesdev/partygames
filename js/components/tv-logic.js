@@ -1,7 +1,7 @@
 // DOM-free choices for TV Mode: which game tiles the screen shows and the date line under the logo.
 import { boothGame, gameType, isListed } from '../games/index.js';
 import { daysToGo } from './passport-logic.js';
-import { formatPartyDate } from './parties-logic.js';
+import { formatPartyDate } from '../core/time.js';
 
 const STR = {
   today: 'Tonight!',

@@ -1,9 +1,8 @@
 import { classes, cls, dialog, div, h2, iconButton, labeledButton, p } from '../core/dom.js';
 import { strings } from '../strings.js';
-import { evt, keys } from '../core/events.js';
+import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { clamp } from '../core/math.js';
-import { textField } from './controls.js';
 import { modalRow } from './rows.js';
 
 const POPOVER_GAP = 8;
@@ -111,45 +110,6 @@ export function openPopover(anchor, ...rows) {
   return popoverAt(anchor, null, rows);
 }
 
-function attach(trigger, show, open) {
-  let openDialog = null;
-  let onClose = null;
-
-  function teardown() {
-    const fn = onClose;
-    openDialog = null;
-    onClose = null;
-    fn?.();
-  }
-
-  const close = () => openDialog?.close();
-
-  trigger.addEventListener(evt.click, () => {
-    if (openDialog) return;
-    const opened = open(close);
-    const current = show([opened.header, ...opened.rows].filter(Boolean), opened);
-    openDialog = current;
-    onClose = opened.onClose;
-    current.addEventListener(evt.close, () => {
-      if (openDialog === current) teardown();
-    });
-  });
-
-  return function dispose() {
-    const current = openDialog;
-    teardown();
-    current?.close();
-  };
-}
-
-export function attachDialog(trigger, title, open) {
-  return attach(trigger, (rows) => openModal(title, ...rows), open);
-}
-
-export function attachPopover(trigger, open) {
-  return attach(trigger, (rows, opened) => popoverAt(trigger, opened.popoverClass, rows), open);
-}
-
 export function confirmDialog({ title, message, confirmLabel = strings.confirm, danger = false }) {
   return new Promise((resolve) => {
     const cancelBtn = labeledButton(null, strings.cancel);
@@ -166,26 +126,4 @@ export function confirmDialog({ title, message, confirmLabel = strings.confirm, 
     modal.addEventListener(evt.close, () => resolve(answer));
     cancelBtn.focus();
   });
-}
-
-export function promptNumber(title, value, { min, max }, onSet) {
-  const field = textField(title, null, { type: 'number', inputmode: 'numeric', min, max, step: 1 });
-  field.value = String(value);
-  const setBtn = labeledButton(iconId.check, 'Set', 'primary');
-  const modal = openModal(title, modalRow(null, field, setBtn));
-
-  function apply() {
-    const n = Number(field.value);
-    if (field.value.trim() && Number.isFinite(n)) onSet(Math.round(n));
-    modal.close();
-  }
-
-  setBtn.addEventListener(evt.click, apply);
-  field.addEventListener(evt.keydown, (e) => {
-    if (e.key !== keys.enter) return;
-    e.preventDefault();
-    apply();
-  });
-  field.focus();
-  field.select();
 }

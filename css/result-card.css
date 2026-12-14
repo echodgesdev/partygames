@@ -12,17 +12,23 @@
   box-shadow: var(--shadow);
   text-align: center;
   animation: result-in 0.5s var(--spring) both;
+  scroll-margin-block: calc(env(safe-area-inset-top) + var(--hdr-h) + 12px) 16px; /* clear of the sticky toolbar when scrolled into view */
+}
+
+/* A game that rebuilds its screen keeps its end card's place in this (resultSlot) */
+.result-slot {
+  display: contents;
 }
 
 .result-glyph {
-  font-size: 2.6rem;
+  font-size: var(--fs-hero);
   line-height: 1;
-  animation: result-glyph 0.7s var(--spring) 0.15s both;
+  animation: result-glyph 0.7s var(--spring) var(--t-fast) both;
 }
 
 .result-title {
   font-family: var(--display);
-  font-size: 1.35rem;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   letter-spacing: var(--tracking);
 }
@@ -49,14 +55,14 @@
 
 .result-value {
   font-family: var(--display);
-  font-size: 1.6rem;
+  font-size: var(--fs-3xl);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
 .result-label {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 

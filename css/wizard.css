@@ -1,186 +1,4 @@
-/* Home and party wizard (task 13). Tokens only. */
-
-/* Home fits one screen: every gap below scales with --home-fit (set by views/home.js: 1 = roomy, 0 = tightest), so
-   More Parties is never pushed below the fold. */
-.home {
-  --home-fit: 1;
-  gap: calc(8px + 8px * var(--home-fit));
-  padding-bottom: calc(12px + 20px * var(--home-fit));
-}
-
-.home-top {
-  display: flex;
-  justify-content: flex-end;
-  margin: -12px -8px -16px;
-}
-
-.home-top .btn {
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted);
-  font-size: 20px;
-}
-
-.home-intro {
-  align-items: center;
-  padding: calc(16px * var(--home-fit)) 0 calc(8px * var(--home-fit));
-  text-align: center;
-}
-
-.home-title-wrap {
-  position: relative;
-  padding: calc(4px + 6px * var(--home-fit)) 26px;
-  animation: home-breathe 4s ease-in-out infinite alternate;
-}
-
-.home-title {
-  margin: 0;
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.home-sparkle {
-  position: absolute;
-  color: var(--accent-2);
-  font-size: 16px;
-  line-height: 1;
-  opacity: 0.85;
-  pointer-events: none;
-  animation: home-twinkle 2.4s ease-in-out infinite;
-}
-
-.home-sparkle:nth-of-type(1) { top: 0; left: 4px; }
-.home-sparkle:nth-of-type(2) { top: -4px; right: 18px; color: var(--accent); font-size: 12px; animation-delay: 0.6s; }
-.home-sparkle:nth-of-type(3) { bottom: 0; right: 0; font-size: 18px; animation-delay: 1.2s; }
-.home-sparkle:nth-of-type(4) { bottom: -2px; left: 34px; color: var(--accent); font-size: 11px; animation-delay: 1.8s; }
-
-@keyframes home-twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes home-breathe {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(1.04);
-  }
-}
-
-.home-note {
-  justify-content: center;
-  font-size: 15px;
-}
-
-.home-note > p {
-  margin: 0;
-}
-
-.home-action {
-  min-height: calc(48px + 8px * var(--home-fit));
-  font-size: 17px;
-}
-
-.home-action .fa {
-  font-size: 18px;
-}
-
-/* Quick Play: a small pill of its own under Start and Join. */
-.home .home-demo {
-  align-self: center;
-  min-height: calc(48px + 8px * var(--home-fit));
-  margin-top: calc(6px * var(--home-fit));
-  padding: 0 24px;
-  font-size: 17px;
-}
-
-.home-demo .fa {
-  font-size: 18px;
-}
-
-/* A soft light sweep across Start a party every few seconds. */
-.home-start {
-  position: relative;
-  overflow: hidden;
-}
-
-.home-start::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  -webkit-backdrop-filter: brightness(1.35);
-  backdrop-filter: brightness(1.35);
-  -webkit-mask-image: linear-gradient(105deg, transparent 30%, var(--on-accent) 50%, transparent 70%);
-  mask-image: linear-gradient(105deg, transparent 30%, var(--on-accent) 50%, transparent 70%);
-  transform: translateX(-100%);
-  animation: home-shimmer 5s var(--ease) 1.5s infinite;
-}
-
-@keyframes home-shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  30%,
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.home-section {
-  margin-top: calc(12px * var(--home-fit));
-}
-
-.home-more {
-  align-self: center;
-  background: transparent;
-  box-shadow: none;
-  color: var(--accent);
-}
-
-.home-more .fa {
-  font-size: 12px;
-}
-
-.parties-group + .parties-group {
-  margin-top: 12px;
-}
-
-.parties-backup-row {
-  justify-content: center;
-  margin-top: 8px;
-}
-
-.parties-backup {
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted);
-}
-
-.parties-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.parties-row > .card {
-  flex: 1;
-  min-width: 0;
-}
-
-.parties-row > .btn,
+/* Party wizard (task 13). Tokens only. */
 .wizard-game-tools .btn {
   background: transparent;
   box-shadow: none;
@@ -197,7 +15,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--surface);
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .wizard-switch-link {
@@ -223,7 +41,7 @@
   border: 1px solid var(--warn);
   border-radius: var(--r-md);
   background: color-mix(in srgb, var(--warn) 12%, var(--surface));
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -241,7 +59,7 @@
 .wizard-steps {
   position: sticky;
   top: calc(env(safe-area-inset-top) + var(--hdr-h));
-  z-index: 9;
+  z-index: var(--z-steps);
   box-sizing: border-box;
   height: var(--wizard-steps-h);
   display: grid;
@@ -276,7 +94,7 @@
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   cursor: pointer;
 }
@@ -309,7 +127,7 @@
 
 .wizard-step-body > p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .wizard-guest-entry,
@@ -394,19 +212,18 @@
   border: 1px solid var(--danger);
   border-radius: var(--r-md);
   background: var(--surface);
-  font-size: 14px;
+  font-size: var(--fs-md);
   line-height: 1.4;
 }
 
 .wizard-size-note {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .wizard-paste {
   min-height: 112px;
   font: 13px/1.4 var(--mono);
-  overflow-wrap: anywhere;
   resize: vertical;
 }
 
@@ -435,7 +252,7 @@
 
 .wizard-form > p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .wizard-form-foot {
@@ -494,13 +311,13 @@
 
 .join-scan {
   min-height: 56px;
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }
 
 .join-status {
   min-height: 1.4em;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 
 .join-status:empty {
@@ -531,7 +348,7 @@
   background: var(--badge-bg);
   color: var(--badge-fg);
   border: 1px solid var(--badge-line);
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
 }
 
@@ -564,7 +381,7 @@
 .wizard-open-note > .fa {
   margin-top: 3px;
   color: var(--accent);
-  font-size: 20px;
+  font-size: var(--fs-xl);
 }
 
 .wizard-open-note p {
@@ -581,7 +398,7 @@
   position: absolute;
   right: 8px;
   bottom: 6px;
-  font-size: 20px;
+  font-size: var(--fs-xl);
   line-height: 1;
 }
 
@@ -610,7 +427,7 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -686,7 +503,7 @@
 }
 
 .style-pill-glyph {
-  font-size: 30px;
+  font-size: var(--fs-4xl);
   line-height: 1;
 }
 
@@ -700,20 +517,20 @@
 
 
 .style-pill-name {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.1;
   text-align: center;
 }
 
 .style-font {
   padding: 0 16px;
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }
 
 .style-emoji {
   min-width: 44px;
   padding: 0 8px;
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   line-height: 1;
 }
 
@@ -723,7 +540,7 @@
 }
 
 .style-chosen-chip > .fa {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 /* The last emoji cannot be removed: it stays at full strength, without the cross. */
@@ -759,7 +576,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-behind);
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
@@ -779,7 +596,7 @@
   min-height: 52px;
   padding: 0 18px;
   border-radius: var(--r-pill);
-  font-size: 16px;
+  font-size: var(--fs-input);
   pointer-events: auto;
 }
 
@@ -801,7 +618,7 @@
 .wizard .theme-logo-preview {
   position: sticky;
   top: calc(env(safe-area-inset-top) + var(--hdr-h) + var(--wizard-steps-h) + var(--wizard-stack-gap));
-  z-index: 8;
+  z-index: var(--z-preview);
   box-shadow: var(--shadow);
 }
 
@@ -830,10 +647,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.wizard-wait-row[hidden] {
-  display: none;
 }
 
 .wizard-wait {

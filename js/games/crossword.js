@@ -1,7 +1,8 @@
-import { button, classes, cls, div, h3, iconButton, input, labeledButton, li, ol, p, plainButton, span, strong } from '../core/dom.js';
+import { button, classes, cls, div, h3, iconButton, input, labeledButton, li, ol, p, plainButton, span, strong, replayClass } from '../core/dom.js';
 import { feel } from '../data/juice.js';
 import { TIMING } from '../core/feel.js';
-import { endGame, liveRegion, shake } from '../ui/game-kit.js';
+import { stopwatch } from '../core/turn-timer.js';
+import { liveRegion, resultSlot, shake } from '../ui/game-kit.js';
 import { clockTime } from '../core/time.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
@@ -14,6 +15,7 @@ import {
   cellLabel, cleanAnswer, done as isDone, entriesAt, entryAt, entryCorrect, entryFilled, filledCount, isSolved, layout, layoutFor, letterTotal,
   normalizeState, progress, setLetter, shareText, summaryText, validateDef, wrongCells,
 } from './crossword-logic.js';
+import { plural } from '../core/math.js';
 
 const STR = {
   hint: 'Type each answer and a short clue. The answers cross each other automatically, so use words that share letters. Spaces and punctuation are dropped (ICE CREAM becomes ICECREAM).',
@@ -23,7 +25,7 @@ const STR = {
   clueLabel: (n) => `Clue ${n}`,
   add: 'Add Word',
   remove: 'Remove word',
-  letters: (n) => (n === 1 ? '1 letter' : `${n} letters`),
+  letters: (n) => `${n} ${plural(n, 'letter')}`,
   badLength: `Use ${MIN_LEN} to ${MAX_LEN} letters`,
   fit: (n, total) => `${n} of ${total} words fit`,
   needMore: (n) => `Add at least ${n} words`,
@@ -35,7 +37,7 @@ const STR = {
   check: 'Check',
   checkTitle: 'Check my letters',
   progress: (n, total) => `${n}/${total} letters`,
-  wrong: (n) => (n === 1 ? '1 letter is wrong' : `${n} letters are wrong`),
+  wrong: (n) => `${n} ${plural(n, 'letter is wrong', 'letters are wrong')}`,
   allGood: 'No mistakes so far',
   empty: 'This crossword has no words yet.',
   done: 'Solved! Every word is right.',
@@ -246,11 +248,11 @@ function play(root, ctx) {
   let done = start.done;
   let spent = start.t;
   let checks = start.k;
-  let since = 0;
   let cur = lay.entries[0].cells[0];
   let dir = lay.entries[0].dir;
   let wrongTimer = 0;
   const abort = new AbortController();
+  const clock = stopwatch({ ms: spent, signal: abort.signal });
 
   const progress = span('crossword-progress');
   const check = button(STR.check, STR.checkTitle, 'crossword-check');
@@ -310,20 +312,15 @@ function play(root, ctx) {
   const dock = div('crossword-dock');
   dock.append(bar, letterKeyboard({ onLetter, onBack, backTitle: STR.backspace }));
 
-  let donePanel = null;
-  let winning = false; // true only while the solving keystroke draws the card, so a re-render never celebrates
+  const end = resultSlot(grid, ctx);
 
-  function elapsed() {
-    return spent + (since ? Date.now() - since : 0);
-  }
-
-  function resultsPanel(win) {
+  function showResults() {
     const stats = [];
     if (spent > 0) stats.push({ label: STR.statTime, value: clockTime(spent) });
     stats.push({ label: STR.statWords, value: lay.entries.length });
     if (checks) stats.push({ label: STR.statChecks, value: checks });
-    return endGame({
-      win,
+    end.show({
+      win: true,
       glyph: '✏️',
       title: STR.done,
       sub: STR.doneSub,
@@ -363,10 +360,7 @@ function play(root, ctx) {
     check.hidden = done;
     if (done) {
       dock.remove();
-      if (!donePanel) {
-        donePanel = resultsPanel(winning);
-        grid.after(donePanel);
-      }
+      showResults();
     } else if (!dock.isConnected) {
       box.append(dock);
     }
@@ -374,7 +368,7 @@ function play(root, ctx) {
 
   function save() {
     const state = { g: guess };
-    const ms = Math.round(elapsed());
+    const ms = Math.round(clock.elapsed());
     if (ms) state.t = ms;
     if (checks) state.k = checks;
     if (done) state.d = 1;
@@ -410,26 +404,22 @@ function play(root, ctx) {
 
   function onLetter(letter) {
     if (done) return;
-    if (!since) since = Date.now();
+    clock.start();
     feel('tap');
     const open = Object.values(entriesAt(lay, cur)).filter((n) => n >= 0 && !entryCorrect(lay, lay.entries[n], guess));
     guess = setLetter(guess, cur, letter);
     const cell = cellEls[cur];
-    cell.classList.remove(POP_CLASS, 'crossword-wrong');
-    void cell.offsetWidth;
-    cell.classList.add(POP_CLASS);
+    replayClass(cell, POP_CLASS, 'crossword-wrong');
     const entry = lay.entries[activeIndex()];
     const at = entry.cells.indexOf(cur);
     if (at < entry.cells.length - 1) cur = entry.cells[at + 1];
     const finished = open.filter((n) => entryCorrect(lay, lay.entries[n], guess));
     if (isSolved(lay, guess)) {
-      spent = Math.round(elapsed());
-      since = 0;
+      clock.pause();
+      spent = Math.round(clock.elapsed());
       done = true;
       save();
-      winning = true;
       paint();
-      winning = false;
       live.say(STR.solvedLive);
       return;
     }
@@ -443,10 +433,8 @@ function play(root, ctx) {
     for (const n of entries) {
       lay.entries[n].cells.forEach((i, at) => {
         const cell = cellEls[i];
-        cell.classList.remove(FLASH_CLASS);
-        void cell.offsetWidth;
+        replayClass(cell, FLASH_CLASS);
         cell.style.setProperty('--flash-delay', `${at * TIMING.stagger}ms`);
-        cell.classList.add(FLASH_CLASS);
       });
     }
   }
@@ -517,7 +505,7 @@ function play(root, ctx) {
   paint();
   return () => {
     clearTimeout(wrongTimer);
-    abort.abort();
+    abort.abort(); // also stops the clock
   };
 }
 

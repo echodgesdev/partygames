@@ -1,32 +1,32 @@
 import { canvas, cls, div, img, labeledButton, p, span } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
-import { saveFile, safeFileName } from '../core/files.js';
+import { imageFile, safeFileName, saveFile, urlKeeper } from '../core/files.js';
 import { dateStamp } from '../core/time.js';
 import { celebrate } from '../data/juice.js';
 import { THEMES, activeStyle, styleOf } from '../data/theme.js';
 import { openModal } from '../ui/modal.js';
-import { drawPartyLogo, logoSpec } from '../components/party-logo.js';
+import { drawPartyLogo, logoSpec } from '../ui/party-logo.js';
 import { choiceToggle, modalRow } from '../ui/rows.js';
 import { toast } from '../ui/toast.js';
 import { APPS, CAPTION_LINES, LAYOUTS, appLink, appsFor, cardLayout, confettiBits, coverCrop, keepsakeLayout, wrapLines } from './photobooth-logic.js';
 
 const STR = {
   shareTo: (app) => `Share to ${app}`,
-  saveTitle: 'Save Your Keepsake',
+  saveTitle: 'Save Your Print',
   layoutLabel: 'Layout',
   strip: 'Film Strip',
   collage: 'Collage',
-  drawing: 'Making your keepsake…',
+  drawing: 'Making your print…',
   saveImage: 'Save Or Share…',
-  saveImageTitle: 'Opens your share sheet to reach any app, or saves the picture to this device',
+  saveImageTitle: 'Choose any app to share to, or save the picture to this phone.',
   shareLabel: 'Share To',
   appIcons: { [APPS.instagram]: iconId.instagram, [APPS.facebook]: iconId.facebook, [APPS.whatsapp]: iconId.whatsapp, [APPS.messages]: iconId.comment },
   apps: { [APPS.instagram]: 'Instagram', [APPS.facebook]: 'Facebook', [APPS.whatsapp]: 'WhatsApp', [APPS.messages]: 'Messages' },
   copiedFor: (app) => `Picture copied. Paste it into ${app}.`,
   chooseApp: (app) => `Choose ${app} in the list`,
   print: 'Print',
-  keepsakeAlt: 'Your photo keepsake',
+  keepsakeAlt: 'Your photo print',
   saved: 'Saved',
   failed: 'Could not make the picture. Try again.',
   brand: 'Party Games',
@@ -288,7 +288,7 @@ function readDataUrl(blob) {
 }
 
 function todayLabel() {
-  return new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 // Draws the keepsake (film strip or collage of the photos, the party card, the credit) and resolves a picture Blob.
@@ -336,7 +336,7 @@ export function createSharer({ root, signal, isDisposed }) {
   // Opens the save dialog and returns it. onLayout(id) when the layout toggle changes; onSaved() after a save or share.
   function openSave({ photos, layout, title, caption, onLayout, onSaved }) {
       let file = null;
-      let url = '';
+      const urls = urlKeeper();
       let job = 0;
       const picture = img({ class: 'photobooth-keepsake', alt: STR.keepsakeAlt });
       const frame = div('photobooth-preview');
@@ -391,11 +391,9 @@ export function createSharer({ root, signal, isDisposed }) {
           const blob = await renderKeepsake({ photos, layout, title, caption });
           if (mine !== job || isDisposed()) return;
           const kind = layout === LAYOUTS.collage ? STR.fileCollage : STR.fileStrip;
-          const name = `${safeFileName(`${title} ${kind} ${dateStamp(new Date())}`) || 'photos'}.jpg`;
-          file = new File([blob], name, { type: blob.type || 'image/jpeg' });
-          if (url) URL.revokeObjectURL(url);
-          url = URL.createObjectURL(blob);
-          picture.src = url;
+          file = imageFile(blob, `${title} ${kind} ${dateStamp(new Date())}`);
+          urls.revokeAll();
+          picture.src = urls.make(blob);
           status.hidden = true;
           setReady(true);
         } catch {
@@ -406,21 +404,12 @@ export function createSharer({ root, signal, isDisposed }) {
 
       async function shareOrSave(hint) {
         if (!file) return;
-        if (navigator.canShare?.({ files: [file] })) {
-          if (hint) toast(hint);
-          try {
-            await navigator.share({ files: [file], title });
-            onSaved();
-            celebrate();
-            return;
-          } catch (err) {
-            if (err?.name === 'AbortError') return;
-          }
-        }
-        await saveFile(file, title);
+        if (hint && navigator.canShare?.({ files: [file] })) toast(hint);
+        const result = await saveFile(file, title);
+        if (result === 'cancelled') return;
         onSaved();
         celebrate();
-        toast(STR.saved);
+        if (result === 'saved') toast(STR.saved);
       }
 
       function openApp(link) {
@@ -508,7 +497,7 @@ export function createSharer({ root, signal, isDisposed }) {
       printBtn.addEventListener(evt.click, onPrint);
       modal.addEventListener(evt.close, () => {
         job++;
-        if (url) URL.revokeObjectURL(url);
+        urls.revokeAll();
       });
       draw();
     return modal;

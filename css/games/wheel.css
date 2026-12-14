@@ -44,10 +44,10 @@
   stroke-width: 1.5;
 }
 
-.wheel-c0 { fill: var(--accent); }
-.wheel-c1 { fill: var(--accent-2); }
-.wheel-c2 { fill: var(--ok); }
-.wheel-c3 { fill: var(--warn); }
+.wheel-c0 { fill: var(--cat-0); }
+.wheel-c1 { fill: var(--cat-1); }
+.wheel-c2 { fill: var(--cat-2); }
+.wheel-c3 { fill: var(--cat-3); }
 .wheel-c4 { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
 
 .wheel-seg.wheel-gone {
@@ -112,42 +112,30 @@
 
 .wheel-result-text {
   font-family: var(--display);
-  font-size: 32px;
+  font-size: var(--fs-4xl);
   font-weight: 700;
   line-height: 1.15;
-  overflow-wrap: anywhere;
 }
 
 .wheel-empty .wheel-result-text {
-  font-size: 18px;
+  font-size: var(--fs-lg);
   font-weight: 600;
 }
 
 .wheel-pop {
-  animation: wheel-pop 0.5s var(--spring);
-}
-
-@keyframes wheel-pop {
-  0% { transform: scale(0.85); }
-  60% { transform: scale(1.05); }
-  100% { transform: scale(1); }
+  --pop-from: 0.85;
+  --pop-peak: 1.05;
+  animation: pop-peak 0.5s var(--spring);
 }
 
 .wheel-go {
-  min-height: 56px;
-  font-size: 20px;
+  font-size: var(--fs-xl);
 }
 
 .wheel-done {
   margin: 0;
   text-align: center;
   font-weight: 650;
-}
-
-.wheel-done[hidden],
-.wheel-chips[hidden],
-.wheel-box .btn[hidden] {
-  display: none;
 }
 
 .wheel-chips {
@@ -159,10 +147,6 @@
 
 .wheel-chip {
   padding: 6px 12px;
-  border-radius: var(--r-pill);
-  background: var(--badge-bg);
-  color: var(--badge-fg);
-  border: 1px solid var(--badge-line);
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
 }

@@ -6,7 +6,7 @@ import { CATEGORIES, categoryOf, gameType } from '../games/index.js';
 import { textField } from '../ui/controls.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
 import { card, codeField, emptyState, infoTip, tipLabel } from '../ui/parts.js';
-import { labeledField, problemList, sizeMeter } from './wizard.js';
+import { pageField, problemList, sizeMeter } from './wizard.js';
 import { strings } from '../strings.js';
 import {
   KEY_LENGTH,
@@ -27,6 +27,8 @@ import {
   snapshotSecrets,
   uniqueGameName,
 } from './wizard-logic.js';
+import { clone } from '../core/clone.js';
+import { plural } from '../core/math.js';
 
 const STR = {
   addGame: 'Add A Game',
@@ -43,7 +45,7 @@ const STR = {
     scatter: 'Roll a letter, fill the categories before time runs out.',
     bingo: 'Find guests who match each square.',
     draw: 'Randomly draw winners for each prize.',
-    crossword: 'Your own words and clues, crossed automatically.',
+    crossword: 'Your own words and clues, arranged into a grid for you.',
     wordsearch: 'Find the hidden words in a grid of letters.',
     headbands: 'Phone on your forehead; friends give clues.',
     mixer: 'Questions to ask other guests while you mingle.',
@@ -56,7 +58,7 @@ const STR = {
   breakdown: 'Party Mix',
   breakdownTip: 'How your games split across categories. Only you see this; guests just see the games.',
   noGames: 'No games yet. Add the first one.',
-  count: (n) => `${n} game${n === 1 ? '' : 's'}`,
+  count: (n) => `${n} ${plural(n, 'game')}`,
   needsWork: 'Needs Work',
   edit: (name) => `Edit ${name}`,
   up: (name) => `Move ${name} up`,
@@ -70,12 +72,12 @@ const STR = {
   editTitle: (name) => `Edit ${name}`,
   gameName: 'Game Name',
   gameNameHint: 'Guests see this name on the game card.',
-  lock: 'Lock Behind An Access Key',
-  lockHint: 'Guests need this key to open the game. Say it out loud when it is time to play.',
-  lockForced: (label) => `${label} is always locked. Say the key out loud so everyone starts together.`,
-  lockCode: 'Access Key',
+  lock: 'Lock Behind An Access Code',
+  lockHint: 'Guests need this code to open the game. Say it out loud when it is time to play.',
+  lockForced: (label) => `${label} is always locked. Say the code out loud so everyone starts together.`,
+  lockCode: 'Access Code',
   lockPlaceholder: '3-6 characters',
-  newCode: 'Suggest Another Key',
+  newCode: 'Suggest Another Code',
   setup: 'Game Setup',
   save: 'Save',
   cancel: 'Cancel',
@@ -84,10 +86,6 @@ const STR = {
   discardGo: 'Discard',
   needsList: 'Needs A Guest List',
 };
-
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
-}
 
 // Opens the game form for an existing game (gameId) or a new one of `type`. Returns { close(keep) }.
 export function openGameForm({ draft, gameId = null, type = null, save, retired, onDone }) {
@@ -179,7 +177,7 @@ export function openGameForm({ draft, gameId = null, type = null, save, retired,
 
   const body = div('stack wizard-form');
   body.append(
-    labeledField(STR.gameName, name, STR.gameNameHint),
+    pageField(STR.gameName, name, STR.gameNameHint),
     lockRow,
     codeRow,
     mod.help ? tipLabel(STR.setup, mod.help) : div('section-label', STR.setup),

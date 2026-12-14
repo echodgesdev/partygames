@@ -1,9 +1,10 @@
 // TV Mode: the party QR, logo, date and games on a big screen so guests can scan in from across the room.
 // Opens for any role: it shows only public party info.
-import { partyLogo } from '../components/party-logo.js';
-import { todayKey } from '../components/parties-logic.js';
+import { versionGlyphs } from '../components/party-bar.js';
+import { partyLogo } from '../ui/party-logo.js';
+import { todayKey } from '../core/time.js';
 import { tvDateLine, tvTiles } from '../components/tv-logic.js';
-import { button, cls, div, iconLink, p, span } from '../core/dom.js';
+import { button, cls, div, iconLink, p, span, replayClass } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { TIMING, reducedMotion } from '../core/feel.js';
 import { icon, iconId } from '../core/icons.js';
@@ -12,17 +13,18 @@ import { partyUrl } from '../data/codec.js';
 import { loadSession } from '../data/session.js';
 import { routes } from '../routes.js';
 import { mountNotFound } from '../ui/parts.js';
-import { renderQr } from '../ui/qr.js';
+import { qrBox } from '../ui/qr.js';
 import { strings } from '../strings.js';
 
 const STR = {
   scan: 'Scan To Join',
-  needKey: 'Ask the host for your 3-letter key',
+  needKey: 'Ask the host for your 3-character key',
   noKey: 'No key needed',
   exit: 'Exit TV Mode',
   fullscreen: 'Fullscreen',
   exitFullscreen: 'Exit Fullscreen',
   games: 'Games',
+  version: 'Party Version',
   locked: 'Locked',
   tooBig: 'This party is too big for one QR code.',
   loadFailed: 'TV Mode could not open. Go back to the start and try again.',
@@ -37,11 +39,9 @@ const GENTLE_CLASS = 'gentle';
 function qrCard(session) {
   const { party } = session;
   const box = div('tv-qr-card');
-  const qr = renderQr(partyUrl(session.code));
+  const qr = qrBox(partyUrl(session.code), 'tv-qr');
   if (qr) {
-    const wrap = div('qr-box tv-qr');
-    wrap.append(qr);
-    box.append(wrap);
+    box.append(qr);
   } else {
     box.append(p('tv-qr-fail', STR.tooBig));
   }
@@ -68,6 +68,9 @@ function mainPanel(session, today) {
   panel.append(partyLogo(party, { size: 'lg', animate: true }));
   const dateLine = tvDateLine(party.date, today);
   if (dateLine) panel.append(p('tv-date', dateLine));
+  const versionLine = p('tv-version');
+  versionLine.append(`${STR.version} `, versionGlyphs(session.code));
+  panel.append(versionLine);
   const grid = div({ class: `tv-grid ${cls.entering}`, role: 'list', 'aria-label': STR.games });
   tvTiles(party).forEach((item, i) => {
     const node = tile(item, i);
@@ -129,9 +132,7 @@ export function mount(root, params) {
 
     // A gentle pop-in again now and then, so the screen is alive but quiet.
     const replay = () => {
-      grid.classList.remove(cls.entering, GENTLE_CLASS);
-      void grid.offsetWidth;
-      grid.classList.add(GENTLE_CLASS);
+      replayClass(grid, GENTLE_CLASS, cls.entering);
     };
     if (!reducedMotion()) replayTimer = setInterval(replay, REPLAY_MS);
   }).catch((err) => {

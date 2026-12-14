@@ -150,3 +150,33 @@ export function narratorSteps(extras) {
 export function isNight(step) {
   return !['wake', 'news', 'hunter', 'talk', 'vote', 'voteMayor', 'reveal'].includes(step);
 }
+
+function inRange(n, max) {
+  return Number.isInteger(n) ? Math.min(Math.max(n, 0), Math.max(0, max)) : 0;
+}
+
+// Reads a guest's saved state { o?: game shown, r?: 1 once a role was seen } for a deal of `games` games.
+// Any input is safe: only valid fields come back, an out-of-range game is pulled into range.
+export function readGuestState(state, games) {
+  const read = {};
+  if (Number.isInteger(state?.o)) read.o = inRange(state.o, games - 1);
+  if (state?.r) read.r = 1;
+  return read;
+}
+
+// Reads the host's saved state { o: game, e: [[game, [out guest keys]]], s: narrator step, n?: rounds finished }
+// for a deal of `games` games and `steps` narrator steps. Any input is safe and always gives o, e and s.
+export function readHostState(state, games, steps) {
+  const read = { o: inRange(state?.o, games - 1), e: [], s: inRange(state?.s, steps - 1) };
+  if (Array.isArray(state?.e)) {
+    for (const entry of state.e) {
+      if (!Array.isArray(entry)) continue;
+      const [game, keys] = entry;
+      if (!Number.isInteger(game) || game < 0 || game >= games || !Array.isArray(keys)) continue;
+      const out = keys.filter((k) => typeof k === 'string');
+      if (out.length && !read.e.some(([g]) => g === game)) read.e.push([game, out]);
+    }
+  }
+  if (Number.isInteger(state?.n) && state.n >= 0) read.n = state.n;
+  return read;
+}

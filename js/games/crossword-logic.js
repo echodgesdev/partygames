@@ -1,5 +1,6 @@
 import { clockTime } from '../core/time.js';
 import { packTotal } from '../data/packs.js';
+import { plural } from '../core/math.js';
 
 export const MIN_LEN = 2;
 export const MAX_LEN = 15;
@@ -279,7 +280,7 @@ export function done(def, state) {
 export function shareText(partyName, ms, checks) {
   const parts = [`${partyName ? `${partyName} ` : ''}Crossword solved`];
   if (ms > 0) parts.push(`in ${clockTime(ms)}`);
-  return `${parts.join(' ')}${checks ? ` (${checks} ${checks === 1 ? 'check' : 'checks'})` : ''}`;
+  return `${parts.join(' ')}${checks ? ` (${checks} ${plural(checks, 'check')})` : ''}`;
 }
 
 export function summaryText(def, state) {

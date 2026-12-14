@@ -139,3 +139,67 @@ export function turnTimer({
 
   return { start, pause, resume, stop, tick, msLeft, state: () => state };
 }
+
+// A count-up clock for untimed games ("ms played"). start() runs it (no-op if running), pause() stops it, elapsed() is the ms so far,
+// reset(ms = 0) sets the time again.
+// With pauseWhenHidden it stops while the page is hidden (a locked phone) and carries on when shown, if it was running.
+// `signal` ends it (paused for good). onTick(ms) runs every tickMs while running, for a live display.
+export function stopwatch({ ms = 0, signal = null, pauseWhenHidden = true, onTick = null, tickMs = 500, now = () => Date.now() } = {}) {
+  let base = ms;
+  let startedAt = 0;
+  let on = false; // running, or wanting to run once the page is shown again
+  let hiddenPause = false;
+  let interval = 0;
+  const hidden = () => Boolean(pauseWhenHidden && globalThis.document?.hidden);
+
+  function halt() {
+    if (startedAt) base += now() - startedAt;
+    startedAt = 0;
+    clearInterval(interval);
+    interval = 0;
+  }
+
+  function begin() {
+    startedAt = now();
+    if (onTick) interval = setInterval(() => onTick(elapsed()), tickMs);
+  }
+
+  function elapsed() {
+    return base + (startedAt ? now() - startedAt : 0);
+  }
+
+  function start() {
+    if (on || signal?.aborted) return;
+    on = true;
+    if (hidden()) hiddenPause = true;
+    else begin();
+  }
+
+  function pause() {
+    on = false;
+    hiddenPause = false;
+    halt();
+  }
+
+  function onVisibility() {
+    if (hidden()) {
+      if (!on || hiddenPause) return;
+      hiddenPause = true;
+      halt();
+    } else if (hiddenPause) {
+      hiddenPause = false;
+      begin();
+    }
+  }
+
+  if (pauseWhenHidden) globalThis.document?.addEventListener(evt.visibilitychange, onVisibility, { signal });
+  signal?.addEventListener(evt.abort, pause, { once: true });
+
+  // Sets the elapsed time (for a restart); keeps running if it was.
+  function reset(to = 0) {
+    base = to;
+    if (startedAt) startedAt = now();
+  }
+
+  return { start, pause, elapsed, reset, get running() { return startedAt > 0; } };
+}

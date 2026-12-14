@@ -1,4 +1,5 @@
 // Pure Letter Categories rules (no DOM).
+import { plural } from '../core/math.js';
 export const LETTERS = 'ABCDEFGHIJKLMNOPRSTW';
 export const TIMES = [60, 90, 120, 180];
 export const DEFAULT_TIME = 120;
@@ -95,7 +96,7 @@ export function done(def, state) {
 
 export function shareText(partyName, rounds, total) {
   const where = String(partyName ?? '').trim();
-  return `I scored ${total} over ${rounds} ${rounds === 1 ? 'round' : 'rounds'} of Letter Categories${where ? ` at ${where}` : ''} 🗂️`;
+  return `I scored ${total} over ${rounds} ${plural(rounds, 'round')} of Letter Categories${where ? ` at ${where}` : ''} 🗂️`;
 }
 
 // 1 once a round was played (done); before that, answers typed in the open round out of all categories.

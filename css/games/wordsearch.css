@@ -36,7 +36,7 @@
   font-size: calc(100cqw / var(--wordsearch-n) * 0.55);
   font-weight: 600;
   line-height: 1;
-  transition: background 0.15s var(--ease);
+  transition: background var(--t-fast) var(--ease);
 }
 
 .wordsearch-sel {
@@ -44,11 +44,11 @@
   color: var(--on-accent);
 }
 
-.wordsearch-c0 { --hit: color-mix(in srgb, var(--accent) 45%, transparent); }
-.wordsearch-c1 { --hit: color-mix(in srgb, var(--accent-2) 45%, transparent); }
-.wordsearch-c2 { --hit: color-mix(in srgb, var(--ok) 50%, transparent); }
-.wordsearch-c3 { --hit: color-mix(in srgb, var(--warn) 50%, transparent); }
-.wordsearch-c4 { --hit: color-mix(in srgb, var(--danger) 40%, transparent); }
+.wordsearch-c0 { --hit: color-mix(in srgb, var(--cat-0) 45%, transparent); }
+.wordsearch-c1 { --hit: color-mix(in srgb, var(--cat-1) 45%, transparent); }
+.wordsearch-c2 { --hit: color-mix(in srgb, var(--cat-2) 50%, transparent); }
+.wordsearch-c3 { --hit: color-mix(in srgb, var(--cat-3) 50%, transparent); }
+.wordsearch-c4 { --hit: color-mix(in srgb, var(--cat-4) 40%, transparent); }
 
 .wordsearch-hit {
   position: relative;
@@ -60,14 +60,14 @@
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-behind);
   border-radius: inherit;
   background: var(--hit);
   transform-origin: left center;
 }
 
 .wordsearch-draw::before {
-  animation: wordsearch-draw 0.3s var(--ease) var(--draw-delay, 0ms) backwards;
+  animation: wordsearch-draw var(--t-med) var(--ease) var(--draw-delay, 0ms) backwards;
 }
 
 .wordsearch-key .wordsearch-hit::before {
@@ -113,15 +113,15 @@
 }
 
 .wordsearch-c0.done,
-.wordsearch-key .wordsearch-c0 { background: color-mix(in srgb, var(--accent) 45%, transparent); }
 .wordsearch-c1.done,
-.wordsearch-key .wordsearch-c1 { background: color-mix(in srgb, var(--accent-2) 45%, transparent); }
 .wordsearch-c2.done,
-.wordsearch-key .wordsearch-c2 { background: color-mix(in srgb, var(--ok) 50%, transparent); }
 .wordsearch-c3.done,
-.wordsearch-key .wordsearch-c3 { background: color-mix(in srgb, var(--warn) 50%, transparent); }
 .wordsearch-c4.done,
-.wordsearch-key .wordsearch-c4 { background: color-mix(in srgb, var(--danger) 40%, transparent); }
+.wordsearch-key .wordsearch-c0,
+.wordsearch-key .wordsearch-c1,
+.wordsearch-key .wordsearch-c2,
+.wordsearch-key .wordsearch-c3,
+.wordsearch-key .wordsearch-c4 { background: var(--hit); }
 
 .wordsearch-cursor {
   box-shadow: none;

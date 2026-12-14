@@ -4,7 +4,7 @@ import { canvas, div, span } from '../core/dom.js';
 import { svg } from '../core/svg.js';
 import { DIDONE, FONTS, SCRIPT } from '../data/custom-theme.js';
 import { CUSTOM_THEME, THEMES, activeStyle, paintTheme, styleOf } from '../data/theme.js';
-import { formatPartyDate } from './parties-logic.js';
+import { formatPartyDate } from '../core/time.js';
 
 const STR = { fallback: 'Our party' };
 

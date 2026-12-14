@@ -13,21 +13,12 @@
 }
 
 .elephant-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   width: 100%;
-  min-height: 60px;
-  padding: 10px 14px;
   border: 2px solid transparent;
-  border-radius: var(--r-md);
-  background: var(--surface);
-  box-shadow: var(--elev-1);
   color: var(--fg);
   font: inherit;
-  font-size: 18px;
+  font-size: var(--fs-lg);
   text-align: left;
-  overflow-wrap: anywhere;
 }
 
 button.elephant-item {
@@ -43,7 +34,7 @@ button.elephant-item {
   border-radius: var(--r-pill);
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -57,7 +48,7 @@ button.elephant-item {
 .elephant-tag {
   flex: none;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .elephant-item.next {
@@ -87,7 +78,6 @@ button.elephant-item {
 
 .elephant-actions .btn {
   flex: 1;
-  min-height: 44px;
 }
 
 .elephant-wait {

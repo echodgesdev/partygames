@@ -18,8 +18,6 @@ const ALLOWED = {
 const EXCEPTIONS = {
   'ui/parts.js -> routes.js': 'mountNotFound links home; routes.js is a leaf with no imports (goes with the router factory, seam #5)',
   'data/codec.js -> routes.js': 'partyUrl, inviteUrl and extractCode build and read #/p/ links, and only routes.js may build #/ strings; routes.js is a leaf with no imports',
-  'games/photobooth.js -> components/party-logo.js': 'the booth shows the party logo on its page; party-logo.js imports no games, so no cycle (moves to ui/ when its renderer is split from LOGOS, seam #3)',
-  'games/photobooth-share.js -> components/party-logo.js': 'the keepsake strip draws the party logo; same reason as photobooth.js',
 };
 
 const IMPORT = /(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)['"](\.{1,2}\/[^'"]+)['"]/gm;

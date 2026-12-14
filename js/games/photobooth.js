@@ -1,11 +1,11 @@
-import { canvas, cls, div, img, labeledButton, iconButton, p, plainButton, span, video } from '../core/dom.js';
+import { canvas, cls, div, img, labeledButton, iconButton, p, plainButton, span, video, replayClass } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
 import { celebrate, feel } from '../data/juice.js';
 import { THEMES, activeStyle } from '../data/theme.js';
 import { liveRegion } from '../ui/game-kit.js';
 import { openModal } from '../ui/modal.js';
-import { partyLogo } from '../components/party-logo.js';
+import { partyLogo } from '../ui/party-logo.js';
 import { textField } from '../ui/controls.js';
 import { modalRow } from '../ui/rows.js';
 import { toast } from '../ui/toast.js';
@@ -30,14 +30,14 @@ import {
 } from './photobooth-logic.js';
 
 const STR = {
-  captionLabel: 'Caption On The Strip (Optional)',
+  captionLabel: 'Caption On The Print (Optional)',
   captionPlaceholder: 'e.g. Merry Christmas!',
-  tooLong: `Keep the caption under ${MAX_CAPTION} characters`,
+  tooLong: `Keep the caption to ${MAX_CAPTION} characters or fewer`,
   preview: 'Camera preview',
   start: 'Start Camera',
   startHint: 'Strike a pose! Open the camera to take your photos.',
   starting: 'Starting the camera…',
-  insecure: 'The camera only works on a secure (https) page. Open the party link again from the QR code.',
+  insecure: 'The camera only works on a secure page. Open the party link again from the QR code.',
   unsupported: 'This browser cannot use the camera. Try Safari or Chrome.',
   blocked: 'The camera is blocked. Allow camera access for this site in your browser settings, then try again.',
   noCamera: 'No camera was found on this device.',
@@ -58,8 +58,8 @@ const STR = {
   delete: 'Delete',
   deleted: 'Photo deleted',
   undo: 'Undo',
-  save: 'Save Strip',
-  storageFull: 'This phone is out of space for photos, so the newest may not be kept after you leave. You can still save your strip now.',
+  save: 'Save Image',
+  storageFull: 'This phone is out of space for photos, so the newest may not be kept after you leave. You can still save your print now.',
   fallbackTitle: 'Party Time!',
 };
 
@@ -69,8 +69,6 @@ const TICK_MS = 900;
 const FLASH_MS = 450;
 const SLIDE_MS = 420;
 const DROP_EASING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
-const ERR_NOT_FOUND = new Set(['NotFoundError', 'OverconstrainedError', 'DevicesNotFoundError']);
-const ERR_BLOCKED = new Set(['NotAllowedError', 'SecurityError', 'PermissionDeniedError']);
 
 function blank() {
   return {};
@@ -118,7 +116,8 @@ function animate(node, frames, ms, easing = 'cubic-bezier(0.2, 0.8, 0.2, 1)') {
 
 function play(root, ctx) {
   let photos = photosOf(ctx.state);
-  let stream = null;
+  let camera = null; // { stream, stop() } while the camera is on
+  let starting = false; // a camera is being opened
   let facing = FACING.user;
   let mirrored = true;
   let resume = false;
@@ -189,7 +188,7 @@ function play(root, ctx) {
   }
 
   function updateControls() {
-    const on = Boolean(stream);
+    const on = Boolean(camera);
     shutter.disabled = !on || busy;
     flipBtn.hidden = !on || !flipBtn.dataset.many;
     flipBtn.disabled = busy;
@@ -211,8 +210,8 @@ function play(root, ctx) {
   }
 
   function stopCamera() {
-    stream?.getTracks().forEach((track) => track.stop());
-    stream = null;
+    camera?.stop();
+    camera = null;
     view.srcObject = null;
     stage.classList.remove(cls.active);
   }
@@ -230,40 +229,36 @@ function play(root, ctx) {
   }
 
   async function startCamera() {
-    if (stream || disposed) return;
-    if (globalThis.isSecureContext === false) {
-      renderPanel(STR.insecure, { danger: true });
-      return;
-    }
-    if (!navigator.mediaDevices?.getUserMedia) {
-      renderPanel(STR.unsupported, { danger: true });
-      return;
-    }
+    if (camera || starting || disposed) return;
     renderPanel(STR.starting);
-    let next;
+    starting = true;
+    let opened;
     try {
-      next = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } },
-        audio: false,
-      });
-    } catch (err) {
+      opened = await openCamera({ facing, width: 1280, height: 960 });
+    } finally {
+      starting = false;
+    }
+    if (opened.error) {
       if (disposed) return;
-      const name = err?.name ?? '';
-      const message = ERR_NOT_FOUND.has(name) ? STR.noCamera : ERR_BLOCKED.has(name) ? STR.blocked : STR.busy;
+      if (opened.error === 'insecure' || opened.error === 'unsupported') {
+        renderPanel(STR[opened.error], { danger: true });
+        return;
+      }
+      const message = opened.error === 'notFound' ? STR.noCamera : opened.error === 'blocked' ? STR.blocked : STR.busy;
       renderPanel(message, { action: startButton(STR.retry), danger: true });
       updateControls();
       return;
     }
     if (disposed || document.hidden) {
-      next.getTracks().forEach((track) => track.stop());
+      opened.stop();
       resume = !disposed;
       return;
     }
-    stream = next;
-    const actual = stream.getVideoTracks()[0]?.getSettings?.().facingMode;
+    camera = opened;
+    const actual = camera.stream.getVideoTracks()[0]?.getSettings?.().facingMode;
     mirrored = actual ? actual !== FACING.environment : facing === FACING.user;
     view.classList.toggle('photobooth-mirror', mirrored);
-    view.srcObject = stream;
+    view.srcObject = camera.stream;
     view.play().catch(() => {});
     stage.classList.add(cls.active);
     renderPanel(null);
@@ -275,7 +270,7 @@ function play(root, ctx) {
   function grab() {
     const w = view.videoWidth;
     const h = view.videoHeight;
-    if (!stream || !w || !h) return null;
+    if (!camera || !w || !h) return null;
     const { crop, width, height } = captureSize(w, h);
     const board = canvas();
     board.width = width;
@@ -328,13 +323,11 @@ function play(root, ctx) {
   }
 
   function flashNow() {
-    flash.classList.remove(cls.active);
-    void flash.offsetWidth;
-    flash.classList.add(cls.active);
+    replayClass(flash, cls.active);
   }
 
   const onShutter = async () => {
-    if (busy || !stream) return;
+    if (busy || !camera) return;
     busy = true;
     feel('tap');
     updateControls();
@@ -418,7 +411,7 @@ function play(root, ctx) {
 
   const onVisibility = () => {
     if (document.hidden) {
-      if (stream) {
+      if (camera) {
         resume = true;
         stopCamera();
         updateControls();

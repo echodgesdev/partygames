@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { DEMO_LOCK, RECIPES, SEED_CHARS, demoParty, newDemoSeed, recipeFor } from '../js/components/demo-logic.js';
+import { DEMO_LOCK, RECIPES, SEED_CHARS, quickPlayParty, newQuickPlaySeed, recipeFor } from '../js/components/quickplay-logic.js';
 import { mulberry32 } from '../js/core/math.js';
 import { encodeParty } from '../js/data/codec.js';
 import { PACKS, packCount, playDef, preloadPacks } from '../js/data/packs.js';
@@ -64,7 +64,7 @@ test('quick play: every recipe builds valid games for many seeds', async () => {
   for (const [id, seeds] of seedsByRecipe()) {
     eq(seeds.length, SEEDS_PER_RECIPE, `${id}: seeds found`);
     for (const seed of seeds) {
-      const party = demoParty('2026-12-10', seed);
+      const party = quickPlayParty('2026-12-10', seed);
       const at = `${id} ${seed}`;
       eq(party.theme >= 0 && party.theme < THEMES.length - 1, true, `${at}: built-in theme`);
       eq(new Set(party.games.map((g) => g.id)).size, party.games.length, `${at}: unique game ids`);
@@ -87,7 +87,7 @@ test('quick play: seasonal recipes', () => {
   if (!seasonal.length) return;
   const rand = mulberry32(7);
   const pick = (max) => Math.floor(rand() * max);
-  const roll = (today, count) => Array.from({ length: count }, () => recipeFor(newDemoSeed(pick, today)));
+  const roll = (today, count) => Array.from({ length: count }, () => recipeFor(newQuickPlaySeed(pick, today)));
   const months = (r) => r.months ?? [];
   // In a month, each seasonal recipe in season weighs SEASON_WEIGHT (4) and each everyday one 1.
   for (const month of [...new Set(seasonal.flatMap((r) => r.months))]) {
@@ -113,7 +113,7 @@ test('quick play: word searches respect the per-grid word cap and pool words sta
   let searches = 0;
   for (const recipe of RECIPES) {
     for (const seed of ['AAAA', 'B2C3', 'XY7Z', 'KMNP', 'QRST', 'H8J9']) {
-      const party = demoParty('2026-12-13', seed);
+      const party = quickPlayParty('2026-12-13', seed);
       if (party.name !== recipe.name) continue;
       party.games.filter((g) => g.type === 'wordsearch').forEach((g) => {
         searches++;

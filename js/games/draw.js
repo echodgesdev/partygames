@@ -1,12 +1,12 @@
-import { cls, div, labeledButton, li, ol, p, span } from '../core/dom.js';
+import { cls, div, labeledButton, li, ol, p, span, replayClass } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { TIMING, wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
-import { randomInt } from '../core/math.js';
+import { randomInt, randomItem } from '../core/math.js';
 import { feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { liveRegion, resultSlot } from '../ui/game-kit.js';
 import { confirmDialog } from '../ui/modal.js';
-import { listEditor } from '../ui/list-editor.js';
+import { listEditor, namesEditor } from '../ui/list-editor.js';
 import {
   MAX_NAME,
   MAX_PRIZE,
@@ -72,38 +72,9 @@ function editor(def, onChange, ctx) {
   const box = div('stack');
   let prizes = def?.p ?? [];
   let people = def?.n ?? [];
-  const holder = div();
-  const copy = labeledButton(iconId.users, STR.copy);
-
   function emit() {
     onChange({ p: prizes, n: people });
   }
-  function mountNames() {
-    holder.replaceChildren(listEditor({
-      items: people,
-      placeholder: STR.namePlaceholder,
-      addLabel: STR.nameAdd,
-      maxLength: MAX_NAME,
-      onChange: (next) => {
-        people = next;
-        emit();
-      },
-    }));
-  }
-  copy.addEventListener(evt.click, async () => {
-    const guestNames = (ctx?.guests ?? []).map((g) => g.name.trim()).filter(Boolean);
-    if (!guestNames.length) return;
-    if (people.some((n) => n.trim()) && !(await confirmDialog({
-      title: STR.replaceTitle,
-      message: STR.replaceMessage,
-      confirmLabel: STR.replace,
-    }))) return;
-    people = guestNames.map((n) => n.slice(0, MAX_NAME));
-    mountNames();
-    emit();
-  });
-
-  mountNames();
   box.append(
     div('section-label', STR.prizeTitle),
     listEditor({
@@ -117,8 +88,18 @@ function editor(def, onChange, ctx) {
       },
     }),
     div('section-label', STR.nameTitle),
-    copy,
-    holder,
+    namesEditor({
+      items: people,
+      names: () => (ctx?.guests ?? []).map((g) => g.name),
+      placeholder: STR.namePlaceholder,
+      addLabel: STR.nameAdd,
+      maxLength: MAX_NAME,
+      fill: { label: STR.copy, title: STR.replaceTitle, message: STR.replaceMessage, confirm: STR.replace },
+      onChange: (next) => {
+        people = next;
+        emit();
+      },
+    }),
   );
   return box;
 }
@@ -157,6 +138,7 @@ function playHost(root, ctx, prizes, people) {
   const drawLabel = span();
   const drawBtn = labeledButton(iconId.dice, drawLabel, 'primary draw-go');
   const done = div('draw-done-slot');
+  const end = resultSlot(done, ctx, { place: 'append' });
   const list = ol('draw-items');
   const undo = labeledButton(iconId.rotateLeft, STR.undo);
   const start = labeledButton(iconId.trashCan, STR.start, 'danger');
@@ -170,11 +152,15 @@ function playHost(root, ctx, prizes, people) {
     drawLabel.textContent = STR.draw(prizes[next] ?? '');
     drawBtn.hidden = finished;
     done.hidden = !finished;
-    done.replaceChildren(...(finished ? [endGame({
-      glyph: TROPHY,
-      title: STR.allDone,
-      stats: prizes.map((prize, i) => ({ label: prize, value: people[winners[i]] ?? '' })),
-    })] : []));
+    if (finished) {
+      end.show({
+        glyph: TROPHY,
+        title: STR.allDone,
+        stats: prizes.map((prize, i) => ({ label: prize, value: people[winners[i]] ?? '' })),
+      });
+    } else {
+      end.clear();
+    }
     drawBtn.disabled = rolling || finished;
     undo.disabled = rolling || !winners.length;
     start.disabled = rolling || !winners.length;
@@ -194,9 +180,7 @@ function playHost(root, ctx, prizes, people) {
     render();
     live.say(winners.length >= prizes.length ? `${shown.sub}. ${STR.allDone}` : shown.sub);
     if (hadFocus && !drawBtn.hidden) drawBtn.focus();
-    stageName.classList.remove('draw-in');
-    void stageName.offsetWidth;
-    stageName.classList.add('draw-in');
+    replayClass(stageName, 'draw-in');
     feel('reveal');
   }
 
@@ -205,7 +189,7 @@ function playHost(root, ctx, prizes, people) {
     const pick = drawWinner(people.length, winners, randomInt);
     if (pick < 0) return;
     const pool = eligible(people.length, winners);
-    const flick = () => ({ name: people[pool[randomInt(pool.length)]], sub: TROPHY });
+    const flick = () => ({ name: people[randomItem(pool)], sub: TROPHY });
     rolling = true;
     feel('tap');
     live.say(STR.drawing);

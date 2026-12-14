@@ -1,13 +1,7 @@
-.werewolf-screen { padding: 8px 0; }
-.werewolf-screen.center { text-align: center; }
-.werewolf-badge { font-size: 44px; line-height: 1; }
-.werewolf-title { margin: 0; font-family: var(--display); letter-spacing: var(--tracking); }
+.werewolf-greeting { margin: 0; font-family: var(--display); letter-spacing: var(--tracking); }
 
 /* Editor */
 .werewolf-step-value { min-width: 96px; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; }
-.werewolf-wolves .btn { min-height: 44px; }
-.werewolf-extras .chip { min-height: 44px; }
-.werewolf-problem[hidden], .werewolf-note[hidden] { display: none; }
 .werewolf-problem, .werewolf-note, .werewolf-status { margin: 0; }
 .werewolf-deal { min-height: 48px; }
 
@@ -24,11 +18,11 @@
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s var(--spring);
+  transition: transform var(--t-fast) var(--spring);
 }
-.werewolf-game:active { transform: scale(0.94); }
+.werewolf-game:active { transform: scale(var(--press-sm)); }
 .werewolf-game.active { background: var(--accent-grad); border-color: transparent; color: var(--on-accent); }
-.werewolf-pick-hint { margin: 0; font-size: 13px; }
+.werewolf-pick-hint { margin: 0; font-size: var(--fs-sm); }
 
 /* Guest role card: the role shows inside the pad, which keeps its size so nothing below moves */
 .werewolf-pad {
@@ -38,33 +32,20 @@
   gap: 0;
 }
 .werewolf-pad-cover, .werewolf-reveal, .werewolf-role { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.werewolf-pad-moon { font-size: 56px; line-height: 1; }
+.werewolf-pad-moon { font-size: var(--fs-display); line-height: 1; }
 .werewolf-pad.revealed { border-style: solid; border-color: var(--ok); background: var(--surface-2); color: var(--fg); }
-.werewolf-pad.revealed:has(.werewolf-is-wolf) { border-color: var(--danger); }
 .werewolf-pad.revealed .werewolf-pad-cover { display: none; }
 .werewolf-reveal:empty { display: none; }
-.werewolf-reveal { opacity: 0; filter: blur(6px); transition: opacity 0.22s var(--ease), filter 0.22s var(--ease); }
-.werewolf-reveal.werewolf-in { opacity: 1; filter: none; }
 .werewolf-ring { width: 36px; height: 36px; }
-.werewolf-role { animation: werewolf-pop 0.25s var(--spring); }
-.werewolf-role-emoji { font-size: 56px; line-height: 1; }
-.werewolf-role-name { font-family: var(--display); font-size: 30px; letter-spacing: var(--tracking); }
+.werewolf-role { --pop-from: 0.9; --pop-fade: 0; animation: pop 0.25s var(--spring); }
+.werewolf-role-emoji { font-size: var(--fs-display); line-height: 1; }
+.werewolf-role-name { font-family: var(--display); font-size: var(--fs-4xl); letter-spacing: var(--tracking); }
 .werewolf-role-power { font-weight: 600; }
 .werewolf-role-night { color: var(--muted); font-weight: 400; }
 .werewolf-role-night-label { font-weight: 600; color: var(--fg); }
-.werewolf-pad-release { color: var(--muted); font-size: 13px; }
-.werewolf-peek { min-height: 44px; }
-.werewolf-peek:disabled { opacity: 0.6; }
-.werewolf-secret { margin: 0; font-size: 13px; }
+.werewolf-pad-release { color: var(--muted); font-size: var(--fs-sm); }
 .werewolf-help { width: 100%; align-items: center; }
-.werewolf-howto { min-height: 44px; }
-.werewolf-rules { margin: 0; padding: 12px 14px 12px 32px; text-align: left; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
-.werewolf-rules[hidden] { display: none; }
-
-@keyframes werewolf-pop {
-  from { transform: scale(0.9); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
+.werewolf-rules { margin: 0; padding: 12px 14px 12px 32px; text-align: left; display: flex; flex-direction: column; gap: 6px; }
 
 /* Narrator */
 .werewolf-script {
@@ -72,29 +53,22 @@
   flex-direction: column;
   gap: 12px;
   padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
   box-shadow: var(--elev-1);
 }
 .werewolf-script.werewolf-day { border-color: var(--warn); }
 .werewolf-script-head { display: flex; justify-content: space-between; align-items: center; }
 .werewolf-phase { font-weight: 600; }
 .werewolf-line-box { min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
-.werewolf-line-emoji { font-size: 44px; line-height: 1; }
-.werewolf-line { margin: 0; font-family: var(--display); font-size: 26px; line-height: 1.25; letter-spacing: var(--tracking); }
-.werewolf-tip { margin: 0; font-size: 14px; }
+.werewolf-line-emoji { font-size: var(--fs-hero); line-height: 1; }
+.werewolf-line { margin: 0; font-family: var(--display); font-size: var(--fs-3xl); line-height: 1.25; letter-spacing: var(--tracking); }
+.werewolf-tip { margin: 0; font-size: var(--fs-md); }
 .werewolf-script-nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
-.werewolf-script-nav .btn { min-height: 52px; justify-content: center; }
+.werewolf-script-nav .btn { justify-content: center; }
 
-.werewolf-win { animation: werewolf-pop 0.3s var(--spring); }
-.werewolf-win[hidden] { display: none; }
-.werewolf-win-title { margin: 0; font-family: var(--display); font-size: 26px; letter-spacing: var(--tracking); }
-.werewolf-win-sub { margin: 4px 0 0; }
+.werewolf-win { --pop-from: 0.9; --pop-fade: 0; animation: pop var(--t-med) var(--spring); }
 
 .werewolf-players-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.werewolf-eye { min-height: 44px; }
-.werewolf-tap-hint { margin: 0; font-size: 13px; }
+.werewolf-tap-hint { margin: 0; font-size: var(--fs-sm); }
 .werewolf-player {
   width: 100%;
   min-height: 52px;
@@ -115,9 +89,9 @@
 .werewolf-player-role.werewolf-is-wolf { color: var(--danger); font-weight: 600; }
 .werewolf-player.done .werewolf-player-name { text-decoration: line-through; color: var(--muted); }
 .werewolf-out { background: var(--danger); color: var(--on-status); border-color: transparent; }
-.werewolf-restart { min-height: 44px; align-self: center; }
+.werewolf-restart { align-self: center; }
 
-.werewolf-line-box.werewolf-in { animation: werewolf-fade 0.3s var(--ease); }
+.werewolf-line-box.werewolf-in { animation: werewolf-fade var(--t-med) var(--ease); }
 
 @keyframes werewolf-fade {
   from { opacity: 0; transform: translateY(6px); }

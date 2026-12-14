@@ -75,7 +75,7 @@ const HARD_TRIVIA = [
   ['Which is the longest bone in the human body?', ['Humerus', 'Femur', 'Tibia'], 1],
   ['Which Roman numeral stands for 50?', ['C', 'L', 'D', 'X'], 1],
   ['Who wrote the novel 1984?', ['Aldous Huxley', 'George Orwell', 'Ray Bradbury'], 1],
-  ['Which gas makes up most of Earth’s air?', ['Oxygen', 'Argon', 'Nitrogen', 'Carbon dioxide'], 2],
+  ["Which gas makes up most of Earth's air?", ['Oxygen', 'Argon', 'Nitrogen', 'Carbon dioxide'], 2],
   ['In what year did humans first land on the Moon?', ['1965', '1969', '1972'], 1],
   ['What is the capital of Brazil?', ['Rio de Janeiro', 'São Paulo', 'Brasília'], 2],
   ['What is the largest moon of Saturn?', ['Titan', 'Europa', 'Ganymede'], 0],
@@ -137,8 +137,8 @@ const WYR = [
   ['Eat only with chopsticks', 'Eat only with a spoon'],
   ['Spend a weekend with no phone', 'Spend a weekend with no TV'],
   ['Be a pirate captain', 'Be an astronaut'],
-  ['Bake the world’s biggest cake', 'Build the world’s tallest sandcastle'],
-  ['Hold a stage microphone for an hour', 'Wear a mascot costume for an hour'],
+  ["Bake the world's biggest cake", "Build the world's tallest sandcastle"],
+  ['Be on stage with a microphone for an hour', 'Wear a mascot costume for an hour'],
   ['Go on a road trip with friends', 'Go on a cruise with family'],
 ];
 
@@ -147,7 +147,7 @@ const BINGO = [
   'Plays an instrument', 'Has a birthday this month', 'Can do a cartwheel', 'Has met someone famous',
   'Speaks more than one language', 'Has a tattoo', 'Is wearing something blue', 'Has been to another country',
   'Can juggle', 'Likes pineapple on pizza', 'Has a sibling who is a twin', 'Has read a book this month',
-  'Knows how to knit or sew', 'Has run a race', 'Has a favorite board game', 'Can solve a Rubik’s Cube',
+  'Knows how to knit or sew', 'Has run a race', 'Has a favorite board game', "Can solve a Rubik's Cube",
   'Was born in another state', 'Has ridden a horse', 'Loves camping', 'Has a garden', 'Drinks coffee every day',
   'Has a song stuck in their head', 'Can name all seven continents', 'Has been on TV', 'Prefers tea over coffee',
   'Has a fun nickname', 'Can touch their toes', 'Has gone fishing', 'Is the oldest sibling',
@@ -193,7 +193,7 @@ const MIXER = [
 ];
 
 const SCATTER = [
-  'Animals', 'Foods', 'Countries', 'Boys’ names', 'Girls’ names', 'Things in a kitchen',
+  'Animals', 'Foods', 'Countries', "Boys' names", "Girls' names", 'Things in a kitchen',
   'Movie titles', 'Sports', 'Jobs', 'Things that are cold', 'Things that are round', 'Fruits',
   'Cities', 'Things at the beach', 'Musical instruments', 'Things in a backpack', 'Colors',
   'Things that fly', 'Famous people', 'Candy', 'Vegetables', 'Things in a bathroom',
@@ -235,13 +235,13 @@ const MOVIE_TRIVIA = [
   ['In Toy Story, what kind of toy is Woody?', ['Astronaut', 'Soldier', 'Cowboy'], 2],
   ['Which movie follows a clownfish searching for his son?', ['Moana', 'Finding Nemo', 'Luca'], 1],
   ['What is the name of the lion cub in The Lion King?', ['Mufasa', 'Simba', 'Scar'], 1],
-  ['What color are Dorothy’s magic slippers in the 1939 film The Wizard of Oz?', ['Silver', 'Gold', 'Ruby red'], 2],
+  ["What color are Dorothy's magic slippers in the 1939 film The Wizard of Oz?", ['Silver', 'Gold', 'Ruby red'], 2],
   ['Which movie has a house lifted into the sky by thousands of balloons?', ['Up', 'Soul', 'Brave', 'Coco'], 0],
   ['Which green ogre lives in a swamp and is friends with a talking donkey?', ['Shrek', 'The Grinch', 'The Hulk'], 0],
   ['In Frozen, which sister has ice powers?', ['Anna', 'Elsa', 'Belle'], 1],
   ['Which movie is about a rat who loves to cook in Paris?', ['Flushed Away', 'Madagascar', 'Ratatouille'], 2],
   ['What is the name of the space ranger toy in Toy Story?', ['Flash Gordon', 'Buzz Lightyear', 'Han Solo'], 1],
-  ['What is the name of Han Solo’s ship in Star Wars?', ['X-wing', 'Death Star', 'Millennium Falcon', 'Tantive IV'], 2],
+  ["What is the name of Han Solo's ship in Star Wars?", ['X-wing', 'Death Star', 'Millennium Falcon', 'Tantive IV'], 2],
   ['Which 1975 movie made a lot of people nervous about swimming in the ocean?', ['Jaws', 'The Meg', 'Deep Blue Sea'], 0],
   ['In Finding Dory, what kind of fish is Dory?', ['Clownfish', 'Blue tang', 'Angelfish'], 1],
   ['In Aladdin, who lives inside the magic lamp?', ['A dragon', 'A fairy', 'A genie'], 2],
@@ -249,13 +249,13 @@ const MOVIE_TRIVIA = [
   ['Which superhero is known as the Web-Slinger?', ['Batman', 'Spider-Man', 'Iron Man', 'Thor'], 1],
   ['What is the name of the toy dinosaur in Toy Story?', ['Spike', 'Dino', 'Rex'], 2],
   ['Which movie features a magical nanny who flies with an umbrella?', ['Mary Poppins', 'Nanny McPhee', 'Matilda'], 0],
-  ['What does "Hakuna Matata" mean in The Lion King?', ['Let’s go', 'Good morning', 'No worries'], 2],
+  ['What does "Hakuna Matata" mean in The Lion King?', ["Let's go", 'Good morning', 'No worries'], 2],
   ['Which movie series features Captain Jack Sparrow?', ['Peter Pan', 'Hook', 'Treasure Planet', 'Pirates of the Caribbean'], 3],
   ['In Moana, what is the name of her silly pet rooster?', ['Pua', 'Heihei', 'Maui'], 1],
   ['Which movie has the famous line "May the Force be with you"?', ['Star Trek', 'Star Wars', 'Dune'], 1],
-  ['In Despicable Me, what are Gru’s little yellow helpers called?', ['Minions', 'Smurfs', 'Oompa Loompas'], 0],
+  ["In Despicable Me, what are Gru's little yellow helpers called?", ['Minions', 'Smurfs', 'Oompa Loompas'], 0],
   ['In which movie does a giant ship hit an iceberg?', ['Cast Away', 'Poseidon', 'Titanic'], 2],
-  ['What is the family’s last name in The Incredibles?', ['Stark', 'Parr', 'Smith', 'Banner'], 1],
+  ["What is the family's last name in The Incredibles?", ['Stark', 'Parr', 'Smith', 'Banner'], 1],
   ['Which Pixar robot spends his days cleaning up trash on an empty Earth?', ['EVE', 'R2-D2', 'WALL-E'], 2],
   ['How many books are in the main Harry Potter series?', ['6', '7', '8', '9'], 1],
   ['In Cars, what is the name of the red race car star?', ['Mater', 'Doc Hudson', 'Lightning McQueen'], 2],
@@ -269,7 +269,7 @@ const MOVIE_WYR = [
   ['Live inside an animated movie', 'Live inside a superhero movie'],
   ['Only watch movies you have seen before', 'Only watch brand new movies'],
   ['Have a movie theater in your house', 'Have an arcade in your house'],
-  ['Be the voice of a cartoon character', 'Be the star of a live action movie'],
+  ['Be the voice of a cartoon character', 'Be the star of a live-action movie'],
   ['Watch only comedies forever', 'Watch only adventures forever'],
   ['Meet your favorite movie character', 'Meet your favorite actor'],
   ['Have a talking sidekick like Donkey', 'Have a trusty robot like WALL-E'],
@@ -279,7 +279,7 @@ const MOVIE_WYR = [
   ['Be in a movie with a happy ending', 'Be in a movie with a big twist'],
   ['Go to a drive-in movie', 'Go to an outdoor movie in the park'],
   ['Watch a movie with the sound off', 'Watch a movie with no picture'],
-  ['Have a pet dinosaur like in Jurassic Park', 'Have a pet dragon like in How To Train Your Dragon'],
+  ['Have a pet dinosaur like in Jurassic Park', 'Have a pet dragon like in How to Train Your Dragon'],
   ['Be a movie director', 'Be a movie actor'],
   ['Always know how a movie ends', 'Never know how a movie ends'],
   ['Eat all the popcorn yourself', 'Share a giant box of candy'],
@@ -362,12 +362,12 @@ const SPORTS_TRIVIA = [
   ['Which sport uses the scoring words "love" and "deuce"?', ['Tennis', 'Golf', 'Bowling'], 0],
   ['In which sport do teams compete for the Stanley Cup?', ['Baseball', 'Football', 'Basketball', 'Hockey'], 3],
   ['Which Olympic medal is awarded for first place?', ['Gold', 'Silver', 'Bronze'], 0],
-  ['Which sport crowns a champion at the Super Bowl?', ['Baseball', 'American football', 'Soccer'], 1],
+  ['Which sport is played at the Super Bowl?', ['Baseball', 'American football', 'Soccer'], 1],
   ['How many players does a baseball team have in the field at one time?', ['7', '8', '9', '11'], 2],
   ['What do you use to hit the ball in table tennis?', ['Glove', 'Paddle', 'Stick'], 1],
   ['Which swimming stroke is done on your back?', ['Freestyle', 'Butterfly', 'Breaststroke', 'Backstroke'], 3],
   ['Which country is famous for sumo wrestling?', ['Japan', 'China', 'Korea'], 0],
-  ['How many players from each team play on the court in basketball?', ['4', '5', '6', '7'], 1],
+  ['Which sport uses a puck?', ['Ice hockey', 'Soccer', 'Golf'], 0],
 ];
 
 const SPORTS_WYR = [
@@ -378,7 +378,7 @@ const SPORTS_WYR = [
   ['Have courtside seats', 'Have front row seats at the 50-yard line'],
   ['Be the fastest runner on Earth', 'Be the strongest lifter on Earth'],
   ['Play sports in the snow', 'Play sports on the beach'],
-  ['Be the team captain', 'Be the team’s top scorer'],
+  ['Be the team captain', "Be the team's top scorer"],
   ['Eat nachos at the game', 'Eat a hot dog at the game'],
   ['Always win at trivia', 'Always win at sports'],
   ['Have your favorite team win every game', 'Meet your favorite player'],
@@ -397,12 +397,12 @@ const SPORTS_WYR = [
 
 const SPORTS_BINGO = [
   'Plays on a team', 'Has a favorite sports team', 'Owns a team jersey', 'Has been to a live game this year',
-  'Has run a 5K or longer', 'Can do a push-up right now', 'Has caught a foul ball', 'Played a sport in high school',
+  'Has run a 5K or longer', 'Can do a push-up right now', 'Has caught a foul ball', 'Has played a sport in high school',
   'Knows how to swim laps', 'Has a favorite athlete', 'Has been to a championship game', 'Can shoot a basketball',
   'Has gone skiing or snowboarding', 'Has gone bowling this year', 'Has tried golf', 'Has been on a ski lift',
   'Likes to watch the Olympics', 'Has ridden a bike for 10 miles', 'Has coached a team', 'Knows how to play tennis',
   'Has a sports poster at home', 'Has worn face paint at a game', 'Plays fantasy sports', 'Has kicked a field goal',
-  'Has been to a golf course', 'Stretches every morning', 'Is wearing athletic shoes', 'Knows how to throw a spiral',
+  'Has been to a sports bar', 'Stretches every morning', 'Is wearing athletic shoes', 'Knows how to throw a spiral',
 ];
 
 const SPORTS_MIXER = [
@@ -547,7 +547,7 @@ const ANIMAL_TRIVIA = [
   ['Which bird is a symbol of the United States?', ['Turkey', 'Bald eagle', 'Robin'], 1],
   ['Which bird is known for hooting at night?', ['Sparrow', 'Duck', 'Owl'], 2],
   ['What animal makes honey?', ['Wasps', 'Ants', 'Bees', 'Beetles'], 2],
-  ['What color is a polar bear’s skin under its fur?', ['Black', 'White', 'Pink'], 0],
+  ["What color is a polar bear's skin under its fur?", ['Black', 'White', 'Pink'], 0],
 ];
 
 const ANIMAL_WYR = [
@@ -580,7 +580,7 @@ const ANIMAL_BINGO = [
   'Has gone on a safari', 'Has held a snake', 'Has a favorite animal', 'Has seen a whale in the wild',
   'Has been to an aquarium', 'Has fed a duck', 'Has volunteered at an animal shelter', 'Has a pet bird',
   'Has adopted a pet', 'Is afraid of spiders', 'Has seen a deer in the wild', 'Can do an animal sound well',
-  'Has ever had a hamster or guinea pig', 'Has watched a nature show this month', 'Has been bitten by a bug this summer',
+  'Has had a hamster or guinea pig', 'Has watched a nature show this month', 'Has been bitten by a bug this summer',
   'Has seen a bear in the wild', 'Has named a pet after food', 'Has a stuffed animal they still keep',
   'Has milked a cow or goat', 'Has gone bird watching', 'Has been to a petting zoo',
   'Has a photo of their pet on their phone', 'Has seen a butterfly migration',
@@ -641,7 +641,7 @@ const TRAVEL_TRIVIA = [
   ['What is the capital of Mexico?', ['Cancun', 'Mexico City', 'Tijuana'], 1],
   ['In which country are the pyramids of Giza?', ['Mexico', 'Peru', 'Egypt'], 2],
   ['The Panama Canal connects which two oceans?', ['Indian and Atlantic', 'Atlantic and Pacific', 'Arctic and Pacific'], 1],
-  ['What is the tallest building in the world, in Dubai?', ['Empire State Building', 'Eiffel Tower', 'Burj Khalifa'], 2],
+  ['Which building in Dubai is the tallest in the world?', ['Empire State Building', 'Eiffel Tower', 'Burj Khalifa'], 2],
   ['What is the largest country in South America by area?', ['Peru', 'Chile', 'Argentina', 'Brazil'], 3],
   ['What is the capital of the United Kingdom?', ['London', 'Dublin', 'Manchester'], 0],
 ];
@@ -717,14 +717,14 @@ const FOOD_TRIVIA = [
   ['What is the main ingredient in bread?', ['Sugar', 'Butter', 'Flour', 'Salt'], 2],
   ['Which country is famous for croissants?', ['Germany', 'France', 'Spain'], 1],
   ['What vegetable is used to make pickles?', ['Zucchini', 'Carrot', 'Cucumber'], 2],
-  ['What is the name of the Japanese noodle soup in a rich broth?', ['Tempura', 'Ramen', 'Teriyaki'], 1],
+  ['Which Japanese noodle soup is served in a rich broth?', ['Tempura', 'Ramen', 'Teriyaki'], 1],
   ['What is peanut butter made from?', ['Peanuts', 'Almonds', 'Cashews'], 0],
   ['Which dairy product is made by churning cream?', ['Cheese', 'Yogurt', 'Butter'], 2],
   ['Which yellow fruit do monkeys love?', ['Banana', 'Mango', 'Lemon'], 0],
   ['Which Mexican food is a folded tortilla filled with meat, beans or cheese?', ['Churro', 'Tamale', 'Taco'], 2],
   ['What gives chili peppers their heat?', ['Caffeine', 'Capsaicin', 'Calcium'], 1],
   ['Which grain is used to make oatmeal?', ['Oats', 'Rye', 'Barley'], 0],
-  ['Which drink is made from roasted beans and often enjoyed in the morning?', ['Tea', 'Cocoa', 'Coffee'], 2],
+  ['Which morning drink is brewed from ground, roasted beans?', ['Tea', 'Cocoa', 'Coffee'], 2],
   ['What is chocolate made from?', ['Caramel', 'Cacao beans', 'Vanilla'], 1],
   ['Which country makes the most maple syrup?', ['Japan', 'United States', 'Canada'], 2],
   ['Which red fruit has black seeds and is full of juice?', ['Watermelon', 'Cantaloupe', 'Papaya'], 0],
@@ -733,7 +733,7 @@ const FOOD_TRIVIA = [
   ['Which Spanish rice dish is often made with seafood?', ['Gazpacho', 'Tapas', 'Paella'], 2],
   ['Which vegetable can make you cry when you cut it?', ['Onion', 'Celery', 'Carrot'], 0],
   ['Which tropical fruit has a spiky crown of leaves on top?', ['Papaya', 'Mango', 'Pineapple', 'Coconut'], 2],
-  ['What is the main ingredient of guacamole?', ['Tomato', 'Avocado', 'Lime'], 1],
+  ['Which cheese is traditionally used on a Margherita pizza?', ['Cheddar', 'Mozzarella', 'Swiss'], 1],
 ];
 
 const FOOD_WYR = [
@@ -885,7 +885,7 @@ export const EVERYDAY_RECIPES = Object.freeze([
     id: 'birthday-bash',
     name: 'Birthday Bash',
     themes: ['confetti', 'candy'],
-    captions: ['Another year, more cake!', 'Make a wish!', 'Let’s party like it’s your birthday', 'Cake first, questions later'],
+    captions: ['Another year, more cake!', 'Make a wish!', "Let's party like it's your birthday", 'Cake first, questions later'],
     games: [
       {
         pick: [
@@ -953,7 +953,7 @@ export const EVERYDAY_RECIPES = Object.freeze([
     id: 'movie-night',
     name: 'Movie Night',
     themes: ['midnight', 'arcade', 'champagne'],
-    captions: ['Lights, camera, party!', 'Grab the popcorn', 'And the winner is...', 'Roll the credits'],
+    captions: ['Lights, camera, party!', 'Grab the popcorn', 'And the winner is…', 'Roll the credits'],
     games: [
       { type: 'wordle', name: 'Movie Wordle', pack: 'movies', count: 3 },
       {
@@ -983,7 +983,7 @@ export const EVERYDAY_RECIPES = Object.freeze([
     id: 'sports-fan',
     name: 'Sports Fan Party',
     themes: ['arcade', 'july4', 'fiesta'],
-    captions: ['Game day, every day', 'Cheer loud, snack louder', 'Winners bring the snacks', 'Let’s go team!'],
+    captions: ['Game day, every day', 'Cheer loud, snack louder', 'Winners bring the snacks', "Let's go team!"],
     games: [
       { type: 'wordle', name: 'Sports Wordle', pack: 'sports', count: 3 },
       {
@@ -1043,7 +1043,7 @@ export const EVERYDAY_RECIPES = Object.freeze([
     id: 'animal-lovers',
     name: 'Animal Lovers Party',
     themes: ['garden', 'tiki', 'ocean'],
-    captions: ['Wild about animals', 'Paws, claws and fun', 'It’s a jungle in here', 'Roar, hoot and howl'],
+    captions: ['Wild about animals', 'Paws, claws and fun', "It's a jungle in here", 'Roar, hoot and howl'],
     games: [
       { type: 'wordle', name: 'Animal Wordle', pack: 'animals', count: 3 },
       {

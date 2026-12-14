@@ -1,24 +1,27 @@
-import { button, classes, cls, div, h3, labeledButton, li, p, plainButton, setPressed, span, ul } from '../core/dom.js';
+import { button, classes, cls, div, labeledButton, li, p, plainButton, setPressed, span, ul } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
-import { clamp } from '../core/math.js';
+import { clamp, plural } from '../core/math.js';
 import { stepper } from '../ui/controls.js';
 import { choiceToggle } from '../ui/rows.js';
 import { tipLabel } from '../ui/parts.js';
 import { confirmDialog } from '../ui/modal.js';
 import { celebrate, feel } from '../data/juice.js';
-import { endGame, holdReveal, liveRegion } from '../ui/game-kit.js';
+import { holdReveal, liveRegion, resultSlot } from '../ui/game-kit.js';
+import { roleBadge, secretNote } from './secret-screen.js';
 import {
   EXTRAS, GOOD_PLAYERS, MAX_GAMES, MAX_WOLVES, MIN_PLAYERS, ROLES, WOLF,
-  autoWolves, checkDeal, checkWin, cleanExtras, dealProblem, dealRoles, gameRoles, isNight, narratorSteps, roleCounts, wolvesFor,
+  autoWolves, checkDeal, checkWin, cleanExtras, dealProblem, dealRoles, gameRoles, isNight, narratorSteps, readGuestState, readHostState, roleCounts, wolvesFor,
 } from './werewolf-logic.js';
 
+const GLYPH = '🐺';
+
 const STR = {
-  help: 'Werewolf is a talking game for 5 or more guests, with you as the narrator. Pick how many games to play tonight, how many werewolves, and any extra roles (Seer, Doctor, Hunter, Mayor; the info button next to Extra roles explains each). Then press Deal roles: every guest gets a secret role for each game on their own phone. Add every guest first. If you add or remove a guest later, press Deal roles again. At the party, say which game you are playing and use the narrator script on your phone.',
+  help: 'Werewolf is a talking game for 5 or more guests, with you as the narrator. Pick how many games to play tonight, how many werewolves, and any extra roles (Seer, Doctor, Hunter, Mayor; the info button next to Extra roles explains each). Then press Deal Roles: every guest gets a secret role for each game on their own phone. Add every guest first. If you add or remove a guest later, press Deal Roles again. At the party, say which game you are playing and use the narrator script on your phone.',
   games: 'Games To Deal',
   fewerGames: 'Fewer games',
   moreGames: 'More games',
-  gameCount: (n) => `${n} game${n === 1 ? '' : 's'}`,
+  gameCount: (n) => `${n} ${plural(n, 'game')}`,
   wolves: 'Werewolves Per Game',
   auto: (n) => `Auto (${n})`,
   extras: 'Extra Roles',
@@ -33,8 +36,8 @@ const STR = {
   tooManyWolves: (players) => `Too many werewolves for ${players} guests. Pick fewer.`,
   tooManyRoles: (players) => `Not enough guests for all these roles. ${players} guests: pick fewer extras.`,
   dealtSummary: (games, parts) => `${STR.gameCount(games)} dealt: ${parts}`,
-  wolfCount: (n) => `${n} werewol${n === 1 ? 'f' : 'ves'}`,
-  villagerCount: (n) => `${n} villager${n === 1 ? '' : 's'}`,
+  wolfCount: (n) => `${n} ${plural(n, 'werewolf', 'werewolves')}`,
+  villagerCount: (n) => `${n} ${plural(n, 'villager')}`,
   changed: 'Settings changed. Press Deal Roles to use them.',
   notDealt: 'Roles are not dealt yet. Press Deal Roles.',
   stale: 'The guest list changed since the deal. Press Deal Roles again.',
@@ -77,17 +80,17 @@ const STR = {
   hidden: '???',
   out: 'Out',
   tapHint: 'Tap a player to mark them out (tap again to bring them back).',
-  noPlayers: 'No guests have roles yet. Edit the party and press Deal roles.',
+  noPlayers: 'No guests have roles yet. Edit the party and press Deal Roles.',
   night: 'Night',
   day: 'Day',
   stepOf: (n, total) => `${n}/${total}`,
   back: 'Back',
   next: 'Next',
   nextNight: 'Next Night',
-  restart: 'Start This Game Again',
-  restartTitle: 'Start This Game Again?',
+  restart: 'Start Over',
+  restartTitle: 'Start Over?',
   restartMessage: 'Everyone comes back in and the script goes back to the first night.',
-  restartGo: 'Start Again',
+  restartGo: 'Start Over',
   winWolves: '🐺 The Werewolves Win!',
   winVillage: '🎉 The Village Wins!',
   winWolvesSub: 'The werewolves now equal the villagers. Awoooo!',
@@ -132,7 +135,7 @@ function validate(def) {
 }
 
 function nameList(names) {
-  return names.length > 3 ? `${names.slice(0, 3).join(', ')}, ...` : names.join(', ');
+  return names.length > 3 ? `${names.slice(0, 3).join(', ')}, …` : names.join(', ');
 }
 
 function validateGuests(def, guests) {
@@ -322,15 +325,8 @@ function roleCard(letter) {
   return card;
 }
 
-function badge() {
-  return span({ class: 'werewolf-badge', 'aria-hidden': 'true' }, '🐺');
-}
-
 function playNote(root, title, sub) {
-  const box = div('stack center werewolf-screen');
-  box.append(badge(), h3('werewolf-title', title), p('muted', sub));
-  root.replaceChildren(box);
-  return () => {};
+  return secretNote(root, { type: 'werewolf', glyph: GLYPH, title, sub });
 }
 
 function playGuest(root, ctx) {
@@ -338,13 +334,13 @@ function playGuest(root, ctx) {
   const roles = String(ctx.guest.secrets?.[ctx.gameId] ?? '');
   if (!k || roles.length !== k || [...roles].some((c) => !ROLES[c])) return playNote(root, STR.noRoleTitle, STR.noRoleSub);
 
-  let state = ctx.state ?? {};
-  let open = clamp(Number.isInteger(state.o) ? state.o : 0, 0, k - 1);
+  let state = readGuestState(ctx.state, k);
+  let open = state.o ?? 0;
   const abort = new AbortController();
 
   const cover = span('werewolf-pad-cover');
   cover.append(span({ class: 'werewolf-pad-moon', 'aria-hidden': 'true' }, '🌙'));
-  const reveal = span({ class: 'werewolf-reveal', 'aria-hidden': 'true' });
+  const reveal = span({ class: 'hold-out werewolf-reveal', 'aria-hidden': 'true' });
   const live = liveRegion();
 
   const keep = (o, seen = false) => {
@@ -359,7 +355,7 @@ function playGuest(root, ctx) {
     peek: STR.showFive,
     cover,
     output: reveal,
-    inClass: 'werewolf-in',
+    inClass: 'hold-in',
     keepPad: true,
     fill: () => {
       const role = ROLES[roles[open]];
@@ -372,8 +368,9 @@ function playGuest(root, ctx) {
   });
   pad.append(reveal);
 
-  const box = div('stack center werewolf-screen');
-  box.append(badge());
+  peek.classList.add('hold-peek');
+  const box = div('stack center role-screen');
+  box.append(roleBadge(GLYPH));
   if (k > 1) {
     box.append(gamePicker(k, open, (o) => {
       hide();
@@ -381,7 +378,7 @@ function playGuest(root, ctx) {
       keep(o);
     }), p('muted werewolf-pick-hint', STR.pickGame));
   }
-  box.append(pad, live.el, peek, p('muted werewolf-secret', STR.secret), howToPlay());
+  box.append(pad, live.el, peek, p('muted role-secret', STR.secret), howToPlay());
   root.replaceChildren(box);
   return () => abort.abort();
 }
@@ -392,11 +389,11 @@ function playHost(root, ctx) {
   const guests = ctx.guests ?? [];
   const secrets = guests.map((g) => g.secrets?.[ctx.gameId] ?? '');
   const steps = narratorSteps(cleanExtras(def.x));
-  let state = { o: 0, e: [], s: 0, ...(ctx.state ?? {}) };
-  let open = clamp(Number.isInteger(state.o) ? state.o : 0, 0, Math.max(0, k - 1));
-  let step = clamp(Number.isInteger(state.s) ? state.s : 0, 0, steps.length - 1);
+  let state = readHostState(ctx.state, k, steps.length);
+  let open = state.o;
+  let step = state.s;
   let shown = false;
-  let winKey = '';
+  let winSide = '';
 
   if (!k || !secrets.some((s) => s.length === k)) return playNote(root, STR.hostTitle, STR.noPlayers);
 
@@ -418,6 +415,7 @@ function playHost(root, ctx) {
   const live = liveRegion();
   const script = div('werewolf-script');
   const winBox = div('werewolf-win');
+  const winCard = resultSlot(winBox, ctx, { place: 'append' });
   const list = div('list werewolf-players');
   const eye = labeledButton(iconId.eye, STR.showRoles, 'werewolf-eye');
   const restart = labeledButton(iconId.rotateLeft, STR.restart, 'werewolf-restart');
@@ -480,8 +478,7 @@ function playHost(root, ctx) {
         const after = winner();
         if (after && after !== before) {
           live.say((after === WOLF ? `${STR.winWolves} ${STR.winWolvesSub}` : `${STR.winVillage} ${STR.winVillageSub}`).replace(/^\S+\s/u, ''));
-          celebrate();
-          winBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          celebrate(); // a team win mid-game, not the end card (resultSlot scrolls the card into view)
         }
       });
       return row;
@@ -493,17 +490,12 @@ function playHost(root, ctx) {
   function renderWin() {
     const side = winner();
     winBox.hidden = !side;
-    if (!side) {
-      winBox.replaceChildren();
-      winKey = '';
-      return;
-    }
+    if (side !== winSide) winCard.clear();
+    winSide = side;
+    if (!side) return;
     const rounds = (state.n ?? 0) + 1;
-    const key = `${side}:${rounds}:${outKeys().length}`;
-    if (key === winKey) return;
-    winKey = key;
     winBox.classList.toggle('werewolf-is-wolf', side === WOLF);
-    winBox.replaceChildren(endGame({
+    winCard.show({
       glyph: side === WOLF ? '🐺' : '🏡',
       title: side === WOLF ? STR.winWolves : STR.winVillage,
       sub: `${side === WOLF ? STR.winWolvesSub : STR.winVillageSub} ${STR.winTell}`,
@@ -511,7 +503,7 @@ function playHost(root, ctx) {
         { label: STR.statRounds, value: rounds },
         { label: STR.statOut, value: outKeys().length },
       ],
-    }));
+    });
   }
 
   eye.addEventListener(evt.click, () => {
@@ -532,7 +524,7 @@ function playHost(root, ctx) {
     renderPlayers();
   });
 
-  const box = div('stack werewolf-screen werewolf-host');
+  const box = div('stack role-screen werewolf-host');
   if (k > 1) {
     box.append(gamePicker(k, open, (o) => {
       open = o;

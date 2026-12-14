@@ -2,7 +2,7 @@
 .tv {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: var(--z-takeover);
   overflow: auto;
   display: grid;
   place-items: center;
@@ -79,6 +79,12 @@
   font-weight: 700;
 }
 
+.tv-version {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 1.6vw, 48px);
+}
+
 .tv-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 15vw, 440px), 1fr));
@@ -115,7 +121,6 @@
   font-size: clamp(13px, 2.3vh, 56px);
   font-weight: 600;
   line-height: 1.15;
-  overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }

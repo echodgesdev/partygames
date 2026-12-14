@@ -4,7 +4,7 @@ import { JUICE, THEME_SOUNDS, transitionOf } from '../data/juice.js';
 import { SOUND_PACKS } from '../core/sound.js';
 import { div, span, plainButton } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
-import { LOGOS, partyLogo } from './party-logo.js';
+import { LOGOS, partyLogo } from '../ui/party-logo.js';
 import { styleBuilder } from './style-builder.js';
 
 const STR = { label: 'Theme', preview: 'Logo preview', fallback: 'Your party' };

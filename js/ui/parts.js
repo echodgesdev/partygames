@@ -189,10 +189,3 @@ export function mountNotFound(root, message = strings.notFound) {
   root.replaceChildren(wrap);
   return () => {};
 }
-
-export function mountStub(root, title, backHref, text) {
-  const body = div(classes('stack', 'page'));
-  body.append(p('muted', text));
-  root.replaceChildren(screenHeader(title, backHref), body);
-  return () => {};
-}

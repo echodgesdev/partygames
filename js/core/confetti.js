@@ -1,5 +1,5 @@
 import { div, span } from './dom.js';
-import { randomInt } from './math.js';
+import { randomInt, randomItem } from './math.js';
 
 const COLOURS = 4; // .juice-c0 .. .juice-c3 in app.css
 const MOTIONS = ['fall', 'sway', 'rise', 'burst', 'pop', 'cannon'];
@@ -31,7 +31,7 @@ export function confetti(options = {}) {
   const layer = div({ class: `confetti juice-${motion}`, 'aria-hidden': 'true' });
   let longest = 0;
   for (let i = 0; i < count; i++) {
-    const glyph = glyphs[randomInt(glyphs.length)];
+    const glyph = randomItem(glyphs);
     const shape = glyph === null || glyph === undefined;
     const piece = span(`confetti-piece juice-c${i % COLOURS}${shape ? (randomInt(3) === 0 ? ' round' : '') : ' glyph'}${look ? ` juice-${look}` : ''}`);
     if (!shape) piece.textContent = glyph;

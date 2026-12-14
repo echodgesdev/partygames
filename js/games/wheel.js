@@ -1,4 +1,4 @@
-import { div, labeledButton, p, setPressed, span } from '../core/dom.js';
+import { div, labeledButton, p, setPressed, span, replayClass } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { TIMING, reducedMotion, wait } from '../core/feel.js';
 import { iconId } from '../core/icons.js';
@@ -6,13 +6,14 @@ import { randomInt } from '../core/math.js';
 import { annularSector, polar, svg } from '../core/svg.js';
 import { feel } from '../data/juice.js';
 import { liveRegion } from '../ui/game-kit.js';
-import { listEditor } from '../ui/list-editor.js';
-import { confirmDialog } from '../ui/modal.js';
+import { namesEditor } from '../ui/list-editor.js';
 import {
   MAX_OPTIONS,
   MAX_TEXT,
   cleanOptions,
   LINE_EM,
+  MAX_TURNS,
+  MIN_TURNS,
   finalRotation,
   labelLayout,
   pickResult,
@@ -47,7 +48,7 @@ const STR = {
   remove: 'Remove Each Result After It Is Picked',
   few: 'Add at least 2 options',
   spin: 'Spin!',
-  spinning: 'Spinning...',
+  spinning: 'Spinning…',
   wheelLabel: 'Spin the wheel',
   ready: 'Tap the wheel or press Spin',
   result: 'Result',
@@ -70,38 +71,10 @@ function editor(def, onChange, ctx) {
   const box = div('stack');
   let options = def?.o ?? [];
   let removeOn = Boolean(def?.r);
-  const holder = div();
-  const fill = labeledButton(iconId.users, STR.guests);
 
   function emit() {
     onChange(removeOn ? { o: options, r: 1 } : { o: options });
   }
-  function mountList() {
-    holder.replaceChildren(listEditor({
-      items: options,
-      placeholder: STR.placeholder,
-      addLabel: STR.add,
-      maxLength: MAX_TEXT,
-      maxItems: MAX_OPTIONS,
-      onChange: (next) => {
-        options = next;
-        emit();
-      },
-    }));
-  }
-  fill.addEventListener(evt.click, async () => {
-    const names = (ctx?.guests ?? []).map((g) => g.name.trim()).filter(Boolean);
-    if (!names.length) return;
-    if (options.some((t) => t.trim()) && !(await confirmDialog({
-      title: STR.replaceTitle,
-      message: STR.replaceMessage,
-      confirmLabel: STR.replace,
-    }))) return;
-    options = names.slice(0, MAX_OPTIONS).map((n) => n.slice(0, MAX_TEXT));
-    mountList();
-    emit();
-  });
-
   const toggle = labeledButton(iconId.check, STR.remove, 'wheel-toggle');
   setPressed(toggle, removeOn);
   toggle.addEventListener(evt.click, () => {
@@ -109,8 +82,23 @@ function editor(def, onChange, ctx) {
     setPressed(toggle, removeOn);
     emit();
   });
-  mountList();
-  box.append(div('section-label', STR.title), fill, holder, toggle);
+  box.append(
+    div('section-label', STR.title),
+    namesEditor({
+      items: options,
+      names: () => (ctx?.guests ?? []).map((g) => g.name),
+      placeholder: STR.placeholder,
+      addLabel: STR.add,
+      maxLength: MAX_TEXT,
+      maxItems: MAX_OPTIONS,
+      fill: { label: STR.guests, title: STR.replaceTitle, message: STR.replaceMessage, confirm: STR.replace },
+      onChange: (next) => {
+        options = next;
+        emit();
+      },
+    }),
+    toggle,
+  );
   return box;
 }
 
@@ -228,9 +216,7 @@ function play(root, ctx) {
     if (removable) gone = [...gone, index];
     ctx.save(removable ? { h: history, g: gone } : { h: history });
     render();
-    resultBox.classList.remove('wheel-pop');
-    void resultBox.offsetWidth;
-    resultBox.classList.add('wheel-pop');
+    replayClass(resultBox, 'wheel-pop');
     feel('reveal');
     const landed = STR.landed(options[index]);
     live.say(remaining(count, gone).length ? landed : `${landed} ${STR.allPicked}`);
@@ -269,7 +255,7 @@ function play(root, ctx) {
     spinning = true;
     feel('tap');
     render();
-    const turns = 4 + randomInt(3);
+    const turns = MIN_TURNS + randomInt(MAX_TURNS - MIN_TURNS + 1);
     const from = rotation;
     rotation = finalRotation(rotation, count, pick, turns, randomInt(1000) / 1000);
     const quiet = reducedMotion();

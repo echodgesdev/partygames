@@ -2,9 +2,9 @@
 import { dialog, div, p } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { celebrate } from '../data/juice.js';
-import { logoName, partyLogo } from './party-logo.js';
+import { logoName, partyLogo } from '../ui/party-logo.js';
 
-const STR = { line: 'Let’s party!' };
+const STR = { line: "Let's party!" };
 const SHOW_MS = 2200;
 const FADE_IN_MS = 220;
 const FADE_OUT_MS = 360;
@@ -18,7 +18,7 @@ function fade(node, from, to, ms) {
 }
 
 // Shows the party logo over the whole screen with the theme's celebration, then fades away after
-// about 2 s (or on a tap / Escape). line: the text under the logo (default "Let’s party!"). Resolves once it has closed.
+// about 2 s (or on a tap / Escape). line: the text under the logo (default "Let's party!"). Resolves once it has closed.
 export function showSplash(party, { line = '' } = {}) {
   return new Promise((resolve) => {
     const before = document.activeElement;

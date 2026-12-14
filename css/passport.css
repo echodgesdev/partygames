@@ -47,12 +47,12 @@
   position: absolute;
   top: 100%;
   left: 50%;
-  z-index: 2;
+  z-index: var(--z-raised);
   padding: 1px 7px;
   border-radius: var(--r-pill);
   background: var(--ok);
   color: var(--on-status);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   line-height: 1.4;
   pointer-events: none;
@@ -80,7 +80,7 @@
 
 .passport-title {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--fs-lg);
   white-space: nowrap;
 }
 
@@ -103,7 +103,7 @@
 
 .passport-count {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -128,7 +128,7 @@
   margin: 6px 0 0;
   color: var(--fg);
   font-family: var(--display);
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 600;
   letter-spacing: var(--tracking);
 }
@@ -136,7 +136,7 @@
 .passport-date {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -204,7 +204,7 @@
 
 .passport-stamp-glyph {
   position: relative;
-  font-size: 30px;
+  font-size: var(--fs-4xl);
   line-height: 1;
   opacity: 0.55;
   filter: grayscale(0.7);
@@ -227,7 +227,7 @@
   background: var(--ok);
   box-shadow: 0 0 0 2px var(--stamp-bg);
   color: var(--on-status);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
@@ -235,10 +235,9 @@
   display: -webkit-box;
   max-width: 100%;
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   line-height: 1.2;
-  overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -246,11 +245,6 @@
 
 a.passport-stamp:active .passport-stamp-ring {
   transform: scale(0.93);
-}
-
-.passport-stamp:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -293,135 +287,6 @@ a.passport-stamp:active .passport-stamp-ring {
 @keyframes stamp-drop {
   0% { opacity: 0; transform: translateY(-14px) scale(1.3); }
   100% { opacity: 1; transform: none; }
-}
-
-/* The keepsake carousel (components/swipe-pages.js), My Passport and Party Album: one card per page, swiped sideways,
-   one action button under it, and a nav pill pinned to the bottom of the screen. */
-.swipe-pages {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  gap: 12px;
-  margin-inline: -16px;
-  padding: 4px 16px 12px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 16px;
-  scrollbar-width: none;
-}
-
-.swipe-pages::-webkit-scrollbar {
-  display: none;
-}
-
-.swipe-pages:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.swipe-pages > .swipe-page {
-  flex: 0 0 100%;
-  min-width: 0;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.swipe-nav {
-  position: fixed;
-  bottom: calc(env(safe-area-inset-bottom) + 12px);
-  left: 50%;
-  z-index: 10;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 4px 6px;
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--r-pill);
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: var(--shadow);
-}
-
-.swipe-turn {
-  min-width: 40px;
-  min-height: 40px;
-  border-radius: var(--r-pill);
-  background: transparent;
-  box-shadow: none;
-}
-
-.swipe-dots {
-  display: flex;
-  align-items: center;
-}
-
-.swipe-dot-btn {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.swipe-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--fg) 30%, transparent);
-  transition: width 0.25s var(--ease), background-color 0.25s;
-}
-
-.swipe-dot-btn[aria-current="true"] .swipe-dot {
-  width: 18px;
-  background: var(--accent);
-}
-
-.swipe-count {
-  min-width: 48px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .swipe-dot {
-    transition: none;
-  }
-}
-
-:root:has(.swipe-nav) #app {
-  padding-bottom: calc(env(safe-area-inset-bottom) + 76px);
-}
-
-/* A carousel page (keepsakeCard): the party's own paper and texture with an accent spine down the left, like a booklet. */
-.keepsake-card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 18px 16px 20px 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background-color: var(--bg);
-  background-image: var(--texture, none);
-  box-shadow:
-    inset 10px 0 0 color-mix(in srgb, var(--accent) 85%, transparent),
-    var(--shadow);
-  color: var(--fg);
-  font-family: var(--font);
-}
-
-.keepsake-action {
-  align-self: center;
-  min-width: 200px;
-  gap: 8px;
 }
 
 /* Party Album (views/prints.js): each page holds its film strip in a stitched frame, like the passport's cover. */

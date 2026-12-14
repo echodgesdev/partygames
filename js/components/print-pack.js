@@ -8,6 +8,7 @@ import { iconId } from '../core/icons.js';
 import { partyUrl } from '../data/codec.js';
 import { gameCtx, playDefOf } from '../data/session.js';
 import { gameType } from '../games/index.js';
+import { formatPartyDate } from '../core/time.js';
 
 const STR = {
   print: 'Print',
@@ -18,7 +19,7 @@ const STR = {
   list: 'Guest List',
   answers: 'Answer Keys',
   posterNote: 'Scan to join the party',
-  slipHelp: "Scan the QR code, choose I'm a guest, enter your key",
+  slipHelp: "Scan the QR code, tap I'm A Guest, then enter your key",
   colName: 'Name',
   colKey: 'Key',
   accessCode: (code) => `Access Code ${code}`,
@@ -27,8 +28,6 @@ const STR = {
 const AFTER_PRINT = 'afterprint';
 const SHORT_SECRET = 24;
 const NO_SECRET_COLUMN = ['spy'];
-const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
-const DATE_FORMAT = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
 let pack = null;
 
@@ -40,18 +39,10 @@ export function answerKeyNode(session, game) {
   }
 }
 
-function dateText(date) {
-  const match = DATE_PATTERN.exec(date ?? '');
-  if (!match) return '';
-  const day = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  const parts = Object.fromEntries(DATE_FORMAT.formatToParts(day).map((part) => [part.type, part.value]));
-  return `${parts.weekday} ${parts.day} ${parts.month} ${parts.year}`;
-}
-
 function packSection(party, title, ...content) {
   const node = section('print-section');
   const head = div('print-head');
-  head.append(span('print-party', [party.name, dateText(party.date)].filter(Boolean).join(' · ')), h2('print-title', title));
+  head.append(span('print-party', [party.name, formatPartyDate(party.date)].filter(Boolean).join(' · ')), h2('print-title', title));
   node.append(head, ...content);
   return node;
 }

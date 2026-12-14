@@ -15,26 +15,18 @@
   flex-direction: column;
   gap: 8px;
   padding: 16px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .wyr-card.wyr-in {
-  animation: wyr-pop 0.4s var(--spring);
-}
-
-.wyr-card[hidden],
-.wyr-finish[hidden],
-.wyr-result[hidden] {
-  display: none;
+  --pop-from: 0.96;
+  --pop-fade: 0.6;
+  animation: pop 0.4s var(--spring);
 }
 
 .wyr-lead {
   padding: 0 4px;
   font-family: var(--display);
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   font-weight: 600;
   letter-spacing: var(--tracking);
 }
@@ -50,13 +42,13 @@
   border-radius: var(--r-lg);
   color: var(--on-accent);
   font-family: var(--display);
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: var(--tracking);
   text-align: left;
   cursor: pointer;
-  transition: transform 0.3s var(--spring), opacity 0.2s, border-color 0.2s;
+  transition: transform var(--t-med) var(--spring), opacity 0.2s, border-color 0.2s;
 }
 
 .wyr-side-a {
@@ -95,21 +87,20 @@
   border-radius: var(--r-pill);
   background: var(--on-accent);
   color: var(--surface);
-  font-size: 18px;
+  font-size: var(--fs-lg);
   font-weight: 700;
 }
 
 .wyr-text {
   flex: 1;
   min-width: 0;
-  overflow-wrap: anywhere;
 }
 
 .wyr-or {
   align-self: center;
   color: var(--muted);
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--fs-base);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -119,7 +110,6 @@
   padding: 0 4px;
   color: var(--fg);
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
 .wyr-actions {
@@ -157,30 +147,11 @@
 .wyr-pick,
 .wyr-none {
   padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  font-size: 15px;
-  overflow-wrap: anywhere;
+  font-size: var(--fs-base);
 }
 
 .wyr-none {
   color: var(--muted);
-}
-
-.wyr-again {
-  min-height: 48px;
-}
-
-@keyframes wyr-pop {
-  from {
-    transform: scale(0.96);
-    opacity: 0.6;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
 }
 
 @keyframes wyr-press {
@@ -194,10 +165,9 @@
 
 .wyr-side:focus-visible,
 .wyr-next:focus-visible,
-.wyr-back:focus-visible,
-.wyr-again:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+.wyr-back:focus-visible {
+  outline: var(--focus-w-lg) solid var(--focus-color);
+  outline-offset: var(--focus-gap);
 }
 
 .wyr-card-slot:empty {

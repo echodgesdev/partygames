@@ -32,7 +32,7 @@ export const PACKS = [
   {
     "id": 3,
     "slug": "house",
-    "name": "Around The House",
+    "name": "Around the House",
     "glyph": "🏠",
     "size": 500,
     "counts": {

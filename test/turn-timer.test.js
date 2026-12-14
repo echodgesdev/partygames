@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { DANGER_SECONDS, WARN_SECONDS, secondsLeft, tensionOf, tensionTick, turnTimer } from '../js/core/turn-timer.js';
+import { DANGER_SECONDS, WARN_SECONDS, secondsLeft, stopwatch, tensionOf, tensionTick, turnTimer } from '../js/core/turn-timer.js';
 
 const HOUR_MS = 3600000;
 
@@ -143,5 +143,70 @@ test('turn-timer: pauseWhenHidden pauses while hidden and resumes when shown', (
     eq(log[0], ['tick', 30]);
   } finally {
     delete globalThis.document;
+  }
+});
+
+test('stopwatch: counts ms played from a start, pauses, resumes, resets', () => {
+  const clock = fakeClock();
+  const sw = stopwatch({ ms: 500, pauseWhenHidden: false, now: clock.now });
+  eq(sw.elapsed(), 500);
+  eq(sw.running, false);
+  sw.start();
+  sw.start();
+  clock.add(1200);
+  eq([sw.running, sw.elapsed()], [true, 1700]);
+  sw.pause();
+  clock.add(5000);
+  eq([sw.running, sw.elapsed()], [false, 1700]);
+  sw.start();
+  clock.add(300);
+  eq(sw.elapsed(), 2000);
+  sw.reset(0);
+  clock.add(100);
+  eq(sw.elapsed(), 100);
+});
+
+test('stopwatch: pauses while the page is hidden and resumes only if it was running', () => {
+  if (globalThis.window) return; // swaps in a fake document: Node only
+  const clock = fakeClock();
+  const doc = new EventTarget();
+  doc.hidden = false;
+  const saved = globalThis.document;
+  globalThis.document = doc;
+  const show = (hidden) => {
+    doc.hidden = hidden;
+    doc.dispatchEvent(new Event('visibilitychange'));
+  };
+  try {
+    const sw = stopwatch({ now: clock.now });
+    sw.start();
+    clock.add(1000);
+    show(true);
+    clock.add(60000);
+    eq([sw.running, sw.elapsed()], [false, 1000]);
+    show(false);
+    clock.add(500);
+    eq([sw.running, sw.elapsed()], [true, 1500]);
+    sw.pause();
+    show(true);
+    show(false);
+    clock.add(900);
+    eq([sw.running, sw.elapsed()], [false, 1500]);
+    show(true);
+    sw.start();
+    clock.add(700);
+    eq(sw.elapsed(), 1500);
+    show(false);
+    clock.add(200);
+    eq(sw.elapsed(), 1700);
+    const stopper = new AbortController();
+    const sw2 = stopwatch({ signal: stopper.signal, now: clock.now });
+    sw2.start();
+    clock.add(100);
+    stopper.abort();
+    clock.add(100);
+    eq(sw2.elapsed(), 100);
+  } finally {
+    globalThis.document = saved;
   }
 });

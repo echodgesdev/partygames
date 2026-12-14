@@ -10,18 +10,21 @@ import { boothGame } from '../games/index.js';
 import { reelDone } from '../games/photobooth-logic.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
-import { demoShare, isDemo } from './demo.js';
-import { partyMessage } from './invite-logic.js';
+import { quickPlayShare, isQuickPlay } from './quickplay.js';
+import { confirmReplaceDraft } from './wizard-logic.js';
+import { partyMessage, versionMark } from './invite-logic.js';
+import { todayKey } from '../core/time.js';
 import { confirmDialog, openModal } from '../ui/modal.js';
 import { card, headerBar } from '../ui/parts.js';
-import { partyLogo } from './party-logo.js';
+import { partyLogo } from '../ui/party-logo.js';
 import { passportButton, passportGames } from './passport.js';
 import { passport } from './passport-logic.js';
 import { openPrintDialog } from './print-pack.js';
-import { renderQr } from '../ui/qr.js';
+import { qrShare } from '../ui/qr.js';
 import { soundButton } from '../ui/sound-button.js';
 import { modalRow } from '../ui/rows.js';
-import { copyText, shareText } from '../ui/share.js';
+import { clone } from '../core/clone.js';
+import { plural } from '../core/math.js';
 
 const STR = {
   qr: 'Show party QR code',
@@ -35,17 +38,19 @@ const STR = {
   shareSend: 'Share Link',
   inviteCopied: 'Invite copied',
   edit: 'Edit Party',
+  editTodayMessage: 'Guests already here must scan the new code.',
+  editTodayConfirm: 'Edit Anyway',
   editSub: 'Add, change or remove games',
-  guestCount: (n) => (n === 1 ? '1 guest' : `${n} guests`),
+  guestCount: (n) => `${n} ${plural(n, 'guest')}`,
   openParty: 'Open party: no keys',
   keys: 'Answer Keys & Access Codes',
   keysSub: 'Codes to start locked games, and the answers',
   qrPage: 'QR Code & Print',
-  qrSub: 'Show, print or share the door sign',
+  qrSub: 'Show, print or share the QR poster',
   tv: 'TV Mode',
   tvSub: 'Show the QR and games on a big screen',
   print: 'Print Host Pack',
-  printSub: 'QR poster, key slips, guest list, answers',
+  printSub: 'QR poster, guest keys, guest list, answer keys',
   play: 'Play / View The Games',
   playSub: 'Go to the party lobby',
   leave: 'Leave Host Mode',
@@ -53,9 +58,7 @@ const STR = {
   leaveTitle: 'Leave Host Mode?',
   leaveMessage: 'You will need the host PIN to come back.',
   leaveConfirm: 'Leave',
-  replaceTitle: 'Replace Unfinished Draft?',
   replaceMessage: 'You have another party draft that is not finished. Starting this edit will discard it.',
-  replaceConfirm: 'Replace Draft',
 };
 
 const STEP_GAMES = 'games';
@@ -72,17 +75,18 @@ function closeOnNavigate(modal) {
 
 // The party QR and link, with "Copy link" copying a friendly invite message.
 export function openPartyShare(session) {
-  const demo = isDemo(session) ? demoShare(session) : null;
+  const demo = isQuickPlay(session) ? quickPlayShare(session) : null;
   const url = demo?.url ?? partyUrl(session.code);
   const message = demo?.message ?? partyMessage(session.party, url);
-  const qr = div(demo ? 'qr-box guest-share-qr demo-qr' : 'qr-box guest-share-qr');
-  qr.append(renderQr(url));
-  const copyBtn = labeledButton(iconId.copy, strings.copyLink);
-  const sendBtn = labeledButton(iconId.arrowUpFromBracket, STR.shareSend, 'primary');
-  copyBtn.addEventListener(evt.click, () => copyText(message, STR.inviteCopied));
-  sendBtn.addEventListener(evt.click, () => shareText(session.party.name, message, STR.inviteCopied));
-  const actions = div('guest-share-actions');
-  actions.append(sendBtn, copyBtn);
+  const { box: qr, actions } = qrShare({
+    url,
+    message,
+    title: session.party.name,
+    boxClass: demo ? 'guest-share-qr quickplay-qr' : 'guest-share-qr',
+    shareLabel: STR.shareSend,
+    copyLabel: strings.copyLink,
+    copied: STR.inviteCopied,
+  });
   if (demo) actions.append(demo.fresh);
   const note = demo?.note ?? (session.party.open ? STR.shareNoteOpen : STR.shareNote);
   const rows = [modalRow(null, qr), modalRow(null, p('muted guest-share-note', note))];
@@ -97,20 +101,21 @@ function isEditOf(draft, id) {
   return Boolean(draft?.editing && draft.party?.id === id);
 }
 
+// The party's version mark as glyphs that screen readers read as their names (see versionMark).
+export function versionGlyphs(code) {
+  const { glyphs, names } = versionMark(code);
+  return span({ role: 'img', 'aria-label': names }, glyphs);
+}
+
 // Opens the wizard on this party (host only), after asking before it replaces another unfinished draft.
 export async function startEdit(session) {
   const draft = getDraft();
-  if (draft && !isEditOf(draft, session.id)) {
-    const ok = await confirmDialog({
-      title: STR.replaceTitle,
-      message: STR.replaceMessage,
-      confirmLabel: STR.replaceConfirm,
-      danger: true,
-    });
-    if (!ok) return;
-  }
+  if (!(await confirmReplaceDraft(isEditOf(draft, session.id) ? null : draft, { message: STR.replaceMessage }))) return;
+  // Once the party day has come, guests may already hold the old code: warn once before the edit starts.
+  const date = session.party.date;
+  if (date && date <= todayKey() && !(await confirmDialog({ title: STR.edit, message: STR.editTodayMessage, confirmLabel: STR.editTodayConfirm }))) return;
   setDraft({
-    party: structuredClone(session.party),
+    party: clone(session.party),
     pin: getHostPin(session.id) ?? '',
     editing: true,
     step: STEP_GAMES,
@@ -130,7 +135,7 @@ async function leaveHost(session, onLeft) {
 // Quick Play cannot be edited or left (Make It Your Own copies it into a new party instead).
 export function hostToolList(session, { onLeft } = {}) {
   const { id, party } = session;
-  const demo = isDemo(session);
+  const demo = isQuickPlay(session);
   return [
     demo ? null : { glyph: '✏️', title: STR.edit, sub: STR.editSub, onClick: () => startEdit(session) },
     { glyph: '🎟️', title: STR.guests, sub: party.open ? STR.openParty : STR.guestCount(party.guests.length), href: routes.hostGuests(id) },
@@ -179,7 +184,7 @@ function toolButtons(session, { compact, booth, onLeft }) {
   const inParty = Boolean(session.role);
   // One thing sparkles at a time: in Quick Play the QR (its share sheet has Make It Your Own); otherwise the camera
   // until the reel was filled once, then the passport until it is complete.
-  const demo = isDemo(session);
+  const demo = isQuickPlay(session);
   if (demo) addGlints(qr, QR_GLINTS);
   const boothSparkles = !demo && !reelDone(gameState(session, boothGame(session.party)));
   const stamps = inParty ? passportButton(session) : null;

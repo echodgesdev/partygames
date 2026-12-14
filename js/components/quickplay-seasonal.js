@@ -18,7 +18,7 @@ const SEARCH_BIG = [{ n: 12 }, { n: 12, d: 1 }, { n: 15, d: 1 }];
 
 const HALLOWEEN_TRIVIA = trivia([
   ['On what date is Halloween?', 'October 31', 'October 13', 'November 1'],
-  ['Which vegetable-like fruit is carved into a jack-o’-lantern in the U.S.?', 'Pumpkin', 'Cantaloupe', 'Eggplant'],
+  ["Which large orange fruit is carved into a jack-o'-lantern in the U.S.?", 'Pumpkin', 'Cantaloupe', 'Eggplant'],
   ['How many legs does a spider have?', '8', '6', '10'],
   ['Who wrote the novel Dracula?', 'Bram Stoker', 'Mary Shelley', 'Edgar Allan Poe'],
   ['Who wrote the novel Frankenstein?', 'Mary Shelley', 'Bram Stoker', 'Stephen King'],
@@ -28,9 +28,9 @@ const HALLOWEEN_TRIVIA = trivia([
   ['Which wrapped-in-bandages monster comes from ancient Egypt?', 'Mummy', 'Zombie', 'Ghoul'],
   ['Which Massachusetts town is famous for its witch trials?', 'Salem', 'Plymouth', 'Boston'],
   ['In Peanuts, who waits for the Great Pumpkin?', 'Linus', 'Snoopy', 'Lucy'],
-  ['Who sang the 1982 hit Thriller?', 'Michael Jackson', 'Prince', 'Stevie Wonder'],
+  ['Who sang the 1982 album "Thriller"?', 'Michael Jackson', 'Prince', 'Stevie Wonder'],
   ['Who is the Pumpkin King in a famous Tim Burton movie?', 'Jack Skellington', 'Beetlejuice', 'Edward Scissorhands'],
-  ['In Hocus Pocus, the Sanderson sisters are what?', 'Witches', 'Vampires', 'Ghosts'],
+  ['In "Hocus Pocus", the Sanderson sisters are what?', 'Witches', 'Vampires', 'Ghosts'],
   ['Which candy is shaped like a little yellow, orange and white kernel?', 'Candy corn', 'Jelly beans', 'Gummy bears'],
   ['What does a werewolf howl at?', 'The moon', 'The sun', 'The stars'],
   ['How many eyes does a Cyclops have?', '1', '2', '3'],
@@ -40,7 +40,7 @@ const HALLOWEEN_TRIVIA = trivia([
   ['What is a baby bat called?', 'Pup', 'Chick', 'Kit'],
   ['Who wrote The Legend of Sleepy Hollow?', 'Washington Irving', 'Mark Twain', 'Nathaniel Hawthorne'],
   ['What is the Headless Horseman missing?', 'His head', 'His horse', 'His hat'],
-  ['Which day comes right after Halloween?', 'All Saints’ Day', 'Thanksgiving', 'Labor Day'],
+  ['Which day comes right after Halloween?', "All Saints' Day", 'Thanksgiving', 'Labor Day'],
   ['Which animal is linked with witches as a spooky black pet?', 'Cat', 'Dog', 'Goldfish'],
   ['Which color pair says Halloween the most?', 'Orange and black', 'Pink and blue', 'Green and yellow'],
   ['What is a group of witches traditionally called?', 'A coven', 'A flock', 'A pack'],
@@ -57,7 +57,7 @@ const HALLOWEEN_WYR = [
   ['Carve the perfect pumpkin', 'Win the costume contest'],
   ['Turn into a bat for a day', 'Turn invisible for a day'],
   ['Eat only candy corn for a week', 'Eat only caramel apples for a week'],
-  ['Go through a corn maze at night', 'Go through a haunted hayride at dusk'],
+  ['Go through a corn maze at night', 'Go on a haunted hayride at dusk'],
   ['Be a friendly vampire', 'Be a friendly werewolf'],
   ['Have a talking pumpkin', 'Have a talking scarecrow'],
   ['Hear a ghost story by a campfire', 'Watch a spooky movie under a blanket'],
@@ -75,7 +75,7 @@ const HALLOWEEN_BINGO = [
   'Has dressed up for Halloween this year', 'Has carved a pumpkin', 'Loves candy corn', 'Hates candy corn',
   'Has been to a haunted house', 'Has gone trick-or-treating this year', 'Has a favorite scary movie',
   'Has a black cat', 'Knows a ghost story', 'Has worn a mask', 'Has been to a corn maze', 'Has bobbed for apples',
-  'Was a pirate for Halloween once', 'Has a favorite candy bar', 'Can do a spooky laugh', 'Has seen Hocus Pocus',
+  'Was a pirate for Halloween once', 'Has a favorite candy bar', 'Can do a spooky laugh', 'Has seen "Hocus Pocus"',
   'Loves caramel apples', 'Has a pumpkin patch nearby', 'Gets scared easily', 'Has decorated their home for Halloween',
   'Went as a princess or a superhero as a kid', 'Is wearing something orange', 'Is wearing something black',
   'Has made their own costume', 'Likes pumpkin spice', 'Has a Halloween birthday', 'Has been to a costume party',
@@ -105,7 +105,7 @@ const HALLOWEEN_CATEGORIES = [
   'Monsters', 'Candy', 'Things that are orange', 'Spooky places', 'Costumes', 'Things that are black',
   'Scary movies', 'Things in a haunted house', 'Things with wings', 'Famous witches or wizards',
   'Things in a graveyard', 'Fall foods', 'Things that glow', 'Things you carve', 'Nocturnal animals',
-  'Things in a witch’s kitchen', 'Spooky sounds', 'Things that are sticky', 'Pumpkin treats',
+  "Things in a witch's kitchen", 'Spooky sounds', 'Things that are sticky', 'Pumpkin treats',
 ];
 
 const HALLOWEEN_WHEEL = [
@@ -125,7 +125,7 @@ const HALLOWEEN_CROSSWORD = [
   ['SKELETON', 'All bones, no skin'],
   ['COSTUME', 'What you dress up in on October 31'],
   ['CANDY', 'What trick-or-treaters collect'],
-  ['BROOM', 'A witch’s ride'],
+  ['BROOM', "A witch's ride"],
   ['COBWEB', 'Sticky strands in a dusty corner'],
 ];
 
@@ -140,7 +140,7 @@ const THANKS_TRIVIA = trivia([
   ['Which pie is the most popular Thanksgiving dessert?', 'Pumpkin pie', 'Lemon pie', 'Key lime pie'],
   ['Which President proclaimed a national Thanksgiving in 1863?', 'Abraham Lincoln', 'George Washington', 'Theodore Roosevelt'],
   ['What sound does a male turkey make?', 'Gobble', 'Quack', 'Cluck'],
-  ['In which city is the famous Macy’s Thanksgiving Day Parade?', 'New York City', 'Chicago', 'Boston'],
+  ["In which city is the famous Macy's Thanksgiving Day Parade?", 'New York City', 'Chicago', 'Boston'],
   ['Which NFL team has hosted a Thanksgiving game since 1934?', 'Detroit Lions', 'Green Bay Packers', 'Miami Dolphins'],
   ['Which Native American nation shared the first harvest feast with the Pilgrims?', 'Wampanoag', 'Cherokee', 'Navajo'],
   ['In which month does Canada celebrate Thanksgiving?', 'October', 'November', 'December'],
@@ -148,7 +148,7 @@ const THANKS_TRIVIA = trivia([
   ['What happens to one lucky turkey each year at the White House?', 'It is pardoned', 'It is auctioned', 'It gets a medal'],
   ['Which spice gives pumpkin pie much of its flavor?', 'Cinnamon', 'Paprika', 'Mint'],
   ['About how many passengers sailed on the Mayflower?', '102', '52', '202'],
-  ['What is a horn-shaped basket of fruit and vegetables called?', 'Cornucopia', 'Pinata', 'Hamper'],
+  ['What is a horn-shaped basket of fruit and vegetables called?', 'Cornucopia', 'Piñata', 'Hamper'],
   ['What is the day after Thanksgiving, famous for shopping, called?', 'Black Friday', 'Cyber Monday', 'Green Tuesday'],
   ['What is the main ingredient in turkey stuffing?', 'Bread', 'Rice', 'Pasta'],
   ['Who stars with John Candy in Planes, Trains and Automobiles?', 'Steve Martin', 'Eddie Murphy', 'Bill Murray'],
@@ -172,12 +172,12 @@ const THANKS_WYR = [
   ['Have a huge dessert table', 'Have a huge appetizer table'],
   ['Go for a family walk before dinner', 'Take a cozy nap after dinner'],
   ['Eat cranberry sauce from a can', 'Eat cranberry sauce from scratch'],
-  ['Have a turkey as a pet', 'Have a pet pig'],
+  ['Have a pet turkey', 'Have a pet pig'],
   ['Play board games after dinner', 'Play touch football after dinner'],
   ['Have one giant turkey leg', 'Have a plate of tiny sliders'],
   ['Eat dinner at a long table with everyone', 'Eat on the couch with a movie'],
   ['Always have extra gravy', 'Always have extra whipped cream'],
-  ['Share one thing you’re thankfu out loud', 'Write it on a card for the table'],
+  ["Share one thing you're thankful for out loud", 'Write it on a card for the table'],
   ['Wake up early to cook', 'Stay up late to wash dishes'],
   ['Eat pumpkin pie for breakfast', 'Eat turkey sandwiches for breakfast'],
   ['Have a feast with a view of fall leaves', 'Have a feast by a warm fireplace'],
@@ -224,7 +224,7 @@ const THANKS_CATEGORIES = [
 ];
 
 const THANKS_WHEEL = [
-  'Say what you’re thankful for', 'Name three side dishes', 'Do your best turkey gobble',
+  "Say what you're thankful for", 'Name three side dishes', 'Do your best turkey gobble',
   'Tell a family tradition', 'Pick the dessert', 'Give someone a compliment', 'Tell a funny holiday story',
   'Thank someone at the table', 'Name a fall song', 'Do a happy dance', 'Strike a feast pose',
   'Share a recipe idea', 'Pass the rolls', 'Say a food rhyme', 'Spin again', 'Name your favorite pie',
@@ -247,7 +247,7 @@ const THANKS_CROSSWORD = [
 // ---------- Valentine's ----------
 
 const LOVE_TRIVIA = trivia([
-  ['On what date is Valentine’s Day?', 'February 14', 'January 14', 'March 14'],
+  ["On what date is Valentine's Day?", 'February 14', 'January 14', 'March 14'],
   ['Which Roman god of love shoots arrows?', 'Cupid', 'Mars', 'Jupiter'],
   ['Which flower is the classic symbol of romance?', 'Rose', 'Daisy', 'Sunflower'],
   ['What are small heart candies stamped with short messages called?', 'Conversation hearts', 'Jelly beans', 'Gumdrops'],
@@ -261,8 +261,8 @@ const LOVE_TRIVIA = trivia([
   ['Which city is called the City of Love?', 'Paris', 'London', 'Rome'],
   ['Which graceful bird is a symbol of lasting love?', 'Swan', 'Crow', 'Pigeon'],
   ['Which gem is traditional for engagement rings?', 'Diamond', 'Ruby', 'Pearl'],
-  ['Who sang Can’t Help Falling in Love?', 'Elvis Presley', 'Frank Sinatra', 'Johnny Cash'],
-  ['What are small, colorful parrots called that are a symbol of devotion?', 'Lovebirds', 'Macaws', 'Cockatoos'],
+  ["Who sang \"Can't Help Falling in Love\"?", 'Elvis Presley', 'Frank Sinatra', 'Johnny Cash'],
+  ['What small, colorful parrots are a symbol of devotion?', 'Lovebirds', 'Macaws', 'Cockatoos'],
   ['Which French word means love?', 'Amour', 'Bonjour', 'Merci'],
   ['Which language says "ti amo"?', 'Italian', 'Spanish', 'German'],
   ['How many roses are in a dozen?', '12', '10', '24'],
@@ -271,8 +271,8 @@ const LOVE_TRIVIA = trivia([
   ['Which band sang All You Need Is Love?', 'The Beatles', 'The Rolling Stones', 'Queen'],
   ['Which Disney movie features the song A Whole New World?', 'Aladdin', 'Frozen', 'Moana'],
   ['Which sea animal has three hearts?', 'Octopus', 'Dolphin', 'Seahorse'],
-  ['Which color is most linked with Valentine’s Day?', 'Red', 'Green', 'Yellow'],
-  ['In Beauty and the Beast, who is the Beast’s love?', 'Belle', 'Cinderella', 'Aurora'],
+  ["Which color is most linked with Valentine's Day?", 'Red', 'Green', 'Yellow'],
+  ["In \"Beauty and the Beast\", who is the Beast's love?", 'Belle', 'Cinderella', 'Aurora'],
 ]);
 
 const LOVE_WYR = [
@@ -280,23 +280,23 @@ const LOVE_WYR = [
   ['Have a candlelit dinner', 'Have a picnic in the park'],
   ['Write a love poem', 'Sing a love song'],
   ['Get a handwritten letter', 'Get a surprise gift'],
-  ['Watch a romantic comedy', 'Watch an action movie with your favorite person'],
-  ['Be Cupid for a day', 'Be a Valentine’s card designer'],
+  ['Watch a romantic comedy', 'Watch an action movie'],
+  ['Be Cupid for a day', "Be a Valentine's card designer for a day"],
   ['Dance all night', 'Have dessert all night'],
   ['Receive a heart-shaped balloon', 'Receive a heart-shaped pizza'],
   ['Bake cookies together', 'Make homemade cards together'],
   ['Take a trip to Paris', 'Take a trip to Venice'],
   ['Have a pink-and-red party', 'Have a gold-and-white party'],
   ['Eat chocolate-covered strawberries', 'Eat chocolate-covered pretzels'],
-  ['Have a Valentine’s party with friends', 'Have a Valentine’s movie night at home'],
+  ["Have a Valentine's party with friends", "Have a Valentine's movie night at home"],
   ['Get a teddy bear as big as you', 'Get a year of free ice cream'],
-  ['Slow dance in the kitchen', 'Karaoke a love song'],
+  ['Slow dance in the kitchen', 'Sing a love song at karaoke'],
   ['Send a card in the mail', 'Send a message in a bottle'],
   ['Open a mystery box of candy', 'Open a mystery box of flowers'],
-  ['Only eat sweet food on Valentine’s Day', 'Only eat salty food on Valentine’s Day'],
+  ["Only eat sweet food on Valentine's Day", "Only eat salty food on Valentine's Day"],
   ['Have a sunset walk on the beach', 'Have a sunrise hike on a mountain'],
   ['Share a milkshake with two straws', 'Share a giant cookie'],
-  ['Make the world’s biggest card', 'Bake the world’s biggest heart cookie'],
+  ["Make the world's biggest card", "Bake the world's biggest heart cookie"],
   ['Have a love song written about you', 'Have a movie scene made about you'],
 ];
 
@@ -306,7 +306,7 @@ const LOVE_BINGO = [
   'Has made a homemade card', 'Has danced in the kitchen', 'Loves heart-shaped candy', 'Has been to Paris',
   'Has a favorite love story', 'Has written a poem', 'Believes in love at first sight', 'Has a lucky charm',
   'Has a pet they adore', 'Has been on a picnic', 'Hates conversation hearts', 'Has received a teddy bear',
-  'Has tried a heart-shaped pizza', 'Has a favorite flower', 'Has sung karaoke to a love song', 'Has a Valentine’s Day birthday',
+  'Has tried a heart-shaped pizza', 'Has a favorite flower', 'Has sung karaoke to a love song', "Has a Valentine's Day birthday",
   'Has gone ice skating', 'Prefers dark chocolate', 'Prefers milk chocolate', 'Has a favorite fairy tale couple',
   'Has planned a surprise for a friend', 'Gives the best hugs',
 ];
@@ -360,33 +360,33 @@ const LOVE_CROSSWORD = [
 // ---------- St. Patrick's Day ----------
 
 const PADDY_TRIVIA = trivia([
-  ['What color is most linked with St. Patrick’s Day?', 'Green', 'Blue', 'Purple'],
-  ['On what date is St. Patrick’s Day?', 'March 17', 'March 7', 'April 17'],
+  ["What color is most linked with St. Patrick's Day?", 'Green', 'Blue', 'Purple'],
+  ["On what date is St. Patrick's Day?", 'March 17', 'March 7', 'April 17'],
   ['In which country did St. Patrick spread Christianity?', 'Ireland', 'Scotland', 'Wales'],
   ['What is the capital of Ireland?', 'Dublin', 'Cork', 'Galway'],
-  ['Which three-leaf plant is Ireland’s symbol?', 'Shamrock', 'Fern', 'Ivy'],
+  ["Which three-leaf plant is Ireland's symbol?", 'Shamrock', 'Fern', 'Ivy'],
   ['Which U.S. city dyes its river green each year?', 'Chicago', 'Seattle', 'Miami'],
   ['What do leprechauns hide at the end of a rainbow?', 'A pot of gold', 'A crown', 'A map'],
   ['What is the other main language of Ireland besides English?', 'Irish', 'Welsh', 'Latin'],
   ['According to legend, St. Patrick chased what out of Ireland?', 'Snakes', 'Wolves', 'Dragons'],
-  ['Which musical instrument is Ireland’s national symbol?', 'Harp', 'Banjo', 'Drum'],
+  ["Which musical instrument is Ireland's national symbol?", 'Harp', 'Banjo', 'Drum'],
   ['How many leaves does a typical shamrock have?', '3', '4', '5'],
   ['What does "Erin go bragh" mean?', 'Ireland forever', 'Good luck', 'Cheers'],
   ['Kissing the Blarney Stone is said to give you what?', 'The gift of gab', 'Strength', 'Good eyesight'],
-  ['What is Ireland’s nickname?', 'The Emerald Isle', 'The Silver Land', 'The Ruby Coast'],
+  ["What is Ireland's nickname?", 'The Emerald Isle', 'The Silver Land', 'The Ruby Coast'],
   ['Which three colors are on the Irish flag?', 'Green, white and orange', 'Green, white and blue', 'Red, white and green'],
   ['Which vegetable is most linked with Irish history?', 'Potato', 'Carrot', 'Pumpkin'],
   ['Which plant is said to bring luck when it has four leaves?', 'Clover', 'Mint', 'Basil'],
   ['The Cliffs of Moher are in which country?', 'Ireland', 'Spain', 'Norway'],
-  ['Which Irish band sang One and Beautiful Day?', 'U2', 'ABBA', 'Coldplay'],
-  ['What happens if you forget to wear green on St. Patrick’s Day?', 'You may get pinched', 'You get a gift', 'You win a prize'],
-  ['In which month is St. Patrick’s Day?', 'March', 'February', 'May'],
+  ['Which Irish band sang "One" and "Beautiful Day"?', 'U2', 'ABBA', 'Coldplay'],
+  ["What happens if you forget to wear green on St. Patrick's Day?", 'You may get pinched', 'You get a gift', 'You win a prize'],
+  ["In which month is St. Patrick's Day?", 'March', 'February', 'May'],
   ['Which type of bread is a famous Irish baked good?', 'Soda bread', 'Rye bread', 'Naan'],
-  ['What kind of creature is a leprechaun?', 'A fairy', 'A dwarf', 'An elf'],
+  ['What kind of creature is a leprechaun?', 'A fairy', 'A dwarf', 'A mermaid'],
   ['How many provinces does Ireland have?', '4', '2', '6'],
   ['Which ocean is to the west of Ireland?', 'Atlantic', 'Pacific', 'Indian'],
   ['Which dance show made Irish step dancing famous around the world?', 'Riverdance', 'Swan Lake', 'Stomp'],
-  ['Which dish is a St. Patrick’s Day favorite in the U.S.?', 'Corned beef and cabbage', 'Spaghetti', 'Tacos'],
+  ["Which dish is a St. Patrick's Day favorite in the U.S.?", 'Corned beef and cabbage', 'Spaghetti', 'Tacos'],
 ]);
 
 const PADDY_WYR = [
@@ -395,7 +395,7 @@ const PADDY_WYR = [
   ['Wear green every day', 'Wear gold every day'],
   ['Visit Ireland', 'Visit Scotland'],
   ['Eat only potatoes for a week', 'Eat only soda bread for a week'],
-  ['Watch a St. Patrick’s Day parade', 'March in a St. Patrick’s Day parade'],
+  ["Watch a St. Patrick's Day parade", "March in a St. Patrick's Day parade"],
   ['Learn to Irish dance', 'Learn to play the harp'],
   ['Have a rainbow in your backyard', 'Have a shamrock garden'],
   ['Be the luckiest person alive', 'Be the happiest person alive'],
@@ -403,7 +403,7 @@ const PADDY_WYR = [
   ['Meet a leprechaun', 'Meet a dragon'],
   ['Kiss the Blarney Stone', 'Climb the Cliffs of Moher'],
   ['Hear an Irish folk band', 'Hear an Irish choir'],
-  ['Dye your hair green for a day', 'Dye your pet’s ears green for a day'],
+  ['Dye your hair green for a day', 'Dye your shoes green for a day'],
   ['Have a green party', 'Have a gold party'],
   ['Always find a lucky penny', 'Always find a lucky clover'],
   ['Eat shamrock cookies', 'Eat rainbow cupcakes'],
@@ -414,12 +414,12 @@ const PADDY_WYR = [
 
 const PADDY_BINGO = [
   'Is wearing green', 'Has Irish ancestry', 'Has been to Ireland', 'Has found a four-leaf clover',
-  'Has seen a St. Patrick’s Day parade', 'Likes corned beef and cabbage', 'Has tried soda bread',
+  "Has seen a St. Patrick's Day parade", 'Likes corned beef and cabbage', 'Has tried soda bread',
   'Has a lucky charm', 'Has watched Riverdance', 'Can name three Irish things', 'Has dyed something green',
   'Knows a leprechaun story', 'Loves a good rainbow', 'Has a lucky number', 'Has been pinched for not wearing green',
   'Has a shamrock decoration', 'Likes mint chocolate', 'Has a pet with a green collar', 'Knows an Irish blessing',
   'Has eaten a potato dish this week', 'Has a green car', 'Has been to Chicago', 'Has lucky socks', 'Loves a good adventure',
-  'Wears a lucky hat', 'Has a red-haired friend', 'Has made a St. Patrick’s Day craft', 'Has Irish dance moves',
+  'Wears a lucky hat', 'Has a red-haired friend', "Has made a St. Patrick's Day craft", 'Has Irish dance moves',
   'Has a favorite green snack', 'Believes in luck',
 ];
 
@@ -444,7 +444,7 @@ const PADDY_MIXER = [
 
 const PADDY_CATEGORIES = [
   'Things that are green', 'Irish names', 'Lucky things', 'Things in a rainbow', 'Foods made with potatoes',
-  'Things that are gold', 'Types of dances', 'Fairy tale creatures', 'Things you wear on St. Patrick’s Day',
+  'Things that are gold', 'Types of dances', 'Fairy tale creatures', "Things you wear on St. Patrick's Day",
   'Green vegetables', 'Musical instruments', 'Things in a garden', 'Words with double letters',
   'Things in a parade', 'Countries in Europe', 'Things with coins', 'Mint treats', 'Things that sparkle',
 ];
@@ -519,7 +519,7 @@ const SPRING_WYR = [
   ['Always have spring weather', 'Always have fall weather'],
   ['Open a basket of treats', 'Open a basket of surprises'],
   ['Have a pet chick', 'Have a pet lamb'],
-  ['Have brunch outside', 'Have brunch on a balcony'],
+  ['Have brunch outside', 'Have brunch indoors'],
   ['Collect the most eggs in a hunt', 'Find the golden egg'],
   ['Have flowers that never wilt', 'Have a garden that grows overnight'],
 ];
@@ -531,7 +531,7 @@ const SPRING_BINGO = [
   'Has been on an Easter egg hunt', 'Loves lemonade', 'Has a spring birthday', 'Has picked flowers',
   'Has a favorite spring flower', 'Has been to a farmers market', 'Has gone on a spring hike',
   'Has had a picnic in the park', 'Has an allergy to pollen', 'Has made a bird feeder', 'Has seen a rainbow after rain',
-  'Has jumped in a puddle', 'Has baked something for brunch', 'Likes mimosa-style juice', 'Has taken a spring photo',
+  'Has jumped in a puddle', 'Has baked something for brunch', 'Likes sparkling juice with brunch', 'Has taken a spring photo',
   'Has a spring cleaning habit', 'Has a favorite brunch spot',
 ];
 
@@ -563,7 +563,7 @@ const SPRING_CATEGORIES = [
 const SPRING_WHEEL = [
   'Hop like a bunny', 'Name three spring flowers', 'Name a favorite brunch food', 'Do a happy dance',
   'Tell a spring joke', 'Spot something pastel', 'Do your best bird call', 'Pick the next song',
-  'Compliment someone’s outfit', 'Strike a butterfly pose', 'Share a spring wish', 'Name a baby animal',
+  "Compliment someone's outfit", 'Strike a butterfly pose', 'Share a spring wish', 'Name a baby animal',
   'Spin again', 'Walk like a duck', 'Tell about your garden', 'Share a fun fact',
 ];
 
@@ -599,7 +599,7 @@ const JULY_TRIVIA = trivia([
   ['Who wrote the words to the national anthem?', 'Francis Scott Key', 'Samuel Adams', 'Paul Revere'],
   ['What is the capital of the United States?', 'Washington, D.C.', 'New York City', 'Philadelphia'],
   ['Which country invented fireworks?', 'China', 'Italy', 'Egypt'],
-  ['Which food is the focus of Nathan’s famous July 4 eating contest?', 'Hot dogs', 'Pies', 'Corn on the cob'],
+  ["Which food is the focus of Nathan's famous July 4 eating contest?", 'Hot dogs', 'Pies', 'Corn on the cob'],
   ['Which British king ruled the colonies in 1776?', 'King George III', 'King Henry VIII', 'King Charles II'],
   ['Which state was the 50th to join the United States?', 'Hawaii', 'Alaska', 'Florida'],
   ['Which document begins with "We the People"?', 'The Constitution', 'The Declaration of Independence', 'The Bill of Rights'],
@@ -607,7 +607,7 @@ const JULY_TRIVIA = trivia([
   ['Which tall monument in Washington, D.C. honors the first president?', 'Washington Monument', 'Lincoln Memorial', 'Eiffel Tower'],
   ['In Yankee Doodle, what does he ride into town on?', 'A pony', 'A horse cart', 'A bicycle'],
   ['Which president died on July 4, 1826?', 'Thomas Jefferson', 'George Washington', 'Abraham Lincoln'],
-  ['Which pie is said to be "as American as" something?', 'Apple pie', 'Cherry pie', 'Pumpkin pie'],
+  ['Which pie completes the saying "as American as … pie"?', 'Apple pie', 'Cherry pie', 'Pumpkin pie'],
   ['Whose face is on the U.S. five-dollar bill?', 'Abraham Lincoln', 'Thomas Jefferson', 'Ulysses Grant'],
   ['Which ocean is on the East Coast of the U.S.?', 'Atlantic', 'Pacific', 'Arctic'],
 ]);
@@ -622,7 +622,7 @@ const JULY_WYR = [
   ['Eat apple pie', 'Eat cherry pie'],
   ['Have a water balloon fight', 'Have a squirt gun battle'],
   ['Watch fireworks from a rooftop', 'Watch fireworks from a boat'],
-  ['Cook on the grill', 'Be the grill master’s helper'],
+  ['Cook on the grill', "Be the grill master's helper"],
   ['Have ice cream for breakfast', 'Have ice cream for dinner'],
   ['Play lawn games all afternoon', 'Play board games all afternoon'],
   ['Have a bouncy house at your cookout', 'Have a giant slide at your cookout'],
@@ -704,7 +704,7 @@ const SUMMER_TRIVIA = trivia([
   ['Which summer fruit is about 92 percent water?', 'Watermelon', 'Banana', 'Apple'],
   ['How often are the Summer Olympics held?', 'Every 4 years', 'Every 2 years', 'Every year'],
   ['Surfing was first practiced by people of which region?', 'Polynesia', 'Scandinavia', 'Siberia'],
-  ['Which is the world’s largest island?', 'Greenland', 'Australia', 'Madagascar'],
+  ["Which is the world's largest island?", 'Greenland', 'Australia', 'Madagascar'],
   ['Which instrument is closely tied to Hawaii?', 'Ukulele', 'Banjo', 'Trumpet'],
   ['Which Hawaiian dance tells stories with hand movements?', 'Hula', 'Tango', 'Waltz'],
   ['Which trees drop coconuts?', 'Palm trees', 'Pine trees', 'Oak trees'],
@@ -742,7 +742,7 @@ const SUMMER_WYR = [
   ['Have a luau', 'Have a pool party'],
   ['Be able to breathe underwater', 'Be able to walk on water'],
   ['Ride a jet ski', 'Ride a banana boat'],
-  ['Find a message in a bottle', 'Find a pirate’s treasure chest'],
+  ['Find a message in a bottle', "Find a pirate's treasure chest"],
   ['Eat tropical fruit for breakfast', 'Eat pancakes for breakfast'],
   ['Have a pet parrot', 'Have a pet crab'],
   ['Go to a water park', 'Go to a theme park'],
@@ -788,14 +788,14 @@ const SUMMER_WHEEL = [
   'Do a cannonball pose', 'Name three sea animals', 'Hula for ten seconds', 'Share a vacation story',
   'Act like a crab', 'Do your best seagull call', 'Name a tropical fruit', 'Pick the next song',
   'Tell a beach joke', 'Do a surfing pose', 'Share a summer wish', 'Give someone a high five',
-  'Spin again', 'Splash someone with kindness', 'Build an air sandcastle', 'Pretend to snorkel',
+  'Spin again', 'Give someone a kind word', 'Build an air sandcastle', 'Pretend to snorkel',
 ];
 
 const SUMMER_CROSSWORD = [
   ['SUNSHINE', 'Bright light and warmth from the sky'],
   ['BEACH', 'Sandy shore by the sea'],
   ['SANDCASTLE', 'Tower built with a bucket and shovel'],
-  ['SURFBOARD', 'Rides a wave'],
+  ['SURFBOARD', 'Board you ride on a wave'],
   ['LEMONADE', 'Tart and sweet cold drink'],
   ['POPSICLE', 'Frozen treat on a stick'],
   ['SEASHELL', 'Found in the sand and held to your ear'],
@@ -813,7 +813,7 @@ const FALL_TRIVIA = trivia([
   ['Which animal is famous for gathering nuts before winter?', 'Squirrel', 'Sheep', 'Giraffe'],
   ['Which country is the home of Oktoberfest?', 'Germany', 'Austria', 'Switzerland'],
   ['Which animal is famous for hibernating in winter?', 'Bear', 'Rabbit', 'Deer'],
-  ['Which figure stands in a field to scare crows?', 'Scarecrow', 'Snowman', 'Mannequin'],
+  ['Which figure stands in a field to keep birds away?', 'Scarecrow', 'Snowman', 'Mannequin'],
   ['Which grain pops into a fluffy snack when heated?', 'Corn', 'Wheat', 'Rice'],
   ['In which month does fall begin in the Northern Hemisphere?', 'September', 'July', 'November'],
   ['Which U.S. holiday in early September honors workers?', 'Labor Day', 'Memorial Day', 'Veterans Day'],
@@ -828,7 +828,7 @@ const FALL_TRIVIA = trivia([
   ['Which tree do acorns come from?', 'Oak', 'Maple', 'Birch'],
   ['Where do you pick pumpkins in the fall?', 'A pumpkin patch', 'A pumpkin pool', 'A pumpkin tower'],
   ['Which fruit is dried to make raisins?', 'Grapes', 'Plums', 'Cherries'],
-  ['Which potato nickname is "spud"?', 'Potato', 'Turnip', 'Parsnip'],
+  ['Which vegetable is nicknamed "spud"?', 'Potato', 'Turnip', 'Parsnip'],
   ['Monarch butterflies fly south to which country for winter?', 'Mexico', 'Canada', 'Brazil'],
   ['Which dried fruit is made from plums?', 'Prunes', 'Raisins', 'Dates'],
   ['Which birds do scarecrows try to scare?', 'Crows', 'Hummingbirds', 'Swans'],
@@ -843,7 +843,7 @@ const FALL_WYR = [
   ['Drink warm apple cider', 'Drink hot cocoa'],
   ['Wear cozy sweaters all season', 'Wear a flannel shirt all season'],
   ['Eat caramel apples', 'Eat apple pie'],
-  ['Have a bonfire with s’mores', 'Have a campfire with stories'],
+  ["Have a bonfire with s'mores", 'Have a campfire with stories'],
   ['Live on a farm', 'Live in a cabin in the woods'],
   ['Carve a pumpkin', 'Bake a pumpkin pie'],
   ['Watch the leaves change color', 'Watch a football game'],
@@ -857,7 +857,7 @@ const FALL_WYR = [
   ['Have a pumpkin spice everything', 'Have an apple spice everything'],
   ['Win a pie-eating contest', 'Win a pumpkin-carving contest'],
   ['Wear a big scarf', 'Wear big boots'],
-  ['Drive through a tunnel of orange trees', 'Walk through a tunnel of red trees'],
+  ['Walk through a tunnel of orange leaves', 'Walk through a tunnel of red leaves'],
 ];
 
 const FALL_BINGO = [
@@ -865,7 +865,7 @@ const FALL_BINGO = [
   'Has jumped in a pile of leaves', 'Is wearing a sweater', 'Has a favorite fall candle', 'Has gone on a hayride',
   'Has been to a farmers market', 'Has baked an apple pie', 'Likes hot cider', 'Has toasted a marshmallow',
   'Has watched football this fall', 'Has gone for a fall hike', 'Has a favorite fall color', 'Has a September birthday',
-  'Has a October birthday', 'Has seen geese flying south', 'Has made a leaf rubbing', 'Likes caramel apples',
+  'Has an October birthday', 'Has seen geese flying south', 'Has made a leaf rubbing', 'Likes caramel apples',
   'Wears boots in the fall', 'Has made soup from scratch', 'Has visited an orchard', 'Has a fireplace',
   'Has put up fall decorations', 'Has cooked with squash', 'Has been to a harvest festival', 'Likes the smell of fall',
   'Has picked a pumpkin',
@@ -893,7 +893,7 @@ const FALL_MIXER = [
 const FALL_CATEGORIES = [
   'Things that are orange', 'Fall foods', 'Things at a farm', 'Types of apples', 'Fall clothes', 'Things in a barn',
   'Soups', 'Things you rake', 'Things at a fair', 'Pies', 'Fall colors', 'Things that grow on vines',
-  'Things in an orchard', 'Gourds and squash', 'Things in a campfire s’more', 'Things that fall', 'Autumn sounds',
+  'Things in an orchard', 'Gourds and squash', "Things in a campfire s'more", 'Things that fall', 'Autumn sounds',
   'Cozy things',
 ];
 
@@ -962,7 +962,7 @@ export const SEASONAL_RECIPES = Object.freeze([
     name: 'Halloween Bash',
     months: [10],
     themes: ['spooky'],
-    captions: ['Boo! You’re invited', 'Trick, treat, repeat', 'Fangs for coming!', 'Spooky season is here'],
+    captions: ["Boo! You're invited", 'Trick, treat, repeat', 'Fangs for coming!', 'Spooky season is here'],
     label: 'Halloween',
     packs: { wordle: 'halloween', search: 'halloween', charades: 'halloween', headbands: 'halloween' },
     searchVary: SEARCH_MIXED,
@@ -986,15 +986,15 @@ export const SEASONAL_RECIPES = Object.freeze([
       trivia: THANKS_TRIVIA, wyr: THANKS_WYR, bingo: THANKS_BINGO, mixer: THANKS_MIXER,
       categories: THANKS_CATEGORIES, wheel: THANKS_WHEEL, crossword: THANKS_CROSSWORD,
     },
-    nameFor: { wheel: 'Spin For Thanks', mixer: 'Grateful Chats' },
+    nameFor: { wheel: 'Spin for Thanks', mixer: 'Grateful Chats' },
   }),
   party({
     id: 'valentines-party',
-    name: 'Valentine’s Party',
+    name: "Valentine's Party",
     months: [2],
     themes: ['candy', 'champagne'],
     captions: ['Love is in the air', 'Sweet on you', 'Be mine, be merry', 'Hearts, treats and friends'],
-    label: 'Valentine’s',
+    label: "Valentine's",
     packs: { wordle: 'love', search: 'love', charades: 'love', headbands: 'love' },
     searchCount: 10,
     searchVary: SEARCH_EASY,
@@ -1002,12 +1002,12 @@ export const SEASONAL_RECIPES = Object.freeze([
       trivia: LOVE_TRIVIA, wyr: LOVE_WYR, bingo: LOVE_BINGO, mixer: LOVE_MIXER,
       categories: LOVE_CATEGORIES, wheel: LOVE_WHEEL, crossword: LOVE_CROSSWORD,
     },
-    nameFor: { wheel: 'Cupid’s Wheel', mixer: 'Heart To Heart' },
+    nameFor: { wheel: "Cupid's Wheel", mixer: 'Heart to Heart' },
     bingo: { n: 3, count: 12 },
   }),
   party({
     id: 'st-patricks-day',
-    name: 'St. Patrick’s Day Shindig',
+    name: "St. Patrick's Day Shindig",
     months: [3],
     themes: ['garden'],
     captions: ['Luck of the Irish!', 'Get your green on', 'Shamrocks and good times', 'Pot of gold or bust'],
@@ -1051,7 +1051,7 @@ export const SEASONAL_RECIPES = Object.freeze([
     },
     nameFor: {
       crossword: 'Fourth of July Crossword', wordsearch: 'July 4th Word Search', trivia: 'American Trivia',
-      scatter: 'Stars And Stripes Letters', wheel: 'Firecracker Wheel',
+      scatter: 'Stars and Stripes Letters', wheel: 'Firecracker Wheel',
     },
   }),
   party({
@@ -1059,7 +1059,7 @@ export const SEASONAL_RECIPES = Object.freeze([
     name: 'Summer Splash',
     months: [6, 7, 8],
     themes: ['ocean', 'tiki'],
-    captions: ['Make a splash!', 'Sun’s out, fun’s out', 'Sand, sun and snacks', 'Catch the wave'],
+    captions: ['Make a splash!', "Sun's out, fun's out", 'Sand, sun and snacks', 'Catch the wave'],
     label: 'Summer',
     packs: { wordle: 'nature', search: 'animals', charades: 'animals', headbands: 'sports' },
     searchVary: SEARCH_BIG,

@@ -1,8 +1,9 @@
-import { button, classes, div, iconButton, input, ol, li, p, span, strong } from '../core/dom.js';
-import { endGame, liveRegion, shake } from '../ui/game-kit.js';
+import { button, classes, div, iconButton, input, ol, li, p, span, strong, replayClass } from '../core/dom.js';
+import { liveRegion, resultSlot, shake } from '../ui/game-kit.js';
 import { wait } from '../core/feel.js';
-import { celebrate, feel } from '../data/juice.js';
-import { evt, keys } from '../core/events.js';
+import { feel } from '../data/juice.js';
+import { evt } from '../core/events.js';
+import { keyOf, letterKeyboard, physicalKeys } from '../ui/keyboard.js';
 import { iconId } from '../core/icons.js';
 import { packTotal } from '../data/packs.js';
 import { packPicker } from './pack-picker.js';
@@ -11,6 +12,7 @@ import {
   bestWord, cleanWord, currentStatus, done, guessesUsed, shareText, guessAnnouncement, keyMarksFor, nextRound, normalizeState, progress, scoreGuess, solvedCount, submitGuess,
   summaryText, tileLabel, validateWords,
 } from './wordle-logic.js';
+import { plural } from '../core/math.js';
 
 const STR = {
   round: (n, total) => `Round ${n} of ${total}`,
@@ -25,13 +27,13 @@ const STR = {
   statBest: 'Best Word',
   best: (word, n) => `${word} in ${n}`,
   missed: 'Missed',
-  guessesUsed: (n) => (n === 1 ? '1 guess' : `${n} guesses`),
+  guessesUsed: (n) => `${n} ${plural(n, 'guess', 'guesses')}`,
   enter: 'Enter',
   backspace: 'Backspace',
   keyTitle: (letter) => letter,
   noWords: 'No words yet.',
   wordLabel: (n) => `Word ${n}`,
-  letters: (n) => (n === 1 ? '1 letter' : `${n} letters`),
+  letters: (n) => `${n} ${plural(n, 'letter')}`,
   badLength: `Use ${MIN_LEN} to ${MAX_LEN} letters`,
   add: 'Add Word',
   remove: 'Remove word',
@@ -42,7 +44,6 @@ const STR = {
   noAnswers: 'No words yet.',
 };
 
-const KEYBOARD = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 const CLASS = { [MARK.correct]: 'wordle-c', [MARK.present]: 'wordle-p', [MARK.absent]: 'wordle-a' };
 const FLIP_CLASS = 'wordle-flip';
 const POP_CLASS = 'wordle-pop';
@@ -174,6 +175,8 @@ function play(root, ctx) {
   const box = div('wordle');
   const live = liveRegion();
   root.replaceChildren(box, live.el);
+  const endHost = div('result-slot');
+  const endCard = resultSlot(endHost, ctx, { place: 'append' });
 
   if (!def.w.length) {
     box.append(p('muted wordle-msg', STR.noWords));
@@ -197,7 +200,6 @@ function play(root, ctx) {
 
   let msg = null;
   let gridEl = null;
-  let keyEls = {};
 
   function render() {
     if (status() === 'finished') {
@@ -248,29 +250,16 @@ function play(root, ctx) {
   }
 
   function renderKeyboard(marks) {
-    const kb = div('wordle-kb');
-    keyEls = {};
-    KEYBOARD.forEach((letters, i) => {
-      const row = div('wordle-kb-row');
-      if (i === 2) row.append(keyButton(STR.enter, STR.enter, 'wordle-key-wide', onEnter));
-      for (const letter of letters) {
-        const k = keyButton(letter, STR.keyTitle(letter), classes(marks[letter] && CLASS[marks[letter]]), () => onLetter(letter));
-        keyEls[letter] = k;
-        row.append(k);
-      }
-      if (i === 2) row.append(keyButton('⌫', STR.backspace, 'wordle-key-wide', onBack));
-      kb.append(row);
+    const kb = letterKeyboard({
+      onLetter,
+      onBack,
+      backTitle: STR.backspace,
+      enter: { text: STR.enter, title: STR.enter, onPress: onEnter },
+      keyTitle: STR.keyTitle,
     });
+    kb.classList.add('wordle-kb');
+    for (const letter in marks) keyOf(kb, letter)?.classList.add(CLASS[marks[letter]]);
     return kb;
-  }
-
-  function keyButton(text, title, extra, handler) {
-    const k = button(text, title, null);
-    k.className = classes('wordle-key', extra);
-    k.tabIndex = -1;
-    k.addEventListener(evt.mousedown, (e) => e.preventDefault());
-    k.addEventListener(evt.click, handler);
-    return k;
   }
 
   function renderEnd(st) {
@@ -303,13 +292,16 @@ function play(root, ctx) {
     const best = bestWord(def, state);
     const stats = [{ label: STR.statSolved, value: solved }, { label: STR.statGuesses, value: guessesUsed(def, state) }];
     if (best) stats.push({ label: STR.statBest, value: STR.best(best.word, best.guesses) });
-    wrap.append(endGame({
+    const lastWon = Boolean(state.g[total - 1]?.includes(def.w[total - 1]));
+    wrap.append(endHost);
+    endCard.show({
+      win: lastWon, // confetti only at the end, after the last round (docs/game-feel.md)
       glyph: solved === total ? '🏆' : '🔤',
       title: STR.solvedOf(solved, total),
       sub: ctx.partyName ?? '',
       stats,
       share: { title: `${ctx.partyName ? `${ctx.partyName} ` : ''}Wordle`, text: shareText(def, state, ctx.partyName ?? '') },
-    }));
+    });
     const list = ol('wordle-result-list');
     def.w.forEach((word, i) => {
       const used = state.g[i].length;
@@ -344,9 +336,7 @@ function play(root, ctx) {
     paintCurrent();
     const t = currentRowEl()?.children[cur.length - 1];
     if (t) {
-      t.classList.remove(POP_CLASS);
-      void t.offsetWidth;
-      t.classList.add(POP_CLASS);
+      replayClass(t, POP_CLASS);
     }
   }
 
@@ -380,10 +370,10 @@ function play(root, ctx) {
     if (status() === 'won') spoken += `. ${STR.won[rowNo - 1] ?? STR.won[0]}`;
     else if (status() === 'lost') spoken += `. ${STR.lost} ${answer()}`;
     live.say(spoken);
-    reveal(def.w[state.r].length, status(), state.r === def.w.length - 1);
+    reveal(def.w[state.r].length, status());
   }
 
-  async function reveal(len, st, lastRound) {
+  async function reveal(len, st) {
     for (let c = 0; c < len; c++) {
       await wait(c ? FLIP_STEP_MS : FLIP_HALF_MS, abort.signal);
       if (disposed) return;
@@ -391,31 +381,11 @@ function play(root, ctx) {
     }
     await wait(FLIP_HALF_MS, abort.signal);
     if (disposed) return;
-    if (st === 'won') {
-      if (lastRound) celebrate();
-      else feel('good');
-    }
+    if (st === 'won') feel('good'); // a round; the confetti waits for the end card
     else if (st === 'lost') feel('warn');
   }
 
-  const onKey = (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-    if (e.key === keys.enter) {
-      if (status() === 'playing') {
-        e.preventDefault();
-        onEnter();
-      }
-    } else if (e.key === keys.backspace) {
-      if (status() === 'playing') {
-        e.preventDefault();
-        onBack();
-      }
-    } else if (/^[a-zA-Z]$/.test(e.key)) {
-      e.preventDefault();
-      onLetter(e.key.toUpperCase());
-    }
-  };
-  document.addEventListener(evt.keydown, onKey, { signal: abort.signal });
+  physicalKeys({ onLetter, onBack, onEnter, when: () => status() === 'playing', signal: abort.signal });
 
   render();
   return () => {

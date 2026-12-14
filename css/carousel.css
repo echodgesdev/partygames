@@ -1,0 +1,122 @@
+/* The keepsake carousel (components/swipe-pages.js), My Passport and Party Album: one card per page, swiped sideways,
+   one action button under it, and a nav pill pinned to the bottom of the screen. */
+.swipe-pages {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-inline: -16px;
+  padding: 4px 16px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+
+.swipe-pages::-webkit-scrollbar {
+  display: none;
+}
+
+.swipe-pages:focus-visible {
+  outline: var(--focus-w) solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.swipe-pages > .swipe-page {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.swipe-nav {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  left: 50%;
+  z-index: var(--z-sticky);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+}
+
+.swipe-turn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--r-pill);
+  background: transparent;
+  box-shadow: none;
+}
+
+.swipe-dots {
+  display: flex;
+  align-items: center;
+}
+
+.swipe-dot-btn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.swipe-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--fg) 30%, transparent);
+  transition: width 0.25s var(--ease), background-color 0.25s;
+}
+
+.swipe-dot-btn[aria-current="true"] .swipe-dot {
+  width: 18px;
+  background: var(--accent);
+}
+
+.swipe-count {
+  min-width: 48px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+:root:has(.swipe-nav) #app {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 76px);
+}
+
+/* A carousel page (keepsakeCard): the party's own paper and texture with an accent spine down the left, like a booklet. */
+.keepsake-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 16px 20px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background-color: var(--bg);
+  background-image: var(--texture, none);
+  box-shadow:
+    inset 10px 0 0 color-mix(in srgb, var(--accent) 85%, transparent),
+    var(--shadow);
+  color: var(--fg);
+  font-family: var(--font);
+}
+
+.keepsake-action {
+  align-self: center;
+  min-width: 200px;
+  gap: 8px;
+}

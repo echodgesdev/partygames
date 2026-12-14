@@ -1,4 +1,4 @@
-import { hashSeed, mulberry32, seededShuffle } from '../core/math.js';
+import { hashSeed, mulberry32, seededShuffle, plural } from '../core/math.js';
 
 export const MAX_SIDE = 70;
 export const MAX_QUESTIONS = 60;
@@ -27,10 +27,10 @@ export function validateDef(def) {
   const half = all.filter(([a, b]) => Boolean(a) !== Boolean(b)).length;
   const full = all.length - half - all.filter(([a, b]) => !a && !b).length;
   const problems = [];
-  if (half) problems.push(`${half} ${half === 1 ? 'question has' : 'questions have'} only one side filled in.`);
+  if (half) problems.push(`${half} ${plural(half, 'question has', 'questions have')} only one side filled in.`);
   if (full < MIN_QUESTIONS) {
     const more = MIN_QUESTIONS - full;
-    problems.push(`Add ${more} more complete ${more === 1 ? 'question' : 'questions'} (at least ${MIN_QUESTIONS}, with both sides).`);
+    problems.push(`Add ${more} more complete ${plural(more, 'question')} (at least ${MIN_QUESTIONS}, with both sides).`);
   }
   return problems;
 }
@@ -113,7 +113,7 @@ export function isDone(def, state) {
 
 export function shareText(partyName, answered) {
   const where = String(partyName ?? '').trim();
-  return `I answered ${answered} Would You Rather ${answered === 1 ? 'question' : 'questions'}${where ? ` at ${where}` : ''} 🤷`;
+  return `I answered ${answered} Would You Rather ${plural(answered, 'question')}${where ? ` at ${where}` : ''} 🤷`;
 }
 
 // Position in the guest's order out of all questions; 1 exactly when done.

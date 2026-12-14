@@ -1,20 +1,20 @@
 // Party Album: every Photo Booth film strip on this phone, one page per party it joined, each in that party's theme, in
 // the same carousel as My Passport (swipe-pages.js), and one Save Image under it for the strip in view. #/prints/<id>
 // opens on that party's strip.
-import { boothPhotos, drawPrint, joinedSessions, savePrint } from '../components/prints.js';
+import { albumShell, boothPhotos, drawPrint, joinedSessions, savePrint } from '../components/prints.js';
 import { keepsakeCard, showKeepsakes } from '../components/swipe-pages.js';
-import { a, classes, div, img, labeledButton } from '../core/dom.js';
+import { classes, div, img, labeledButton } from '../core/dom.js';
 import { evt } from '../core/events.js';
-import { icon, iconId } from '../core/icons.js';
+import { iconId } from '../core/icons.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
-import { emptyState, screenHeader } from '../ui/parts.js';
+import { screenHeader } from '../ui/parts.js';
 
 const STR = {
-  empty: 'Your album is empty. Snap some photos in a party’s Photo Booth and your strips show up here.',
+  empty: "Your album is empty. Snap some photos in a party's Photo Booth and your prints show up here.",
   join: 'Join A Party',
-  alt: (name) => `Photo strip from ${name}`,
+  alt: (name) => `Print from ${name}`,
   save: 'Save Image',
   carousel: { label: 'Prints', prev: 'Previous print', next: 'Next print', goTo: (n, name) => `Go to print ${n}, ${name}` },
 };
@@ -22,18 +22,11 @@ const STR = {
 export function mount(root, params = {}) {
   let disposed = false;
   const watch = new AbortController();
-  const urls = [];
   applyTheme(0);
 
   const page = div(classes('page', 'stack', 'prints'));
-  page.append(div('status', strings.loading));
+  const { urls, renderEmpty: showEmpty } = albumShell(page, routes.join);
   root.replaceChildren(screenHeader(strings.myPrints, routes.home), page);
-
-  function renderEmpty() {
-    const join = a({ class: 'btn primary', href: routes.join });
-    join.append(icon(iconId.qrcode), STR.join);
-    page.replaceChildren(emptyState(STR.empty, join));
-  }
 
   // A party's page, painted in its theme; its film strip (which carries the party's name and date) arrives once drawn.
   function printCard(session) {
@@ -49,7 +42,7 @@ export function mount(root, params = {}) {
     if (!sessions) return;
     const withPhotos = sessions.filter((session) => boothPhotos(session).length);
     if (!withPhotos.length) {
-      renderEmpty();
+      showEmpty(STR.empty, STR.join);
       return;
     }
     const cards = withPhotos.map((session) => ({ session, ...printCard(session) }));
@@ -74,9 +67,9 @@ export function mount(root, params = {}) {
     const order = [start, ...cards.map((_, i) => i).filter((i) => i !== start)];
     for (const i of order) {
       const { session, card, strip } = cards[i];
-      const print = await drawPrint(session, card);
-      if (print) urls.push(print.url);
+      const drawn = await drawPrint(session, card);
       if (disposed) return;
+      const print = drawn && { ...drawn, url: urls.make(drawn.blob) };
       prints[i] = print;
       if (print) strip.replaceChildren(img({ class: 'prints-image', src: print.url, alt: STR.alt(print.name) }));
       else strip.replaceChildren();
@@ -88,6 +81,6 @@ export function mount(root, params = {}) {
   return () => {
     disposed = true;
     watch.abort();
-    urls.forEach((url) => URL.revokeObjectURL(url));
+    urls.revokeAll();
   };
 }

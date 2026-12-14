@@ -1,6 +1,6 @@
-import { button, classes, cls, div, input, p, plainButton, span } from '../core/dom.js';
+import { button, classes, cls, div, input, p, plainButton, span, replayClass } from '../core/dom.js';
 import { celebrate, feel } from '../data/juice.js';
-import { endGame, liveRegion } from '../ui/game-kit.js';
+import { liveRegion, resultSlot } from '../ui/game-kit.js';
 import { TIMING } from '../core/feel.js';
 import { evt, keys } from '../core/events.js';
 import { icon, iconId } from '../core/icons.js';
@@ -33,6 +33,7 @@ import {
   validateDef,
   progress,
 } from './bingo-logic.js';
+import { plural } from '../core/math.js';
 
 const STAMP_CLASS = 'bingo-stamp';
 const GLOW_CLASS = 'bingo-glow';
@@ -62,17 +63,17 @@ const STR = {
   foundNoName: 'Marked as found.',
   unmark: 'Unmark',
   bingo: 'BINGO!',
-  lines: (n) => `${n} ${n === 1 ? 'line' : 'lines'}`,
+  lines: (n) => `${n} ${plural(n, 'line')}`,
   empty: 'This bingo has no prompts yet.',
   cellLabel: (text, name, on) => (name ? `${text}, found: ${name}` : on ? `${text}, found` : `${text}, not found yet`),
   freeLabel: 'Free square, found',
   markedLive: (text, name) => (name ? `Marked: ${text}, found: ${name}` : `Marked: ${text}`),
   unmarkedLive: (text) => `Unmarked: ${text}`,
-  bingoLive: (n) => `BINGO! ${n} ${n === 1 ? 'line' : 'lines'}`,
+  bingoLive: (n) => `BINGO! ${n} ${plural(n, 'line')}`,
 };
 
 function blank() {
-  return { i: [] };
+  return { i: [], n: 4 };
 }
 
 function validate(def) {
@@ -143,7 +144,6 @@ function play(root, ctx) {
   if (phone && !phoneSeed(ctx.state)) saveMarks();
   let lineCount = completedLines(n, marks).length;
   let stamped = -1;
-  let results = null;
 
   const banner = div({ class: 'bingo-banner', 'aria-hidden': 'true' }, STR.bingo);
   const count = span('bingo-lines');
@@ -151,6 +151,7 @@ function play(root, ctx) {
   const head = div('bingo-head');
   head.append(banner, count);
   const grid = div({ class: 'bingo-grid', style: `--bingo-n: ${n}` });
+  const end = resultSlot(grid, ctx);
   const cells = card.map((text, index) => {
     const cell = plainButton('', classes('bingo-cell', `bingo-n${n}`));
     cell.addEventListener(evt.click, () => (text === null ? null : openCell(index)));
@@ -192,21 +193,21 @@ function play(root, ctx) {
   }
 
   function paintResults(lines) {
-    results?.remove();
-    results = null;
-    if (!lines) return;
+    if (!lines) {
+      end.clear();
+      return;
+    }
     const squares = markedSet(marks, n).size;
     const people = peopleMet(marks);
     const stats = [{ label: STR.statSquares, value: squares }, { label: STR.statLines, value: lines }];
     if (people) stats.push({ label: STR.statPeople, value: people });
-    results = endGame({
+    end.show({ // built once; later taps update its numbers in place
       glyph: '🎯',
       title: STR.resultTitle,
       sub: ctx.partyName ?? '',
       stats,
       share: { title: `${ctx.partyName ? `${ctx.partyName} ` : ''}People Bingo`, text: shareText(ctx.partyName ?? '', lines, squares, people) },
     });
-    grid.after(results);
   }
 
   function glow(lines) {
@@ -216,16 +217,19 @@ function play(root, ctx) {
         if (seen.has(c)) return;
         seen.add(c);
         const cell = cells[c];
-        cell.classList.remove(GLOW_CLASS);
-        void cell.offsetWidth;
+        replayClass(cell, GLOW_CLASS);
         cell.style.setProperty('--glow-delay', `${at * TIMING.stagger}ms`);
-        cell.classList.add(GLOW_CLASS);
       });
     }
   }
 
+  function isFull() {
+    return markedSet(marks, n).size === card.length;
+  }
+
   function commit(next, spoken) {
     const before = completedLines(n, marks).map((line) => line.join());
+    const wasFull = isFull();
     const added = next.find(([c]) => !marks.some(([m]) => m === c));
     marks = next;
     saveMarks();
@@ -235,7 +239,7 @@ function play(root, ctx) {
     const lines = completedLines(n, marks).length;
     live.say(lines > lineCount ? `${spoken}. ${STR.bingoLive(lines)}` : spoken);
     if (fresh.length) glow(fresh);
-    if (lines > lineCount && lineCount === 0) celebrate();
+    if ((lines > lineCount && lineCount === 0) || (isFull() && !wasFull)) celebrate(); // the first line or a full card
     else if (lines > lineCount) feel('good');
     else feel(added ? 'stamp' : 'tap');
     lineCount = lines;

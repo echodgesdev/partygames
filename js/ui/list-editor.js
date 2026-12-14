@@ -2,6 +2,7 @@
 import { div, iconButton, input, labeledButton } from '../core/dom.js';
 import { evt, keys } from '../core/events.js';
 import { iconId } from '../core/icons.js';
+import { confirmDialog } from './modal.js';
 
 const STR = {
   placeholder: 'One per line',
@@ -173,4 +174,61 @@ export function listEditor({
 
   render();
   return root;
+}
+
+// Guest names trimmed, blanks dropped, each cut to maxLength, at most maxItems.
+export function fillNames(names, maxLength = 0, maxItems = MAX_ITEMS) {
+  return names
+    .map((n) => String(n ?? '').trim())
+    .filter(Boolean)
+    .map((n) => (maxLength ? n.slice(0, maxLength) : n))
+    .slice(0, maxItems);
+}
+
+/**
+ * A list editor plus a button that fills it from `names` (an array, or a function returning one).
+ * fill: { label, title, message, confirm }; the confirm dialog shows only when it would replace items.
+ */
+export function namesEditor({
+  items = [],
+  names = [],
+  placeholder,
+  addLabel,
+  maxLength = 0,
+  maxItems = MAX_ITEMS,
+  fill,
+  onChange = () => {},
+} = {}) {
+  let current = items;
+  const box = div('stack tight');
+  const holder = div();
+  const button = labeledButton(iconId.users, fill.label);
+  function mount() {
+    holder.replaceChildren(listEditor({
+      items: current,
+      placeholder,
+      addLabel,
+      maxLength,
+      maxItems,
+      onChange: (next) => {
+        current = next;
+        onChange(next);
+      },
+    }));
+  }
+  button.addEventListener(evt.click, async () => {
+    const list = fillNames(typeof names === 'function' ? names() : names, maxLength, maxItems);
+    if (!list.length) return;
+    if (current.some((n) => n.trim()) && !(await confirmDialog({
+      title: fill.title,
+      message: fill.message,
+      confirmLabel: fill.confirm,
+    }))) return;
+    current = list;
+    mount();
+    onChange(current);
+  });
+  mount();
+  box.append(button, holder);
+  return box;
 }

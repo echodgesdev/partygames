@@ -7,8 +7,8 @@ test('route builders', () => {
   eq(routes.editParty, '#/edit');
   eq(routes.parties, '#/parties');
   eq(routes.passports, '#/passports');
-  eq(routes.demo, '#/play');
-  eq(routes.demoSeed('K7QM'), '#/play/K7QM');
+  eq(routes.quickPlay, '#/play');
+  eq(routes.quickPlaySeed('K7QM'), '#/play/K7QM');
   eq(routes.prints, '#/prints');
   eq(routes.printsOf('a1b2c3'), '#/prints/a1b2c3');
   eq(routes.importCode('AB-.:+$9'), '#/p/AB-.:+$9');
@@ -27,11 +27,11 @@ test('parseRoute round-trips the builders', () => {
   eq(parseRoute(routes.home), { view: views.home, params: {} });
   eq(parseRoute(routes.newParty), { view: views.wizard, params: { mode: wizardMode.new } });
   eq(parseRoute(routes.editParty), { view: views.wizard, params: { mode: wizardMode.edit } });
-  eq(parseRoute(routes.demo), { view: views.demo, params: {} });
-  eq(parseRoute(routes.demoSeed('K7QM')), { view: views.demo, params: { seed: 'K7QM' } });
-  eq(parseRoute('#/play/k7qm'), { view: views.demo, params: { seed: 'K7QM' } });
-  eq(parseRoute('#/demo'), { view: views.demo, params: {} }, 'old demo links still open Quick Play');
-  eq(parseRoute('#/demo/k7qm'), { view: views.demo, params: { seed: 'K7QM' } });
+  eq(parseRoute(routes.quickPlay), { view: views.quickPlay, params: {} });
+  eq(parseRoute(routes.quickPlaySeed('K7QM')), { view: views.quickPlay, params: { seed: 'K7QM' } });
+  eq(parseRoute('#/play/k7qm'), { view: views.quickPlay, params: { seed: 'K7QM' } });
+  eq(parseRoute('#/demo'), { view: views.quickPlay, params: {} }, 'old demo links still open Quick Play');
+  eq(parseRoute('#/demo/k7qm'), { view: views.quickPlay, params: { seed: 'K7QM' } });
   eq(parseRoute(routes.prints), { view: views.prints, params: {} });
   eq(parseRoute(routes.printsOf('a1b2c3')), { view: views.prints, params: { id: 'a1b2c3' } });
   eq([parseRoute('#/prints/a1b2c3/x'), parseRoute('#/prints/A-B'), parseRoute('#/prints/')].map((r) => r.view), [null, null, null]);

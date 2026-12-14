@@ -1,21 +1,24 @@
-import { button, cls, details, div, h3, iconButton, li, p, plainButton, setPressed, span, summary as summaryEl, ul } from '../core/dom.js';
+import { button, cls, details, div, iconButton, li, p, plainButton, setPressed, span, summary as summaryEl, ul } from '../core/dom.js';
 import { evt } from '../core/events.js';
 import { iconId } from '../core/icons.js';
-import { clamp } from '../core/math.js';
+import { clamp, plural } from '../core/math.js';
 import { clockTime } from '../core/time.js';
-import { turnTimer } from '../core/turn-timer.js';
 import { feel } from '../data/juice.js';
-import { holdReveal, liveRegion, paintTension } from '../ui/game-kit.js';
+import { holdReveal, liveRegion, paintTension, turnClock } from '../ui/game-kit.js';
+import { roleBadge, secretNote } from './secret-screen.js';
+import { confirmDialog } from '../ui/modal.js';
 import { infoTip, tipLabel } from '../ui/parts.js';
 import { listEditor } from '../ui/list-editor.js';
 import { segToggle, stepper } from '../ui/controls.js';
 import {
   BUILT_IN_PLACES, DEFAULT_ROUNDS, MAX_PLACES, MAX_ROUNDS, MIN_ROUNDS,
-  checkGuests, cleanPlaces, dealRounds, isSpy, placesOf, spiesOf, spyNames,
+  checkGuests, cleanPlaces, dealRounds, isSpy, placesOf, readState, spiesOf, spyNames,
 } from './spy-logic.js';
 
+const GLYPH = '🕵️';
+
 const STR = {
-  help: 'Everyone secretly learns the same place, except the spy, who only learns they are the spy. Take turns asking each other questions about the place. The spy bluffs and tries to work out where you are; everyone else tries to spot the spy. Then vote out loud. Each round has a new place and spy, all dealt here before the party. Add guests first, then press Deal rounds again if the guest list changes.',
+  help: 'Everyone secretly learns the same place, except the spy, who only learns they are the spy. Take turns asking each other questions about the place. The spy bluffs and tries to work out where you are; everyone else tries to spot the spy. Then vote out loud. Each round has a new place and spy, all dealt here before the party. Add guests first, then press Deal Rounds again if the guest list changes.',
   placesLabel: 'Places',
   placesTip: 'Leave empty to use the built-in list of 30 places.',
   placeholder: 'A place, e.g. Ski lodge',
@@ -24,13 +27,15 @@ const STR = {
   roundsLabel: 'Rounds',
   roundsDown: 'Fewer rounds',
   roundsUp: 'More rounds',
-  rounds: (n) => `${n} round${n === 1 ? '' : 's'}`,
+  rounds: (n) => `${n} ${plural(n, 'round')}`,
   spiesLabel: 'Spies Per Round',
   spiesOne: '1 Spy',
   spiesTwo: '2 Spies',
   deal: 'Deal Rounds',
   redeal: 'Deal Again',
-  dealt: (r, g) => `${r} round${r === 1 ? '' : 's'} dealt for ${g} guest${g === 1 ? '' : 's'}`,
+  redealTitle: 'Deal New Rounds?',
+  redealMessage: 'Every guest gets new secret roles and places. Anyone who already saw theirs will see a new one.',
+  dealt: (r, g) => `${r} ${plural(r, 'round')} dealt for ${g} ${plural(g, 'guest')}`,
   notDealt: 'Rounds not dealt yet',
   changed: 'Settings changed: deal the rounds again',
   tooFew: (n) => `Add at least ${n} guests before dealing`,
@@ -48,7 +53,7 @@ const STR = {
   findSpy: 'Find the spy!',
   spy: 'You are the SPY',
   spySub: 'Work out the place without getting caught',
-  secret: 'Keep it secret. Do not show anyone this screen.',
+  secret: 'Keep it secret! Do not let anyone else see this screen.',
   allPlaces: 'All Possible Places',
   howTo: 'How to play: take turns asking each other a question about the place. Answer so the spy cannot tell where you are, but the others can tell you know. The spy listens and bluffs. Vote out loud on who the spy is. If the spy is caught they get one guess at the place.',
   howToLabel: 'How To Play',
@@ -56,6 +61,9 @@ const STR = {
   show: 'Show',
   hide: 'Hide',
   hidden: 'Hidden until you press Show',
+  showPlace: 'Show Place',
+  hidePlace: 'Hide Place',
+  placeHidden: 'Hidden until you press Show Place',
   noSpies: 'No spies dealt',
   timer: 'Round Timer',
   start: 'Start',
@@ -156,7 +164,8 @@ function editor(def, onChange, ctx) {
   const deal = button(STR.deal, STR.deal, 'primary spy-deal');
   box.append(status, deal);
 
-  deal.addEventListener(evt.click, () => {
+  deal.addEventListener(evt.click, async () => {
+    if (current.r?.length && !(await confirmDialog({ title: STR.redealTitle, message: STR.redealMessage, confirmLabel: STR.redeal, danger: true }))) return;
     const places = placesOf(current);
     if (ctx.guests.length < minGuests() || places.length < 2) return;
     const result = dealRounds(ctx.guests.length, places.length, rounds, spiesOf(current));
@@ -229,17 +238,8 @@ function roundPicker(count, onPick) {
   };
 }
 
-function badge() {
-  return span({ class: 'spy-badge', 'aria-hidden': 'true' }, '🕵️');
-}
-
 function emoji(glyph) {
   return span({ 'aria-hidden': 'true' }, glyph);
-}
-
-function openIndex(ctx, count) {
-  const o = ctx.state?.o;
-  return Number.isInteger(o) && o >= 0 && o < count ? o : 0;
 }
 
 function playGuest(root, ctx) {
@@ -248,17 +248,15 @@ function playGuest(root, ctx) {
   const secret = ctx.guest?.secrets?.[ctx.gameId] ?? '';
   const places = placesOf(def);
   if (!rounds.length || secret.length !== rounds.length) {
-    const box = div('stack center spy-screen');
-    box.append(badge(), h3('spy-title', STR.needDeal), p('muted', STR.needDealSub));
-    root.replaceChildren(box);
-    return () => {};
+    return secretNote(root, { type: 'spy', glyph: GLYPH, title: STR.needDeal, sub: STR.needDealSub });
   }
 
-  let open = openIndex(ctx, rounds.length);
-  let seen = Boolean(ctx.state?.s);
+  const saved = readState(ctx.state, rounds.length);
+  let open = saved.o;
+  let seen = Boolean(saved.s);
   const abort = new AbortController();
   const live = liveRegion();
-  const reveal = div('spy-reveal');
+  const reveal = div('hold-out spy-reveal');
 
   const { pad, hide } = holdReveal({
     name: 'spy',
@@ -266,7 +264,7 @@ function playGuest(root, ctx) {
     holding: STR.holding,
     label: STR.holdLabel,
     output: reveal,
-    inClass: 'spy-in',
+    inClass: 'hold-in',
     fill: () => {
       const spy = isSpy(secret, open);
       const what = spy ? STR.spy : places[rounds[open]];
@@ -292,15 +290,16 @@ function playGuest(root, ctx) {
     picker.set(open);
   });
 
-  const card = div('spy-card');
+  const card = div('role-card');
   card.append(pad, reveal);
-  const box = div('stack center spy-screen');
+  const box = div('stack center role-screen');
   box.append(
-    badge(),
+    roleBadge(GLYPH),
     div('section-label', STR.round),
     picker.el,
+    p('muted spy-hint', STR.pickRound),
     card,
-    p('muted spy-secret', STR.secret),
+    p('muted role-secret', STR.secret),
     howTo(),
     placesList(def),
     live.el,
@@ -316,14 +315,12 @@ function playHost(root, ctx) {
   const places = placesOf(def);
   const guests = ctx.guests ?? [];
   if (!rounds.length) {
-    const box = div('stack center spy-screen');
-    box.append(badge(), h3('spy-title', STR.needDeal), p('muted', STR.needDealSub));
-    root.replaceChildren(box);
-    return () => {};
+    return secretNote(root, { type: 'spy', glyph: GLYPH, title: STR.needDeal, sub: STR.needDealSub });
   }
 
-  let open = openIndex(ctx, rounds.length);
+  let open = readState(ctx.state, rounds.length).o;
   let shown = false;
+  let placeShown = false;
   const abort = new AbortController();
   const live = liveRegion();
   const clock = div('spy-clock', clockTime(TIMER_SECONDS * SECOND_MS));
@@ -332,13 +329,11 @@ function playHost(root, ctx) {
   const reset = iconButton(iconId.rotateLeft, STR.reset);
   const done = p('text-warn spy-timeup', STR.timeUp);
   done.hidden = true;
-  const timer = turnTimer({
+  const timer = turnClock({
+    node: clock,
     seconds: TIMER_SECONDS,
     signal: abort.signal,
-    onTick: (secs) => {
-      clock.textContent = clockTime(secs * SECOND_MS);
-      paintTension(clock, secs);
-    },
+    format: (secs) => clockTime(secs * SECOND_MS),
     onEnd: () => {
       feel('warn');
       live.say(STR.timeUp);
@@ -349,6 +344,7 @@ function playHost(root, ctx) {
   const picker = roundPicker(rounds.length, (i) => {
     open = i;
     shown = false;
+    placeShown = false;
     resetTimer();
     ctx.save({ o: open });
     render();
@@ -397,9 +393,17 @@ function playHost(root, ctx) {
       toggleSpies,
     );
     const placeRow = div('spy-host-row');
-    const placeValue = div('spy-host-value');
-    placeValue.append(emoji('📍 '), places[rounds[open]]);
-    placeRow.append(div('spy-host-label', STR.place), placeValue);
+    const placeValue = div(placeShown ? 'spy-host-value' : 'spy-host-value muted');
+    if (placeShown) placeValue.append(emoji('📍 '), places[rounds[open]]);
+    else placeValue.textContent = STR.placeHidden;
+    const togglePlace = button(placeShown ? STR.hidePlace : STR.showPlace, placeShown ? STR.hidePlace : STR.showPlace, 'spy-place-toggle');
+    setPressed(togglePlace, placeShown);
+    togglePlace.addEventListener(evt.click, () => {
+      placeShown = !placeShown;
+      render();
+      info.querySelector('.spy-place-toggle')?.focus();
+    });
+    placeRow.append(div('spy-host-label', STR.place), placeValue, togglePlace);
     info.replaceChildren(placeRow, spyRow);
     paintTimer();
   }
@@ -409,7 +413,7 @@ function playHost(root, ctx) {
   controls.append(toggle, reset);
   timerBox.append(div('section-label', STR.timer), clock, controls, done);
 
-  const box = div('stack spy-screen spy-host');
+  const box = div('stack role-screen spy-host');
   box.append(div('section-label', STR.round), picker.el, info, timerBox, howTo(), placesList(def), live.el);
   root.replaceChildren(box);
   render();

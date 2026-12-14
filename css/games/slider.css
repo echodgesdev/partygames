@@ -1,5 +1,7 @@
 .slider {
+  flex-basis: 100%;
   align-items: stretch;
+  accent-color: var(--accent);
 }
 
 .slider-bar {
@@ -11,13 +13,13 @@
 
 .slider-stat {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-variant-numeric: tabular-nums;
 }
 
 .slider-stat strong {
   color: var(--fg);
-  font-size: 18px;
+  font-size: var(--fs-lg);
 }
 
 .slider-bar .slider-stat:last-child {
@@ -25,10 +27,11 @@
 }
 
 .slider-board {
+  --slider-rest: 161px; /* title bar, stats, buttons, gaps below the header and padding */
   --gap: 1.5px;
   container-type: inline-size;
   position: relative;
-  width: min(100%, calc(100dvh - 290px));
+  width: min(100%, calc(100dvh - var(--game-hdr-h) - var(--game-pad-y) - var(--slider-rest)));
   aspect-ratio: 1;
   margin-inline: auto;
   overflow: hidden;
@@ -60,7 +63,7 @@
 }
 
 .slider-nudge {
-  animation: slider-nudge 0.3s var(--ease);
+  animation: slider-nudge var(--t-med) var(--ease);
 }
 
 @keyframes slider-nudge {
@@ -71,8 +74,8 @@
 }
 
 .slider-tile:focus-visible {
-  z-index: 1;
-  outline: 2px solid var(--accent);
+  z-index: var(--z-base);
+  outline: var(--focus-w) solid var(--focus-color);
   outline-offset: -3px;
 }
 
@@ -163,7 +166,7 @@
   background: var(--surface);
   box-shadow: var(--shadow);
   color: var(--fg);
-  font-size: 14px;
+  font-size: var(--fs-md);
   opacity: 0;
   pointer-events: none;
   transition: opacity 200ms var(--ease);
@@ -194,7 +197,6 @@
 }
 
 .slider-controls .btn {
-  min-height: 44px;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
@@ -204,16 +206,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.slider-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.slider-actions .btn {
-  flex: 1;
-  min-height: 44px;
 }
 
 .slider-list {
@@ -243,20 +235,13 @@
 }
 
 .slider-tick {
-  display: grid;
-  flex: none;
-  place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--r-pill);
-  background: var(--ok);
-  color: var(--on-status);
 }
 
 .slider-tick svg {
   width: 14px;
   height: 14px;
-  fill: currentColor;
 }
 
 .slider-edit-row {
@@ -264,9 +249,6 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
 }
 
 .slider-preview {
@@ -289,7 +271,7 @@
 .slider-preview-text {
   padding: 2px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   text-align: center;
 }
 
@@ -303,7 +285,7 @@
 }
 
 .slider-chars {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 .slider-edit-tools {
@@ -315,7 +297,7 @@
 
 .slider-total {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 .slider-preview > .fa {

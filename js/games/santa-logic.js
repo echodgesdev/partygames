@@ -65,16 +65,16 @@ export function checkAssignment(names, exclusions, map) {
   for (const giver of names) {
     const recipient = map[giver];
     if (!recipient) {
-      problems.push(`${giver} has no one to give to. Press "Draw names" again.`);
+      problems.push(`${giver} has no one to give to. Press "Draw Names" again.`);
       continue;
     }
-    if (!known.has(recipient)) problems.push(`${giver}'s person is not a guest any more. Press "Draw names" again.`);
-    else if (recipient === giver) problems.push(`${giver} has themselves. Press "Draw names" again.`);
-    else if (blocked.has(pairKey(giver, recipient))) problems.push(`${giver} and ${recipient} must not draw each other. Press "Draw names" again.`);
+    if (!known.has(recipient)) problems.push(`${giver}'s person is no longer a guest. Press "Draw Names" again.`);
+    else if (recipient === giver) problems.push(`${giver} has themselves. Press "Draw Names" again.`);
+    else if (blocked.has(pairKey(giver, recipient))) problems.push(`${giver} and ${recipient} must not draw each other. Press "Draw Names" again.`);
     drawn.set(recipient, (drawn.get(recipient) ?? 0) + 1);
   }
   for (const [recipient, count] of drawn) {
-    if (count > 1 && known.has(recipient)) problems.push(`${recipient} is drawn ${count} times. Press "Draw names" again.`);
+    if (count > 1 && known.has(recipient)) problems.push(`${recipient} is drawn ${count} times. Press "Draw Names" again.`);
   }
   return problems;
 }

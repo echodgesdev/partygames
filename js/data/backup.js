@@ -1,9 +1,10 @@
 import { extractCode, openParty, partyUrl } from './codec.js';
 import { getHostPin, getPartyCode, listParties, putParty, setHostPin } from './party-store.js';
 import { partyGlyph } from './theme.js';
+import { plural } from '../core/math.js';
 
 const STR = {
-  heading: (count, date) => `Party Games backup: ${count} ${count === 1 ? 'party' : 'parties'}, ${date}.`,
+  heading: (count, date) => `Party Games backup: ${count} ${plural(count, 'party', 'parties')}, ${date}.`,
   keep: 'Keep this somewhere safe. To restore, open Party Games, tap Join A Party and paste all of this in.',
   pin: (pin) => `Host PIN: ${pin}`,
 };
@@ -43,7 +44,7 @@ export function looksLikeBackup(text) {
 }
 
 // The backup for this phone, or '' when no party is saved here.
-export function makeBackup(base, date = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })) {
+export function makeBackup(base, date = new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })) {
   const entries = [];
   for (const party of listParties()) {
     const code = getPartyCode(party.id);

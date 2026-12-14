@@ -1,14 +1,14 @@
 // My Passport: the passport of every party this phone joined, each in its own theme, as a keepsake (nothing is
 // playable). Several parties are pages you swipe through (swipe-pages.js). View Prints under them pops up the film
 // strip of the passport in view (greyed out when that party has no Photo Booth photos).
-import { emptyState, screenHeader } from '../ui/parts.js';
+import { screenHeader } from '../ui/parts.js';
 import { passportPage } from '../components/passport.js';
-import { boothPhotos, drawPrint, joinedSessions, savePrint } from '../components/prints.js';
+import { albumShell, boothPhotos, drawPrint, joinedSessions, savePrint } from '../components/prints.js';
 import { keepsakeCard, showKeepsakes } from '../components/swipe-pages.js';
 import { clamp } from '../core/math.js';
-import { a, classes, div, img, labeledButton } from '../core/dom.js';
+import { classes, div, img, labeledButton } from '../core/dom.js';
 import { evt } from '../core/events.js';
-import { icon, iconId } from '../core/icons.js';
+import { iconId } from '../core/icons.js';
 import { applyTheme } from '../data/theme.js';
 import { routes } from '../routes.js';
 import { strings } from '../strings.js';
@@ -19,7 +19,7 @@ const STR = {
   empty: 'No passports yet. Join a party and play a game to start one.',
   join: 'Join A Party',
   prints: 'View Prints',
-  alt: (name) => `Photo strip from ${name}`,
+  alt: (name) => `Print from ${name}`,
   save: 'Save Image',
   carousel: { label: 'Passports', prev: 'Previous passport', next: 'Next passport', goTo: (n, name) => `Go to passport ${n}, ${name}` },
 };
@@ -42,12 +42,11 @@ function fitBook(card, room) {
 export function mount(root) {
   let disposed = false;
   const watch = new AbortController();
-  const urls = [];
   let viewer = null;
   applyTheme(0);
 
   const page = div(classes('page', 'stack', 'passports'));
-  page.append(div('status', strings.loading));
+  const { urls, renderEmpty: showEmpty } = albumShell(page, routes.join);
   root.replaceChildren(screenHeader(strings.myPassport, routes.home), page);
 
   function passportCard(session) {
@@ -56,17 +55,11 @@ export function mount(root) {
     return card;
   }
 
-  function renderEmpty() {
-    const join = a({ class: 'btn primary', href: routes.join });
-    join.append(icon(iconId.qrcode), STR.join);
-    page.replaceChildren(emptyState(STR.empty, join));
-  }
-
   async function load() {
     const sessions = await joinedSessions(() => disposed);
     if (!sessions) return;
     if (!sessions.length) {
-      renderEmpty();
+      showEmpty(STR.empty, STR.join);
       return;
     }
     const slides = sessions.map((session) => ({ node: passportCard(session), name: session.party.name || session.party.id }));
@@ -83,9 +76,9 @@ export function mount(root) {
       const i = at;
       view.disabled = true;
       if (!prints.has(i)) {
-        const print = await drawPrint(sessions[i], slides[i].node);
-        if (print) urls.push(print.url);
-        prints.set(i, print);
+        const drawn = await drawPrint(sessions[i], slides[i].node);
+        if (disposed) return;
+        prints.set(i, drawn && { ...drawn, url: urls.make(drawn.blob) });
       }
       if (disposed) return;
       onShow(at);
@@ -105,6 +98,6 @@ export function mount(root) {
     disposed = true;
     watch.abort();
     viewer?.close();
-    urls.forEach((url) => URL.revokeObjectURL(url));
+    urls.revokeAll();
   };
 }

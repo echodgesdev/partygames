@@ -1,16 +1,18 @@
 // Pure wizard draft logic (no DOM). Draft shape: CLAUDE.md "Wizard draft". Functions that change a party mutate it in place.
-import { randomInt } from '../core/math.js';
+import { randomCode as randomChars, plural } from '../core/math.js';
 import { FIRST_YEAR, LAST_YEAR, isCodableDate } from '../data/codec.js';
 import { cleanStyle } from '../data/custom-theme.js';
 import { CUSTOM_THEME, THEME_COUNT, styleOf } from '../data/theme.js';
 import { boothCaption, gameType, isListed } from '../games/index.js';
 import { cleanCaption } from '../games/photobooth-logic.js';
+import { clone } from '../core/clone.js';
+import { confirmDialog } from '../ui/modal.js';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const STR = {
   nameMissing: 'Give the party a name.',
-  nameLong: (n) => `Keep the party name under ${n} characters: it is printed on the door sign.`,
+  nameLong: (n) => `Keep the party name under ${n} characters: it is printed on the QR poster.`,
   dateRange: `Pick a party date from ${FIRST_YEAR} to ${LAST_YEAR}, or leave it empty.`,
   themeBad: 'Pick a theme.',
   guestEmpty: 'A guest name is empty.',
@@ -22,14 +24,14 @@ const STR = {
   noGames: 'Add at least one game.',
   gameNameMissing: 'Give the game a name.',
   gameNameDuplicate: (name) => `There is already a game called "${name}".`,
-  lockBad: 'The access key must be 3 to 6 letters or numbers.',
-  lockRequired: (type) => `${type} must be locked behind an access key.`,
+  lockBad: 'The access code must be 3 to 6 letters or numbers.',
+  lockRequired: (type) => `${type} must be locked behind an access code.`,
   gameProblem: (game, problem) => `${game}: ${problem}`,
   unknownType: (game) => `${game}: unknown game type.`,
   pinBad: 'Choose a host PIN of 4 to 6 letters or numbers.',
-  needsList: (game) => `${game} needs a guest list. Remove it or switch to Guest list.`,
+  needsList: (game) => `${game} needs a guest list. Remove it or switch to Guest List.`,
   loseGames: (names, many) => `${names} ${many ? 'need' : 'needs'} a guest list and will be removed.`,
-  loseGuests: (n, too) => `Your ${n === 1 ? '1 guest' : `${n} guests`} will be removed${too ? ' too' : ''}.`,
+  loseGuests: (n, too) => `Your ${n} ${plural(n, 'guest')} will be removed${too ? ' too' : ''}.`,
   and: ' and ',
 };
 
@@ -60,8 +62,7 @@ export function isCode(text, min, max) {
 
 export function randomCode(length = KEY_LENGTH, taken = new Set()) {
   for (;;) {
-    let s = '';
-    for (let i = 0; i < length; i++) s += KEY_ALPHABET[randomInt(KEY_ALPHABET.length)];
+    const s = randomChars(length, KEY_ALPHABET);
     if (!taken.has(s)) return s;
   }
 }
@@ -110,13 +111,28 @@ function keptStyle(party) {
   return style ? { style } : {};
 }
 
+// The one rule for "is there an unfinished draft?": a draft being edited, or a new one with a name, date, guest or game.
+// An untouched blank draft is not worth a warning.
+export function hasUnfinishedDraft(draft) {
+  const party = draft?.party;
+  if (!party) return false;
+  return Boolean(draft.editing || String(party.name ?? '').trim() || party.date || party.guests?.length || party.games?.length);
+}
+
+// Resolves true when it is fine to replace `draft` (none, or nothing worth keeping), else asks once. `text` is the screen's own
+// { title, message, confirmLabel }; title and confirmLabel default to the common wording.
+export async function confirmReplaceDraft(draft, { title = 'Replace Unfinished Draft?', message, confirmLabel = 'Replace Draft' }) {
+  if (!hasUnfinishedDraft(draft)) return true;
+  return confirmDialog({ title, message, confirmLabel, danger: true });
+}
+
 export function newDraft(id) {
   return { party: { id, name: '', theme: 0, caption: '', games: [], guests: [] }, pin: '', editing: false, step: STEPS[0] };
 }
 
 // The draft for editing a saved party. A photobooth game from before the booth was built in is dropped; its caption becomes the party's.
 export function draftFromParty(party, pin, step = 'games') {
-  const copy = JSON.parse(JSON.stringify(party));
+  const copy = clone(party);
   return {
     party: {
       id: copy.id,

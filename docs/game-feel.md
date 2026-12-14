@@ -27,13 +27,13 @@ Every feedback moment goes through `feel(kind)` from `js/data/juice.js`. It play
 | Time is up | `warn` | — | "Time's up" | `turnTimer` `onEnd` |
 | Collect something: a bingo mark, a photo | `stamp` | A small pop | "Marked" | — |
 | A reveal: a role, a secret, a score | `reveal` | After a `TIMING.beat` pause | The revealed text | `wait(TIMING.beat, signal)` |
-| A real win: solved, all found, game over with a win | `win` (by `celebrate`) | Theme confetti | The result | `endGame({ win: true })` |
+| A real win: solved, all found, game over with a win | `win` (by `celebrate`) | Theme confetti | The result | `resultSlot(...).show({ win: true })` |
 
 What gets confetti and what does not:
 
 | Celebrates (`celebrate()`, confetti) | `feel('good')` only (no confetti) |
 |---|---|
-| A puzzle fully solved: Crossword, Word Search, Slider, Wordle (only after the last round) | A charades or headbands turn |
+| A puzzle fully solved: Crossword, Word Search, Slider, Wordle (on the end card, when the last round was won) | A charades or headbands turn |
 | Scavenger Hunt complete | Finishing Would You Rather, Mixer or the Party Checklist |
 | A bingo line or a full card | A single Wordle round that is not the last |
 | Trivia with half the possible points or more | Trivia below half the possible points |
@@ -43,8 +43,9 @@ What gets confetti and what does not:
 Rules:
 
 - Games call only `feel`. They never call `haptic` or `playSound` directly. **(tested)**
-- Games never call `feel('win')`. A win is `endGame({ win: true })`, or `celebrate()` for a win in the middle of a game (a bingo line). **(tested)**
-- Pass `win: true` only at the moment of the win. A re-render of a finished game shows the card without confetti.
+- Games never call `feel('win')`. A win is the end card's `win: true` (`resultSlot`), or `celebrate()` for a win in the middle of a game. **(tested)**
+- Only Bingo (a line or a full card), Werewolf (a team win) and the Photo Booth (a full reel, a saved print) call `celebrate()` themselves; every other celebration is an end card's. **(tested)**
+- `win` says whether the game is won; the slot celebrates only the first time it turns true, never while the game is opening (a finished game shows its card without confetti) and never on a re-render.
 - A new kind of moment uses the nearest kind above. Don't invent new sounds.
 
 ## Timing
@@ -115,7 +116,19 @@ const { pad, peek, hide } = holdReveal({
 
 ## The end of a game
 
-- Use `endGame(...)` from the game kit, never your own card. It takes a `glyph`, a `title`, a `sub`, `stats` (numbers count up with ticks, then `good`), `share` and `actions`.
+Every end card goes through `resultSlot` from the game kit, never `resultCard` or a card of your own. **(tested)**
+
+```js
+const end = resultSlot(anchor, ctx, { place: 'after' }); // 'after' | 'before' | 'append' | 'prepend' of anchor
+end.show({ glyph, title, sub, stats, share, actions, win, again }); // call it on every render while the game is finished
+end.clear(); // the game is not finished any more (a hunt row un-ticked)
+```
+
+- `show` builds the card once, scrolls it into view (smoothly; not while the game is opening), and after that only updates its title, sub, stats and share text in place: no new count-up, no new animation.
+- Make the slot once per screen in `play`. A game that rebuilds its screen keeps a `div('result-slot')` (CSS `display: contents`) as the anchor (`place: 'append'`) and puts it back in each render, or calls `clear()` when the card leaves the screen.
+- `stats` count up with ticks, then `good`. `actions`: the game's own buttons (Next Puzzle).
+- In the app, `ctx.lobbyHref` gives the card a primary **More Games** link back to the lobby, and Share becomes a plain button.
+- `again: { onAgain, confirm? }` adds **Play Again** (with `confirm` = `confirmDialog` options when it clears answers). Only Slider, Would You Rather and Letter Categories have it.
 - Titles are short and warm: "Solved!", "All Found!", "Nice Round". At most one `!` on a screen.
 - Stats are the 1 to 3 numbers a guest would brag about (moves, time, points). No tables.
 
@@ -152,7 +165,7 @@ const { pad, peek, hide } = holdReveal({
 - [ ] `feel` at every moment in the Moments table, and only there
 - [ ] `TIMING` for flashes, shakes, beats, count-ups, staggers and reveals
 - [ ] `turnTimer` + `paintTension` for any countdown
-- [ ] `endGame` at the end, `win: true` only at the moment of winning
+- [ ] `resultSlot` for the end card, `win` only for a win in the table above
 - [ ] `done` and `progress` (unless a one-shot reveal or host tool)
 - [ ] `liveRegion` for every result
 - [ ] `STR` for every string, Title Case buttons, `help` for the hint

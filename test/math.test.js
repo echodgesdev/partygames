@@ -1,5 +1,5 @@
 import { test, eq } from './harness.js';
-import { hashSeed, mulberry32, seededShuffle } from '../js/core/math.js';
+import { hashSeed, mulberry32, plural, randomCode, randomItem, seededShuffle } from '../js/core/math.js';
 
 // These outputs are pinned on purpose. Bingo cards, mixer order and would-you-rather order all come from these
 // functions; if a number here changes, every stored party re-deals.
@@ -34,4 +34,27 @@ test('seededShuffle: does not change its input', () => {
   const input = [1, 2, 3];
   seededShuffle(input, mulberry32(1));
   eq(input, [1, 2, 3]);
+});
+
+test('randomItem picks from a list or a string', () => {
+  const list = ['a', 'b', 'c'];
+  for (let i = 0; i < 50; i++) {
+    eq(list.includes(randomItem(list)), true);
+    eq('xyz'.includes(randomItem('xyz')), true);
+  }
+  eq(randomItem(['only']), 'only');
+});
+
+test('randomCode: length and alphabet', () => {
+  for (let i = 0; i < 50; i++) eq(/^[AB]{5}$/.test(randomCode(5, 'AB')), true);
+  eq(randomCode(0, 'AB'), '');
+  eq(randomCode(3, 'Z'), 'ZZZ');
+});
+
+test('plural: one for exactly 1, else many', () => {
+  eq(plural(1, 'game'), 'game');
+  eq(plural(0, 'game'), 'games');
+  eq(plural(2, 'game'), 'games');
+  eq(plural(1, 'party', 'parties'), 'party');
+  eq(plural(3, 'party', 'parties'), 'parties');
 });

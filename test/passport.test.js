@@ -17,18 +17,18 @@ test('passport: guest greeting by party date', () => {
   const hi = (date, extra = {}) => greeting({ who: 'guest', name: 'Monica', date, today: TODAY, ...extra });
   eq(hi('2026-12-09'), "It's party day, Monica!");
   eq(hi('2026-12-10'), "Party's tomorrow, Monica!");
-  eq(hi('2026-12-12'), '3 days to go, Monica');
-  eq(hi('2026-11-30'), 'Thanks for coming, Monica');
-  eq(hi(''), 'Welcome back, Monica');
+  eq(hi('2026-12-12'), '3 days to go, Monica!');
+  eq(hi('2026-11-30'), 'Thanks for coming, Monica!');
+  eq(hi(''), 'Welcome back, Monica!');
   eq(hi('', { firstVisit: true }), 'Welcome, Monica!');
-  eq(greeting({ who: 'guest', name: '  ', date: '', today: TODAY }), 'Welcome back, friend');
+  eq(greeting({ who: 'guest', name: '  ', date: '', today: TODAY }), 'Welcome back, friend!');
 });
 
 test('passport: host and plus-one greetings', () => {
   eq(greeting({ who: 'host', name: 'ignored', date: TODAY, today: TODAY }), "It's party day, host!");
-  eq(greeting({ who: 'host', date: '2026-12-19', today: TODAY }), '10 days to go, host');
+  eq(greeting({ who: 'host', date: '2026-12-19', today: TODAY }), '10 days to go, host!');
   eq(greeting({ who: 'host', date: '2026-01-01', today: TODAY }), 'Thanks for hosting!');
-  eq(greeting({ who: 'host', date: '', today: TODAY }), 'Welcome back, host');
+  eq(greeting({ who: 'host', date: '', today: TODAY }), 'Welcome back, host!');
   eq(greeting({ who: 'plus', name: 'Plus-one', date: '', today: TODAY, firstVisit: true }), 'Welcome, plus-one!');
   eq(greeting({ who: 'plus', date: TODAY, today: TODAY }), "It's party day, plus-one!");
 });

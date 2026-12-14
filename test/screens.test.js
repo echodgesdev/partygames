@@ -2,7 +2,7 @@
 // Browser only (open /test/). Each test loads its own frame; any uncaught error in the frame fails the test.
 import { eq, skipped, test } from './harness.js';
 import { backupText } from '../js/data/backup.js';
-import { todayKey } from '../js/components/parties-logic.js';
+import { todayKey } from '../js/core/time.js';
 import { encodeParty, inviteUrl, newPartyId, openParty, partyUrl } from '../js/data/codec.js';
 import { getDraft, getGuestKey, getHostPin, getLastPartyId, getPartyCode, getProgress, getStamps, listParties, putParty, removeParty, clearGuestKey, setGuestKey, setHostPin, setProgress, setUnlocked, setDraft } from '../js/data/party-store.js';
 import { THEMES } from '../js/data/theme.js';
@@ -596,7 +596,7 @@ function register() {
     await app.waitFor(() => app.query('dialog.host-guest-modal[open] .qr-box svg'), 'the invite QR on the guest card');
     eq(app.query('dialog[open] .host-guest-key').textContent, 'AAA', 'the big key under the QR');
     await app.click('Copy Invite');
-    await app.waitFor(() => copied().startsWith('Hi Ann! Here are the games for Small Party (Sat 19 Dec). Tap to join: '), 'the invite message');
+    await app.waitFor(() => copied().startsWith('Hi Ann! Here are the games for Small Party (Sat, Dec 19). Tap to join: '), 'the invite message');
     eq(copied().endsWith(inviteUrl(code, 'AAA', new URL('../index.html', location.href).href)), true, "Ann's own invite link");
     eq(copied().includes('Your key'), false, 'no key to type');
     app.query('dialog[open] .modal-close').click();
@@ -605,7 +605,7 @@ function register() {
     await app.click('Show party QR code');
     await app.waitText('Share This Party');
     await app.click('Copy Link');
-    await app.waitFor(() => copied().startsWith("You're invited to Small Party (Sat 19 Dec)! "), 'the party message');
+    await app.waitFor(() => copied().startsWith("You're invited to Small Party (Sat, Dec 19)! "), 'the party message');
     eq(copied().includes('Ask the host for your own guest key, then tap to join: '), true);
     app.query('dialog[open] .modal-close').click();
 

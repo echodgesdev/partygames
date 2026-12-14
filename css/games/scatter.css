@@ -14,7 +14,7 @@
   background: var(--accent-grad);
   color: var(--on-accent);
   font-family: var(--display);
-  font-size: 72px;
+  font-size: var(--fs-jumbo);
   font-weight: 700;
   line-height: 1;
   box-shadow: var(--shadow);
@@ -27,7 +27,7 @@
 .scatter-head {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: var(--z-base);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -39,20 +39,16 @@
 .scatter-head .scatter-letter {
   min-width: 72px;
   min-height: 72px;
-  font-size: 48px;
+  font-size: var(--fs-7xl);
 }
 
 .scatter-clock,
 .scatter-scoreline {
   font-family: var(--display);
-  font-size: 36px;
+  font-size: var(--fs-5xl);
   font-weight: 600;
   letter-spacing: var(--tracking);
   font-variant-numeric: tabular-nums;
-}
-
-.scatter-clock.warn {
-  color: var(--danger);
 }
 
 .scatter-roll,
@@ -66,7 +62,7 @@
   width: 96px;
   min-height: 44px;
   margin-inline: auto;
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   text-align: center;
   text-transform: uppercase;
@@ -80,7 +76,7 @@
 }
 
 .scatter-cat {
-  font-size: 14px;
+  font-size: var(--fs-md);
   font-weight: 600;
   line-height: 1.2;
   color: var(--muted);
@@ -96,14 +92,14 @@
   flex: none;
   min-height: 44px;
   /* Room above the docked keyboard when Next scrolls to a field */
-  scroll-margin-bottom: 260px;
-  scroll-margin-top: 120px;
+  scroll-margin-bottom: var(--kb-dock-h);
+  scroll-margin-top: calc(var(--game-hdr-h) + 31px);
 }
 
 .scatter-dock {
   position: sticky;
   bottom: 0;
-  z-index: 2;
+  z-index: var(--z-raised);
   margin-inline: -8px;
   padding: 8px;
   border-radius: var(--r-lg) var(--r-lg) 0 0;
@@ -121,9 +117,6 @@
   gap: 12px;
   min-height: 52px;
   padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--surface);
 }
 
 .scatter-answer {
@@ -133,8 +126,7 @@
 }
 
 .scatter-text {
-  overflow-wrap: anywhere;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
 }
 
 .scatter-count {
@@ -147,7 +139,7 @@
   border-radius: var(--r-md);
   background: var(--surface-2);
   color: transparent;
-  transition: transform 0.15s var(--spring), background 0.15s var(--ease);
+  transition: transform var(--t-fast) var(--spring), background var(--t-fast) var(--ease);
 }
 
 .scatter-count.active {
@@ -168,7 +160,7 @@
 .scatter-result {
   margin: 0;
   font-family: var(--display);
-  font-size: 1.4rem;
+  font-size: var(--fs-2xl);
   text-align: center;
 }
 
@@ -178,7 +170,7 @@
 
 .scatter-total {
   font-family: var(--display);
-  font-size: 1.4rem;
+  font-size: var(--fs-2xl);
 }
 
 .scatter-rounds {
@@ -192,20 +184,8 @@
 
 .scatter-round {
   padding: 6px 12px;
-  border-radius: var(--r-pill);
-  background: var(--badge-bg);
-  color: var(--badge-fg);
-  border: 1px solid var(--badge-line);
 }
 
-.scatter-clock {
-  transition: color 0.3s var(--ease);
-}
-.scatter-clock.tense {
-  animation: scatter-pulse 1s var(--ease) infinite;
-}
-.scatter-clock.warn { color: var(--warn); }
-.scatter-clock.danger { color: var(--danger); }
 .scatter-result,
 .scatter-scoreline,
 .scatter-total {
@@ -213,8 +193,3 @@
 }
 .scatter-card-slot:empty { display: none; }
 
-@keyframes scatter-pulse {
-  0% { transform: scale(1); }
-  15% { transform: scale(1.1); }
-  100% { transform: scale(1); }
-}

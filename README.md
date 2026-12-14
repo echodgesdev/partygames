@@ -2,7 +2,7 @@
 
 Party games on your guests' phones, with no app to install and no server. You build a party on your phone (games, answers, a key for each guest). The whole party goes into one link, printed as one QR code. Guests scan it, type their 3-character key and play. Nothing is sent anywhere: each phone keeps its own copy.
 
-Games, grouped for the host: Pastimes (Wordle, Crossword, Word Search, Puzzle Slider), Party Games (Trivia, Charades, Headbands, Spy Among Us, Werewolf, Letter Categories, Scavenger Hunt), Icebreakers (Mixer Questions, Would You Rather, People Bingo, Secret Agent) and Extras (Secret Santa, Spin the Wheel, White Elephant, Prize Draw, Party Checklist). Every party also has a built-in Photo Booth (the camera button at the top of the lobby; set its tagline on the Party Setup step). Each guest's party passport (the stamp button) fills as they finish games; **Reset Passport** in it clears that phone's progress for the party. **My Passport** (the stamp button on Home) keeps every party's passport as a keepsake, with its Photo Booth prints. Secret Santa, Spy Among Us and Werewolf are dealt in the wizard: if you add a guest later, deal again.
+Games, grouped for the host: Pastimes (Wordle, Crossword, Word Search, Puzzle Slider), Party Games (Trivia, Charades, Headbands, Spy Among Us, Werewolf, Letter Categories, Scavenger Hunt), Icebreakers (Mixer Questions, Would You Rather, People Bingo, Secret Agent) and Extras (Secret Santa, Spin the Wheel, White Elephant, Prize Draw, Party Checklist). Every party also has a built-in Photo Booth (the camera button at the top of the lobby; set its tagline on the Party Setup step). Each guest's party passport (the stamp button) fills as they finish games; **Reset Passport** in it clears that phone's progress for the party. **My Passport** (the stamp button on Home) keeps every party's passport, with its Photo Booth prints. Secret Santa, Spy Among Us and Werewolf are dealt in the wizard: if you add a guest later, deal again.
 
 ## Publish it on GitHub Pages
 
@@ -20,17 +20,17 @@ Not sure yet? Tap **Quick Play** on Home: a ready-made party you play right away
 2. **Name**: the party name and a color theme. The whole app takes these colors for your guests.
 3. **Guests**: add each guest (or paste a list, one name per line). Each gets a 3-character key. Add a few spare names ("Guest 1", "Guest 2") for plus-ones.
 4. **Games**: tap **Add A Game**, pick a type, give it a name and fill it in. You can add the same type more than once.
-   - **Lock behind an access key**: the game stays closed until you say its key out loud. Trivia is always locked, so everyone starts together.
+   - **Lock Behind An Access Code**: the game stays closed until you say its code out loud. Trivia is always locked, so everyone starts together.
    - Secret Agent needs guests: you write one mission per guest. Each guest sees only their own.
    - White Elephant: tap **Copy Guest List**. On the night, your phone shows the gift order; guests only see the names.
    - Puzzle Slider: pick one of the six built-in artworks (they work offline), or paste a picture web address (`https://...`). Short addresses save QR space.
 5. **Finish**: choose a host PIN (4-6 characters). It opens the host screens on any phone. Do not share it.
 6. Watch the size meter: under 60% is easy to scan; over 60% print it large; over 100% will not fit, so trim the games.
-7. Tap **Finish**. You land on the QR page: **Print** gives a full-page sign with the party name. Print it, then **scan it with a phone before the party**.
+7. Tap **Finish**. You land on the QR page: **Print** gives a full-page QR poster with the party name. Print it, then **scan it with a phone before the party**.
 
 ## On the night
 
-Open the party on your phone (Home → your party, or scan the sign and choose **I'm The Host** with your PIN). **Host Tools** has:
+Open the party on your phone (Home → your party, or scan the QR poster and choose **I'm The Host** with your PIN). **Host Tools** has:
 
 | Screen | Use |
 |---|---|
@@ -64,7 +64,7 @@ Needs Node 18 or newer; no install step, no dependencies.
 | Tests (browser) | http://127.0.0.1:8123/test/ with the dev server running |
 | One game on its own | http://127.0.0.1:8123/dev/game.html |
 
-Contributor notes are in [CLAUDE.md](CLAUDE.md); how the code is organised is in [docs/architecture.md](docs/architecture.md).
+Contributor notes are in [CLAUDE.md](CLAUDE.md); how the code is organized is in [docs/architecture.md](docs/architecture.md).
 
 ## Credits
 

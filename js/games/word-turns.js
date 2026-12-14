@@ -1,9 +1,9 @@
 // DOM parts shared by the pass-the-phone word games (Charades, Headbands). Each game passes its own STR and class prefix.
-import { button, div, span } from '../core/dom.js';
+import { button, div, span, replayClass } from '../core/dom.js';
 import { evt } from '../core/events.js';
-import { countUp, TIMING, wait } from '../core/feel.js';
+import { TIMING, wait } from '../core/feel.js';
 import { feel } from '../data/juice.js';
-import { shake } from '../ui/game-kit.js';
+import { shake, tickingCountUp } from '../ui/game-kit.js';
 import { choiceToggle } from '../ui/rows.js';
 import { listEditor } from '../ui/list-editor.js';
 import { packPicker } from './pack-picker.js';
@@ -16,8 +16,6 @@ import {
   turnSeconds,
   validateDef,
 } from './word-turns-logic.js';
-
-const TICK_EVERY = 3;
 
 // The problems for a def, as the game's STR texts (tooFew, tooLong, badSeconds).
 export function validateWords(def, STR, type) {
@@ -93,9 +91,7 @@ export function wordsEditor({ type, def, onChange, STR, starters }) {
 // Restarts the word's swap animation (class `<type>-swap`).
 export function swapWord(node, type) {
   const name = `${type}-swap`;
-  node.classList.remove(name);
-  void node.offsetWidth;
-  node.classList.add(name);
+  replayClass(node, name);
 }
 
 // The turn clock's time-up beat: shows 0, shakes in red and buzzes. Resolves after the shake; the caller checks it is still mounted.
@@ -113,13 +109,7 @@ export async function shakeTimeUp(timerNode, signal) {
 export async function rollScore(node, to, { format = String, signal, alive }) {
   await wait(TIMING.beat, signal);
   if (!alive()) return;
-  let steps = 0;
-  await countUp(node, to, {
-    ms: TIMING.count,
-    format,
-    onStep: () => (++steps % TICK_EVERY === 0 ? feel('tick') : null),
-    signal,
-  });
+  await tickingCountUp(node, to, { ms: TIMING.count, format, signal });
   if (!alive()) return;
   node.textContent = format(to);
   if (to > 0) feel('good');
